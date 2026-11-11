@@ -29,6 +29,8 @@ namespace PawArena.Gameplay.Player
         public float PlaybackSpeed { get => _animation.PlaybackSpeed; set => _animation.PlaybackSpeed = Mathf.Clamp(value, .1f, 2); }
         public float NormalizedTime => _animation.NormalizedTime;
         public CatPlayerControlMode ControlMode => _controlMode;
+        /// <summary>Current input gate, preserved while operating map equipment.</summary>
+        public bool InputEnabled => _inputEnabled;
         public event Action TestControlModeToggleRequested;
         private void Awake()
         {
@@ -70,6 +72,8 @@ namespace PawArena.Gameplay.Player
             {
                 var mouse = Mouse.current;
                 if (mouse?.leftButton.wasPressedThisFrame == true) { _combat.RequestAttack(); }
+                // A primary-action map interaction can take input ownership synchronously (Rocket seat).
+                if (!_inputEnabled) { return; }
                 _combat.SetGrabHeld(mouse?.rightButton.isPressed == true);
                 if (keys.leftShiftKey.wasPressedThisFrame) { _combat.RequestLift(); }
                 if (keys.qKey.wasPressedThisFrame) { _combat.RequestAbility(); }

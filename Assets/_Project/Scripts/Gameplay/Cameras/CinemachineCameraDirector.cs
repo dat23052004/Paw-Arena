@@ -33,9 +33,45 @@ namespace PawArena.Gameplay.Cameras
         private Transform _spectatorTarget;
         private CinemachineCamera _activeCamera;
         private GameFlowState _currentState = GameFlowState.Boot;
+        private bool _equipmentView;
+        private bool _matchViewPrepared;
+        private CinemachineBrain _brain;
+        private Vector3 _savedShoulder;
+        private float _savedArm, _savedSide;
 
         public Camera OutputCamera => _outputCamera;
         public ICameraHeadingProvider HeadingProvider => _aim;
+        /// <summary>Mouse heading in the equipment frame, independent of camera rendering order.</summary>
+        public Vector3 EquipmentAimDirection => _aim.LookForward;
+
+        /// <summary>Temporarily centers the match camera behind a fixed equipment mount.</summary>
+        public bool BeginEquipmentView(Transform mount, Vector3 direction, float yawLimit, Vector2 elevation,
+            float distance, float height, float sensitivity)
+        {
+            if (!isActiveAndEnabled || _activeCamera != _matchCamera || _matchFollow == null || mount == null) { return false; }
+            EndEquipmentView();
+            _equipmentView = true;
+            _savedShoulder = _matchFollow.ShoulderOffset;
+            _savedArm = _matchFollow.VerticalArmLength; _savedSide = _matchFollow.CameraSide;
+            _matchFollow.ShoulderOffset = Vector3.zero;
+            _matchFollow.VerticalArmLength = 0; _matchFollow.CameraSide = .5f;
+            _aim.BeginEquipmentAim(mount, direction, yawLimit, elevation, distance, height, sensitivity);
+            _matchFollow.CameraDistance = _aim.Distance;
+            _matchCamera.CancelDamping();
+            return true;
+        }
+
+        /// <summary>Restores the normal match rig before results, spectating or leaving equipment.</summary>
+        public void EndEquipmentView()
+        {
+            if (!_equipmentView) { return; }
+            _equipmentView = false;
+            _aim.EndEquipmentAim();
+            _matchFollow.ShoulderOffset = _savedShoulder;
+            _matchFollow.VerticalArmLength = _savedArm; _matchFollow.CameraSide = _savedSide;
+            _matchFollow.CameraDistance = _aim.Distance;
+            _matchCamera.CancelDamping();
+        }
 
         private void Awake()
         {
@@ -49,6 +85,7 @@ namespace PawArena.Gameplay.Cameras
             }
 
             _aim.ApplySystemConfig(_config);
+            _brain = _outputCamera.GetComponent<CinemachineBrain>();
         }
 
         private void OnEnable()
@@ -90,6 +127,7 @@ namespace PawArena.Gameplay.Cameras
 
         private void OnDisable()
         {
+            EndEquipmentView();
             if (_gameFlow != null)
             {
                 _gameFlow.StateChanged -= HandleFlowChanged;
@@ -139,12 +177,36 @@ namespace PawArena.Gameplay.Cameras
 
         public void AlignBehindTarget() => _aim?.AlignBehindTarget();
 
+        /// <summary>Establishes the final match view at spawn; GO only releases input, never resets its orbit.</summary>
+        public bool PrepareMatchView(Transform player)
+        {
+            if (!isActiveAndEnabled || player == null || _currentState != GameFlowState.PreMatch) { return false; }
+            EndEquipmentView();
+            _defaultTarget = player;
+            _spectatorTarget = null;
+            FollowAimTarget(player);
+            _aim.ApplyPreset(_config.Match);
+            _aim.SetInputHeld(true);
+            if (_matchFollow != null) { _matchFollow.CameraDistance = _aim.Distance; }
+            Activate(_matchCamera);
+            _matchCamera.CancelDamping();
+            // Teleport straight to the arena rather than blending from the old lobby position.
+            _brain?.ResetState();
+            _matchViewPrepared = true;
+            return true;
+        }
+
         private void HandleFlowChanged(GameFlowState previousState, GameFlowState currentState) =>
             ApplyState(currentState);
 
         private void ApplyState(GameFlowState state)
         {
+            EndEquipmentView();
+            var keepPreparedView = state == GameFlowState.Playing && _matchViewPrepared;
+            _matchViewPrepared = false;
+            _aim.SetInputHeld(false);
             _currentState = state;
+            if (keepPreparedView) { return; }
             switch (state)
             {
                 case GameFlowState.PreMatch:

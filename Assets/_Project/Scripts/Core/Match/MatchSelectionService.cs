@@ -74,8 +74,8 @@ namespace PawArena.Core.Match
 
             var selectedMap = candidateMaps[_random.Next(candidateMaps.Count)];
             var maximumPlayers = Math.Min(selectedMap.MaximumPlayers, eligibleCount);
-            var compatibleCounts = GetMostCompatibleParticipantCounts(selectedMap, maximumPlayers);
-            var participantCount = compatibleCounts[_random.Next(compatibleCounts.Count)];
+            // Do not exclude an eligible player merely to expose more team-mode voting options.
+            var participantCount = GetLargestCompatibleParticipantCount(selectedMap, maximumPlayers);
             var validModes = GetCompatibleModes(selectedMap, participantCount);
             var selectedMode = validModes[_random.Next(validModes.Count)];
 
@@ -112,7 +112,7 @@ namespace PawArena.Core.Match
             {
                 for (var modeIndex = 0; modeIndex < map.SupportedModes.Count; modeIndex++)
                 {
-                    if (MatchModeRules.SupportsParticipantCount(
+                    if (map.SupportsParticipantCount(
                             map.SupportedModes[modeIndex],
                             participantCount))
                     {
@@ -124,45 +124,25 @@ namespace PawArena.Core.Match
             return false;
         }
 
-        private static List<int> GetMostCompatibleParticipantCounts(
+        private static int GetLargestCompatibleParticipantCount(
             ArenaMapRule map,
             int maximumPlayers)
         {
-            var result = new List<int>();
-            var bestModeCount = 0;
-            for (var participantCount = map.MinimumPlayers;
-                 participantCount <= maximumPlayers;
-                 participantCount++)
+            for (var participantCount = maximumPlayers;
+                 participantCount >= map.MinimumPlayers;
+                 participantCount--)
             {
-                var compatibleModeCount = 0;
                 for (var modeIndex = 0; modeIndex < map.SupportedModes.Count; modeIndex++)
                 {
-                    if (MatchModeRules.SupportsParticipantCount(
+                    if (map.SupportsParticipantCount(
                             map.SupportedModes[modeIndex],
                             participantCount))
                     {
-                        compatibleModeCount++;
+                        return participantCount;
                     }
                 }
-
-                if (compatibleModeCount < bestModeCount)
-                {
-                    continue;
-                }
-
-                if (compatibleModeCount > bestModeCount)
-                {
-                    bestModeCount = compatibleModeCount;
-                    result.Clear();
-                }
-
-                if (compatibleModeCount > 0)
-                {
-                    result.Add(participantCount);
-                }
             }
-
-            return result;
+            return 0;
         }
 
         private static List<MatchMode> GetCompatibleModes(
@@ -173,7 +153,7 @@ namespace PawArena.Core.Match
             for (var index = 0; index < map.SupportedModes.Count; index++)
             {
                 var mode = map.SupportedModes[index];
-                if (MatchModeRules.SupportsParticipantCount(mode, participantCount))
+                if (map.SupportsParticipantCount(mode, participantCount))
                 {
                     result.Add(mode);
                 }

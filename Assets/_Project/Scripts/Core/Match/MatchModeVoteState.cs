@@ -14,7 +14,8 @@ namespace PawArena.Core.Match
             IReadOnlyList<MatchMode> availableModes,
             int solosVotes,
             int duosVotes,
-            int squadsVotes)
+            int squadsVotes,
+            int teamsVotes = 0)
         {
             Assignment = assignment ?? throw new ArgumentNullException(nameof(assignment));
             if (availableModes == null || availableModes.Count == 0)
@@ -22,7 +23,7 @@ namespace PawArena.Core.Match
                 throw new ArgumentException("At least one voting mode is required.", nameof(availableModes));
             }
 
-            if (solosVotes < 0 || duosVotes < 0 || squadsVotes < 0)
+            if (solosVotes < 0 || duosVotes < 0 || squadsVotes < 0 || teamsVotes < 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(solosVotes));
             }
@@ -42,6 +43,7 @@ namespace PawArena.Core.Match
             SolosVotes = solosVotes;
             DuosVotes = duosVotes;
             SquadsVotes = squadsVotes;
+            TeamsVotes = teamsVotes;
         }
 
         /// <summary>Gets the latest assignment chosen by the server.</summary>
@@ -59,6 +61,9 @@ namespace PawArena.Core.Match
         /// <summary>Gets the number of accepted Squads votes.</summary>
         public int SquadsVotes { get; }
 
+        /// <summary>Gets the number of accepted two-team votes.</summary>
+        public int TeamsVotes { get; }
+
         /// <summary>Gets the accepted vote count for one mode.</summary>
         public int GetVoteCount(MatchMode mode)
         {
@@ -67,6 +72,7 @@ namespace PawArena.Core.Match
                 MatchMode.Solos => SolosVotes,
                 MatchMode.Duos => DuosVotes,
                 MatchMode.Squads => SquadsVotes,
+                MatchMode.Teams => TeamsVotes,
                 _ => throw new ArgumentOutOfRangeException(nameof(mode))
             };
         }

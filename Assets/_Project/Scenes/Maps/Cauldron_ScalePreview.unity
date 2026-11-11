@@ -127,55 +127,55 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3059792849842557680, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 5693510360680979246, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3179811126364799549, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+    - target: {fileID: 6403649780130024968, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
       propertyPath: m_Name
-      value: Cauldron Map - Scale This Root
+      value: PF_Arena_Cauldron
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1b10a29002d6d2e4092549c4b4cf6b15, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: ee7e0c2b2ae1815419542a80ecde7d72, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -23,15 +23,23 @@ namespace PawArena.Gameplay.Cameras
         private float _yaw;
         private float _planarTurnSpeed;
         private bool _focused = true;
+        private bool _inputHeld;
         private bool _ownsCursor;
         private CursorLockMode _previousLock;
         private bool _previousVisibility;
+        private Transform _equipmentTarget;
+        private bool _equipmentActive;
+        private float _equipmentYaw, _equipmentYawLimit, _equipmentMinPitch, _equipmentMaxPitch;
+        private float _equipmentDistance, _equipmentHeight, _equipmentSensitivity, _equipmentReadyAt;
+        private Vector3 _savedOrbit;
 
         public Transform Pivot => _pivot;
         public Transform Target => _target;
         public CameraInputMode InputMode => _inputMode;
         public float Pitch => _pitch;
-        public float Distance => _distance;
+        public float Distance => _equipmentTarget != null ? _equipmentDistance : _distance;
+        /// <summary>Current mouse aim, available before Cinemachine's LateUpdate presentation.</summary>
+        public Vector3 LookForward => Quaternion.Euler(_pitch, _yaw, 0) * Vector3.forward;
         public Vector3 PlanarForward => Quaternion.Euler(0, _yaw, 0) * Vector3.forward;
         public float PlanarTurnSpeed => _planarTurnSpeed;
 
@@ -61,6 +69,7 @@ namespace PawArena.Gameplay.Cameras
 
         private void Update()
         {
+            if (_equipmentActive && _equipmentTarget == null) { EndEquipmentAim(); }
             _planarTurnSpeed = 0;
             if (_target == null || !_focused || _inputMode == CameraInputMode.Disabled)
             {
@@ -75,6 +84,13 @@ namespace PawArena.Gameplay.Cameras
                 return;
             }
 
+            // Keep the match cursor captured during 3-2-1, but do not accumulate orbit input.
+            if (_inputHeld)
+            {
+                if (_inputMode == CameraInputMode.Match) { AcquireCursor(); }
+                return;
+            }
+
             var shouldLook = _inputMode switch
             {
                 CameraInputMode.Match => true,
@@ -86,9 +102,14 @@ namespace PawArena.Gameplay.Cameras
             {
                 AcquireCursor();
                 var delta = mouse.delta.ReadValue();
-                var requestedYawDelta = delta.x * _lookSensitivity;
+                if (_equipmentTarget != null && Time.unscaledTime < _equipmentReadyAt) { delta = Vector2.zero; }
+                var sensitivity = _lookSensitivity * (_equipmentTarget != null ? _equipmentSensitivity : 1);
+                var requestedYawDelta = delta.x * sensitivity;
                 var previousYaw = _yaw;
-                _yaw = Mathf.Repeat(_yaw + requestedYawDelta, 360);
+                _yaw = _equipmentTarget != null
+                    ? _equipmentYaw + Mathf.Clamp(Mathf.DeltaAngle(_equipmentYaw, _yaw) + requestedYawDelta,
+                        -_equipmentYawLimit, _equipmentYawLimit)
+                    : Mathf.Repeat(_yaw + requestedYawDelta, 360);
                 var appliedYawDelta = Mathf.DeltaAngle(previousYaw, _yaw);
                 if (Time.unscaledDeltaTime > 0)
                 {
@@ -96,16 +117,16 @@ namespace PawArena.Gameplay.Cameras
                 }
 
                 _pitch = Mathf.Clamp(
-                    _pitch - delta.y * _lookSensitivity,
-                    _minimumPitch,
-                    _maximumPitch);
+                    _pitch - delta.y * sensitivity,
+                    _equipmentTarget != null ? _equipmentMinPitch : _minimumPitch,
+                    _equipmentTarget != null ? _equipmentMaxPitch : _maximumPitch);
             }
             else
             {
                 ReleaseCursor();
             }
 
-            if (_inputMode is CameraInputMode.Lobby or CameraInputMode.Match or CameraInputMode.Spectator)
+            if (_equipmentTarget == null && _inputMode is (CameraInputMode.Lobby or CameraInputMode.Match or CameraInputMode.Spectator))
             {
                 var scroll = mouse.scroll.ReadValue().y;
                 if (!Mathf.Approximately(scroll, 0))
@@ -119,6 +140,45 @@ namespace PawArena.Gameplay.Cameras
         }
 
         private void LateUpdate() => PresentPivot();
+
+        /// <summary>Locks mouse orbit and zoom without changing the prepared camera pose.</summary>
+        public void SetInputHeld(bool held)
+        {
+            _inputHeld = held;
+            _planarTurnSpeed = 0;
+        }
+
+        /// <summary>Starts from the equipment's heading, not the previous player camera angle.</summary>
+        public void BeginEquipmentAim(Transform target, Vector3 direction, float yawLimit, Vector2 elevation,
+            float distance, float height, float sensitivity)
+        {
+            EndEquipmentAim();
+            _savedOrbit = new Vector3(_yaw, _pitch, _distance);
+            _equipmentTarget = target;
+            _equipmentActive = true;
+            _equipmentYaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+            _equipmentYawLimit = Mathf.Clamp(yawLimit, 0, 89);
+            _equipmentMinPitch = -elevation.y; _equipmentMaxPitch = -elevation.x;
+            _equipmentDistance = Mathf.Max(.5f, distance);
+            _equipmentHeight = height;
+            _equipmentSensitivity = Mathf.Clamp(sensitivity, .1f, 2);
+            _equipmentReadyAt = Time.unscaledTime + .18f;
+            _yaw = _equipmentYaw;
+            _pitch = Mathf.Clamp(-Mathf.Asin(Mathf.Clamp(direction.normalized.y, -1, 1)) * Mathf.Rad2Deg,
+                _equipmentMinPitch, _equipmentMaxPitch);
+            PresentPivot();
+        }
+
+        /// <summary>Restores the player's previous orbit when leaving map equipment.</summary>
+        public void EndEquipmentAim()
+        {
+            if (!_equipmentActive) { return; }
+            _equipmentActive = false;
+            _equipmentTarget = null;
+            _yaw = _savedOrbit.x; _pitch = _savedOrbit.y; _distance = _savedOrbit.z;
+            _planarTurnSpeed = 0;
+            PresentPivot();
+        }
 
         /// <summary>Changes the tracked actor and aligns requested heading behind it.</summary>
         public void Follow(Transform target)
@@ -184,7 +244,8 @@ namespace PawArena.Gameplay.Cameras
             }
 
             _pivot.SetPositionAndRotation(
-                _target.position + Vector3.up * _followHeight,
+                _equipmentTarget != null ? _equipmentTarget.position + Vector3.up * _equipmentHeight :
+                    _target.position + Vector3.up * _followHeight,
                 Quaternion.Euler(_pitch, _yaw, 0));
         }
 

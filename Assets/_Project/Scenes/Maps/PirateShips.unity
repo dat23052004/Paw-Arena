@@ -127,55 +127,55 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1101843750432332790, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 553881272509222352, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1508137947030880081, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+    - target: {fileID: 3528231557772166900, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
       propertyPath: m_Name
-      value: PF_Map_PirateShips
+      value: PF_Arena_PirateShips
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: bb3735025f6707d4a8ecc734d04fae85, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 6f2cb643f7d89d34f860c825569fcfb0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -8,6 +8,7 @@ using PawArena.Core.Quests;
 using PawArena.Core.Services;
 using PawArena.Core.Time;
 using PawArena.Gameplay.Combat;
+using PawArena.Gameplay.Cameras;
 using PawArena.Gameplay.Maps;
 using PawArena.Gameplay.Match;
 using PawArena.Infrastructure.Time;
@@ -35,7 +36,7 @@ namespace PawArena.Bootstrap
         [SerializeField, Min(0f), Tooltip("Seconds spent in MainLobby before the server selects the next map.")]
         private float _nextMatchSelectionDelaySeconds =
             AuthoritativeMatchServer.DefaultNextMatchSelectionDelaySeconds;
-        [SerializeField, Min(1f), Tooltip("Server-owned play time before an unresolved match is declared a draw.")]
+        [SerializeField, Min(1f), Tooltip("Legacy fallback only. Authored maps use their own Timing > Round Duration Seconds.")]
         private float _matchDurationSeconds = AuthoritativeMatchServer.DefaultMatchDurationSeconds;
         [SerializeField, Min(0f), Tooltip("Seconds after a hit or grab that the server may award ring-out credit.")]
         private float _killCreditWindowSeconds = 10f;
@@ -62,7 +63,19 @@ namespace PawArena.Bootstrap
         private string _visibleMapName = string.Empty;
         private bool _roundPresentationActive;
         private bool _localPlayerActiveInRound;
+        private bool _mapPreparationFailed;
         private float _nextDailyResetCheck;
+        private MapInteractionHudView _mapInteractionHud;
+        private PirateCannonController _mapCannons;
+        private RocketRoundController _mapRocket;
+        private MatchPhaseHudView _phaseHud;
+        private ArenaMapRuntime _phaseMap;
+        private IClock _roundClock;
+        private int _roundNumber;
+        private bool _standoffShown;
+        private int _initialContenders;
+        private int _readySecond = -1;
+        private CinemachineCameraDirector _cameraDirector;
 
         /// <summary>Raised for a platform-specific friend invitation adapter.</summary>
         public event Action InviteFriendsRequested;
@@ -72,6 +85,7 @@ namespace PawArena.Bootstrap
 
         private void Start()
         {
+            _cameraDirector = FindAnyObjectByType<CinemachineCameraDirector>();
             _playerCombat ??= FindAnyObjectByType<CatPlayerCombat>(FindObjectsInactive.Include);
             _killFeedHud ??= FindAnyObjectByType<KillFeedHudView>(FindObjectsInactive.Include);
             _killFeedHud ??= gameObject.AddComponent<KillFeedHudView>();
@@ -103,6 +117,15 @@ namespace PawArena.Bootstrap
             }
 
             var members = CreateLobbyMembers();
+            _phaseHud = gameObject.AddComponent<MatchPhaseHudView>();
+            var phaseCanvas = _countdownView.GetComponentInParent<Canvas>();
+            _phaseHud.Initialize(phaseCanvas != null ? phaseCanvas.rootCanvas.transform : null, _countdownView.transform);
+            if (!_mapCatalog.TryValidate(out var catalogError))
+            {
+                Debug.LogError($"Map catalog is not ready: {catalogError}", this);
+                enabled = false;
+                return;
+            }
             var mapRules = CreateMapRules();
             var clock = ServiceRegistry.TryGet<IClock>(out var registeredClock)
                 ? registeredClock
@@ -110,6 +133,7 @@ namespace PawArena.Bootstrap
             var wallet = ServiceRegistry.TryGet<IWalletService>(out var registeredWallet)
                 ? registeredWallet
                 : new WalletService(clock);
+            _roundClock = clock;
             _dailyQuests = new DailyQuestService(clock, wallet, LocalPlayerId);
             _server = new AuthoritativeMatchServer(
                 clock,
@@ -123,6 +147,7 @@ namespace PawArena.Bootstrap
             _server.ModeVoteStateChanged += HandleModeVoteStateChanged;
             _server.MatchCancelled += HandleMatchCancelled;
             _server.MatchStartAuthorized += HandleMatchStartAuthorized;
+            _server.MatchPreparationAuthorized += HandleMatchPreparationAuthorized;
             _server.ParticipantEliminated += HandleParticipantEliminated;
             _server.MatchResolved += HandleMatchResolved;
             _server.LobbyReturnAuthorized += HandleLobbyReturnAuthorized;
@@ -159,6 +184,16 @@ namespace PawArena.Bootstrap
         private void Update()
         {
             _server?.Tick();
+            if (_server != null && _server.IsReadyCountdown)
+            {
+                var seconds = Math.Max(1, (int)Math.Ceiling(
+                    (_server.GameplayStartsAtUtc.Value - _roundClock.UtcNow).TotalSeconds));
+                if (seconds != _readySecond)
+                {
+                    _readySecond = seconds;
+                    _phaseHud?.ShowCountdown(_roundNumber + 1, _visibleMapName, seconds);
+                }
+            }
             if (_dailyQuests != null && Time.unscaledTime >= _nextDailyResetCheck)
             {
                 _nextDailyResetCheck = Time.unscaledTime + 30f;
@@ -175,20 +210,41 @@ namespace PawArena.Bootstrap
 
         private void LateUpdate()
         {
+            if (_mapInteractionHud != null)
+            {
+                if (_mapRocket != null)
+                {
+                    var rocketVisible = _roundPresentationActive && _localPlayerActiveInRound;
+                    _mapInteractionHud.PresentSeat(rocketVisible && _mapRocket.CanSit, rocketVisible && _mapRocket.IsLocalSeated);
+                }
+                else
+                {
+                var visible = _roundPresentationActive && _localPlayerActiveInRound && _mapCannons != null;
+                _mapInteractionHud.Present(visible && _mapCannons.CanInteract,
+                    visible && _mapCannons.IsControlling, visible ? _mapCannons.Cooldown : 0);
+                }
+            }
             if (_roundPresentationActive)
             {
                 EvaluateAuthoritativeRingOuts();
+                PresentRoundPhases();
             }
         }
 
         private void OnDestroy()
         {
+            if (_participantSpawner != null && _server != null && _server.IsReadyCountdown)
+            {
+                _participantSpawner.SetReadyHold(false);
+            }
+            UnbindPhaseMap();
             if (_server != null)
             {
                 _server.MatchScheduled -= HandleMatchScheduled;
                 _server.ModeVoteStateChanged -= HandleModeVoteStateChanged;
                 _server.MatchCancelled -= HandleMatchCancelled;
                 _server.MatchStartAuthorized -= HandleMatchStartAuthorized;
+                _server.MatchPreparationAuthorized -= HandleMatchPreparationAuthorized;
                 _server.ParticipantEliminated -= HandleParticipantEliminated;
                 _server.MatchResolved -= HandleMatchResolved;
                 _server.LobbyReturnAuthorized -= HandleLobbyReturnAuthorized;
@@ -286,7 +342,7 @@ namespace PawArena.Bootstrap
             for (var index = 0; index < _mapCatalog.Maps.Count; index++)
             {
                 var definition = _mapCatalog.Maps[index];
-                if (definition != null)
+                if (definition != null && definition.EnabledForMatchmaking)
                 {
                     rules.Add(definition.ToRule());
                 }
@@ -297,6 +353,9 @@ namespace PawArena.Bootstrap
 
         private void HandleMatchScheduled(MatchAssignment assignment)
         {
+            UnbindPhaseMap();
+            _phaseHud?.Hide();
+            _mapPreparationFailed = false;
             _localPlayerActiveInRound = false;
             _spectatorController.StopSpectating();
             _spectatorHud.Hide();
@@ -307,15 +366,12 @@ namespace PawArena.Bootstrap
             _visibleMapName = _mapCatalog.TryGet(assignment.MapId, out var definition)
                 ? definition.DisplayName
                 : assignment.MapId;
-            if (!_mapLoader.TryLoad(assignment.MapId, out _))
-            {
-                Debug.LogError("Client could not present the server-selected arena.", this);
-                return;
-            }
+            // Selection/voting is lobby-only. Do not instantiate the chosen arena until entry is authorized.
 
             if (!_matchManager.TryBeginCountdown(assignment))
             {
                 Debug.LogError("Client could not enter the authoritative countdown.", this);
+                AbortMapPreparation(assignment);
             }
         }
 
@@ -332,6 +388,10 @@ namespace PawArena.Bootstrap
 
         private void HandleMatchCancelled()
         {
+            _readySecond = -1;
+            _participantSpawner.SetReadyHold(false);
+            UnbindPhaseMap();
+            _phaseHud?.Hide();
             _visibleAssignment = null;
             _visibleMapName = string.Empty;
             _roundPresentationActive = false;
@@ -343,34 +403,101 @@ namespace PawArena.Bootstrap
             _dailyQuestHud.SetVisible(true);
             _mapLoader.UnloadGameplayMap();
             _matchManager.TryCancelStart();
-            _countdownView.ShowAfk();
+            if (!_participantSpawner.TrySpawnLobby(_server.Members, _mapLoader.LobbySpawnPoints))
+            {
+                Debug.LogError("Could not restore lobby actors after cancelling map preparation.", this);
+            }
+            ShowUnavailableMatch();
         }
 
-        private void HandleMatchStartAuthorized(MatchAssignment assignment)
+        private void AbortMapPreparation(MatchAssignment assignment)
+        {
+            _mapPreparationFailed = true;
+            _server.TryAbortMatchStart(assignment.MatchId);
+        }
+
+        private void ShowUnavailableMatch()
+        {
+            if (_mapPreparationFailed) { _countdownView.ShowMapUnavailable(); }
+            else { _countdownView.ShowAfk(); }
+        }
+
+        private void HandleMatchPreparationAuthorized(MatchAssignment assignment)
         {
             if (!_matchManager.TryAuthorizeSpawn(assignment))
             {
                 Debug.LogError("Client rejected a valid server start authorization.", this);
+                AbortMapPreparation(assignment);
             }
         }
 
         private void HandleSpawnRequested(MatchAssignment assignment)
         {
-            var spawnPoints = _mapLoader.CurrentSpawnPoints;
-            if ((spawnPoints == null && !_mapLoader.TryLoad(assignment.MapId, out spawnPoints)) ||
+            // Create the arena and place its roster together, before starting the in-map ready countdown.
+            if (!_mapLoader.TryLoad(assignment.MapId, out var spawnPoints) ||
                 !_participantSpawner.TrySpawnMatch(assignment, spawnPoints))
             {
                 Debug.LogError("The authoritative match could not be presented locally.", this);
-                _matchManager.TryCancelStart();
+                AbortMapPreparation(assignment);
                 return;
             }
 
+            _participantSpawner.SetReadyHold(true);
+            Transform localPlayer = null;
+            for (var i = 0; i < _participantSpawner.Actors.Count; i++)
+            {
+                var actor = _participantSpawner.Actors[i];
+                if (actor.PlayerId == LocalPlayerId) { localPlayer = actor.Transform; break; }
+            }
+            if (_cameraDirector == null || !_cameraDirector.PrepareMatchView(localPlayer))
+            {
+                Debug.LogError("Could not prepare the in-map camera before the ready countdown.", this);
+                AbortMapPreparation(assignment);
+                return;
+            }
+            _uiService?.CloseAll();
+            _countdownView.Hide();
+            _dailyQuestHud.SetVisible(false);
+            _readySecond = -1;
+            if (!_server.TryConfirmMatchPrepared(assignment.MatchId))
+            {
+                AbortMapPreparation(assignment);
+                return;
+            }
+            // Show 3 in this same spawn frame; subsequent seconds follow the server's GO deadline.
+            _readySecond = AuthoritativeMatchServer.ReadyCountdownSeconds;
+            _phaseHud?.ShowCountdown(_roundNumber + 1, _visibleMapName, _readySecond);
+        }
+
+        private void HandleMatchStartAuthorized(MatchAssignment assignment)
+        {
             if (!_matchManager.TryBeginPlaying())
             {
                 Debug.LogError("Client could not enter the playing state after spawning.", this);
+                AbortMapPreparation(assignment);
                 return;
             }
 
+            _participantSpawner.SetReadyHold(false);
+            _readySecond = -1;
+            _phaseMap = _mapLoader.CurrentMap;
+            if (_phaseMap != null)
+            {
+                _phaseMap.MilestoneReached += HandleMapMilestone;
+                _phaseMap.ObjectiveCompleted += HandleMapObjective;
+            }
+            _standoffShown = false;
+            _initialContenders = CountContenders(assignment.Mode);
+            _phaseHud?.ShowGo(++_roundNumber, _visibleMapName);
+            _mapLoader.CurrentMap?.BeginRound(assignment, _participantSpawner.Actors, LocalPlayerId);
+            _mapCannons = _mapLoader.CurrentMap != null ? _mapLoader.CurrentMap.GetComponent<PirateCannonController>() : null;
+            _mapRocket = _mapLoader.CurrentMap != null ? _mapLoader.CurrentMap.GetComponent<RocketRoundController>() : null;
+            if ((_mapCannons != null || _mapRocket != null) && _mapInteractionHud == null)
+            {
+                _mapInteractionHud = gameObject.AddComponent<MapInteractionHudView>();
+                var canvas = _countdownView.GetComponentInParent<Canvas>();
+                _mapInteractionHud.Initialize(canvas != null ? canvas.rootCanvas.transform : null);
+            }
             _roundPresentationActive = true;
             _localPlayerActiveInRound = true;
             _uiService?.CloseAll();
@@ -384,6 +511,7 @@ namespace PawArena.Bootstrap
 
         private void HandleParticipantEliminated(MatchElimination elimination)
         {
+            _mapLoader.CurrentMap?.ReleaseParticipant(elimination.PlayerId);
             _killFeedHud.ShowElimination(
                 FormatPlayerName(elimination.AttackerId),
                 FormatPlayerName(elimination.PlayerId),
@@ -423,14 +551,18 @@ namespace PawArena.Bootstrap
 
         private void HandleMatchResolved(MatchResult result)
         {
+            _phaseHud?.Hide();
+            _mapLoader.CurrentMap?.EndRound();
             _roundPresentationActive = false;
             _localPlayerActiveInRound = false;
             _spectatorHud.Hide();
             _abilityHud.Hide();
             _dailyQuestHud.SetVisible(true);
-            _dailyQuests.ReportMatch(
-                string.Equals(result.WinnerId, LocalPlayerId, StringComparison.Ordinal),
-                HasHumanFriend(_visibleAssignment));
+            if (_server.CurrentRound != null && _server.CurrentRound.TryGetState(LocalPlayerId, out _))
+            {
+                _dailyQuests.ReportMatch(result.IsWinner(LocalPlayerId), HasHumanFriend(_visibleAssignment));
+                _eventBus?.Publish(new MatchEndedEvent(result));
+            }
             if (!_matchManager.TryResolveMatch() || !_matchManager.TryShowResults())
             {
                 Debug.LogError("Client could not enter match results after server resolution.", this);
@@ -443,13 +575,26 @@ namespace PawArena.Bootstrap
             }
 
             _spectatorController.FollowWinner(result.WinnerId);
-            _countdownView.ShowWinner(
-                FormatPlayerName(result.WinnerId),
-                string.Equals(result.WinnerId, LocalPlayerId, StringComparison.Ordinal));
+            if (result.WinReason == MatchWinReason.ObjectiveCompleted)
+            {
+                var names = new string[result.ObjectiveWinners.Count];
+                for (var i = 0; i < names.Length; i++) { names[i] = FormatPlayerName(result.ObjectiveWinners[i]); }
+                _countdownView.ShowObjectiveWinners(string.Join(", ", names), result.IsWinner(LocalPlayerId));
+            }
+            else if (result.HasWinningTeam)
+            {
+                _countdownView.ShowTeamWinner(result.WinningTeamIndex, result.IsWinner(LocalPlayerId));
+            }
+            else
+            {
+                _countdownView.ShowWinner(FormatPlayerName(result.WinnerId), result.IsWinner(LocalPlayerId));
+            }
         }
 
         private void HandleLobbyReturnAuthorized()
         {
+            UnbindPhaseMap();
+            _phaseHud?.Hide();
             _visibleAssignment = null;
             _visibleMapName = string.Empty;
             _roundPresentationActive = false;
@@ -471,6 +616,7 @@ namespace PawArena.Bootstrap
                 return;
             }
 
+            _mapLoader.UnloadGameplayMap();
             _countdownView.Hide();
         }
 
@@ -479,13 +625,13 @@ namespace PawArena.Bootstrap
             if (!_server.TryScheduleMatch())
             {
                 _mapLoader.UnloadGameplayMap();
-                _countdownView.ShowAfk();
+                ShowUnavailableMatch();
             }
         }
 
         private void HandleCountdownChanged(int seconds)
         {
-            if (_visibleAssignment == null)
+            if (_visibleAssignment == null || _matchManager.CurrentState != MatchState.Countdown)
             {
                 return;
             }
@@ -506,6 +652,61 @@ namespace PawArena.Bootstrap
             }
 
             _countdownView.ShowCountdown(_visibleMapName, _visibleAssignment.Participants.Count, seconds);
+        }
+
+        private void PresentRoundPhases()
+        {
+            if (!_roundPresentationActive || _phaseMap == null || !_phaseMap.HasRoundStarted) { return; }
+            if (_server.GameplayStartsAtUtc.HasValue)
+            {
+                _phaseMap.AdvanceTimeline((_roundClock.UtcNow - _server.GameplayStartsAtUtc.Value).TotalSeconds);
+            }
+            _phaseHud?.SetWarning(_phaseMap.WarningMilestone?.DisplayName, _phaseMap.WarningSeconds);
+            if (_mapRocket == null && !_standoffShown && !_phaseMap.IsSuddenDeath && _initialContenders > 2 &&
+                CountContenders(_phaseMap.Assignment.Mode) == 2)
+            {
+                _standoffShown = true;
+                _phaseHud?.ShowPhase("Standoff", false);
+            }
+        }
+
+        private int CountContenders(MatchMode mode)
+        {
+            var actors = _participantSpawner.Actors;
+            var count = 0;
+            for (var i = 0; i < actors.Count; i++)
+            {
+                if (actors[i].IsEliminated) { continue; }
+                var counted = false;
+                if (mode != MatchMode.Solos)
+                {
+                    for (var j = 0; j < i; j++)
+                    {
+                        if (!actors[j].IsEliminated && actors[j].TeamIndex == actors[i].TeamIndex) { counted = true; break; }
+                    }
+                }
+                if (!counted) { count++; }
+            }
+            return count;
+        }
+
+        private void HandleMapMilestone(MapTimelineMilestone milestone) =>
+            _phaseHud?.ShowPhase(milestone.DisplayName, milestone.IsSuddenDeath);
+
+        private void UnbindPhaseMap()
+        {
+            if (_phaseMap != null)
+            {
+                _phaseMap.MilestoneReached -= HandleMapMilestone;
+                _phaseMap.ObjectiveCompleted -= HandleMapObjective;
+            }
+            _phaseMap = null;
+        }
+
+        private void HandleMapObjective(System.Collections.Generic.IReadOnlyList<string> winners)
+        {
+            if (_phaseMap?.Assignment != null)
+            { _server.TryCompleteObjective(_phaseMap.Assignment.MatchId, winners); }
         }
 
         private void HandleAfkChanged(bool isAfk)
@@ -695,7 +896,7 @@ namespace PawArena.Bootstrap
             {
                 var actor = actors[index];
                 var hasFallen = !actor.IsEliminated && actor.Transform != null &&
-                                actor.Transform.position.y < _mapLoader.RingOutY;
+                                _mapLoader.CurrentMap != null && _mapLoader.CurrentMap.ShouldEliminate(actor);
                 _fallenThisStep[index] = hasFallen;
                 if (hasFallen && actor.Transform.position.y > highestFallenY)
                 {

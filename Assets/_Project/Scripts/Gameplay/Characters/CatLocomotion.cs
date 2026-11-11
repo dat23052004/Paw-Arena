@@ -22,6 +22,8 @@ namespace PawArena.Gameplay.Characters
         private float _jumpBuffer, _coyote, _takeoffLock;
         private float _yawVelocity, _facingTurnSpeed;
         private float _speedMultiplier = 1;
+        private UnityEngine.Object _surfaceOwner;
+        private float _surfaceAcceleration = 1, _surfaceBraking = 1, _surfaceExpiresAt;
         private bool _catchingUpFacing, _hasFacingTurnSample;
 
         public CatLocomotionSettings Settings => _settings;
@@ -36,7 +38,11 @@ namespace PawArena.Gameplay.Characters
 
         private void Awake() => Initialize();
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
-        private void OnDisable() => ClearInput();
+        private void OnDisable()
+        {
+            ClearInput();
+            ClearSurfaceTraction(_surfaceOwner);
+        }
 
         /// <summary>Idempotent setup also available to isolated simulation tests.</summary>
         public void Initialize()
@@ -107,11 +113,45 @@ namespace PawArena.Gameplay.Characters
             _speedMultiplier = float.IsFinite(multiplier) ? Mathf.Clamp(multiplier, .1f, 2) : 1;
         }
 
+        /// <summary>Refreshes a short-lived ground grip modifier without changing shared movement settings.</summary>
+        public void RefreshSurfaceTraction(UnityEngine.Object source, float acceleration, float braking)
+        {
+            if (source == null) { return; }
+            _surfaceOwner = source;
+            _surfaceAcceleration = Mathf.Clamp(acceleration, .1f, 1);
+            _surfaceBraking = Mathf.Clamp(braking, .1f, 1);
+            _surfaceExpiresAt = Time.time + .1f;
+        }
+
+        /// <summary>Removes only the modifier owned by this surface.</summary>
+        public void ClearSurfaceTraction(UnityEngine.Object source)
+        {
+            if (_surfaceOwner != source) { return; }
+            _surfaceOwner = null;
+            _surfaceAcceleration = _surfaceBraking = 1;
+            _surfaceExpiresAt = 0;
+        }
+
         /// <summary>Temporarily lets combat own planar velocity while physics and gravity remain active.</summary>
         public void SetMovementControl(bool enabled)
         {
             MovementControlEnabled = enabled;
             if (!enabled) { ClearInput(); }
+        }
+
+        /// <summary>Launches from a map spring, clearing buffered jumps so they cannot replace its velocity.</summary>
+        public bool TryBounce(float height)
+        {
+            Initialize();
+            if (!_initialized || Suspended || _body.isKinematic || !float.IsFinite(height) || height <= 0) { return false; }
+            var velocity = _body.linearVelocity;
+            velocity.y = Mathf.Sqrt(2 * Mathf.Abs(Physics.gravity.y) * height);
+            _body.linearVelocity = velocity;
+            _jumpBuffer = _coyote = 0;
+            _takeoffLock = .2f;
+            Grounded = false;
+            Jumped?.Invoke();
+            return true;
         }
 
         /// <summary>Stops physical travel for in-place clip review; never toggles global time.</summary>
@@ -129,6 +169,7 @@ namespace PawArena.Gameplay.Characters
         {
             Initialize(); if (!_initialized) { return; }
             ClearInput(); _jumpBuffer = _coyote = _takeoffLock = 0; Grounded = false;
+            ClearSurfaceTraction(_surfaceOwner);
             _body.position = position; _body.rotation = rotation;
             transform.SetPositionAndRotation(position, rotation);
             if (!_body.isKinematic) { _body.linearVelocity = _body.angularVelocity = Vector3.zero; }
@@ -159,6 +200,10 @@ namespace PawArena.Gameplay.Characters
             var planar = new Vector3(velocity.x, 0, velocity.z);
             var acceleration = _move.sqrMagnitude > .001f ? _settings.Acceleration : _settings.Braking;
             if (!Grounded) { acceleration *= _settings.AirControl; }
+            else if (_surfaceOwner != null && Time.time < _surfaceExpiresAt)
+            {
+                acceleration *= _move.sqrMagnitude > .001f ? _surfaceAcceleration : _surfaceBraking;
+            }
             planar = Vector3.MoveTowards(planar, _move * (_settings.RunSpeed * _speedMultiplier), acceleration * delta);
             _body.linearVelocity = new Vector3(planar.x, velocity.y, planar.z);
             var hasIndependentFacing = _facing.sqrMagnitude > .001f;

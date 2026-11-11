@@ -50,7 +50,7 @@ namespace PawArena.Core.Match
             StartsAtUtc = startsAtUtc;
             Mode = mode;
             _participants = new MatchParticipant[participants.Count];
-            var teamSize = MatchModeRules.GetTeamSize(mode);
+            var teamSize = MatchModeRules.GetTeamSize(mode, participants.Count);
             for (var index = 0; index < participants.Count; index++)
             {
                 var participant = participants[index];

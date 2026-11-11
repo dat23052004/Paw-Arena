@@ -5,6 +5,7 @@ namespace PawArena.Core.Match
     {
         Solos = 0,
         Duos = 1,
-        Squads = 2
+        Squads = 2,
+        Teams = 3
     }
 }

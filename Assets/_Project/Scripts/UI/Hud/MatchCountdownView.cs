@@ -36,6 +36,7 @@ namespace PawArena.UI.Hud
         private readonly TMP_Text[] _modeCounts = new TMP_Text[3];
         private Image _fallbackMapArt;
         private bool _dynamicPresentationIsolated;
+        private MatchMode _thirdDisplayMode = MatchMode.Squads;
 
         /// <summary>Raised when the player submits a vote intent for server validation.</summary>
         public event Action<MatchMode> ModeVoteRequested;
@@ -122,6 +123,16 @@ namespace PawArena.UI.Hud
             UpdateModeCards(showModes, selectedMode, supportedModes, voteState);
         }
 
+        /// <summary>Shows a preparation failure without incorrectly labelling the player AFK.</summary>
+        public void ShowMapUnavailable()
+        {
+            PreparePresentation();
+            SetRootBackgroundVisible(true);
+            SetVisible(true, false);
+            SetMatchDetailsVisible(false);
+            RuntimeUiState.SetText(_statusText, "Không thể chuẩn bị map\nĐã hủy bắt đầu trận");
+        }
+
         /// <summary>Shows that AFK prevents the local player from receiving an assignment.</summary>
         public void ShowAfk()
         {
@@ -157,7 +168,23 @@ namespace PawArena.UI.Hud
                 isLocalPlayer ? "BẠN CHIẾN THẮNG!" : $"NGƯỜI CHIẾN THẮNG: {playerName}");
         }
 
-        /// <summary>Shows a server-confirmed draw after the match deadline expires.</summary>
+        /// <summary>Shows victory for the entire authoritative team, not just its surviving representative.</summary>
+        public void ShowTeamWinner(int teamIndex, bool isLocalTeam)
+        {
+            ShowWinner(string.Empty, false);
+            RuntimeUiState.SetText(_statusText, isLocalTeam
+                ? "ĐỘI CỦA BẠN CHIẾN THẮNG!"
+                : $"ĐỘI {teamIndex + 1} CHIẾN THẮNG!");
+        }
+        /// <summary>Shows all independent Rocket winners, not only the spectator representative.</summary>
+        public void ShowObjectiveWinners(string names, bool isLocalWinner)
+        {
+            ShowWinner(string.Empty, isLocalWinner);
+            RuntimeUiState.SetText(_statusText, (isLocalWinner ? "BẠN CHIẾN THẮNG!" : "ROCKET ĐÃ PHÓNG!") +
+                "\nNgười chiến thắng: " + names);
+        }
+
+        /// <summary>Shows a server-confirmed draw.</summary>
         public void ShowDraw()
         {
             PreparePresentation();
@@ -378,9 +405,18 @@ namespace PawArena.UI.Hud
                 return;
             }
 
+            // Reuse the existing third card without changing serialized scene UI references.
+            _thirdDisplayMode = ContainsMode(supportedModes, MatchMode.Teams) ? MatchMode.Teams : MatchMode.Squads;
             for (var index = 0; index < DisplayModes.Length; index++)
             {
-                var mode = DisplayModes[index];
+                var mode = index == 2 ? _thirdDisplayMode : DisplayModes[index];
+                RuntimeUiState.SetText(_modeLabels[index], mode switch
+                {
+                    MatchMode.Solos => "Solo",
+                    MatchMode.Duos => "Duo",
+                    MatchMode.Teams => "Team",
+                    _ => "Squads"
+                });
                 var supported = ContainsMode(supportedModes, mode);
                 RuntimeUiState.SetActive(_modeCards[index].gameObject, supported);
                 if (_modeButtons[index].interactable != supported)
@@ -514,7 +550,7 @@ namespace PawArena.UI.Hud
 
         private void HandleDuosClicked() => ModeVoteRequested?.Invoke(MatchMode.Duos);
 
-        private void HandleSquadsClicked() => ModeVoteRequested?.Invoke(MatchMode.Squads);
+        private void HandleSquadsClicked() => ModeVoteRequested?.Invoke(_thirdDisplayMode);
 
         private static void ConfigureModeButton(Button button, Graphic targetGraphic)
         {

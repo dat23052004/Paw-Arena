@@ -22,6 +22,7 @@ namespace PawArena.Gameplay.Combat
 
         private readonly float[] _cooldowns = new float[11];
         private readonly EntityId[] _hitIds = new EntityId[TargetCapacity];
+        private readonly Collider[] _environmentHits = new Collider[64];
         private float _actionElapsed;
         private float _holdElapsed;
         private float _anchorVisualRemaining;
@@ -97,7 +98,14 @@ namespace PawArena.Gameplay.Combat
         }
 
         /// <summary>Queues one primary attack edge. Carrying converts it into a throw.</summary>
-        public void RequestAttack() => _attackRequested = true;
+        public void RequestAttack()
+        {
+            if (PrimaryInteraction != null && PrimaryInteraction(this)) { return; }
+            _attackRequested = true;
+        }
+
+        /// <summary>Map-owned nearby interaction may consume a primary press before punching.</summary>
+        public Func<CatPlayerCombat, bool> PrimaryInteraction { get; set; }
 
         /// <summary>Supplies the continuous grab intent from the held right mouse button.</summary>
         public void SetGrabHeld(bool held) => _grabHeld = held;
@@ -382,6 +390,7 @@ namespace PawArena.Gameplay.Combat
 
         private void HitCone(float range, float angle, float damage, float impulse)
         {
+            HitEnvironment(range, angle, damage, impulse);
             var actors = CatCombatant.Active;
             for (var i = 0; i < actors.Count; i++)
             {
@@ -395,6 +404,7 @@ namespace PawArena.Gameplay.Combat
 
         private void HitArea(float range, float damage, float impulse)
         {
+            HitEnvironment(range, 360f, damage, impulse);
             var actors = CatCombatant.Active;
             for (var i = 0; i < actors.Count; i++)
             {
@@ -405,6 +415,32 @@ namespace PawArena.Gameplay.Combat
                 MarkHit(target);
                 target.ReceiveHit(_actor, damage, offset.normalized * impulse + Vector3.up * 4);
             }
+        }
+
+        private void HitEnvironment(float range, float angle, float damage, float impulse)
+        {
+            var origin = transform.position + Vector3.up * .8f;
+            var count = Physics.OverlapSphereNonAlloc(origin, range, _environmentHits,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            var minimumDot = Mathf.Cos(angle * .5f * Mathf.Deg2Rad);
+            for (var i = 0; i < count; i++)
+            {
+                var collider = _environmentHits[i];
+                var body = collider.attachedRigidbody;
+                if (body == null || !body.TryGetComponent<ICombatImpactReceiver>(out var receiver)) { continue; }
+                var duplicate = false;
+                for (var j = 0; j < i; j++)
+                {
+                    if (_environmentHits[j].attachedRigidbody == body) { duplicate = true; break; }
+                }
+                if (duplicate) { continue; }
+                var contact = collider.ClosestPoint(origin);
+                var direction = Vector3.ProjectOnPlane(contact - origin, Vector3.up).normalized;
+                if (direction.sqrMagnitude < .001f) { direction = transform.forward; }
+                if (Vector3.Dot(transform.forward, direction) < minimumDot) { continue; }
+                receiver.ApplyImpact(contact, direction * impulse + Vector3.up * 1.2f, damage);
+            }
+            Array.Clear(_environmentHits, 0, count);
         }
 
         private CatCombatant FindTarget(float range, float angle)

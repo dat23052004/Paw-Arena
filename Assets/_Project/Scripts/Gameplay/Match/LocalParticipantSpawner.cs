@@ -20,9 +20,24 @@ namespace PawArena.Gameplay.Match
         private readonly List<GameObject> _bots = new(AuthoritativeMatchServer.MaximumLobbyMembers - 1);
         private readonly List<LocalMatchActor> _actors = new(AuthoritativeMatchServer.MaximumLobbyMembers);
         private int _activeBotCount;
+        private bool _readyHold;
 
         /// <summary>Gets the currently presented match actors.</summary>
         public IReadOnlyList<LocalMatchActor> Actors => _actors;
+
+        /// <summary>Holds the placed roster still until GO without stopping the camera or global time.</summary>
+        public void SetReadyHold(bool held)
+        {
+            if (_readyHold == held) { return; }
+            _readyHold = held;
+            if (_player != null) { _player.SetInputEnabled(!held); }
+            for (var i = 0; i < _actors.Count; i++)
+            {
+                if (_actors[i].Instance == null) { continue; }
+                _actors[i].Instance.GetComponent<CatPlayerCombat>()?.ClearInput();
+                _actors[i].Motor?.SetSuspended(held);
+            }
+        }
 
         /// <summary>Spawns all lobby members so the single human can see stationary bots.</summary>
         public bool TrySpawnLobby(IReadOnlyList<LobbyMember> members, MapSpawnPoints spawnPoints)
@@ -58,11 +73,22 @@ namespace PawArena.Gameplay.Match
                 return false;
             }
 
+            // Resolve every mode/team marker before moving any actors out of the lobby.
+            for (var i = 0; i < assignment.Participants.Count; i++)
+            {
+                if (spawnPoints == null || spawnPoints.GetMatchPoint(assignment, i) == null)
+                {
+                    Debug.LogError("Missing spawn layout for the selected match mode/team.", this);
+                    return false;
+                }
+            }
+
             return TrySpawn(
                 assignment.Participants,
                 spawnPoints,
                 false,
-                localParticipant);
+                localParticipant,
+                assignment);
         }
 
         /// <summary>Returns one eliminated actor to a unique lobby spawn point.</summary>
@@ -92,7 +118,8 @@ namespace PawArena.Gameplay.Match
             IReadOnlyList<MatchParticipant> participants,
             MapSpawnPoints spawnPoints,
             bool isLobby,
-            MatchParticipant localParticipant)
+            MatchParticipant localParticipant,
+            MatchAssignment assignment = null)
         {
             if (_player == null || _botPrefab == null || spawnPoints == null ||
                 participants == null || participants.Count > spawnPoints.Count)
@@ -103,11 +130,10 @@ namespace PawArena.Gameplay.Match
 
             DeactivateBots();
             _actors.Clear();
-            var spawnIndex = 0;
             for (var index = 0; index < participants.Count; index++)
             {
                 var participant = participants[index];
-                var point = spawnPoints.GetPoint(spawnIndex++);
+                var point = isLobby ? spawnPoints.GetPoint(index) : spawnPoints.GetMatchPoint(assignment, index);
                 if (point == null)
                 {
                     DeactivateBots();
@@ -150,7 +176,11 @@ namespace PawArena.Gameplay.Match
             return true;
         }
 
-        private void OnDestroy() => DestroyBots();
+        private void OnDestroy()
+        {
+            SetReadyHold(false);
+            DestroyBots();
+        }
 
         private void ConfigureActorAtSpawn(LocalMatchActor actor, Transform point, bool isLobby)
         {

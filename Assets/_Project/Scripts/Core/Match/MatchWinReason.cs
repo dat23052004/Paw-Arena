@@ -5,6 +5,8 @@ namespace PawArena.Core.Match
     {
         LastStanding,
         LastToFall,
-        Draw
+        Draw,
+        LastTeamStanding,
+        ObjectiveCompleted
     }
 }

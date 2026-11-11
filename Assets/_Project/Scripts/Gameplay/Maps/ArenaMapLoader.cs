@@ -1,130 +1,106 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace PawArena.Gameplay.Maps
 {
-    /// <summary>Loads the server-selected map prefab under the existing scene map anchor.</summary>
+    /// <summary>Owns one fresh gameplay map per round without modifying authored collision layers.</summary>
     [DisallowMultipleComponent]
     public sealed class ArenaMapLoader : MonoBehaviour
     {
-        private const string GroundLayerName = "Ground";
-
         [Header("Permanent Lobby")]
-        [SerializeField] private MapSpawnPoints _lobbySpawnPoints = null;
-
+        [SerializeField] private MapSpawnPoints _lobbySpawnPoints;
         [Header("Gameplay Arena Placement")]
         [FormerlySerializedAs("_mapAnchor")]
-        [SerializeField, Tooltip("Move or rotate this Transform in the Inspector to place every gameplay arena.")]
-        private Transform _gameplayMapAnchor = null;
-        [SerializeField, Min(0.5f), Tooltip("Vertical distance below the arena origin that counts as a fall.")]
-        private float _ringOutDepth = 5f;
-
+        [SerializeField] private Transform _gameplayMapAnchor;
         [Header("Map Data")]
-        [SerializeField] private ArenaMapCatalog _catalog = null;
+        [SerializeField] private ArenaMapCatalog _catalog;
 
-        private readonly Dictionary<string, CachedMap> _cachedMaps = new(StringComparer.Ordinal);
-        private GameObject _currentMap;
-
-        /// <summary>Gets the permanent MainLobby spawn points.</summary>
+        /// <summary>Permanent lobby markers are not owned by a gameplay map.</summary>
         public MapSpawnPoints LobbySpawnPoints => _lobbySpawnPoints;
-
-        /// <summary>Gets the Inspector-positioned parent used by every gameplay arena.</summary>
+        /// <summary>Shared placement origin; each map definition adds its own local spawn offset.</summary>
         public Transform GameplayMapAnchor => _gameplayMapAnchor;
+        /// <summary>Only the currently committed map instance.</summary>
+        public ArenaMapRuntime CurrentMap { get; private set; }
+        /// <summary>Spawn markers for the active arena.</summary>
+        public MapSpawnPoints CurrentSpawnPoints => CurrentMap != null ? CurrentMap.SpawnPoints : null;
+        /// <summary>Legacy upright height accessor; use IsOutsideCurrentMap for elimination.</summary>
+        public float RingOutY => CurrentMap != null ? CurrentMap.Bounds.WorldRingOutY : float.NegativeInfinity;
 
-        /// <summary>Gets the currently active map spawn points.</summary>
-        public MapSpawnPoints CurrentSpawnPoints { get; private set; }
-
-        /// <summary>Gets the authoritative world-space fall threshold for the current placement.</summary>
-        public float RingOutY => (_gameplayMapAnchor == null ? 0f : _gameplayMapAnchor.position.y) - _ringOutDepth;
-
-        /// <summary>Replaces the visible map with the server-selected prefab.</summary>
+        /// <summary>Loads a ready map transactionally; a failed candidate never replaces the active arena.</summary>
         public bool TryLoad(string mapId, out MapSpawnPoints spawnPoints)
         {
             spawnPoints = null;
             if (_gameplayMapAnchor == null || _lobbySpawnPoints == null || _catalog == null ||
-                string.IsNullOrWhiteSpace(mapId) ||
-                !_catalog.TryGet(mapId, out var definition) ||
-                definition.Prefab == null)
+                !_catalog.TryGet(mapId, out var definition) || !definition.EnabledForMatchmaking)
             {
-                Debug.LogError($"Cannot load server-selected map '{mapId}'.", this);
+                Debug.LogError($"Map '{mapId}' is unavailable or loader references are missing.", this);
+                return false;
+            }
+            if (!definition.TryValidate(out var error))
+            {
+                Debug.LogError($"Map '{mapId}' cannot be loaded: {error}", this);
                 return false;
             }
 
-            DeactivateGameplayMaps();
-            if (!_cachedMaps.TryGetValue(mapId, out var cachedMap) || cachedMap.Instance == null)
+            GameObject staging = null;
+            GameObject candidate = null;
+            try
             {
-                _cachedMaps.Remove(mapId);
-                var instance = Instantiate(definition.Prefab, _gameplayMapAnchor);
-                instance.name = definition.Prefab.name;
-                ApplyGroundLayer(instance.transform);
-                cachedMap = new CachedMap(instance, instance.GetComponent<MapSpawnPoints>());
-                _cachedMaps.Add(mapId, cachedMap);
-            }
+                // Inactive parent prevents OnEnable hazards before validation.
+                staging = new GameObject("MapPreparation");
+                staging.SetActive(false);
+                staging.transform.SetParent(_gameplayMapAnchor, false);
+                candidate = Instantiate(definition.Prefab, staging.transform, false);
+                candidate.name = definition.Prefab.name;
+                candidate.SetActive(false);
+                candidate.transform.SetParent(_gameplayMapAnchor, false);
+                // Place the entire gameplay shell before activation so mechanics cache the final world poses.
+                candidate.transform.SetLocalPositionAndRotation(definition.SpawnOffset, Quaternion.identity);
+                candidate.transform.localScale = Vector3.one;
+                var runtime = candidate.GetComponent<ArenaMapRuntime>();
+                if (runtime == null || !runtime.TryValidate(definition, out error))
+                {
+                    Debug.LogError($"Map '{mapId}' instance is invalid: {error}", this);
+                    return false;
+                }
 
-            var mapTransform = cachedMap.Instance.transform;
-            mapTransform.SetParent(_gameplayMapAnchor, false);
-            mapTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-            mapTransform.localScale = Vector3.one;
-            CurrentSpawnPoints = cachedMap.SpawnPoints;
-            if (CurrentSpawnPoints == null || CurrentSpawnPoints.Count < definition.MaximumPlayers)
+                UnloadGameplayMap();
+                CurrentMap = runtime;
+                runtime.ConfigureTimeline(definition.Timing);
+                candidate.SetActive(true);
+                spawnPoints = runtime.SpawnPoints;
+                candidate = null;
+                return true;
+            }
+            catch (Exception exception)
             {
-                Debug.LogError($"Map '{mapId}' does not contain enough spawn points.", cachedMap.Instance);
-                _cachedMaps.Remove(mapId);
-                DestroyMap(cachedMap.Instance);
-                CurrentSpawnPoints = null;
-                _currentMap = null;
+                Debug.LogException(exception, this);
                 return false;
             }
-
-            cachedMap.Instance.SetActive(true);
-            _currentMap = cachedMap.Instance;
-            spawnPoints = CurrentSpawnPoints;
-            return true;
+            finally
+            {
+                DestroyMap(candidate);
+                DestroyMap(staging);
+            }
         }
 
-        /// <summary>Removes only the transient gameplay arena and preserves MainLobby.</summary>
+        /// <summary>Uses the selected map's bounds rather than a shared fall threshold.</summary>
+        public bool IsOutsideCurrentMap(Vector3 worldPosition) =>
+            CurrentMap != null && CurrentMap.Bounds.IsOutside(worldPosition);
+
+        /// <summary>Destroys only this loader's instance. The lobby is untouched.</summary>
         public void UnloadGameplayMap()
         {
-            if (_gameplayMapAnchor == null)
+            var instance = CurrentMap;
+            CurrentMap = null;
+            if (instance != null)
             {
-                return;
-            }
-
-            DeactivateGameplayMaps();
-            _currentMap = null;
-            CurrentSpawnPoints = null;
-        }
-
-        private void OnDestroy()
-        {
-            foreach (var cachedMap in _cachedMaps.Values)
-            {
-                DestroyMap(cachedMap.Instance);
-            }
-
-            _cachedMaps.Clear();
-            _currentMap = null;
-            CurrentSpawnPoints = null;
-        }
-
-        private void DeactivateGameplayMaps()
-        {
-            if (_currentMap != null && _currentMap.activeSelf)
-            {
-                _currentMap.SetActive(false);
-            }
-
-            for (var index = _gameplayMapAnchor.childCount - 1; index >= 0; index--)
-            {
-                var child = _gameplayMapAnchor.GetChild(index).gameObject;
-                if (child.activeSelf)
-                {
-                    child.SetActive(false);
-                }
+                DestroyMap(instance.gameObject);
             }
         }
+
+        private void OnDestroy() => UnloadGameplayMap();
 
         private static void DestroyMap(GameObject instance)
         {
@@ -132,7 +108,6 @@ namespace PawArena.Gameplay.Maps
             {
                 return;
             }
-
             instance.SetActive(false);
             if (Application.isPlaying)
             {
@@ -142,43 +117,6 @@ namespace PawArena.Gameplay.Maps
             {
                 DestroyImmediate(instance);
             }
-        }
-
-        private static void ApplyGroundLayer(Transform root)
-        {
-            var groundLayer = LayerMask.NameToLayer(GroundLayerName);
-            if (groundLayer < 0)
-            {
-                return;
-            }
-
-            ApplyGroundLayer(root, groundLayer);
-        }
-
-        private static void ApplyGroundLayer(Transform current, int groundLayer)
-        {
-            var currentLayer = current.gameObject.layer;
-            if (currentLayer == 0 || currentLayer == groundLayer)
-            {
-                current.gameObject.layer = groundLayer;
-            }
-
-            for (var index = 0; index < current.childCount; index++)
-            {
-                ApplyGroundLayer(current.GetChild(index), groundLayer);
-            }
-        }
-
-        private readonly struct CachedMap
-        {
-            public CachedMap(GameObject instance, MapSpawnPoints spawnPoints)
-            {
-                Instance = instance;
-                SpawnPoints = spawnPoints;
-            }
-
-            public GameObject Instance { get; }
-            public MapSpawnPoints SpawnPoints { get; }
         }
     }
 }

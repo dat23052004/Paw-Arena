@@ -18,13 +18,29 @@ namespace PawArena.Gameplay.Maps
         [SerializeField] private Color _thumbnailTint = new(0.18f, 0.62f, 0.9f, 1f);
         [SerializeField] private bool _showModeSelection;
 
+        [Header("Map Placement")]
+        [SerializeField, Tooltip("Whole-map position relative to Main's GameplayMapAnchor, not a player spawn. Zero keeps the shared anchor position. Applied on the next map load.")]
+        private Vector3 _spawnOffset = Vector3.zero;
+
         [Header("Runtime")]
+        [SerializeField, Tooltip("Only enable after this map's gameplay is ready for matchmaking.")]
+        private bool _enabledForMatchmaking;
         [SerializeField] private GameObject _prefab = null;
         [SerializeField, Min(1)] private int _minimumPlayers = 2;
         [SerializeField, Range(1, AuthoritativeMatchServer.MaximumLobbyMembers)]
         private int _maximumPlayers = 4;
+        [SerializeField, Min(0), Tooltip("Zero: last survivor/team. Nonzero: map objective selects up to this many winners.")]
+        private int _objectiveWinnerLimit;
         [SerializeField, Min(1)] private int _spawnPointCount = 4;
         [SerializeField] private MatchMode[] _supportedModes = { MatchMode.Solos };
+        [SerializeField, Min(2)] private int _minimumDuoTeams = 2;
+        [Header("Round Timing")]
+        [SerializeField] private ArenaMapTiming _timing = new();
+
+        /// <summary>Whether the server may select this map.</summary>
+        public bool EnabledForMatchmaking => _enabledForMatchmaking;
+        /// <summary>Per-map deadline and future milestone authoring data.</summary>
+        public ArenaMapTiming Timing => _timing;
 
         /// <summary>Gets the stable server map identifier.</summary>
         public string MapId => _mapId;
@@ -34,6 +50,9 @@ namespace PawArena.Gameplay.Maps
 
         /// <summary>Gets the runtime map prefab.</summary>
         public GameObject Prefab => _prefab;
+
+        /// <summary>Whole-arena translation in GameplayMapAnchor local space, including geometry, player markers and bounds.</summary>
+        public Vector3 SpawnOffset => _spawnOffset;
 
         /// <summary>Gets the optional map-card thumbnail.</summary>
         public Sprite Thumbnail => _thumbnail;
@@ -64,7 +83,50 @@ namespace PawArena.Gameplay.Maps
                 _minimumPlayers,
                 _maximumPlayers,
                 _spawnPointCount,
-                _supportedModes);
+                _supportedModes,
+                _timing.RoundDurationSeconds,
+                _minimumDuoTeams,
+                _timing.EndOnlyOnElimination,
+                _objectiveWinnerLimit);
+        }
+
+        /// <summary>Checks catalog data and the gameplay shell before creating server rules.</summary>
+        public bool TryValidate(out string error)
+        {
+            error = string.Empty;
+            if (!float.IsFinite(_spawnOffset.x) || !float.IsFinite(_spawnOffset.y) ||
+                !float.IsFinite(_spawnOffset.z))
+            {
+                error = "Map Spawn Offset must contain finite X, Y and Z values.";
+                return false;
+            }
+            if (string.IsNullOrWhiteSpace(_mapId) || _prefab == null || _minimumPlayers < 1 ||
+                _maximumPlayers < _minimumPlayers || _maximumPlayers > AuthoritativeMatchServer.MaximumLobbyMembers ||
+                _spawnPointCount < _maximumPlayers || _minimumDuoTeams < 2 ||
+                _supportedModes == null || _supportedModes.Length == 0 || _timing == null)
+            {
+                error = "Invalid map identity, prefab, player limits or timing.";
+                return false;
+            }
+            foreach (var mode in _supportedModes)
+            {
+                if (!Enum.IsDefined(typeof(MatchMode), mode))
+                {
+                    error = "Unsupported match mode.";
+                    return false;
+                }
+            }
+            if (!_timing.TryValidate(out error))
+            {
+                return false;
+            }
+            var runtime = _prefab.GetComponent<ArenaMapRuntime>();
+            if (runtime == null)
+            {
+                error = "Prefab needs an ArenaMapRuntime gameplay shell.";
+                return false;
+            }
+            return runtime.TryValidate(this, out error);
         }
 
         private void OnValidate()
@@ -77,6 +139,7 @@ namespace PawArena.Gameplay.Maps
                 _minimumPlayers,
                 AuthoritativeMatchServer.MaximumLobbyMembers);
             _spawnPointCount = Mathf.Max(_maximumPlayers, _spawnPointCount);
+            _minimumDuoTeams = Mathf.Max(2, _minimumDuoTeams);
             if (_supportedModes == null || _supportedModes.Length == 0)
             {
                 _supportedModes = new[] { MatchMode.Solos };

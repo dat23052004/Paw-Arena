@@ -13,5 +13,4 @@ MonoBehaviour:
   m_Name: ArenaMapCatalog
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapCatalog
   _maps:
-  - {fileID: 11400000, guid: 1a91f7dd6450ad84189a8c4076f4b762, type: 2}
-  - {fileID: 11400000, guid: aefe48fc88e098b43964dbe5e395653a, type: 2}
+  - {fileID: 11400000, guid: e46a4b6aa59ea7a409d0c89ee4634938, type: 2}
