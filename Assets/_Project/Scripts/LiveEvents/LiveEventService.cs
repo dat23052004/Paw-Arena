@@ -587,7 +587,7 @@ namespace PawArena.LiveEvents
         private void HandleMatchEnded(MatchEndedEvent message)
         {
             ReportProgress(LiveEventQuestMetric.PlayMatch);
-            if (string.Equals(message.WinnerId, _localPlayerId, StringComparison.Ordinal))
+            if (message.IsWinner(_localPlayerId))
             {
                 ReportProgress(LiveEventQuestMetric.WinMatch);
             }

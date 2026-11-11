@@ -1993,7 +1993,7 @@ MonoBehaviour:
   ShoulderOffset: {x: 0.35, y: 0.15, z: 0}
   VerticalArmLength: 0.25
   CameraSide: 0.55
-  CameraDistance: 14.3
+  CameraDistance: 7.3
   AvoidObstacles:
     Enabled: 1
     CollisionFilter:
@@ -2012,7 +2012,7 @@ Transform:
   m_GameObject: {fileID: 108800542}
   serializedVersion: 2
   m_LocalRotation: {x: 0.13917312, y: -0, z: 0, w: 0.9902681}
-  m_LocalPosition: {x: -0.021558873, y: 0.9563427, z: -0.44965076}
+  m_LocalPosition: {x: -0.020012677, y: 0.96980643, z: -0.43342876}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2463,7 +2463,7 @@ Transform:
   m_GameObject: {fileID: 463797754}
   serializedVersion: 2
   m_LocalRotation: {x: 0.13917312, y: 0, z: 0, w: 0.9902681}
-  m_LocalPosition: {x: -0.021558873, y: 0.9563427, z: -0.44965076}
+  m_LocalPosition: {x: -0.020012677, y: 0.96980643, z: -0.43342876}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3197,7 +3197,7 @@ MonoBehaviour:
   ShoulderOffset: {x: 0, y: 0, z: 0}
   VerticalArmLength: 0.2
   CameraSide: 0.5
-  CameraDistance: 15
+  CameraDistance: 7.3
   AvoidObstacles:
     Enabled: 1
     CollisionFilter:
@@ -3648,7 +3648,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapLoader
   _lobbySpawnPoints: {fileID: 501471674}
   _gameplayMapAnchor: {fileID: 2010000002}
-  _ringOutDepth: 5
   _catalog: {fileID: 11400000, guid: ae5387c02e3fc9a44a15679ccb102024, type: 2}
 --- !u!114 &2023769981
 MonoBehaviour:
@@ -3790,7 +3789,7 @@ MonoBehaviour:
   ShoulderOffset: {x: 0, y: 0, z: 0}
   VerticalArmLength: 0.3
   CameraSide: 0.5
-  CameraDistance: 12
+  CameraDistance: 13
   AvoidObstacles:
     Enabled: 1
     CollisionFilter:
@@ -3887,12 +3886,12 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2023769976}
+  - {fileID: 463797758}
+  - {fileID: 1461123364}
   - {fileID: 1847684218}
   - {fileID: 2010000002}
   - {fileID: 1596937998}
-  - {fileID: 463797758}
   - {fileID: 1436053996}
   - {fileID: 172457760}
   - {fileID: 21999929}
   - {fileID: 1702767611}
-  - {fileID: 1461123364}

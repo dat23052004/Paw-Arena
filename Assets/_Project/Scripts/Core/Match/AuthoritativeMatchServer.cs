@@ -16,6 +16,9 @@ namespace PawArena.Core.Match
         /// <summary>Required warning period before the server authorizes spawning.</summary>
         public const int CountdownSeconds = 15;
 
+        /// <summary>Ready countdown begins only after the host confirms map placement.</summary>
+        public const int ReadyCountdownSeconds = 3;
+
         /// <summary>Default time that match results remain visible before returning to MainLobby.</summary>
         public const int DefaultResultsDisplaySeconds = 5;
 
@@ -35,6 +38,8 @@ namespace PawArena.Core.Match
         private readonly TimeSpan _matchDuration;
         private readonly TimeSpan _nextMatchSelectionDelay;
         private bool _startAuthorized;
+        private bool _notifyingMatchStart;
+        private bool _preparationAuthorized;
         private MatchMode _modeVoteTieBreaker;
 
         /// <summary>Creates a local host for the same authority rules used by a future remote server.</summary>
@@ -161,6 +166,27 @@ namespace PawArena.Core.Match
         /// <summary>Raised when the server timestamp reaches the assignment start timestamp.</summary>
         public event Action<MatchAssignment> MatchStartAuthorized;
 
+        /// <summary>Locks selection and asks the presenter to place participants in the arena.</summary>
+        public event Action<MatchAssignment> MatchPreparationAuthorized;
+
+        /// <summary>Authoritative GO timestamp, set only after successful map placement.</summary>
+        public DateTimeOffset? GameplayStartsAtUtc { get; private set; }
+
+        /// <summary>True while actors are in the arena but gameplay has not begun.</summary>
+        public bool IsReadyCountdown => _preparationAuthorized && !_startAuthorized && GameplayStartsAtUtc.HasValue;
+
+        /// <summary>Confirms placement once; repeated confirmations cannot extend the countdown.</summary>
+        public bool TryConfirmMatchPrepared(string matchId)
+        {
+            if (!_preparationAuthorized || _startAuthorized || GameplayStartsAtUtc.HasValue ||
+                CurrentAssignment == null || CurrentAssignment.MatchId != matchId)
+            {
+                return false;
+            }
+            GameplayStartsAtUtc = _clock.UtcNow.AddSeconds(ReadyCountdownSeconds);
+            return true;
+        }
+
         /// <summary>Raised after the server accepts one ring-out.</summary>
         public event Action<MatchElimination> ParticipantEliminated;
 
@@ -235,6 +261,11 @@ namespace PawArena.Core.Match
             CurrentModeVoteState = CreateModeVoteState(assignment);
             _startAuthorized = false;
             MatchScheduled?.Invoke(assignment);
+            // Preparation can synchronously fail and cancel this assignment in the callback.
+            if (CurrentAssignment == null || CurrentAssignment.MatchId != assignment.MatchId)
+            {
+                return false;
+            }
             ModeVoteStateChanged?.Invoke(CurrentModeVoteState);
             return true;
         }
@@ -298,6 +329,23 @@ namespace PawArena.Core.Match
             return true;
         }
 
+        /// <summary>Aborts failed preparation/spawning without rewards or an automatic retry loop.</summary>
+        public bool TryAbortMatchStart(string matchId)
+        {
+            if (CurrentAssignment == null || CurrentAssignment.MatchId != matchId ||
+                (_startAuthorized && !_notifyingMatchStart) || ReturnToLobbyAtUtc.HasValue ||
+                (CurrentRound != null && CurrentRound.IsResolved))
+            {
+                return false;
+            }
+            ClearScheduledMatch();
+            CurrentRound = null;
+            _startAuthorized = false;
+            NextMatchSelectionAtUtc = null;
+            MatchCancelled?.Invoke();
+            return true;
+        }
+
         /// <summary>Advances server time and authorizes spawning only after the deadline.</summary>
         public void Tick()
         {
@@ -329,19 +377,39 @@ namespace PawArena.Core.Match
                     return;
                 }
 
-                ApplyWinningMode();
-                CurrentModeVoteState = CreateModeVoteState(CurrentAssignment);
+                if (!_preparationAuthorized)
+                {
+                    ApplyWinningMode();
+                    CurrentModeVoteState = CreateModeVoteState(CurrentAssignment);
+                    _preparationAuthorized = true;
+                    MatchPreparationAuthorized?.Invoke(CurrentAssignment);
+                    return;
+                }
+                if (!GameplayStartsAtUtc.HasValue || now < GameplayStartsAtUtc.Value) { return; }
+
                 _startAuthorized = true;
                 CurrentRound = new MatchEliminationTracker(CurrentAssignment);
-                MatchEndsAtUtc = CurrentAssignment.StartsAtUtc.Add(_matchDuration);
+                var mapRule = FindMap(CurrentAssignment.MapId);
+                var mapDuration = mapRule.RoundDurationSeconds;
+                MatchEndsAtUtc = mapRule.EndOnlyOnElimination ? (DateTimeOffset?)null : GameplayStartsAtUtc.Value.Add(
+                    mapDuration > 0 ? TimeSpan.FromSeconds(mapDuration) : _matchDuration);
                 MatchDeadlineChanged?.Invoke(MatchEndsAtUtc);
-                MatchStartAuthorized?.Invoke(CurrentAssignment);
+                _notifyingMatchStart = true;
+                try { MatchStartAuthorized?.Invoke(CurrentAssignment); }
+                finally { _notifyingMatchStart = false; }
+                if (CurrentAssignment == null || !_startAuthorized)
+                {
+                    return;
+                }
             }
 
-            if (MatchEndsAtUtc.HasValue && now >= MatchEndsAtUtc.Value &&
-                CurrentRound != null && CurrentRound.TryResolveAtDeadline(out var result))
+            if (MatchEndsAtUtc.HasValue && now >= MatchEndsAtUtc.Value && CurrentRound != null)
             {
-                CompleteRoundResolution(result);
+                var limit = FindMap(CurrentAssignment.MapId).ObjectiveWinnerLimit;
+                var resolved = limit > 0
+                    ? CurrentRound.TryResolveObjective(Array.Empty<string>(), limit, out var result)
+                    : CurrentRound.TryResolveAtDeadline(out result);
+                if (resolved) { CompleteRoundResolution(result); }
             }
         }
 
@@ -389,6 +457,12 @@ namespace PawArena.Core.Match
                 return false;
             }
 
+            var limit = FindMap(CurrentAssignment.MapId).ObjectiveWinnerLimit;
+            if (limit > 0)
+            {
+                return CurrentRound.ActiveCount == 0 &&
+                    TryCompleteObjective(CurrentAssignment.MatchId, Array.Empty<string>());
+            }
             var deadlineReached = MatchEndsAtUtc.HasValue && _clock.UtcNow >= MatchEndsAtUtc.Value;
             var didResolve = deadlineReached
                 ? CurrentRound.TryResolveAtDeadline(out var result)
@@ -398,6 +472,17 @@ namespace PawArena.Core.Match
                 return false;
             }
 
+            CompleteRoundResolution(result);
+            return true;
+        }
+
+        /// <summary>Called by the trusted local map host, never by player input or UI.</summary>
+        public bool TryCompleteObjective(string matchId, System.Collections.Generic.IReadOnlyList<string> winners)
+        {
+            if (!_startAuthorized || CurrentRound == null || CurrentAssignment == null ||
+                !string.Equals(CurrentAssignment.MatchId, matchId, StringComparison.Ordinal)) { return false; }
+            var limit = FindMap(CurrentAssignment.MapId).ObjectiveWinnerLimit;
+            if (!CurrentRound.TryResolveObjective(winners, limit, out var result)) { return false; }
             CompleteRoundResolution(result);
             return true;
         }
@@ -435,7 +520,7 @@ namespace PawArena.Core.Match
             for (var index = 0; index < map.SupportedModes.Count; index++)
             {
                 var mode = map.SupportedModes[index];
-                if (MatchModeRules.SupportsParticipantCount(mode, assignment.Participants.Count))
+                if (map.SupportsParticipantCount(mode, assignment.Participants.Count))
                 {
                     availableModes.Add(mode);
                 }
@@ -446,7 +531,8 @@ namespace PawArena.Core.Match
                 availableModes,
                 CountVotes(MatchMode.Solos),
                 CountVotes(MatchMode.Duos),
-                CountVotes(MatchMode.Squads));
+                CountVotes(MatchMode.Squads),
+                CountVotes(MatchMode.Teams));
         }
 
         private bool ApplyWinningMode()
@@ -539,6 +625,8 @@ namespace PawArena.Core.Match
 
         private void ClearScheduledMatch()
         {
+            _preparationAuthorized = false;
+            GameplayStartsAtUtc = null;
             ClearMatchDeadline();
             CurrentAssignment = null;
             CurrentModeVoteState = null;

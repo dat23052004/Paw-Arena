@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CameraSystemConfig
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Cameras.CameraSystemConfig
   _followHeight: 1.05
-  _lookSensitivity: 1
+  _lookSensitivity: 0.5
   _zoomSensitivity: 1
   _resultsOrbitSpeed: 10
   _lobby:

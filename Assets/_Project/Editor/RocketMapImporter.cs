@@ -284,12 +284,14 @@ namespace PawArena.Editor
             importer.SaveAndReimport();
         }
 
-        private static void CreateMaterials()
+        private static void CreateMaterials(bool preserveExisting = false)
         {
             Palette.Clear();
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (shader == null) { throw new InvalidOperationException("URP Lit is missing."); }
-            var grass = CreateGrassTexture();
+            var grass = preserveExisting
+                ? AssetDatabase.LoadAssetAtPath<Texture2D>(Models + "Textures/Rocket_Grass_Albedo.png")
+                : CreateGrassTexture();
             var values = JsonUtility.FromJson<MaterialList>(File.ReadAllText(Models + "Rocket_Materials.json"));
             foreach (var entry in values.materials)
             {
@@ -298,6 +300,7 @@ namespace PawArena.Editor
                 var path = Materials + entry.name + ".mat";
                 var material = AssetDatabase.LoadAssetAtPath<Material>(path);
                 var isNew = material == null;
+                if (!isNew && preserveExisting) { Palette.Add(material.name, material); continue; }
                 if (isNew) { material = new Material(shader) { name = entry.name }; }
                 else { Undo.RecordObject(material, "Finish Rocket material import"); }
                 material.SetColor("_BaseColor", color);
@@ -439,8 +442,98 @@ namespace PawArena.Editor
                 mesh.SetTriangles(clean, submesh);
             }
             mesh.RecalculateBounds();
-            AssetDatabase.CreateAsset(mesh, Models + "Meshes/" + mesh.name + ".asset");
+            var path = Models + "Meshes/" + mesh.name + ".asset";
+            var existing = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if (existing != null)
+            {
+                Undo.RecordObject(existing, "Update Rocket mesh");
+                EditorUtility.CopySerialized(mesh, existing);
+                Object.DestroyImmediate(mesh);
+                EditorUtility.SetDirty(existing);
+                return existing;
+            }
+            AssetDatabase.CreateAsset(mesh, path);
             return mesh;
+        }
+
+        /// <summary>Imports the new trampoline into the existing model and equips its gameplay shell.</summary>
+        [MenuItem("Tools/Paw Arena/Maps/Rocket/Update Jump Pad and Gameplay")]
+        public static void UpdateJumpPadAndGameplay()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || PrefabStageUtility.GetCurrentPrefabStage() != null)
+            { throw new InvalidOperationException("Exit Play Mode and Prefab Mode first."); }
+            const string shellPath = Prefabs + "PF_Arena_Rocket.prefab";
+            var backup = "Blender/Map/Rocket/Backups/UnityBeforeJumpPad_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            Directory.CreateDirectory(backup);
+            foreach (var path in new[] { Prefabs + "PF_Map_Rocket.prefab", shellPath, ScenePath,
+                Models + "Rocket_Map.fbx", Models + "Rocket_Materials.json" })
+            { File.Copy(path, backup + "/" + Path.GetFileName(path)); }
+            foreach (var filename in new[] { "Rocket_Map.fbx", "Rocket_Materials.json" })
+            {
+                File.Copy(Source + filename, Models + filename, true);
+                AssetDatabase.ImportAsset(Models + filename, ImportAssetOptions.ForceSynchronousImport);
+            }
+            ConfigureModel();
+            CreateMaterials(true);
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "Rocket_Map.fbx");
+            var pad = model.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Rocket_JumpPad");
+            var geometry = PrefabUtility.LoadPrefabContents(Prefabs + "PF_Map_Rocket.prefab");
+            try
+            {
+                var previousPad = geometry.GetComponentsInChildren<Transform>(true).SingleOrDefault(t => t.name == "Rocket_JumpPad");
+                if (previousPad != null) { Undo.DestroyObjectImmediate(previousPad.gameObject); }
+                var importedPad = CopyNode(pad, geometry.transform);
+                NormalizeGroup(importedPad.transform);
+                // Gameplay spawn markers belong only to the wrapper, never to both prefab layers.
+                var oldSpawns = geometry.GetComponent<MapSpawnPoints>();
+                if (oldSpawns != null) { Undo.DestroyObjectImmediate(oldSpawns); }
+                foreach (var node in geometry.GetComponentsInChildren<Transform>(true))
+                { if (node.name.StartsWith("Spawn_", StringComparison.Ordinal)) { Undo.DestroyObjectImmediate(node.gameObject); } }
+                PrefabUtility.SaveAsPrefabAsset(geometry, Prefabs + "PF_Map_Rocket.prefab");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(geometry); }
+            var shell = PrefabUtility.LoadPrefabContents(shellPath);
+            try
+            {
+                if (shell.GetComponent<RocketRoundController>() == null) { Undo.AddComponent<RocketRoundController>(shell); }
+                var jump = shell.GetComponent<RocketJumpPad>();
+                if (jump == null) { jump = Undo.AddComponent<RocketJumpPad>(shell); }
+                var data = new SerializedObject(jump);
+                data.Update();
+                data.FindProperty("_surface").objectReferenceValue = shell.GetComponentsInChildren<Transform>(true)
+                    .Single(t => t.name == "JumpPad_TriggerAnchor");
+                data.ApplyModifiedProperties();
+                PrefabUtility.SaveAsPrefabAsset(shell, shellPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(shell); }
+            var previousScene = SceneManager.GetActiveScene();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            var alreadyOpen = scene.IsValid() && scene.isLoaded;
+            if (alreadyOpen && scene.isDirty) { throw new InvalidOperationException("Rocket scene has unsaved edits; prefab updated, scene left untouched."); }
+            if (!alreadyOpen) { scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive); }
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                if (roots.Length != 1) { throw new InvalidOperationException("Unexpected Rocket scene contents; not replacing them."); }
+                var root = roots[0];
+                if (root.GetComponent<ArenaMapRuntime>() == null)
+                {
+                    var position = root.transform.position; var rotation = root.transform.rotation;
+                    var replacement = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(shellPath), scene);
+                    Undo.RegisterCreatedObjectUndo(replacement, "Use Rocket gameplay shell");
+                    replacement.transform.SetPositionAndRotation(position, rotation);
+                    Undo.DestroyObjectImmediate(root);
+                }
+                EditorSceneManager.SaveScene(scene);
+            }
+            finally
+            {
+                if (previousScene.IsValid() && previousScene.isLoaded) { SceneManager.SetActiveScene(previousScene); }
+                if (!alreadyOpen) { EditorSceneManager.CloseScene(scene, true); }
+            }
+            AssetDatabase.SaveAssets();
+            File.WriteAllText("Logs/Rocket-jumppad-import.txt", "ROCKET_JUMPPAD_IMPORTED\nExisting geometry, materials and GUIDs preserved.\n" +
+                "Map-only scene uses PF_Arena_Rocket. Jump pad and three-seat launch components installed.\nBackup: " + backup + "\nNo tests or Play Mode.");
         }
 
         private static void NormalizeGroup(Transform group)

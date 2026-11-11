@@ -43,6 +43,34 @@
       "emission": 0.0
     },
     {
+      "name": "M_Rocket_JumpPad_Arrow",
+      "hexColor": "E8FF00",
+      "metallic": 0.0,
+      "smoothness": 0.5999999940395355,
+      "emission": 3.0
+    },
+    {
+      "name": "M_Rocket_JumpPad_Blue",
+      "hexColor": "2468FF",
+      "metallic": 0.0,
+      "smoothness": 0.5800000131130219,
+      "emission": 0.0
+    },
+    {
+      "name": "M_Rocket_JumpPad_Fabric",
+      "hexColor": "18363B",
+      "metallic": 0.0,
+      "smoothness": 0.10000002384185791,
+      "emission": 0.0
+    },
+    {
+      "name": "M_Rocket_JumpPad_Steel",
+      "hexColor": "A5B3AB",
+      "metallic": 0.3499999940395355,
+      "smoothness": 0.5999999940395355,
+      "emission": 0.0
+    },
+    {
       "name": "M_Rocket_Orange",
       "hexColor": "E78004",
       "metallic": 0.0,
@@ -103,13 +131,6 @@
       "hexColor": "E6E5D3",
       "metallic": 0.0,
       "smoothness": 0.4599999785423279,
-      "emission": 0.0
-    },
-    {
-      "name": "M_Rocket_Window",
-      "hexColor": "63BAD2",
-      "metallic": 0.10000000149011612,
-      "smoothness": 0.7699999958276749,
       "emission": 0.0
     }
   ]

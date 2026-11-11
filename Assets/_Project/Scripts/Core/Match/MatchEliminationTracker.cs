@@ -10,6 +10,7 @@ namespace PawArena.Core.Match
         private readonly string _matchId;
         private readonly MatchParticipant[] _participants;
         private readonly ParticipantRoundState[] _states;
+        private readonly bool _usesTeams;
         private string _lastEliminatedPlayerId;
         private int _eliminationCount;
 
@@ -22,6 +23,7 @@ namespace PawArena.Core.Match
             }
 
             _matchId = assignment.MatchId;
+            _usesTeams = assignment.Mode != MatchMode.Solos;
             _participants = new MatchParticipant[assignment.Participants.Count];
             _states = new ParticipantRoundState[assignment.Participants.Count];
             for (var index = 0; index < assignment.Participants.Count; index++)
@@ -55,6 +57,9 @@ namespace PawArena.Core.Match
 
         /// <summary>Gets the locked winner identifier, or an empty string before resolution or on draw.</summary>
         public string WinnerId { get; private set; } = string.Empty;
+
+        /// <summary>Winning team, or NoTeam before resolution, on draws, and in Solo.</summary>
+        public int WinningTeamIndex { get; private set; } = MatchParticipant.NoTeam;
 
         /// <summary>Gets a participant state when the id belongs to this round.</summary>
         public bool TryGetState(string playerId, out ParticipantRoundState state)
@@ -112,16 +117,18 @@ namespace PawArena.Core.Match
         }
 
         /// <summary>
-        /// Locks the sole active participant, or the last participant to fall when a complete
-        /// physics batch leaves nobody on the arena.
+        /// Locks the last surviving team in team modes, or the last survivor in Solo.
+        /// Solo retains its last-to-fall fallback; team-wide simultaneous elimination is a draw.
         /// </summary>
         public bool TryResolve(out MatchResult result)
         {
             result = default;
-            if (IsResolved || ActiveCount > 1)
+            if (IsResolved)
             {
                 return false;
             }
+            if (_usesTeams) { return TryResolveTeam(out result); }
+            if (ActiveCount > 1) { return false; }
 
             var reason = MatchWinReason.LastStanding;
             var winnerId = FindActivePlayerId();
@@ -142,9 +149,55 @@ namespace PawArena.Core.Match
             return true;
         }
 
+        private bool TryResolveTeam(out MatchResult result)
+        {
+            result = default;
+            var survivorIndex = -1;
+            for (var i = 0; i < _participants.Length; i++)
+            {
+                if (_states[i] != ParticipantRoundState.Active) { continue; }
+                if (survivorIndex < 0) { survivorIndex = i; }
+                else if (_participants[i].TeamIndex != _participants[survivorIndex].TeamIndex)
+                {
+                    return false;
+                }
+            }
+            // Resolve only after the entire elimination batch: never pick a team by callback order.
+            if (survivorIndex < 0)
+            {
+                result = new MatchResult(_matchId, string.Empty, MatchWinReason.Draw);
+            }
+            else
+            {
+                var survivor = _participants[survivorIndex];
+                WinningTeamIndex = survivor.TeamIndex;
+                WinnerId = survivor.PlayerId;
+                result = MatchResult.CreateTeamVictory(_matchId, WinnerId, WinningTeamIndex, _participants);
+            }
+            IsResolved = true;
+            return true;
+        }
+
+        /// <summary>Locks only distinct, active roster members selected by a host-owned map objective.</summary>
+        public bool TryResolveObjective(System.Collections.Generic.IReadOnlyList<string> winners, int limit, out MatchResult result)
+        {
+            result = default;
+            if (IsResolved || winners == null || limit < 1 || winners.Count > limit) { return false; }
+            for (var i = 0; i < winners.Count; i++)
+            {
+                if (!TryGetState(winners[i], out var state) || state != ParticipantRoundState.Active) { return false; }
+                for (var j = 0; j < i; j++)
+                { if (string.Equals(winners[i], winners[j], StringComparison.Ordinal)) { return false; } }
+            }
+            result = MatchResult.CreateObjectiveVictory(_matchId, winners);
+            WinnerId = result.WinnerId;
+            IsResolved = true;
+            return true;
+        }
+
         /// <summary>
-        /// Resolves the round at its authoritative deadline. A sole survivor still wins;
-        /// otherwise every remaining participant receives a draw.
+        /// Resolves at the deadline. A sole survivor/team still wins; multiple surviving
+        /// opponents produce a draw instead of choosing an arbitrary team or participant.
         /// </summary>
         public bool TryResolveAtDeadline(out MatchResult result)
         {

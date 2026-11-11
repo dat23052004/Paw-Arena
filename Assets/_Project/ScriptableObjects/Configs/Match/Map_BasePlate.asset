@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b7a3da4241b1d846a0eac10498ff388, type: 3}
+  m_Name: Map_BasePlate
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapDefinition
+  _mapId: base-plate
+  _displayName: Base Plate
+  _thumbnail: {fileID: 0}
+  _thumbnailTint: {r: 0.18, g: 0.62, b: 0.9, a: 1}
+  _showModeSelection: 1
+  _spawnOffset: {x: 0, y: 0, z: -4}
+  _enabledForMatchmaking: 1
+  _prefab: {fileID: 7093557505673723046, guid: 05ee1cae45de78c43ab5d08bc61fcd30, type: 3}
+  _minimumPlayers: 2
+  _maximumPlayers: 6
+  _spawnPointCount: 6
+  _supportedModes: 000000000100000003000000
+  _minimumDuoTeams: 2
+  _timing:
+    _roundDurationSeconds: 90
+    _endOnlyOnElimination: 0
+    _milestones:
+    - _eventId: base-plate.sudden-death
+      _displayName: 
+      _isSuddenDeath: 1
+      _secondsAfterRoundStart: 75
+      _countdownLeadSeconds: 15

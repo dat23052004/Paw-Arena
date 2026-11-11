@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b7a3da4241b1d846a0eac10498ff388, type: 3}
+  m_Name: Map_Rocket
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapDefinition
+  _mapId: rocket
+  _spawnOffset: {x: 0, y: 0, z: 0}
+  _displayName: Rocket
+  _thumbnail: {fileID: 0}
+  _thumbnailTint: {r: 0.18, g: 0.62, b: 0.9, a: 1}
+  _showModeSelection: 0
+  _enabledForMatchmaking: 1
+  _prefab: {fileID: 2026367539180310829, guid: b108dd17193d20640b1448af2deaff0d, type: 3}
+  _minimumPlayers: 2
+  _maximumPlayers: 8
+  _objectiveWinnerLimit: 3
+  _spawnPointCount: 8
+  _supportedModes: 00000000
+  _timing:
+    _roundDurationSeconds: 126
+    _endOnlyOnElimination: 0
+    _milestones:
+    - _eventId: rocket.launch
+      _displayName: Launch
+      _isSuddenDeath: 0
+      _secondsAfterRoundStart: 120
+      _countdownLeadSeconds: 30
