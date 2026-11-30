@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PawArena.Core.Match;
+using PawArena.Gameplay.Bots;
 using PawArena.Gameplay.Characters;
 using PawArena.Gameplay.Combat;
 using PawArena.Gameplay.Maps;
@@ -25,6 +26,19 @@ namespace PawArena.Gameplay.Match
         /// <summary>Gets the currently presented match actors.</summary>
         public IReadOnlyList<LocalMatchActor> Actors => _actors;
 
+        /// <summary>Applies the current arena ability rule to every presented participant.</summary>
+        public void SetAbilitiesEnabled(bool enabled)
+        {
+            for (var index = 0; index < _actors.Count; index++)
+            {
+                var instance = _actors[index].Instance;
+                if (instance != null)
+                {
+                    instance.GetComponent<CatPlayerCombat>()?.SetAbilitiesEnabled(enabled);
+                }
+            }
+        }
+
         /// <summary>Holds the placed roster still until GO without stopping the camera or global time.</summary>
         public void SetReadyHold(bool held)
         {
@@ -36,6 +50,10 @@ namespace PawArena.Gameplay.Match
                 if (_actors[i].Instance == null) { continue; }
                 _actors[i].Instance.GetComponent<CatPlayerCombat>()?.ClearInput();
                 _actors[i].Motor?.SetSuspended(held);
+                if (_actors[i].IsBot)
+                {
+                    _actors[i].Instance.GetComponent<CatBotController>()?.SetDecisionEnabled(!held);
+                }
             }
         }
 
@@ -55,6 +73,16 @@ namespace PawArena.Gameplay.Match
 
             return TrySpawn(
                 participants,
+                spawnPoints,
+                true,
+                default);
+        }
+
+        /// <summary>Shows the server-selected roster in the lobby while map voting is active.</summary>
+        public bool TrySpawnLobby(MatchAssignment assignment, MapSpawnPoints spawnPoints)
+        {
+            return assignment != null && TrySpawn(
+                assignment.Participants,
                 spawnPoints,
                 true,
                 default);
@@ -91,6 +119,46 @@ namespace PawArena.Gameplay.Match
                 assignment);
         }
 
+        /// <summary>Resets one active participant at its authoritative match spawn.</summary>
+        public bool TryRespawnMatchActor(
+            string playerId,
+            MatchAssignment assignment,
+            MapSpawnPoints spawnPoints)
+        {
+            if (string.IsNullOrWhiteSpace(playerId) || assignment == null || spawnPoints == null)
+            {
+                return false;
+            }
+
+            var participantIndex = -1;
+            for (var index = 0; index < assignment.Participants.Count; index++)
+            {
+                if (string.Equals(
+                        assignment.Participants[index].PlayerId,
+                        playerId,
+                        StringComparison.Ordinal))
+                {
+                    participantIndex = index;
+                    break;
+                }
+            }
+
+            var actor = FindActor(playerId);
+            var point = spawnPoints.GetMatchPoint(assignment, participantIndex);
+            if (actor == null || point == null)
+            {
+                return false;
+            }
+
+            ConfigureActorAtSpawn(actor, point, false);
+            if (actor.IsBot)
+            {
+                actor.Instance.GetComponent<CatBotController>()?.SetDecisionEnabled(!_readyHold);
+            }
+
+            return true;
+        }
+
         /// <summary>Returns one eliminated actor to a unique lobby spawn point.</summary>
         public bool TryReturnToLobby(
             string playerId,
@@ -110,6 +178,10 @@ namespace PawArena.Gameplay.Match
             }
 
             ConfigureActorAtSpawn(actor, point, true);
+            if (actor.IsBot)
+            {
+                actor.Instance.GetComponent<CatBotController>()?.SetDecisionEnabled(false);
+            }
             actor.IsEliminated = true;
             return true;
         }
@@ -173,6 +245,13 @@ namespace PawArena.Gameplay.Match
                 _actors.Add(botActor);
             }
 
+            if (!ConfigureBotControllers(isLobby))
+            {
+                DeactivateBots();
+                _actors.Clear();
+                return false;
+            }
+
             return true;
         }
 
@@ -189,6 +268,7 @@ namespace PawArena.Gameplay.Match
                 return;
             }
 
+            actor.Instance.GetComponent<CatPlayerCombat>()?.ResetForRespawn();
             if (actor.Combatant != null)
             {
                 actor.Combatant.SetAutomaticRingOutRecovery(isLobby);
@@ -208,6 +288,35 @@ namespace PawArena.Gameplay.Match
             {
                 _player.SetHome(point.position, point.rotation);
             }
+        }
+
+        private bool ConfigureBotControllers(bool isLobby)
+        {
+            for (var index = 0; index < _actors.Count; index++)
+            {
+                var actor = _actors[index];
+                if (!actor.IsBot || actor.Instance == null)
+                {
+                    continue;
+                }
+
+                var controller = actor.Instance.GetComponent<CatBotController>();
+                if (controller == null)
+                {
+                    Debug.LogError($"Bot prefab is missing {nameof(CatBotController)}.", actor.Instance);
+                    return false;
+                }
+
+                controller.Configure(actor, _actors);
+                // Match actors stay idle until the authoritative ready hold is released at GO.
+                controller.SetDecisionEnabled(false);
+                if (isLobby)
+                {
+                    actor.Motor?.SetSuspended(true);
+                }
+            }
+
+            return true;
         }
 
         private static void ConfigureTeamIndicator(LocalMatchActor actor, bool isLobby)

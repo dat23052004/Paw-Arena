@@ -1,6 +1,4 @@
 using System;
-using PawArena.Core.Economy;
-
 namespace PawArena.LiveEvents
 {
     /// <summary>Identifies the gameplay counter advanced by a live-event quest.</summary>
@@ -26,7 +24,23 @@ namespace PawArena.LiveEvents
     public enum LiveEventGrantKind
     {
         Currency,
-        Item
+        Item,
+        EventCurrency
+    }
+
+    /// <summary>Identifies which balance is used to unlock a reward-track milestone.</summary>
+    public enum LiveEventPaymentCurrency
+    {
+        EventCurrency,
+        Premium
+    }
+
+    /// <summary>Identifies which balance is used by an offer in an event Shop.</summary>
+    public enum LiveEventShopPriceCurrency
+    {
+        Coins = 0,
+        EventCurrency = 1,
+        Premium = 2
     }
 
     /// <summary>Controls the visual rarity treatment of a reward card.</summary>
@@ -90,14 +104,17 @@ namespace PawArena.LiveEvents
     /// <summary>Summarizes the contiguous, unlocked rewards eligible for a bulk claim.</summary>
     public readonly struct LiveEventClaimAllQuote
     {
-        public LiveEventClaimAllQuote(CurrencyType currency, int rewardCount, long totalPrice)
+        public LiveEventClaimAllQuote(
+            LiveEventPaymentCurrency currency,
+            int rewardCount,
+            long totalPrice)
         {
             Currency = currency;
             RewardCount = Math.Max(0, rewardCount);
             TotalPrice = Math.Max(0L, totalPrice);
         }
 
-        public CurrencyType Currency { get; }
+        public LiveEventPaymentCurrency Currency { get; }
         public int RewardCount { get; }
         public long TotalPrice { get; }
         public bool HasRewards => RewardCount > 0;

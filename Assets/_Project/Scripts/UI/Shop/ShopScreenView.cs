@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using PawArena.Core.Eggs;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace PawArena.UI.Shop
@@ -11,6 +12,7 @@ namespace PawArena.UI.Shop
     public sealed class ShopScreenView : MonoBehaviour
     {
         private const float CountdownRefreshInterval = 1f;
+        private const float TabHitAreaAlpha = 0.001f;
 
         [Header("Data")]
         [SerializeField] private ShopCatalog _catalog = null;
@@ -30,18 +32,22 @@ namespace PawArena.UI.Shop
         [SerializeField] private Image _eggsTabBackground = null;
         [SerializeField] private Image _bundlesTabBackground = null;
         [SerializeField] private Image _coinsTabBackground = null;
-        [SerializeField] private Color _selectedTabColor = new(0.34f, 0.82f, 0.22f, 1f);
-        [SerializeField] private Color _normalTabColor = new(0.08f, 0.14f, 0.31f, 1f);
-
         [Header("Dynamic content")]
         [SerializeField] private RectTransform _eggContainer = null;
-        [SerializeField] private ShopOfferCardView _eggTemplate = null;
+        [FormerlySerializedAs("_eggTemplate")]
+        [FormerlySerializedAs("_eggStandardTemplate")]
+        [SerializeField] private ShopOfferCardView _eggStandardPrefab = null;
+        [FormerlySerializedAs("_eggLimitedTemplate")]
+        [SerializeField] private ShopOfferCardView _eggLimitedPrefab = null;
         [SerializeField] private RectTransform _bundleContainer = null;
-        [SerializeField] private ShopOfferCardView _bundleTemplate = null;
+        [FormerlySerializedAs("_bundleTemplate")]
+        [SerializeField] private ShopOfferCardView _bundlePrefab = null;
         [SerializeField] private RectTransform _specialPackContainer = null;
-        [SerializeField] private ShopOfferCardView _specialPackTemplate = null;
+        [FormerlySerializedAs("_specialPackTemplate")]
+        [SerializeField] private ShopOfferCardView _specialPackPrefab = null;
         [SerializeField] private RectTransform _coinPackContainer = null;
-        [SerializeField] private ShopOfferCardView _coinPackTemplate = null;
+        [FormerlySerializedAs("_coinPackTemplate")]
+        [SerializeField] private ShopOfferCardView _coinPackPrefab = null;
 
         private readonly List<ShopOfferCardView> _cards = new();
         private readonly Vector3[] _viewportCorners = new Vector3[4];
@@ -144,6 +150,7 @@ namespace PawArena.UI.Shop
                 return;
             }
 
+            ResolveFallbackReferences();
             if (_scrollRect == null || _viewport == null || _content == null)
             {
                 Debug.LogError("Shop ScrollRect, Viewport and Content references are required.", this);
@@ -160,109 +167,277 @@ namespace PawArena.UI.Shop
             Refresh();
         }
 
-        private void ConfigureLayoutHierarchy()
+        private void ResolveFallbackReferences()
         {
-            ConfigureVerticalLayout(_eggContainer);
-            ConfigureVerticalLayout(_bundleContainer);
-            ConfigureVerticalLayout(_specialPackContainer);
-            ConfigureVerticalLayout(_coinsSection);
+            _eggsTab ??= FindNamedComponent<Button>("ShopTab_Eggs");
+            _bundlesTab ??= FindNamedComponent<Button>("ShopTab_Bundles");
+            _coinsTab ??= FindNamedComponent<Button>("ShopTab_Coins");
+            _eggsTabBackground ??= FindNamedComponent<Image>("TabBackground_Eggs");
+            _bundlesTabBackground ??= FindNamedComponent<Image>("TabBackground_Bundles");
+            _coinsTabBackground ??= FindNamedComponent<Image>("TabBackground_Coins");
+            _eggsSection ??= FindRectTransform("ShopEggsSection");
+            _bundlesSection ??= FindRectTransform("ShopBundlesSection");
+            _coinsSection ??= FindRectTransform("ShopCoinsSection");
+            _eggContainer ??= FindRectTransform("ShopEggsSectionContent");
+            _bundleContainer ??= _bundlesSection;
+            _specialPackContainer ??= FindRectTransform("ShopSpecialPacksRow");
+            _coinPackContainer ??= FindRectTransform("ShopCoinPacksRow");
+            _eggStandardPrefab ??= _catalog?.EggStandardPrefab;
+            _eggLimitedPrefab ??= _catalog?.EggLimitedPrefab;
+            _bundlePrefab ??= _catalog?.BundlePrefab;
+            _specialPackPrefab ??= _catalog?.SpecialPackPrefab;
+            _coinPackPrefab ??= _catalog?.CoinPackPrefab;
+            HideAuthoredPreview("ShopEggStandardTemplate");
+            HideAuthoredPreview("ShopEggLimitedTemplate");
+            ConfigureTabButton(_eggsTab);
+            ConfigureTabButton(_bundlesTab);
+            ConfigureTabButton(_coinsTab);
+            ConfigureSelectedBackground(_eggsTabBackground);
+            ConfigureSelectedBackground(_bundlesTabBackground);
+            ConfigureSelectedBackground(_coinsTabBackground);
+            EnsureViewportRaycastTarget();
         }
 
-        private static void ConfigureVerticalLayout(RectTransform target)
+        private static void ConfigureTabButton(Button button)
         {
-            if (target == null || !target.TryGetComponent(out VerticalLayoutGroup layout))
+            if (button == null)
             {
                 return;
             }
 
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandHeight = false;
+            button.gameObject.SetActive(true);
+            button.enabled = true;
+            button.interactable = true;
+            button.transition = Selectable.Transition.None;
+            button.navigation = new UnityEngine.UI.Navigation
+            {
+                mode = UnityEngine.UI.Navigation.Mode.None
+            };
+
+            var hitArea = button.GetComponent<Image>();
+            if (hitArea == null)
+            {
+                hitArea = button.gameObject.AddComponent<Image>();
+            }
+
+            hitArea.sprite = null;
+            hitArea.color = new Color(1f, 1f, 1f, TabHitAreaAlpha);
+            hitArea.raycastTarget = true;
+            button.targetGraphic = hitArea;
+        }
+
+        private static void ConfigureSelectedBackground(Image background)
+        {
+            if (background != null)
+            {
+                background.raycastTarget = false;
+            }
+        }
+
+        private void HideAuthoredPreview(string objectName)
+        {
+            var preview = FindRectTransform(objectName);
+            if (preview != null)
+            {
+                preview.gameObject.SetActive(false);
+            }
+        }
+
+        private void EnsureViewportRaycastTarget()
+        {
+            if (_viewport == null)
+            {
+                return;
+            }
+
+            var image = _viewport.GetComponent<Image>();
+            if (image == null)
+            {
+                image = _viewport.gameObject.AddComponent<Image>();
+                image.color = new Color(1f, 1f, 1f, 0.001f);
+            }
+
+            image.raycastTarget = true;
+        }
+
+        private RectTransform FindRectTransform(string objectName)
+        {
+            return FindNamedComponent<RectTransform>(objectName);
+        }
+
+        private T FindNamedComponent<T>(string objectName) where T : Component
+        {
+            var components = GetComponentsInChildren<T>(true);
+            for (var index = 0; index < components.Length; index++)
+            {
+                if (string.Equals(components[index].name, objectName, StringComparison.Ordinal))
+                {
+                    return components[index];
+                }
+            }
+
+            return null;
+        }
+
+        private void ConfigureLayoutHierarchy()
+        {
+            SetSectionActive(_eggsSection);
+            SetSectionActive(_bundlesSection);
+            SetSectionActive(_coinsSection);
+            SetSectionActive(_specialPackContainer);
+        }
+
+        private static void SetSectionActive(RectTransform section)
+        {
+            if (section != null)
+            {
+                section.gameObject.SetActive(true);
+            }
         }
 
         private void BuildEggs()
         {
-            if (_eggTemplate == null || _eggContainer == null)
+            if ((_eggStandardPrefab == null && _eggLimitedPrefab == null) ||
+                _eggContainer == null)
             {
                 return;
             }
 
-            _eggTemplate.gameObject.SetActive(false);
-            for (var i = 0; i < _catalog.Eggs.Count; i++)
+            if (_eggStandardPrefab != null)
             {
-                var card = Instantiate(_eggTemplate, _eggContainer);
-                card.name = $"Egg_{_catalog.Eggs[i].Id}";
-                if (_eggRuntimeController != null
-                    && _eggRuntimeController.TryGetBinding(
-                        _catalog.Eggs[i].Id,
-                        out EggDescriptor egg,
-                        out EggTierDescriptor tier))
-                {
-                    card.BindEgg(
-                        _catalog.Eggs[i],
-                        egg,
-                        tier,
-                        HandlePurchaseRequested,
-                        HandleEggOddsRequested,
-                        HandleEggTiersRequested,
-                        HandleEggGiftRequested);
-                }
-                else
-                {
-                    card.BindEgg(_catalog.Eggs[i], HandlePurchaseRequested);
-                }
-                _cards.Add(card);
+                HideSceneTemplate(_eggStandardPrefab);
             }
+
+            if (_eggLimitedPrefab != null)
+            {
+                HideSceneTemplate(_eggLimitedPrefab);
+            }
+
+            BuildEggCard(
+                _eggLimitedPrefab,
+                FindEggOffer(true),
+                "EggLimited");
+            BuildEggCard(
+                _eggStandardPrefab,
+                FindEggOffer(false),
+                "EggStandard");
+        }
+
+        private ShopCatalog.EggOffer FindEggOffer(bool limitedTime)
+        {
+            for (var index = 0; index < _catalog.Eggs.Count; index++)
+            {
+                var offer = _catalog.Eggs[index];
+                if (offer != null && offer.LimitedTime == limitedTime)
+                {
+                    return offer;
+                }
+            }
+
+            return null;
+        }
+
+        private void BuildEggCard(
+            ShopOfferCardView prefab,
+            ShopCatalog.EggOffer offer,
+            string instancePrefix)
+        {
+            if (prefab == null || offer == null)
+            {
+                return;
+            }
+
+            var card = Instantiate(prefab, _eggContainer);
+            card.name = $"{instancePrefix}_{offer.Id}";
+            card.gameObject.SetActive(true);
+            if (_eggRuntimeController != null
+                && _eggRuntimeController.TryGetBinding(
+                    offer.Id,
+                    out EggDescriptor egg,
+                    out EggTierDescriptor tier))
+            {
+                card.BindEgg(
+                    offer,
+                    egg,
+                    tier,
+                    HandlePurchaseRequested,
+                    HandleEggOddsRequested,
+                    HandleEggTiersRequested,
+                    HandleEggGiftRequested);
+            }
+            else
+            {
+                card.BindEgg(offer, HandlePurchaseRequested);
+            }
+
+            _cards.Add(card);
         }
 
         private void BuildBundles()
         {
-            if (_bundleTemplate != null)
+            SetSectionActive(_bundlesSection);
+            if (_bundlePrefab != null)
             {
-                _bundleTemplate.gameObject.SetActive(false);
+                HideSceneTemplate(_bundlePrefab);
             }
 
-            if (_specialPackTemplate != null)
+            if (_specialPackPrefab != null)
             {
-                _specialPackTemplate.gameObject.SetActive(false);
+                HideSceneTemplate(_specialPackPrefab);
             }
 
             for (var i = 0; i < _catalog.Bundles.Count; i++)
             {
                 var offer = _catalog.Bundles[i];
-                var template = offer.SpecialPack ? _specialPackTemplate : _bundleTemplate;
-                var container = offer.SpecialPack ? _specialPackContainer : _bundleContainer;
-                if (offer.SpecialPack && (template == null || container == null))
-                {
-                    template = _bundleTemplate;
-                    container = _bundleContainer;
-                }
-
-                if (template == null || container == null)
+                if (offer == null)
                 {
                     continue;
                 }
 
-                var card = Instantiate(template, container);
+                if (offer.SpecialPack &&
+                    (_specialPackPrefab == null || _specialPackContainer == null))
+                {
+                    Debug.LogError(
+                        $"Special pack '{offer.Id}' requires the authored " +
+                        "ShopSpecialPacksRow and PF_ShopSpecialPack references.",
+                        this);
+                    continue;
+                }
+
+                var prefab = offer.SpecialPack ? _specialPackPrefab : _bundlePrefab;
+                var container = offer.SpecialPack ? _specialPackContainer : _bundleContainer;
+                if (prefab == null || container == null)
+                {
+                    continue;
+                }
+
+                var card = Instantiate(prefab, container);
+                card.gameObject.SetActive(true);
                 card.name = offer.SpecialPack
                     ? $"SpecialPack_{offer.Id}"
                     : $"Bundle_{offer.Id}";
                 card.BindBundle(offer, HandlePurchaseRequested);
                 _cards.Add(card);
             }
+
+            if (_specialPackContainer != null && _specialPackContainer != _bundleContainer)
+            {
+                _specialPackContainer.SetAsLastSibling();
+            }
         }
 
         private void BuildCoinPacks()
         {
-            if (_coinPackTemplate == null || _coinPackContainer == null)
+            if (_coinPackPrefab == null || _coinPackContainer == null)
             {
                 return;
             }
 
-            _coinPackTemplate.gameObject.SetActive(false);
+            HideSceneTemplate(_coinPackPrefab);
             for (var i = 0; i < _catalog.CoinPacks.Count; i++)
             {
-                var card = Instantiate(_coinPackTemplate, _coinPackContainer);
+                var card = Instantiate(_coinPackPrefab, _coinPackContainer);
+                card.gameObject.SetActive(true);
                 card.name = $"CoinPack_{_catalog.CoinPacks[i].Id}";
                 card.BindCoinPack(_catalog.CoinPacks[i], HandlePurchaseRequested);
                 _cards.Add(card);
@@ -281,6 +456,14 @@ namespace PawArena.UI.Shop
             }
 
             _cards.Clear();
+        }
+
+        private static void HideSceneTemplate(ShopOfferCardView candidate)
+        {
+            if (candidate != null && candidate.gameObject.scene.IsValid())
+            {
+                candidate.gameObject.SetActive(false);
+            }
         }
 
         private void RebuildLayoutHierarchy()
@@ -403,16 +586,16 @@ namespace PawArena.UI.Shop
 
         private void ApplyTabVisuals()
         {
-            SetTabColor(_eggsTabBackground, _selectedSection == ShopSection.Eggs);
-            SetTabColor(_bundlesTabBackground, _selectedSection == ShopSection.Bundles);
-            SetTabColor(_coinsTabBackground, _selectedSection == ShopSection.Coins);
+            SetTabSelected(_eggsTabBackground, _selectedSection == ShopSection.Eggs);
+            SetTabSelected(_bundlesTabBackground, _selectedSection == ShopSection.Bundles);
+            SetTabSelected(_coinsTabBackground, _selectedSection == ShopSection.Coins);
         }
 
-        private void SetTabColor(Image image, bool selected)
+        private static void SetTabSelected(Image selectedBackground, bool selected)
         {
-            if (image != null)
+            if (selectedBackground != null)
             {
-                image.color = selected ? _selectedTabColor : _normalTabColor;
+                selectedBackground.gameObject.SetActive(selected);
             }
         }
 

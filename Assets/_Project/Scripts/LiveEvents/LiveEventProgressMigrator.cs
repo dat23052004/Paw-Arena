@@ -7,7 +7,7 @@ namespace PawArena.LiveEvents
     public static class LiveEventProgressMigrator
     {
         /// <summary>The latest Event progress schema version.</summary>
-        public const int CurrentVersion = 3;
+        public const int CurrentVersion = 4;
 
         /// <summary>Creates or migrates one snapshot for the active Event definition.</summary>
         public static LiveEventProgressSnapshot Migrate(
@@ -37,6 +37,7 @@ namespace PawArena.LiveEvents
             snapshot.PurchasedShopOfferIds ??= new List<string>();
             snapshot.PurchasedBundleIds ??= new List<string>();
             snapshot.Wheels ??= new List<LiveEventWheelProgressState>();
+            snapshot.EventCurrencyBalance = Math.Max(0L, snapshot.EventCurrencyBalance);
 
             if (snapshot.Version < 3 && snapshot.Wheels.Count == 0)
             {

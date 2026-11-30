@@ -444,11 +444,12 @@ namespace PawArena.UI.Shop
         {
             return rarity switch
             {
-                ItemRarity.Rare => new Color(0.18f, 0.72f, 1f, 1f),
+                ItemRarity.Common => new Color(0.18f, 0.72f, 1f, 1f),
+                ItemRarity.Rare => new Color(0.16f, 0.38f, 0.82f, 1f),
                 ItemRarity.Epic => new Color(0.66f, 0.29f, 1f, 1f),
                 ItemRarity.Legendary => new Color(1f, 0.67f, 0.08f, 1f),
                 ItemRarity.Mythic => new Color(1f, 0.22f, 0.48f, 1f),
-                _ => new Color(0.85f, 0.9f, 1f, 1f)
+                _ => Color.white
             };
         }
 

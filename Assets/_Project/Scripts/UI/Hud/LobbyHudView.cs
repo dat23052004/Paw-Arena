@@ -11,13 +11,12 @@ namespace PawArena.UI.Hud
     [DisallowMultipleComponent]
     public sealed class LobbyHudView : MonoBehaviour
     {
-        private const long CandyTestGrant = 10L;
         private const long CoinTestGrant = 500L;
+        private static readonly Color ToggleOnColor = new(0.28f, 0.9f, 0.42f, 1f);
+        private static readonly Color ToggleOffColor = new(0.22f, 0.31f, 0.47f, 1f);
 
         [Header("Currency")]
-        [SerializeField] private TMP_Text _candyText = null;
         [SerializeField] private TMP_Text _coinText = null;
-        [SerializeField] private Button _addCandyButton = null;
         [SerializeField] private Button _addCoinButton = null;
 
         [Header("AFK")]
@@ -46,7 +45,6 @@ namespace PawArena.UI.Hud
             _wallet = wallet ?? throw new ArgumentNullException(nameof(wallet));
             _save = save;
             _wallet.BalanceChanged += HandleBalanceChanged;
-            _addCandyButton?.onClick.AddListener(HandleAddCandyRequested);
             _addCoinButton?.onClick.AddListener(HandleAddCoinRequested);
             _afkToggleButton?.onClick.AddListener(HandleAfkToggleRequested);
             _isBound = true;
@@ -67,7 +65,6 @@ namespace PawArena.UI.Hud
                 _wallet.BalanceChanged -= HandleBalanceChanged;
             }
 
-            _addCandyButton?.onClick.RemoveListener(HandleAddCandyRequested);
             _addCoinButton?.onClick.RemoveListener(HandleAddCoinRequested);
             _afkToggleButton?.onClick.RemoveListener(HandleAfkToggleRequested);
             _wallet = null;
@@ -77,7 +74,6 @@ namespace PawArena.UI.Hud
 
         private void OnDestroy() => Unbind();
 
-        private void HandleAddCandyRequested() => Grant(CurrencyType.Candy, CandyTestGrant);
         private void HandleAddCoinRequested() => Grant(CurrencyType.Coins, CoinTestGrant);
 
         private void Grant(CurrencyType currency, long amount)
@@ -111,9 +107,6 @@ namespace PawArena.UI.Hud
         {
             switch (currency)
             {
-                case CurrencyType.Candy when _candyText != null:
-                    _candyText.text = balance.ToString("N0");
-                    break;
                 case CurrencyType.Coins when _coinText != null:
                     _coinText.text = balance.ToString("N0");
                     break;
@@ -127,7 +120,6 @@ namespace PawArena.UI.Hud
                 return;
             }
 
-            HandleBalanceChanged(CurrencyType.Candy, _wallet.GetBalance(CurrencyType.Candy));
             HandleBalanceChanged(CurrencyType.Coins, _wallet.GetBalance(CurrencyType.Coins));
         }
 
@@ -143,10 +135,15 @@ namespace PawArena.UI.Hud
 
             if (_afkToggleBackground != null)
             {
-                _afkToggleBackground.sprite = _isAfk ? _toggleOnSprite : _toggleOffSprite;
-                _afkToggleBackground.color = _isAfk
-                    ? new Color(0.45f, 1f, 0.58f, 1f)
-                    : new Color(0.3f, 0.39f, 0.57f, 1f);
+                var sprite = _isAfk
+                    ? _toggleOnSprite ?? _toggleOffSprite
+                    : _toggleOffSprite ?? _toggleOnSprite;
+                if (sprite != null)
+                {
+                    _afkToggleBackground.sprite = sprite;
+                }
+
+                _afkToggleBackground.color = _isAfk ? ToggleOnColor : ToggleOffColor;
             }
 
             if (_afkToggleKnob != null)

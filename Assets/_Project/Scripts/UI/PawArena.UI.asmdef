@@ -4,7 +4,8 @@
   "references": [
     "PawArena.Core",
     "PawArena.LiveEvents",
-    "Unity.TextMeshPro"
+    "Unity.TextMeshPro",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

@@ -10,25 +10,30 @@ namespace PawArena.UI.Hud
     [DisallowMultipleComponent]
     public sealed class SpectatorHudView : MonoBehaviour
     {
+        private const string HudRootName = "HUDRoot";
+        private const string OverlayName = "SpectatorHudOverlay";
+
+        private static readonly Vector2 OverlayPosition = new(0f, 18f);
+        private static readonly Vector2 OverlaySize = new(500f, 190f);
+        private static readonly Vector2 PreviousButtonPosition = new(-174f, 62f);
+        private static readonly Vector2 NextButtonPosition = new(174f, 62f);
+        private static readonly Vector2 TitlePosition = new(0f, 66f);
+        private static readonly Vector2 StopButtonPosition = new(-112f, 158f);
+        private static readonly Vector2 InviteButtonPosition = new(112f, 158f);
+
         [Header("View References")]
         [SerializeField] private CanvasGroup _canvasGroup = null;
         [SerializeField] private Button _previousButton = null;
         [SerializeField] private Button _nextButton = null;
         [SerializeField] private Button _stopButton = null;
         [SerializeField] private Button _inviteButton = null;
-        [SerializeField] private TMP_Text _targetText = null;
+        [SerializeField] private TMP_Text _titleText = null;
         [SerializeField] private TMP_Text _watchingText = null;
 
         [Header("Runtime Setup")]
         [SerializeField] private Canvas _parentCanvas = null;
         [SerializeField] private Sprite _buttonSprite = null;
         [SerializeField] private Sprite _arrowSprite = null;
-        [SerializeField] private Vector2 _anchoredPosition = new(0f, 72f);
-        [SerializeField] private Vector2 _size = new(580f, 238f);
-        [SerializeField] private Vector2 _previousButtonPosition = new(-220f, 82f);
-        [SerializeField] private Vector2 _nextButtonPosition = new(220f, 82f);
-        [SerializeField] private Vector2 _titlePosition = new(0f, 114f);
-        [SerializeField] private Vector2 _targetPosition = new(0f, 66f);
 
         /// <summary>Raised when the local spectator requests the previous active participant.</summary>
         public event Action PreviousRequested;
@@ -51,6 +56,7 @@ namespace PawArena.UI.Hud
             {
                 TryBindOrBuildView();
             }
+
             Hide();
         }
 
@@ -58,11 +64,40 @@ namespace PawArena.UI.Hud
         {
             if (!HasCompleteReferences() && !TryBindOrBuildView())
             {
-                Debug.LogError($"{nameof(SpectatorHudView)} could not create its view.", this);
-                enabled = false;
                 return;
             }
 
+            BindListeners();
+        }
+
+        private void OnDisable() => UnbindListeners();
+
+        /// <summary>Initializes the spectator presentation under the resolved game HUD canvas.</summary>
+        public bool Initialize(Canvas parentCanvas)
+        {
+            if (parentCanvas == null)
+            {
+                return false;
+            }
+
+            _parentCanvas = parentCanvas.rootCanvas;
+            if (!HasCompleteReferences() && !TryBindOrBuildView())
+            {
+                return false;
+            }
+
+            Hide();
+            if (isActiveAndEnabled)
+            {
+                BindListeners();
+            }
+
+            return true;
+        }
+
+        private void BindListeners()
+        {
+            UnbindListeners();
             if (_previousButton != null)
             {
                 _previousButton.onClick.AddListener(HandlePreviousClicked);
@@ -84,7 +119,7 @@ namespace PawArena.UI.Hud
             }
         }
 
-        private void OnDisable()
+        private void UnbindListeners()
         {
             if (_previousButton != null)
             {
@@ -115,7 +150,7 @@ namespace PawArena.UI.Hud
                 return;
             }
 
-            _targetText.text = targetName ?? string.Empty;
+            RuntimeUiState.SetText(_titleText, targetName ?? string.Empty);
             _watchingText.text = $"{Mathf.Max(1, watchingCount)} watching";
             _previousButton.interactable = canCycle;
             _nextButton.interactable = canCycle;
@@ -132,7 +167,7 @@ namespace PawArena.UI.Hud
                 return;
             }
 
-            RuntimeUiState.SetText(_targetText, string.Empty);
+            RuntimeUiState.SetText(_titleText, "Spectate");
             RuntimeUiState.SetText(_watchingText, string.Empty);
             _previousButton.interactable = true;
             _nextButton.interactable = true;
@@ -141,41 +176,8 @@ namespace PawArena.UI.Hud
             SetVisible(true);
         }
 
-        /// <summary>Hides spectator navigation outside active spectating.</summary>
-        public void Hide()
-        {
-            if (_targetText != null)
-            {
-                _targetText.text = string.Empty;
-            }
-
-            if (_watchingText != null)
-            {
-                _watchingText.text = string.Empty;
-            }
-
-            if (_previousButton != null)
-            {
-                _previousButton.interactable = false;
-            }
-
-            if (_nextButton != null)
-            {
-                _nextButton.interactable = false;
-            }
-
-            if (_stopButton != null)
-            {
-                RuntimeUiState.SetActive(_stopButton.gameObject, true);
-            }
-
-            if (_inviteButton != null)
-            {
-                RuntimeUiState.SetActive(_inviteButton.gameObject, true);
-            }
-
-            SetVisible(false);
-        }
+        /// <summary>Completely hides spectator controls while the local player is active.</summary>
+        public void Hide() => SetVisible(false);
 
         private void HandlePreviousClicked() => PreviousRequested?.Invoke();
 
@@ -205,14 +207,36 @@ namespace PawArena.UI.Hud
                 return false;
             }
 
-            var existing = _parentCanvas.transform.Find("SpectatorHudOverlay");
-            if (existing != null && TryBindExistingView(existing))
+            var hudRoot = ResolveHudRoot(_parentCanvas.transform);
+            var existing = hudRoot.Find(OverlayName);
+            if (existing == null && hudRoot != _parentCanvas.transform)
             {
-                return true;
+                existing = _parentCanvas.transform.Find(OverlayName);
+                if (existing != null)
+                {
+                    existing.SetParent(hudRoot, false);
+                }
             }
 
-            BuildView(_parentCanvas.transform);
+            if (existing != null)
+            {
+                if (TryBindExistingView(existing))
+                {
+                    ConfigureOverlayRect(existing.GetComponent<RectTransform>());
+                    return true;
+                }
+
+                Destroy(existing.gameObject);
+            }
+
+            BuildView(hudRoot);
             return HasCompleteReferences();
+        }
+
+        private static Transform ResolveHudRoot(Transform canvas)
+        {
+            var hudRoot = canvas != null ? canvas.Find(HudRootName) : null;
+            return hudRoot != null ? hudRoot : canvas;
         }
 
         private Canvas FindRootCanvas()
@@ -245,7 +269,7 @@ namespace PawArena.UI.Hud
             _nextButton = overlay.Find("SpectatorNextButton")?.GetComponent<Button>();
             _stopButton = overlay.Find("SpectatorStopButton")?.GetComponent<Button>();
             _inviteButton = overlay.Find("SpectatorInviteButton")?.GetComponent<Button>();
-            _targetText = overlay.Find("SpectatorTarget")?.GetComponent<TMP_Text>();
+            _titleText = overlay.Find("SpectatorTitle")?.GetComponent<TMP_Text>();
             _watchingText = overlay.Find("SpectatorWatching")?.GetComponent<TMP_Text>();
             return HasCompleteReferences();
         }
@@ -253,29 +277,25 @@ namespace PawArena.UI.Hud
         private void BuildView(Transform parent)
         {
             var overlay = new GameObject(
-                "SpectatorHudOverlay",
+                OverlayName,
                 typeof(RectTransform),
                 typeof(CanvasGroup));
             overlay.transform.SetParent(parent, false);
             overlay.transform.SetAsLastSibling();
 
             var rect = overlay.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(0.5f, 0f);
-            rect.anchorMax = new Vector2(0.5f, 0f);
-            rect.pivot = new Vector2(0.5f, 0f);
-            rect.sizeDelta = _size;
-            rect.anchoredPosition = _anchoredPosition;
+            ConfigureOverlayRect(rect);
 
             _canvasGroup = overlay.GetComponent<CanvasGroup>();
             _previousButton = CreateButton(
                 overlay.transform,
                 "SpectatorPreviousButton",
-                _previousButtonPosition,
+                PreviousButtonPosition,
                 false);
             _nextButton = CreateButton(
                 overlay.transform,
                 "SpectatorNextButton",
-                _nextButtonPosition,
+                NextButtonPosition,
                 true);
 
             var referenceFont = parent.GetComponentInChildren<TMP_Text>(true)?.font;
@@ -283,43 +303,52 @@ namespace PawArena.UI.Hud
                 overlay.transform,
                 "SpectatorStopButton",
                 "Stop spectating",
-                new Vector2(-108f, 202f),
+                StopButtonPosition,
                 new Color32(224, 77, 72, 255),
                 referenceFont);
             _inviteButton = CreateActionButton(
                 overlay.transform,
                 "SpectatorInviteButton",
                 "Invite friends",
-                new Vector2(108f, 202f),
+                InviteButtonPosition,
                 new Color32(62, 190, 78, 255),
                 referenceFont);
-            CreateText(
+            _titleText = CreateText(
                 overlay.transform,
                 "SpectatorTitle",
                 "Spectate",
-                _titlePosition,
-                new Vector2(300f, 58f),
-                48f,
-                36f,
-                referenceFont);
-            _targetText = CreateText(
-                overlay.transform,
-                "SpectatorTarget",
-                string.Empty,
-                _targetPosition,
-                new Vector2(310f, 38f),
-                26f,
-                18f,
+                TitlePosition,
+                new Vector2(240f, 54f),
+                44f,
+                32f,
                 referenceFont);
             _watchingText = CreateText(
                 overlay.transform,
                 "SpectatorWatching",
                 string.Empty,
-                new Vector2(0f, 22f),
-                new Vector2(260f, 30f),
-                20f,
-                15f,
+                new Vector2(0f, 17f),
+                new Vector2(250f, 24f),
+                17f,
+                13f,
                 referenceFont);
+
+            RuntimeUiState.SetActive(_stopButton.gameObject, false);
+            RuntimeUiState.SetActive(_inviteButton.gameObject, false);
+        }
+
+        private static void ConfigureOverlayRect(RectTransform rect)
+        {
+            if (rect == null)
+            {
+                return;
+            }
+
+            rect.anchorMin = new Vector2(0.5f, 0f);
+            rect.anchorMax = new Vector2(0.5f, 0f);
+            rect.pivot = new Vector2(0.5f, 0f);
+            rect.sizeDelta = OverlaySize;
+            rect.anchoredPosition = OverlayPosition;
+            rect.localScale = Vector3.one;
         }
 
         private static Button CreateActionButton(
@@ -382,7 +411,7 @@ namespace PawArena.UI.Hud
             rect.anchorMin = new Vector2(0.5f, 0f);
             rect.anchorMax = new Vector2(0.5f, 0f);
             rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(84f, 92f);
+            rect.sizeDelta = new Vector2(72f, 72f);
             rect.anchoredPosition = anchoredPosition;
 
             var background = buttonObject.GetComponent<Image>();
@@ -414,7 +443,7 @@ namespace PawArena.UI.Hud
                 arrowRect.anchorMin = new Vector2(0.5f, 0.5f);
                 arrowRect.anchorMax = new Vector2(0.5f, 0.5f);
                 arrowRect.pivot = new Vector2(0.5f, 0.5f);
-                arrowRect.sizeDelta = new Vector2(62f, 62f);
+                arrowRect.sizeDelta = new Vector2(48f, 48f);
                 arrowRect.anchoredPosition = Vector2.zero;
                 arrowRect.localScale = new Vector3(pointsRight ? 1f : -1f, 1f, 1f);
                 var arrowImage = arrowObject.GetComponent<Image>();
@@ -429,9 +458,9 @@ namespace PawArena.UI.Hud
                     "Arrow",
                     pointsRight ? ">" : "<",
                     Vector2.zero,
-                    new Vector2(62f, 62f),
-                    54f,
-                    42f,
+                    new Vector2(48f, 48f),
+                    44f,
+                    34f,
                     null);
             }
 
@@ -470,8 +499,12 @@ namespace PawArena.UI.Hud
             text.fontSizeMax = maximumFontSize;
             text.fontSizeMin = minimumFontSize;
             text.color = Color.white;
-            text.outlineColor = new Color32(10, 22, 51, 242);
-            text.outlineWidth = 0.18f;
+            if (text.fontSharedMaterial != null)
+            {
+                text.outlineColor = new Color32(10, 22, 51, 242);
+                text.outlineWidth = 0.18f;
+            }
+
             text.raycastTarget = false;
             return text;
         }
@@ -480,7 +513,7 @@ namespace PawArena.UI.Hud
         {
             return _canvasGroup != null && _previousButton != null &&
                    _nextButton != null && _stopButton != null && _inviteButton != null &&
-                   _targetText != null && _watchingText != null;
+                   _titleText != null && _watchingText != null;
         }
     }
 }

@@ -1,0 +1,3149 @@
+[
+  {
+    "asset_name": "BG",
+    "file": "Menu/Shop/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Shop/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      31,
+      32,
+      472,
+      476
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Shop/Text.png",
+    "canvas_width": 93,
+    "canvas_height": 58,
+    "layer_type": "text",
+    "source_bbox": [
+      16,
+      246,
+      109,
+      304
+    ],
+    "alpha_bbox": [
+      1,
+      0,
+      93,
+      58
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Shop/Aligned/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Shop/Aligned/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      97,
+      99,
+      407,
+      411
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Shop/Aligned/Text.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "text-aligned",
+    "source_bbox": [
+      16,
+      246,
+      109,
+      304
+    ],
+    "alpha_bbox": [
+      174,
+      382,
+      340,
+      487
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Preview",
+    "file": "Menu/Shop/Preview.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "preview",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 30,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "composited",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Inventory/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Inventory/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      31,
+      32,
+      479,
+      474
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Inventory/Text.png",
+    "canvas_width": 160,
+    "canvas_height": 58,
+    "layer_type": "text",
+    "source_bbox": [
+      118,
+      246,
+      278,
+      304
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      160,
+      58
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Inventory/Aligned/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Inventory/Aligned/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      110,
+      120,
+      413,
+      409
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Inventory/Aligned/Text.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "text-aligned",
+    "source_bbox": [
+      118,
+      246,
+      278,
+      304
+    ],
+    "alpha_bbox": [
+      111,
+      382,
+      401,
+      487
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Preview",
+    "file": "Menu/Inventory/Preview.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "preview",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 30,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "composited",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Emote/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Emote/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      70,
+      39,
+      430,
+      480
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Emote/Text.png",
+    "canvas_width": 108,
+    "canvas_height": 58,
+    "layer_type": "text",
+    "source_bbox": [
+      276,
+      246,
+      384,
+      304
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      108,
+      58
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Emote/Aligned/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Emote/Aligned/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      129,
+      107,
+      378,
+      413
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Emote/Aligned/Text.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "text-aligned",
+    "source_bbox": [
+      276,
+      246,
+      384,
+      304
+    ],
+    "alpha_bbox": [
+      158,
+      382,
+      354,
+      487
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Preview",
+    "file": "Menu/Emote/Preview.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "preview",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 30,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "composited",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Horseman/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Horseman/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      46,
+      35,
+      478,
+      477
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Horseman/Text.png",
+    "canvas_width": 155,
+    "canvas_height": 58,
+    "layer_type": "text",
+    "source_bbox": [
+      382,
+      246,
+      537,
+      304
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      155,
+      58
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Horseman/Aligned/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Horseman/Aligned/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      108,
+      101,
+      397,
+      412
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Horseman/Aligned/Text.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "text-aligned",
+    "source_bbox": [
+      382,
+      246,
+      537,
+      304
+    ],
+    "alpha_bbox": [
+      115,
+      382,
+      396,
+      487
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Preview",
+    "file": "Menu/Horseman/Preview.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "preview",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 30,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "composited",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Ranked/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Ranked/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      31,
+      59,
+      471,
+      470
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Ranked/Text.png",
+    "canvas_width": 117,
+    "canvas_height": 58,
+    "layer_type": "text",
+    "source_bbox": [
+      538,
+      246,
+      655,
+      304
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      117,
+      58
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Ranked/Aligned/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Ranked/Aligned/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      97,
+      134,
+      395,
+      403
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Ranked/Aligned/Text.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "text-aligned",
+    "source_bbox": [
+      538,
+      246,
+      655,
+      304
+    ],
+    "alpha_bbox": [
+      150,
+      382,
+      362,
+      487
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Preview",
+    "file": "Menu/Ranked/Preview.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "preview",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 30,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "composited",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Trading/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Trading/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      31,
+      61,
+      479,
+      456
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Trading/Text.png",
+    "canvas_width": 115,
+    "canvas_height": 58,
+    "layer_type": "text",
+    "source_bbox": [
+      653,
+      246,
+      768,
+      304
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      115,
+      58
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Menu/Trading/Aligned/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Menu/Trading/Aligned/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon-aligned",
+    "source_bbox": null,
+    "alpha_bbox": [
+      105,
+      118,
+      405,
+      398
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed-high-resolution",
+    "notes": "High-resolution redraw from the supplied visual reference."
+  },
+  {
+    "asset_name": "Text",
+    "file": "Menu/Trading/Aligned/Text.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "text-aligned",
+    "source_bbox": [
+      653,
+      246,
+      768,
+      304
+    ],
+    "alpha_bbox": [
+      152,
+      382,
+      360,
+      487
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 20,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Preview",
+    "file": "Menu/Trading/Preview.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "preview",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 30,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "composited",
+    "notes": ""
+  },
+  {
+    "asset_name": "Composite",
+    "file": "TopBar/Roblox/Composite.png",
+    "canvas_width": 101,
+    "canvas_height": 85,
+    "layer_type": "composite",
+    "source_bbox": [
+      811,
+      244,
+      912,
+      329
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      101,
+      85
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Composite",
+    "file": "TopBar/Menu/Composite.png",
+    "canvas_width": 100,
+    "canvas_height": 85,
+    "layer_type": "composite",
+    "source_bbox": [
+      903,
+      244,
+      1003,
+      329
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      100,
+      85
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Composite",
+    "file": "TopBar/Chat/Composite.png",
+    "canvas_width": 101,
+    "canvas_height": 85,
+    "layer_type": "composite",
+    "source_bbox": [
+      994,
+      244,
+      1095,
+      329
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      101,
+      85
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Composite",
+    "file": "TopBar/Audio/Composite.png",
+    "canvas_width": 102,
+    "canvas_height": 85,
+    "layer_type": "composite",
+    "source_bbox": [
+      1086,
+      244,
+      1188,
+      329
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      102,
+      85
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Composite",
+    "file": "TopBar/Gift/Composite.png",
+    "canvas_width": 101,
+    "canvas_height": 85,
+    "layer_type": "composite",
+    "source_bbox": [
+      1178,
+      244,
+      1279,
+      329
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      101,
+      85
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Composite",
+    "file": "TopBar/Stats/Composite.png",
+    "canvas_width": 101,
+    "canvas_height": 85,
+    "layer_type": "composite",
+    "source_bbox": [
+      1268,
+      244,
+      1369,
+      329
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      101,
+      85
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Composite",
+    "file": "TopBar/Settings/Composite.png",
+    "canvas_width": 100,
+    "canvas_height": 85,
+    "layer_type": "composite",
+    "source_bbox": [
+      1359,
+      244,
+      1459,
+      329
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      100,
+      85
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Composite",
+    "file": "TopBar/Panel/Composite.png",
+    "canvas_width": 80,
+    "canvas_height": 85,
+    "layer_type": "composite",
+    "source_bbox": [
+      1450,
+      244,
+      1536,
+      329
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      78,
+      85
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Bar_BG",
+    "file": "Currency/Bar_BG.png",
+    "canvas_width": 455,
+    "canvas_height": 74,
+    "layer_type": "background",
+    "source_bbox": [
+      20,
+      380,
+      475,
+      454
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      454,
+      74
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Stars_Icon",
+    "file": "Currency/Stars_Icon.png",
+    "canvas_width": 104,
+    "canvas_height": 85,
+    "layer_type": "icon",
+    "source_bbox": [
+      486,
+      375,
+      590,
+      460
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      104,
+      85
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "PawCoin_Icon",
+    "file": "Currency/PawCoin_Icon.png",
+    "canvas_width": 110,
+    "canvas_height": 91,
+    "layer_type": "icon",
+    "source_bbox": [
+      587,
+      372,
+      697,
+      463
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      110,
+      91
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Plus_Composite",
+    "file": "Currency/Plus_Composite.png",
+    "canvas_width": 115,
+    "canvas_height": 89,
+    "layer_type": "composite",
+    "source_bbox": [
+      746,
+      372,
+      861,
+      461
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      115,
+      89
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BlueRow_BG",
+    "file": "DailyQuests/BlueRow_BG.png",
+    "canvas_width": 412,
+    "canvas_height": 50,
+    "layer_type": "background",
+    "source_bbox": [
+      20,
+      502,
+      432,
+      552
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      412,
+      50
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "GoldRow_BG",
+    "file": "DailyQuests/GoldRow_BG.png",
+    "canvas_width": 412,
+    "canvas_height": 46,
+    "layer_type": "background",
+    "source_bbox": [
+      20,
+      551,
+      432,
+      597
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      412,
+      46
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "PinkRow_BG",
+    "file": "DailyQuests/PinkRow_BG.png",
+    "canvas_width": 412,
+    "canvas_height": 50,
+    "layer_type": "background",
+    "source_bbox": [
+      20,
+      594,
+      432,
+      644
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      412,
+      50
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Play10_Text",
+    "file": "DailyQuests/Play10_Text.png",
+    "canvas_width": 297,
+    "canvas_height": 48,
+    "layer_type": "text",
+    "source_bbox": [
+      458,
+      500,
+      755,
+      548
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      296,
+      48
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Win3_Text",
+    "file": "DailyQuests/Win3_Text.png",
+    "canvas_width": 272,
+    "canvas_height": 46,
+    "layer_type": "text",
+    "source_bbox": [
+      458,
+      540,
+      730,
+      586
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      272,
+      46
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "PlayWithFriend_Text",
+    "file": "DailyQuests/PlayWithFriend_Text.png",
+    "canvas_width": 297,
+    "canvas_height": 67,
+    "layer_type": "text",
+    "source_bbox": [
+      458,
+      581,
+      755,
+      648
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      297,
+      67
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Progress_0of10",
+    "file": "DailyQuests/Progress_0of10.png",
+    "canvas_width": 89,
+    "canvas_height": 58,
+    "layer_type": "text",
+    "source_bbox": [
+      802,
+      500,
+      891,
+      558
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      89,
+      58
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Progress_0of3_A",
+    "file": "DailyQuests/Progress_0of3_A.png",
+    "canvas_width": 86,
+    "canvas_height": 58,
+    "layer_type": "text",
+    "source_bbox": [
+      899,
+      500,
+      985,
+      558
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      86,
+      58
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Progress_0of3_B",
+    "file": "DailyQuests/Progress_0of3_B.png",
+    "canvas_width": 87,
+    "canvas_height": 58,
+    "layer_type": "text",
+    "source_bbox": [
+      996,
+      500,
+      1083,
+      558
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      86,
+      58
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "RewardCoin_Icon",
+    "file": "DailyQuests/RewardCoin_Icon.png",
+    "canvas_width": 73,
+    "canvas_height": 74,
+    "layer_type": "icon",
+    "source_bbox": [
+      775,
+      560,
+      848,
+      634
+    ],
+    "alpha_bbox": [
+      2,
+      0,
+      73,
+      74
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Reward100_A",
+    "file": "DailyQuests/Reward100_A.png",
+    "canvas_width": 76,
+    "canvas_height": 67,
+    "layer_type": "text",
+    "source_bbox": [
+      841,
+      565,
+      917,
+      632
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      76,
+      67
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Reward100_B",
+    "file": "DailyQuests/Reward100_B.png",
+    "canvas_width": 77,
+    "canvas_height": 67,
+    "layer_type": "text",
+    "source_bbox": [
+      929,
+      565,
+      1006,
+      632
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      77,
+      67
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Reward150",
+    "file": "DailyQuests/Reward150.png",
+    "canvas_width": 77,
+    "canvas_height": 67,
+    "layer_type": "text",
+    "source_bbox": [
+      1013,
+      565,
+      1090,
+      632
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      77,
+      67
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Title",
+    "file": "DailyQuests/Title.png",
+    "canvas_width": 305,
+    "canvas_height": 72,
+    "layer_type": "text",
+    "source_bbox": [
+      1155,
+      498,
+      1472,
+      570
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      303,
+      72
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "ResetTimer",
+    "file": "DailyQuests/ResetTimer.png",
+    "canvas_width": 340,
+    "canvas_height": 78,
+    "layer_type": "composite",
+    "source_bbox": [
+      1155,
+      565,
+      1510,
+      643
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      338,
+      78
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Invite_Composite",
+    "file": "DailyQuests/Invite_Composite.png",
+    "canvas_width": 265,
+    "canvas_height": 87,
+    "layer_type": "composite",
+    "source_bbox": [
+      901,
+      373,
+      1166,
+      460
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      265,
+      87
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Invite_Text",
+    "file": "DailyQuests/Invite_Text.png",
+    "canvas_width": 139,
+    "canvas_height": 69,
+    "layer_type": "text",
+    "source_bbox": [
+      1253,
+      379,
+      1399,
+      454
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      137,
+      67
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Composite",
+    "file": "Pass/Composite.png",
+    "canvas_width": 188,
+    "canvas_height": 153,
+    "layer_type": "composite",
+    "source_bbox": [
+      44,
+      686,
+      232,
+      839
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      188,
+      153
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Text",
+    "file": "Pass/Text.png",
+    "canvas_width": 107,
+    "canvas_height": 60,
+    "layer_type": "text",
+    "source_bbox": [
+      261,
+      741,
+      379,
+      811
+    ],
+    "alpha_bbox": [
+      2,
+      2,
+      105,
+      60
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "LeftArrow",
+    "file": "Spectate/LeftArrow.png",
+    "canvas_width": 119,
+    "canvas_height": 117,
+    "layer_type": "icon",
+    "source_bbox": [
+      440,
+      704,
+      559,
+      821
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      119,
+      117
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Button_Composite",
+    "file": "Spectate/Button_Composite.png",
+    "canvas_width": 269,
+    "canvas_height": 115,
+    "layer_type": "composite",
+    "source_bbox": [
+      548,
+      705,
+      817,
+      820
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      269,
+      115
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "RightArrow",
+    "file": "Spectate/RightArrow.png",
+    "canvas_width": 119,
+    "canvas_height": 117,
+    "layer_type": "icon",
+    "source_bbox": [
+      806,
+      704,
+      925,
+      821
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      119,
+      117
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Eye_Icon",
+    "file": "Spectate/Eye_Icon.png",
+    "canvas_width": 80,
+    "canvas_height": 70,
+    "layer_type": "icon",
+    "source_bbox": [
+      574,
+      724,
+      654,
+      794
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      80,
+      70
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Text",
+    "file": "Spectate/Text.png",
+    "canvas_width": 152,
+    "canvas_height": 73,
+    "layer_type": "text",
+    "source_bbox": [
+      649,
+      724,
+      801,
+      797
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      152,
+      73
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Mouse_Icon",
+    "file": "Controls/Mouse_Icon.png",
+    "canvas_width": 76,
+    "canvas_height": 79,
+    "layer_type": "icon",
+    "source_bbox": [
+      993,
+      684,
+      1069,
+      763
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      76,
+      79
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Punch_Text",
+    "file": "Controls/Punch_Text.png",
+    "canvas_width": 121,
+    "canvas_height": 56,
+    "layer_type": "text",
+    "source_bbox": [
+      1069,
+      698,
+      1190,
+      754
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      121,
+      56
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Hold_Text",
+    "file": "Controls/Hold_Text.png",
+    "canvas_width": 93,
+    "canvas_height": 57,
+    "layer_type": "text",
+    "source_bbox": [
+      1230,
+      697,
+      1323,
+      754
+    ],
+    "alpha_bbox": [
+      1,
+      0,
+      93,
+      57
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Grab_Text",
+    "file": "Controls/Grab_Text.png",
+    "canvas_width": 102,
+    "canvas_height": 57,
+    "layer_type": "text",
+    "source_bbox": [
+      1394,
+      697,
+      1502,
+      754
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      100,
+      57
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Shift_Key",
+    "file": "Controls/Shift_Key.png",
+    "canvas_width": 125,
+    "canvas_height": 60,
+    "layer_type": "composite",
+    "source_bbox": [
+      990,
+      758,
+      1115,
+      818
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      125,
+      60
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Lift_Text",
+    "file": "Controls/Lift_Text.png",
+    "canvas_width": 95,
+    "canvas_height": 61,
+    "layer_type": "text",
+    "source_bbox": [
+      1110,
+      758,
+      1210,
+      819
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      93,
+      61
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Space_Key",
+    "file": "Controls/Space_Key.png",
+    "canvas_width": 125,
+    "canvas_height": 60,
+    "layer_type": "composite",
+    "source_bbox": [
+      1264,
+      758,
+      1389,
+      818
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      125,
+      60
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Jump_Text",
+    "file": "Controls/Jump_Text.png",
+    "canvas_width": 119,
+    "canvas_height": 61,
+    "layer_type": "text",
+    "source_bbox": [
+      1383,
+      758,
+      1502,
+      819
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      119,
+      61
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "GreenPlus",
+    "file": "Badges/GreenPlus.png",
+    "canvas_width": 85,
+    "canvas_height": 94,
+    "layer_type": "composite",
+    "source_bbox": [
+      20,
+      872,
+      105,
+      966
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      85,
+      93
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Alert",
+    "file": "Badges/Alert.png",
+    "canvas_width": 84,
+    "canvas_height": 94,
+    "layer_type": "composite",
+    "source_bbox": [
+      99,
+      872,
+      183,
+      966
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      84,
+      92
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Counter0",
+    "file": "Badges/Counter0.png",
+    "canvas_width": 85,
+    "canvas_height": 94,
+    "layer_type": "composite",
+    "source_bbox": [
+      178,
+      872,
+      263,
+      966
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      85,
+      92
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "RedCircle",
+    "file": "Decorations/RedCircle.png",
+    "canvas_width": 92,
+    "canvas_height": 95,
+    "layer_type": "decoration",
+    "source_bbox": [
+      1142,
+      866,
+      1234,
+      966
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      92,
+      93
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "SpeechBubble",
+    "file": "Decorations/SpeechBubble.png",
+    "canvas_width": 172,
+    "canvas_height": 116,
+    "layer_type": "decoration",
+    "source_bbox": [
+      1215,
+      859,
+      1387,
+      975
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      172,
+      116
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "GoldPanel",
+    "file": "Decorations/GoldPanel.png",
+    "canvas_width": 144,
+    "canvas_height": 127,
+    "layer_type": "decoration",
+    "source_bbox": [
+      1382,
+      849,
+      1531,
+      976
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      142,
+      127
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Blue_Fill",
+    "file": "Progress/Blue_Fill.png",
+    "canvas_width": 322,
+    "canvas_height": 32,
+    "layer_type": "fill",
+    "source_bbox": [
+      303,
+      875,
+      625,
+      907
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      322,
+      32
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Gold_Fill",
+    "file": "Progress/Gold_Fill.png",
+    "canvas_width": 322,
+    "canvas_height": 31,
+    "layer_type": "fill",
+    "source_bbox": [
+      303,
+      906,
+      625,
+      937
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      322,
+      31
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Pink_Fill",
+    "file": "Progress/Pink_Fill.png",
+    "canvas_width": 322,
+    "canvas_height": 33,
+    "layer_type": "fill",
+    "source_bbox": [
+      303,
+      937,
+      625,
+      970
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      320,
+      33
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Container_BG",
+    "file": "TopBar/Container_BG.png",
+    "canvas_width": 1024,
+    "canvas_height": 160,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      12,
+      12,
+      1013,
+      151
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "TopBar/Roblox/BG.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      18,
+      16,
+      239,
+      243
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "TopBar/Roblox/Icon.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      79,
+      63,
+      177,
+      194
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "TopBar/Menu/BG.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      18,
+      16,
+      239,
+      243
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "TopBar/Menu/Icon.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      61,
+      75,
+      194,
+      181
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "TopBar/Chat/BG.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      18,
+      16,
+      239,
+      243
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "TopBar/Chat/Icon.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      61,
+      64,
+      194,
+      191
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "TopBar/Audio/BG.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      18,
+      16,
+      239,
+      243
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "TopBar/Audio/Icon.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      61,
+      66,
+      194,
+      190
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "TopBar/Gift/BG.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      18,
+      16,
+      239,
+      243
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "TopBar/Gift/Icon.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      63,
+      61,
+      193,
+      194
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "TopBar/Stats/BG.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      18,
+      16,
+      239,
+      243
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "TopBar/Stats/Icon.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      61,
+      61,
+      194,
+      194
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "TopBar/Settings/BG.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      18,
+      16,
+      239,
+      243
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "TopBar/Settings/Icon.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      61,
+      61,
+      194,
+      194
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "TopBar/Panel/BG.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      18,
+      16,
+      239,
+      243
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "TopBar/Panel/Icon.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      61,
+      64,
+      194,
+      191
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "Plus_BG",
+    "file": "Currency/Plus_BG.png",
+    "canvas_width": 256,
+    "canvas_height": 192,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      2,
+      2,
+      254,
+      191
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Plus_Icon",
+    "file": "Currency/Plus_Icon.png",
+    "canvas_width": 256,
+    "canvas_height": 256,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      55,
+      55,
+      202,
+      202
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Invite_BG",
+    "file": "DailyQuests/Invite_BG.png",
+    "canvas_width": 1024,
+    "canvas_height": 256,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      2,
+      2,
+      1022,
+      255
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      112,
+      112,
+      112,
+      112
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Invite_Icon",
+    "file": "DailyQuests/Invite_Icon.png",
+    "canvas_width": 105,
+    "canvas_height": 87,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      0,
+      0,
+      105,
+      87
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": ""
+  },
+  {
+    "asset_name": "BG",
+    "file": "Pass/BG.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      6,
+      5,
+      512,
+      512
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  },
+  {
+    "asset_name": "Icon",
+    "file": "Pass/Icon.png",
+    "canvas_width": 512,
+    "canvas_height": 512,
+    "layer_type": "icon",
+    "source_bbox": null,
+    "alpha_bbox": [
+      67,
+      108,
+      445,
+      403
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 10,
+    "image_type": "Simple",
+    "slice_border": null,
+    "origin": "extracted",
+    "notes": "Yellow star cluster isolated from the reference composite."
+  },
+  {
+    "asset_name": "Button_BG",
+    "file": "Spectate/Button_BG.png",
+    "canvas_width": 1024,
+    "canvas_height": 320,
+    "layer_type": "background",
+    "source_bbox": null,
+    "alpha_bbox": [
+      2,
+      2,
+      1022,
+      319
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sorting_order": 0,
+    "image_type": "Sliced",
+    "slice_border": [
+      140,
+      140,
+      140,
+      140
+    ],
+    "origin": "reconstructed",
+    "notes": ""
+  }
+]

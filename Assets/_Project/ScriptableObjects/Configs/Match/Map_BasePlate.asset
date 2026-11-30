@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapDefinition
   _mapId: base-plate
   _displayName: Base Plate
-  _thumbnail: {fileID: 0}
+  _thumbnail: {fileID: 21300000, guid: 5e65777b626e0204e8b9b64d95445892, type: 3}
   _thumbnailTint: {r: 0.18, g: 0.62, b: 0.9, a: 1}
   _showModeSelection: 1
   _spawnOffset: {x: 0, y: 0, z: -4}

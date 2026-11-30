@@ -31,10 +31,67 @@ namespace PawArena.LiveEvents
                 return errors;
             }
 
+            ValidateRewards(definition, catalog, errors);
             ValidateShop(definition, catalog, startsAt, endsAt, errors);
             ValidateWheels(definition, catalog, startsAt, endsAt, errors);
             ValidateBundles(definition, catalog, startsAt, endsAt, errors);
             return errors;
+        }
+
+        private static void ValidateRewards(
+            LiveEventDefinition definition,
+            IItemCatalog catalog,
+            ICollection<string> errors)
+        {
+            if (definition.Rewards.Count == 0)
+            {
+                errors.Add("Event must contain at least one reward.");
+                return;
+            }
+
+            var rewardIds = new HashSet<string>(StringComparer.Ordinal);
+            var weekIds = new HashSet<string>(StringComparer.Ordinal);
+            for (var i = 0; i < definition.RewardWeeks.Count; i++)
+            {
+                var week = definition.RewardWeeks[i];
+                if (week == null || string.IsNullOrWhiteSpace(week.WeekId))
+                {
+                    errors.Add($"Reward week {i} requires a stable WeekId.");
+                    continue;
+                }
+
+                if (!weekIds.Add(week.WeekId))
+                {
+                    errors.Add($"Duplicate reward WeekId '{week.WeekId}'.");
+                }
+            }
+
+            for (var i = 0; i < definition.Rewards.Count; i++)
+            {
+                var reward = definition.Rewards[i];
+                if (reward == null || string.IsNullOrWhiteSpace(reward.RewardId))
+                {
+                    errors.Add($"Reward {i} requires a stable RewardId.");
+                    continue;
+                }
+
+                if (!rewardIds.Add(reward.RewardId))
+                {
+                    errors.Add($"Duplicate RewardId '{reward.RewardId}'.");
+                }
+
+                if (!weekIds.Contains(reward.WeekId))
+                {
+                    errors.Add($"Reward '{reward.RewardId}' references an unknown reward week.");
+                }
+
+                if (!Enum.IsDefined(typeof(LiveEventRewardTier), reward.Rarity))
+                {
+                    errors.Add($"Reward '{reward.RewardId}' uses an unsupported rarity.");
+                }
+
+                ValidateGrant(reward.Grant, catalog, $"Reward '{reward.RewardId}'", errors);
+            }
         }
 
         private static void ValidateShop(
@@ -99,6 +156,17 @@ namespace PawArena.LiveEvents
                         catalog != null && !catalog.TryGet(offer.ItemId, out _))
                     {
                         errors.Add($"Shop offer '{offer.OfferId}' references an unknown item.");
+                    }
+
+                    if (!Enum.IsDefined(typeof(LiveEventShopPriceCurrency), offer.PriceCurrency))
+                    {
+                        errors.Add($"Shop offer '{offer.OfferId}' uses an unsupported price currency.");
+                    }
+
+                    if (offer.PriceCurrency == LiveEventShopPriceCurrency.EventCurrency &&
+                        definition.CurrencyIcon == null)
+                    {
+                        errors.Add($"Shop offer '{offer.OfferId}' requires an Event Currency icon.");
                     }
                 }
 

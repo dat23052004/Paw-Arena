@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dba0466502855ac4a84eb66575d3da9a, type: 3}
   m_Name: CatLocomotion
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Characters.CatLocomotionSettings
-  _runSpeed: 6
-  _acceleration: 24
-  _braking: 32
-  _turnSpeed: 240
-  _catchUpTurnSpeed: 720
-  _turnAcceleration: 900
-  _turnBraking: 1200
-  _turnSmoothTime: 0.18
-  _jumpHeight: 1.2
-  _airControl: 0.25
-  _jumpBuffer: 0.12
+  _runSpeed: 4.25
+  _acceleration: 15
+  _braking: 20
+  _turnSpeed: 210
+  _catchUpTurnSpeed: 480
+  _turnAcceleration: 560
+  _turnBraking: 760
+  _turnSmoothTime: 0.22
+  _jumpHeight: 0.6
+  _airControl: 1
+  _jumpBuffer: 0.15
   _coyoteTime: 0.1

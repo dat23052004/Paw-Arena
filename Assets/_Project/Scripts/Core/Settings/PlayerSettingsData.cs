@@ -12,6 +12,7 @@ namespace PawArena.Core.Settings
         public float SoundsVolume = 1f;
         public float InterfaceVolume = 1f;
         public bool ScreenShakeEnabled = true;
+        public bool CopyrightedMusicEnabled = true;
         public GiftsPolicy GiftsPolicy = GiftsPolicy.Everyone;
 
         /// <summary>
@@ -25,6 +26,7 @@ namespace PawArena.Core.Settings
                 SoundsVolume = SoundsVolume,
                 InterfaceVolume = InterfaceVolume,
                 ScreenShakeEnabled = ScreenShakeEnabled,
+                CopyrightedMusicEnabled = CopyrightedMusicEnabled,
                 GiftsPolicy = GiftsPolicy
             };
         }

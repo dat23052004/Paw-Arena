@@ -10,15 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b7a3da4241b1d846a0eac10498ff388, type: 3}
-  m_Name: Map_TestLarge
+  m_Name: Map_CombatTest
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapDefinition
-  _mapId: test-large
-  _displayName: "S\xE2n Test L\u1EDBn"
-  _thumbnail: {fileID: 0}
-  _thumbnailTint: {r: 0.27450982, g: 0.6156863, b: 0.85490197, a: 1}
-  _showModeSelection: 1
+  _mapId: combat-test
+  _displayName: Combat Test Arena
+  _thumbnail: {fileID: 21300000, guid: d2459f745a7b4194286179dc20947038, type: 3}
+  _thumbnailTint: {r: 0.85, g: 0.22, b: 0.18, a: 1}
+  _showModeSelection: 0
+  _spawnOffset: {x: 0, y: 0, z: 0}
+  _enabledForMatchmaking: 1
   _prefab: {fileID: 2778437687504604822, guid: 766e059cba0b60940bf4a655206a29f5, type: 3}
-  _minimumPlayers: 4
+  _minimumPlayers: 8
   _maximumPlayers: 8
+  _objectiveWinnerLimit: 0
   _spawnPointCount: 8
-  _supportedModes: 000000000100000002000000
+  _supportedModes: 00000000
+  _minimumDuoTeams: 2
+  _respawnAfterRingOut: 1
+  _enableAllAbilities: 1
+  _timing:
+    _roundDurationSeconds: 1800
+    _endOnlyOnElimination: 0
+    _milestones: []

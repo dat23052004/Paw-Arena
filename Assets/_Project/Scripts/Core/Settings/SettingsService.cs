@@ -80,6 +80,14 @@ namespace PawArena.Core.Settings
         }
 
         /// <inheritdoc />
+        public void SetCopyrightedMusicEnabled(bool isEnabled)
+        {
+            var next = Current;
+            next.CopyrightedMusicEnabled = isEnabled;
+            Apply(next);
+        }
+
+        /// <inheritdoc />
         public void SetGiftsPolicy(GiftsPolicy policy)
         {
             var next = Current;
@@ -96,6 +104,7 @@ namespace PawArena.Core.Settings
                    Math.Abs(left.SoundsVolume - right.SoundsVolume) < 0.0001f &&
                    Math.Abs(left.InterfaceVolume - right.InterfaceVolume) < 0.0001f &&
                    left.ScreenShakeEnabled == right.ScreenShakeEnabled &&
+                   left.CopyrightedMusicEnabled == right.CopyrightedMusicEnabled &&
                    left.GiftsPolicy == right.GiftsPolicy;
         }
     }

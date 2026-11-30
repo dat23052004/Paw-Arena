@@ -92,6 +92,7 @@ namespace PawArena.LiveEvents
         public event Action Changed;
 
         public LiveEventDefinition Definition { get; }
+        public long EventCurrencyBalance => _snapshot?.EventCurrencyBalance ?? 0L;
         public LiveEventWheelDefinition ActiveWheel => _wheelSchedule.ActiveWheel;
         public int FreeSpinsRemaining
         {
@@ -168,7 +169,7 @@ namespace PawArena.LiveEvents
             return ClampRemaining(_schedule.StartsAt.AddHours(unlockHourOffset) - _clock.UtcNow);
         }
 
-        public LiveEventClaimAllQuote GetClaimAllQuote(CurrencyType paymentCurrency)
+        public LiveEventClaimAllQuote GetClaimAllQuote(LiveEventPaymentCurrency paymentCurrency)
         {
             if (!IsActive || !IsSupportedRewardPaymentCurrency(paymentCurrency))
             {
@@ -259,17 +260,14 @@ namespace PawArena.LiveEvents
                 return LiveEventOperationResult.NotCompleted;
             }
 
-            if (quest.CandyReward > 0L)
+            if (quest.EventCurrencyReward > 0L)
             {
-                var walletResult = _wallet.TryApply(
-                    BuildTransactionId("quest", questId),
-                    CurrencyType.Candy,
-                    quest.CandyReward,
-                    "live_event_quest",
-                    Definition.EventId,
-                    out _);
-                if (walletResult != WalletTransactionResult.Success &&
-                    walletResult != WalletTransactionResult.DuplicateTransaction)
+                try
+                {
+                    _snapshot.EventCurrencyBalance = checked(
+                        _snapshot.EventCurrencyBalance + quest.EventCurrencyReward);
+                }
+                catch (OverflowException)
                 {
                     return LiveEventOperationResult.InvalidConfiguration;
                 }
@@ -282,11 +280,11 @@ namespace PawArena.LiveEvents
         }
 
         public LiveEventOperationResult TryClaimReward(string rewardId) =>
-            TryClaimReward(rewardId, CurrencyType.Candy);
+            TryClaimReward(rewardId, LiveEventPaymentCurrency.EventCurrency);
 
         public LiveEventOperationResult TryClaimReward(
             string rewardId,
-            CurrencyType paymentCurrency)
+            LiveEventPaymentCurrency paymentCurrency)
         {
             ThrowIfDisposed();
             EnsureDailyReset();
@@ -330,7 +328,7 @@ namespace PawArena.LiveEvents
             }
 
             var price = GetRewardPrice(reward, paymentCurrency);
-            if (_wallet.GetBalance(paymentCurrency) < price)
+            if (GetPaymentBalance(paymentCurrency) < price)
             {
                 return LiveEventOperationResult.InsufficientFunds;
             }
@@ -363,7 +361,7 @@ namespace PawArena.LiveEvents
             return LiveEventOperationResult.Success;
         }
 
-        public LiveEventOperationResult TryClaimAllRewards(CurrencyType paymentCurrency)
+        public LiveEventOperationResult TryClaimAllRewards(LiveEventPaymentCurrency paymentCurrency)
         {
             ThrowIfDisposed();
             EnsureDailyReset();
@@ -384,7 +382,7 @@ namespace PawArena.LiveEvents
                 return batchResult;
             }
 
-            if (_wallet.GetBalance(paymentCurrency) < totalPrice)
+            if (GetPaymentBalance(paymentCurrency) < totalPrice)
             {
                 return LiveEventOperationResult.InsufficientFunds;
             }
@@ -450,15 +448,36 @@ namespace PawArena.LiveEvents
                 return LiveEventOperationResult.AlreadyPurchased;
             }
 
-            var purchase = _purchases.TryPurchaseShopOffer(Definition.EventId, offer);
+            var eventCurrencyBeforePurchase = _snapshot.EventCurrencyBalance;
+            var purchase = _purchases.TryPurchaseShopOffer(
+                Definition.EventId,
+                offer,
+                TryPayShopEventCurrency);
             if (purchase != LiveEventOperationResult.Success)
             {
+                _snapshot.EventCurrencyBalance = eventCurrencyBeforePurchase;
                 return purchase;
             }
 
             _purchasedShopOfferIds.Add(offerId);
             Save();
             Changed?.Invoke();
+            return LiveEventOperationResult.Success;
+        }
+
+        private LiveEventOperationResult TryPayShopEventCurrency(long amount)
+        {
+            if (amount < 0L)
+            {
+                return LiveEventOperationResult.InvalidConfiguration;
+            }
+
+            if (_snapshot.EventCurrencyBalance < amount)
+            {
+                return LiveEventOperationResult.InsufficientFunds;
+            }
+
+            _snapshot.EventCurrencyBalance -= amount;
             return LiveEventOperationResult.Success;
         }
 
@@ -807,7 +826,7 @@ namespace PawArena.LiveEvents
         }
 
         private LiveEventOperationResult TryBuildRewardClaimBatch(
-            CurrencyType paymentCurrency,
+            LiveEventPaymentCurrency paymentCurrency,
             ICollection<LiveEventRewardDefinition> rewards,
             out long totalPrice)
         {
@@ -870,15 +889,22 @@ namespace PawArena.LiveEvents
 
         private bool CanApplyRewardBatch(
             IReadOnlyList<LiveEventRewardDefinition> rewards,
-            CurrencyType paymentCurrency,
+            LiveEventPaymentCurrency paymentCurrency,
             long totalPrice)
         {
             var currencyGrants = new Dictionary<CurrencyType, long>();
+            var eventCurrencyGrant = 0L;
             try
             {
                 for (var i = 0; i < rewards.Count; i++)
                 {
                     var grant = rewards[i].Grant;
+                    if (grant.Kind == LiveEventGrantKind.EventCurrency)
+                    {
+                        eventCurrencyGrant = checked(eventCurrencyGrant + grant.Amount);
+                        continue;
+                    }
+
                     if (grant.Kind != LiveEventGrantKind.Currency)
                     {
                         continue;
@@ -891,7 +917,8 @@ namespace PawArena.LiveEvents
                 foreach (CurrencyType currency in Enum.GetValues(typeof(CurrencyType)))
                 {
                     var balance = _wallet.GetBalance(currency);
-                    if (currency == paymentCurrency)
+                    if (paymentCurrency == LiveEventPaymentCurrency.Premium &&
+                        currency == CurrencyType.Premium)
                     {
                         balance = checked(balance - totalPrice);
                     }
@@ -901,6 +928,14 @@ namespace PawArena.LiveEvents
                         _ = checked(balance + grantTotal);
                     }
                 }
+
+                var eventBalance = _snapshot.EventCurrencyBalance;
+                if (paymentCurrency == LiveEventPaymentCurrency.EventCurrency)
+                {
+                    eventBalance = checked(eventBalance - totalPrice);
+                }
+
+                _ = checked(eventBalance + eventCurrencyGrant);
             }
             catch (OverflowException)
             {
@@ -910,21 +945,29 @@ namespace PawArena.LiveEvents
             return true;
         }
 
-        private static bool IsSupportedRewardPaymentCurrency(CurrencyType paymentCurrency) =>
-            paymentCurrency == CurrencyType.Candy || paymentCurrency == CurrencyType.Premium;
+        private static bool IsSupportedRewardPaymentCurrency(LiveEventPaymentCurrency paymentCurrency) =>
+            paymentCurrency == LiveEventPaymentCurrency.EventCurrency ||
+            paymentCurrency == LiveEventPaymentCurrency.Premium;
 
         private static long GetRewardPrice(
             LiveEventRewardDefinition reward,
-            CurrencyType paymentCurrency) =>
-            paymentCurrency == CurrencyType.Premium ? reward.PremiumPrice : reward.CandyPrice;
+            LiveEventPaymentCurrency paymentCurrency) =>
+            paymentCurrency == LiveEventPaymentCurrency.Premium
+                ? reward.PremiumPrice
+                : reward.EventCurrencyPrice;
 
-        private static string GetRewardPaymentCategory(CurrencyType paymentCurrency) =>
-            paymentCurrency == CurrencyType.Premium
+        private static string GetRewardPaymentCategory(LiveEventPaymentCurrency paymentCurrency) =>
+            paymentCurrency == LiveEventPaymentCurrency.Premium
                 ? "reward-payment-premium"
-                : "reward-payment-candy";
+                : "reward-payment-event-currency";
+
+        private long GetPaymentBalance(LiveEventPaymentCurrency paymentCurrency) =>
+            paymentCurrency == LiveEventPaymentCurrency.Premium
+                ? _wallet.GetBalance(CurrencyType.Premium)
+                : _snapshot.EventCurrencyBalance;
 
         private LiveEventOperationResult TryPay(
-            CurrencyType currency,
+            LiveEventPaymentCurrency currency,
             long amount,
             string category,
             string sourceId)
@@ -934,9 +977,20 @@ namespace PawArena.LiveEvents
                 return LiveEventOperationResult.Success;
             }
 
+            if (currency == LiveEventPaymentCurrency.EventCurrency)
+            {
+                if (_snapshot.EventCurrencyBalance < amount)
+                {
+                    return LiveEventOperationResult.InsufficientFunds;
+                }
+
+                _snapshot.EventCurrencyBalance -= amount;
+                return LiveEventOperationResult.Success;
+            }
+
             var result = _wallet.TryApply(
                 BuildTransactionId(category, sourceId),
-                currency,
+                CurrencyType.Premium,
                 -amount,
                 "live_event_purchase",
                 Definition.EventId,
@@ -975,6 +1029,20 @@ namespace PawArena.LiveEvents
                     : LiveEventOperationResult.InvalidConfiguration;
             }
 
+            if (grant.Kind == LiveEventGrantKind.EventCurrency)
+            {
+                try
+                {
+                    _snapshot.EventCurrencyBalance = checked(
+                        _snapshot.EventCurrencyBalance + grant.Amount);
+                    return LiveEventOperationResult.Success;
+                }
+                catch (OverflowException)
+                {
+                    return LiveEventOperationResult.InvalidConfiguration;
+                }
+            }
+
             if (string.IsNullOrWhiteSpace(grant.ItemId) || !_catalog.TryGet(grant.ItemId, out _))
             {
                 return LiveEventOperationResult.InvalidConfiguration;
@@ -995,6 +1063,7 @@ namespace PawArena.LiveEvents
             }
 
             return grant.Kind == LiveEventGrantKind.Currency ||
+                   grant.Kind == LiveEventGrantKind.EventCurrency ||
                    !string.IsNullOrWhiteSpace(grant.ItemId) && _catalog.TryGet(grant.ItemId, out _);
         }
 

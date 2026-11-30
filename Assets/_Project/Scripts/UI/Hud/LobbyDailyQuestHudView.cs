@@ -12,14 +12,18 @@ namespace PawArena.UI.Hud
     public sealed class LobbyDailyQuestHudView : MonoBehaviour
     {
         private const int QuestCount = 3;
+        private const string HudRootName = "HUDRoot";
+        private const string LobbyHudRootName = "HUD_LobbyRoot";
+        private const string QuestPanelName = "HUD_QuestPanel";
         private const string InviteButtonName = "FriendQuestInviteButton";
         private const float InviteButtonWidth = 90f;
         private const float InviteButtonHeight = 40f;
         private const float InviteButtonGap = 10f;
 
-        private static readonly Color IncompleteColor = new(0.08f, 0.29f, 0.49f, 0.96f);
-        private static readonly Color ClaimableColor = new(0.92f, 0.58f, 0.07f, 0.98f);
+        private static readonly Color IncompleteColor = Color.white;
+        private static readonly Color ClaimableColor = Color.white;
         [SerializeField] private Canvas _parentCanvas = null;
+        [SerializeField] private GameObject _presentationRoot = null;
         [SerializeField] private GameObject _questRoot = null;
         [SerializeField] private TMP_Text _resetText = null;
         [SerializeField] private Button _inviteButton = null;
@@ -28,7 +32,8 @@ namespace PawArena.UI.Hud
         private readonly Button[] _questButtons = new Button[QuestCount];
         private readonly Image[] _questBackgrounds = new Image[QuestCount];
         private readonly TMP_Text[] _questTexts = new TMP_Text[QuestCount];
-        private readonly Vector2[] _questSlotPositions = new Vector2[QuestCount];
+        private readonly TMP_Text[] _questProgressTexts = new TMP_Text[QuestCount];
+        private readonly TMP_Text[] _questRewardTexts = new TMP_Text[QuestCount];
         private readonly bool[] _questClaimed = new bool[QuestCount];
         private DateTimeOffset _resetAtUtc;
         private int _lastDisplayedMinute = -1;
@@ -42,8 +47,6 @@ namespace PawArena.UI.Hud
 
         /// <summary>Raised when the player asks the platform integration to invite friends.</summary>
         public event Action InviteRequested;
-
-        private void Start() => Initialize();
 
         private void OnEnable() => BindListeners();
 
@@ -64,9 +67,7 @@ namespace PawArena.UI.Hud
             }
 
             _lastDisplayedMinute = totalMinutes;
-            _resetText.text = totalMinutes > 0
-                ? $"Resets in {totalMinutes / 60}h {totalMinutes % 60}m"
-                : "Resetting...";
+            _resetText.text = $"{totalMinutes / 60}h {totalMinutes % 60}m";
         }
 
         /// <summary>Initializes an authored or complete runtime quest panel exactly once.</summary>
@@ -87,6 +88,7 @@ namespace PawArena.UI.Hud
             if (runtimeRoot != null && BindQuestPanel(runtimeRoot))
             {
                 _questRoot = runtimeRoot.gameObject;
+                _presentationRoot = _questRoot;
             }
             else if (!TryBindAuthoredPanel())
             {
@@ -94,17 +96,36 @@ namespace PawArena.UI.Hud
                 BuildFullQuestPanel();
             }
 
-            if (_questRoot == null || _resetText == null || _inviteButton == null)
+            if (_presentationRoot == null || _questRoot == null ||
+                _resetText == null || _inviteButton == null)
             {
                 return false;
             }
 
             DisableObsoleteFriendOverlay();
-            _presentationVisible = _questRoot.activeSelf;
+            _presentationVisible = _presentationRoot.activeSelf;
             _initialized = true;
             BindListeners();
             RefreshPresentationVisibility();
             return true;
+        }
+
+        /// <summary>Initializes the quest presentation under the resolved game HUD canvas.</summary>
+        public bool Initialize(Canvas parentCanvas)
+        {
+            if (parentCanvas == null)
+            {
+                return false;
+            }
+
+            var rootCanvas = parentCanvas.rootCanvas;
+            if (_initialized && _parentCanvas == rootCanvas)
+            {
+                return true;
+            }
+
+            _parentCanvas = rootCanvas;
+            return Initialize();
         }
 
         /// <summary>Renders one quest snapshot without owning quest progression logic.</summary>
@@ -121,22 +142,24 @@ namespace PawArena.UI.Hud
                 return;
             }
 
-            var title = GetQuestTitle(progress.QuestId);
+            var title = GetQuestTitle(progress.QuestId, progress.Target);
             _questClaimed[index] = progress.IsClaimed;
+            _questTexts[index].text = title;
+            _questRewardTexts[index].text = progress.CoinReward.ToString();
             if (progress.IsClaimed)
             {
+                _questProgressTexts[index].text = "CLAIMED";
                 _questButtons[index].interactable = false;
             }
             else if (progress.IsCompleted)
             {
-                _questTexts[index].text = $"{title}    CLAIM +{progress.CoinReward}";
+                _questProgressTexts[index].text = "CLAIM";
                 _questBackgrounds[index].color = ClaimableColor;
                 _questButtons[index].interactable = true;
             }
             else
             {
-                _questTexts[index].text =
-                    $"{title}    {progress.Progress}/{progress.Target}    +{progress.CoinReward}";
+                _questProgressTexts[index].text = $"{progress.Progress}/{progress.Target}";
                 _questBackgrounds[index].color = IncompleteColor;
                 _questButtons[index].interactable = true;
             }
@@ -200,6 +223,7 @@ namespace PawArena.UI.Hud
             }
 
             _questRoot = authoredRoot.gameObject;
+            _presentationRoot = ResolvePresentationRoot(authoredRoot);
             return true;
         }
 
@@ -207,19 +231,24 @@ namespace PawArena.UI.Hud
         {
             for (var index = 0; index < QuestCount; index++)
             {
-                var row = root.Find($"QuestRow_{index}");
+                var row = FindDescendant(root, $"QuestRow_{index}");
                 var text = row?.Find($"QuestText_{index}")?.GetComponent<TMP_Text>();
+                var progressText = row?.Find($"QuestProgress_{index}")?.GetComponent<TMP_Text>();
+                var rewardText = row?.Find($"QuestRewardGroup_{index}/QuestReward_{index}")
+                    ?.GetComponent<TMP_Text>();
                 var background = row?.GetComponent<Image>();
-                if (row == null || text == null || background == null)
+                if (row == null || text == null || progressText == null ||
+                    rewardText == null || background == null)
                 {
                     return false;
                 }
 
                 _questRows[index] = row.gameObject;
                 _questTexts[index] = text;
+                _questProgressTexts[index] = progressText;
+                _questRewardTexts[index] = rewardText;
                 _questBackgrounds[index] = background;
                 _questButtons[index] = row.GetComponent<Button>() ?? row.gameObject.AddComponent<Button>();
-                _questSlotPositions[index] = ((RectTransform)row).anchoredPosition;
                 ConfigureQuestButton(_questButtons[index], background);
             }
 
@@ -242,7 +271,7 @@ namespace PawArena.UI.Hud
         private void BuildFullQuestPanel()
         {
             var root = new GameObject("DailyQuestHud", typeof(RectTransform), typeof(Image));
-            root.transform.SetParent(_parentCanvas.transform, false);
+            root.transform.SetParent(ResolveHudRoot(), false);
             var rootRect = root.GetComponent<RectTransform>();
             rootRect.anchorMin = new Vector2(1f, 0.7f);
             rootRect.anchorMax = new Vector2(1f, 0.7f);
@@ -253,6 +282,7 @@ namespace PawArena.UI.Hud
             rootImage.color = new Color32(13, 42, 78, 235);
             rootImage.raycastTarget = false;
             _questRoot = root;
+            _presentationRoot = root;
 
             var font = _parentCanvas.GetComponentInChildren<TMP_Text>(true)?.font;
             CreateText(root.transform, "QuestHeader", "Daily Quests", new Vector2(0f, 96f),
@@ -271,7 +301,6 @@ namespace PawArena.UI.Hud
                 rowRect.anchorMax = new Vector2(0.5f, 0.5f);
                 rowRect.sizeDelta = new Vector2(382f, 48f);
                 rowRect.anchoredPosition = new Vector2(0f, 48f - index * 53f);
-                _questSlotPositions[index] = rowRect.anchoredPosition;
                 _questRows[index] = row;
                 _questBackgrounds[index] = row.GetComponent<Image>();
                 _questButtons[index] = row.GetComponent<Button>();
@@ -284,6 +313,22 @@ namespace PawArena.UI.Hud
                     new Vector2(356f, 40f),
                     20f,
                     font);
+                _questProgressTexts[index] = CreateText(
+                    row.transform,
+                    $"QuestProgress_{index}",
+                    "0/0",
+                    new Vector2(90f, 0f),
+                    new Vector2(64f, 40f),
+                    18f,
+                    font);
+                _questRewardTexts[index] = CreateText(
+                    row.transform,
+                    $"QuestReward_{index}",
+                    "0",
+                    new Vector2(154f, 0f),
+                    new Vector2(54f, 40f),
+                    18f,
+                    font);
             }
 
             _resetText = CreateText(root.transform, "QuestTimer", string.Empty,
@@ -295,7 +340,6 @@ namespace PawArena.UI.Hud
 
         private void RefreshQuestRows()
         {
-            var visibleSlot = 0;
             for (var questIndex = 0; questIndex < QuestCount; questIndex++)
             {
                 var row = _questRows[questIndex];
@@ -304,15 +348,7 @@ namespace PawArena.UI.Hud
                     continue;
                 }
 
-                var isVisible = !_questClaimed[questIndex];
-                row.SetActive(isVisible);
-                if (!isVisible)
-                {
-                    continue;
-                }
-
-                ((RectTransform)row.transform).anchoredPosition = _questSlotPositions[visibleSlot];
-                visibleSlot++;
+                row.SetActive(!_questClaimed[questIndex]);
             }
 
             if (_questRoot != null)
@@ -328,14 +364,7 @@ namespace PawArena.UI.Hud
                 return;
             }
 
-            var textRect = _questTexts[2].rectTransform;
-            textRect.anchorMin = new Vector2(0.5f, 0.5f);
-            textRect.anchorMax = new Vector2(0.5f, 0.5f);
-            textRect.pivot = new Vector2(0.5f, 0.5f);
             var friendRowRect = (RectTransform)_questRows[2].transform;
-            textRect.sizeDelta = new Vector2(Mathf.Max(80f, friendRowRect.rect.width - 20f), 40f);
-            textRect.anchoredPosition = Vector2.zero;
-
             PositionInviteOutsidePanel((RectTransform)questRoot, friendRowRect);
         }
 
@@ -385,15 +414,46 @@ namespace PawArena.UI.Hud
 
         private void RefreshPresentationVisibility()
         {
-            if (_questRoot != null)
+            if (_presentationRoot != null)
             {
-                _questRoot.SetActive(_presentationVisible);
+                if (_presentationRoot.activeSelf != _presentationVisible)
+                {
+                    _presentationRoot.SetActive(_presentationVisible);
+                }
             }
 
             if (_inviteButton != null)
             {
-                _inviteButton.gameObject.SetActive(_presentationVisible && _inviteAvailable);
+                if (_inviteButton.gameObject.activeSelf != _inviteAvailable)
+                {
+                    _inviteButton.gameObject.SetActive(_inviteAvailable);
+                }
             }
+        }
+
+        private GameObject ResolvePresentationRoot(Transform questRoot)
+        {
+            var current = questRoot;
+            while (current != null && current != _parentCanvas.transform)
+            {
+                if (current.name == QuestPanelName)
+                {
+                    return current.gameObject;
+                }
+
+                current = current.parent;
+            }
+
+            return questRoot.gameObject;
+        }
+
+        private Transform ResolveHudRoot()
+        {
+            var hudRoot = _parentCanvas != null
+                ? _parentCanvas.transform.Find(HudRootName)
+                : null;
+            hudRoot ??= _parentCanvas.transform;
+            return hudRoot.Find(LobbyHudRootName) ?? hudRoot;
         }
 
         private void DisableLegacyPanels()
@@ -445,13 +505,14 @@ namespace PawArena.UI.Hud
 
         private void HandleInviteClicked() => InviteRequested?.Invoke();
 
-        private static string GetQuestTitle(DailyQuestId questId)
+        private static string GetQuestTitle(DailyQuestId questId, int target)
         {
+            var matchLabel = target == 1 ? "match" : "matches";
             return questId switch
             {
-                DailyQuestId.PlayMatches => "Play 5 matches",
-                DailyQuestId.WinMatches => "Win 1 match",
-                DailyQuestId.PlayWithFriend => "Play with friends",
+                DailyQuestId.PlayMatches => $"Play {target} {matchLabel}",
+                DailyQuestId.WinMatches => $"Win {target} {matchLabel}",
+                DailyQuestId.PlayWithFriend => $"Play {target} {matchLabel} with a friend",
                 _ => throw new ArgumentOutOfRangeException(nameof(questId))
             };
         }

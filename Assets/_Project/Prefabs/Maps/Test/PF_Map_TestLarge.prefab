@@ -133,6 +133,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 75083630308342823}
+  - component: {fileID: 6352475093589530856}
+  - component: {fileID: 8843912048754216401}
   m_Layer: 0
   m_Name: SpawnPoints
   m_TagString: Untagged
@@ -203,9 +205,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9137263343099548529}
-  - component: {fileID: 6352475093589530856}
+  - component: {fileID: 8843912048754216402}
   m_Layer: 0
-  m_Name: PF_Map_TestLarge
+  m_Name: PF_Arena_CombatTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -234,7 +236,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2778437687504604822}
+  m_GameObject: {fileID: 1692567516327782000}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57914355c297d3a4086f91ddc39938f5, type: 3}
@@ -249,6 +251,41 @@ MonoBehaviour:
   - {fileID: 2475450471475578982}
   - {fileID: 4987831724571379071}
   - {fileID: 4887168292225399571}
+  _duoPoints: []
+  _duoThreeTeamPoints: []
+  _teamPoints: []
+--- !u!114 &8843912048754216401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692567516327782000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027ea5b864309a34f834b5d84423f92c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapBounds
+  _minimumLocalY: -5
+  _useHorizontalLimits: 1
+  _horizontalCenter: {x: 0, y: 0}
+  _horizontalHalfSize: {x: 11, y: 11}
+--- !u!114 &8843912048754216402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2778437687504604822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdce0acea70ebaa45a1329b3a2173b95, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapRuntime
+  _mapId: combat-test
+  _importedGeometry: {fileID: 466823825154173505}
+  _spawnPoints: {fileID: 6352475093589530856}
+  _bounds: {fileID: 8843912048754216401}
 --- !u!1 &4305956778959855597
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,7 +329,7 @@ GameObject:
   - component: {fileID: 3293439743139329125}
   - component: {fileID: 8050328182164959104}
   - component: {fileID: 5715597660832448089}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}

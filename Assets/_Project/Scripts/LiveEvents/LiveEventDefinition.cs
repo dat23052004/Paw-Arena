@@ -22,7 +22,13 @@ namespace PawArena.LiveEvents
 
         [Header("Theme")]
         [SerializeField] private Sprite _banner = null;
+
+        [Header("Event currency")]
+        [SerializeField] private string _currencyId = "event-token";
+        [SerializeField] private string _currencyDisplayName = "Event Token";
         [SerializeField] private Sprite _currencyIcon = null;
+
+        [Header("Theme colors")]
         [SerializeField] private Color _primaryColor = new(0.29f, 0.08f, 0.48f, 1f);
         [SerializeField] private Color _accentColor = new(1f, 0.48f, 0.08f, 1f);
 
@@ -45,6 +51,12 @@ namespace PawArena.LiveEvents
         public string DisplayName => _displayName;
         public int DailyResetHourUtc => _dailyResetHourUtc;
         public Sprite Banner => _banner;
+        public string CurrencyId => string.IsNullOrWhiteSpace(_currencyId)
+            ? "event-token"
+            : _currencyId.Trim();
+        public string CurrencyDisplayName => string.IsNullOrWhiteSpace(_currencyDisplayName)
+            ? "Event Token"
+            : _currencyDisplayName.Trim();
         public Sprite CurrencyIcon => _currencyIcon;
         public Color PrimaryColor => _primaryColor;
         public Color AccentColor => _accentColor;
@@ -162,13 +174,14 @@ namespace PawArena.LiveEvents
         [SerializeField] private string _title = string.Empty;
         [SerializeField] private LiveEventQuestMetric _metric;
         [SerializeField, Min(1)] private int _target = 1;
-        [SerializeField, Min(0)] private long _candyReward = 10L;
+        [FormerlySerializedAs("_candyReward")]
+        [SerializeField, Min(0)] private long _eventCurrencyReward = 10L;
 
         public string QuestId => _questId;
         public string Title => _title;
         public LiveEventQuestMetric Metric => _metric;
         public int Target => Math.Max(1, _target);
-        public long CandyReward => Math.Max(0L, _candyReward);
+        public long EventCurrencyReward => Math.Max(0L, _eventCurrencyReward);
     }
 
     [Serializable]
@@ -192,7 +205,8 @@ namespace PawArena.LiveEvents
         [SerializeField] private string _weekId = string.Empty;
         [SerializeField] private LiveEventRewardTier _tier;
         [SerializeField] private Color _cardColor = new(0.22f, 0.43f, 0.78f, 1f);
-        [SerializeField, Min(1)] private long _candyPrice = 1L;
+        [FormerlySerializedAs("_candyPrice")]
+        [SerializeField, Min(1)] private long _eventCurrencyPrice = 1L;
         [SerializeField, Min(1)] private long _premiumPrice = 1L;
         [SerializeField, Min(0)] private int _unlockHourOffset;
         [SerializeField] private string _title = string.Empty;
@@ -203,8 +217,9 @@ namespace PawArena.LiveEvents
         public string RewardId => _rewardId;
         public string WeekId => _weekId;
         public LiveEventRewardTier Tier => _tier;
+        public LiveEventRewardTier Rarity => _tier;
         public Color CardColor => _cardColor;
-        public long CandyPrice => Math.Max(1L, _candyPrice);
+        public long EventCurrencyPrice => Math.Max(1L, _eventCurrencyPrice);
         public long PremiumPrice => Math.Max(1L, _premiumPrice);
         public int UnlockHourOffset => Math.Max(0, _unlockHourOffset);
         public string Title => _title;
@@ -233,7 +248,8 @@ namespace PawArena.LiveEvents
         [SerializeField] private string _rarity = string.Empty;
         [SerializeField] private Sprite _icon = null;
         [SerializeField] private string _itemId = string.Empty;
-        [SerializeField] private CurrencyType _priceCurrency = CurrencyType.Coins;
+        [SerializeField] private LiveEventShopPriceCurrency _priceCurrency =
+            LiveEventShopPriceCurrency.Coins;
         [SerializeField, Min(0)] private long _price;
         [SerializeField, Min(0)] private int _startHourOffset;
         [SerializeField, Min(1)] private int _endHourOffset = 24;
@@ -243,7 +259,7 @@ namespace PawArena.LiveEvents
         public string Rarity => _rarity;
         public Sprite Icon => _icon;
         public string ItemId => _itemId;
-        public CurrencyType PriceCurrency => _priceCurrency;
+        public LiveEventShopPriceCurrency PriceCurrency => _priceCurrency;
         public long Price => Math.Max(0L, _price);
         public int StartHourOffset => Math.Max(0, _startHourOffset);
         public int EndHourOffset => Math.Max(StartHourOffset + 1, _endHourOffset);

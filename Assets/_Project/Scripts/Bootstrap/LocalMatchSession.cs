@@ -29,8 +29,6 @@ namespace PawArena.Bootstrap
 
         [Header("Server Data")]
         [SerializeField] private ArenaMapCatalog _mapCatalog = null;
-        [SerializeField, Range(0, AuthoritativeMatchServer.MaximumLobbyMembers - 1)]
-        private int _botCount = 7;
         [SerializeField, Min(0f), Tooltip("Seconds the server keeps the winner visible before returning everyone to MainLobby.")]
         private float _returnToLobbyDelaySeconds = AuthoritativeMatchServer.DefaultResultsDisplaySeconds;
         [SerializeField, Min(0f), Tooltip("Seconds spent in MainLobby before the server selects the next map.")]
@@ -85,6 +83,7 @@ namespace PawArena.Bootstrap
 
         private void Start()
         {
+            ResolveHudReferences();
             _cameraDirector = FindAnyObjectByType<CinemachineCameraDirector>();
             _playerCombat ??= FindAnyObjectByType<CatPlayerCombat>(FindObjectsInactive.Include);
             _killFeedHud ??= FindAnyObjectByType<KillFeedHudView>(FindObjectsInactive.Include);
@@ -102,7 +101,29 @@ namespace PawArena.Bootstrap
 
             ServiceRegistry.TryGet(out _eventBus);
 
-            if (!_dailyQuestHud.Initialize())
+            var hudCanvas = ResolveHudCanvas();
+            if (hudCanvas == null)
+            {
+                Debug.LogError("The game HUD could not resolve PawArenaCanvas.", this);
+                enabled = false;
+                return;
+            }
+
+            if (!_spectatorHud.Initialize(hudCanvas))
+            {
+                Debug.LogError("Spectator HUD could not bind or build its presentation.", this);
+                enabled = false;
+                return;
+            }
+
+            if (!_abilityHud.Initialize(hudCanvas))
+            {
+                Debug.LogError("Gameplay ability HUD could not bind or build its presentation.", this);
+                enabled = false;
+                return;
+            }
+
+            if (!_dailyQuestHud.Initialize(hudCanvas))
             {
                 Debug.LogError("Daily Quest HUD could not bind or build its complete panel.", this);
                 enabled = false;
@@ -324,16 +345,10 @@ namespace PawArena.Bootstrap
 
         private List<LobbyMember> CreateLobbyMembers()
         {
-            var members = new List<LobbyMember>(_botCount + 1)
+            return new List<LobbyMember>(1)
             {
                 new(LocalPlayerId, false)
             };
-            for (var index = 0; index < _botCount; index++)
-            {
-                members.Add(new LobbyMember($"bot-{index + 1:00}", true));
-            }
-
-            return members;
         }
 
         private List<ArenaMapRule> CreateMapRules()
@@ -368,6 +383,13 @@ namespace PawArena.Bootstrap
                 : assignment.MapId;
             // Selection/voting is lobby-only. Do not instantiate the chosen arena until entry is authorized.
 
+            if (!_participantSpawner.TrySpawnLobby(assignment, _mapLoader.LobbySpawnPoints))
+            {
+                Debug.LogError("The server-selected lobby roster could not be presented.", this);
+                AbortMapPreparation(assignment);
+                return;
+            }
+
             if (!_matchManager.TryBeginCountdown(assignment))
             {
                 Debug.LogError("Client could not enter the authoritative countdown.", this);
@@ -390,6 +412,7 @@ namespace PawArena.Bootstrap
         {
             _readySecond = -1;
             _participantSpawner.SetReadyHold(false);
+            _participantSpawner.SetAbilitiesEnabled(false);
             UnbindPhaseMap();
             _phaseHud?.Hide();
             _visibleAssignment = null;
@@ -419,7 +442,7 @@ namespace PawArena.Bootstrap
         private void ShowUnavailableMatch()
         {
             if (_mapPreparationFailed) { _countdownView.ShowMapUnavailable(); }
-            else { _countdownView.ShowAfk(); }
+            else { _countdownView.Hide(); }
         }
 
         private void HandleMatchPreparationAuthorized(MatchAssignment assignment)
@@ -442,6 +465,8 @@ namespace PawArena.Bootstrap
                 return;
             }
 
+            _participantSpawner.SetAbilitiesEnabled(_mapLoader.CurrentMap.EnableAllAbilities);
+
             _participantSpawner.SetReadyHold(true);
             Transform localPlayer = null;
             for (var i = 0; i < _participantSpawner.Actors.Count; i++)
@@ -458,6 +483,7 @@ namespace PawArena.Bootstrap
             _uiService?.CloseAll();
             _countdownView.Hide();
             _dailyQuestHud.SetVisible(false);
+            _abilityHud.ShowGameplayLayout();
             _readySecond = -1;
             if (!_server.TryConfirmMatchPrepared(assignment.MatchId))
             {
@@ -515,7 +541,8 @@ namespace PawArena.Bootstrap
             _killFeedHud.ShowElimination(
                 FormatPlayerName(elimination.AttackerId),
                 FormatPlayerName(elimination.PlayerId),
-                elimination.HasAttacker);
+                elimination.HasAttacker,
+                elimination.Cause);
             _eventBus?.Publish(new RingOutConfirmedEvent(
                 elimination.PlayerId,
                 elimination.AttackerId,
@@ -603,6 +630,7 @@ namespace PawArena.Bootstrap
             _abilityHud.Hide();
             _killFeedHud.ClearAndHide();
             _dailyQuestHud.SetVisible(true);
+            _participantSpawner.SetAbilitiesEnabled(false);
 
             if (!_matchManager.TryResetToLobby())
             {
@@ -923,6 +951,20 @@ namespace PawArena.Bootstrap
 
         private void TryEliminateActor(LocalMatchActor actor)
         {
+            var currentMap = _mapLoader.CurrentMap;
+            if (currentMap != null && currentMap.RespawnAfterRingOut)
+            {
+                currentMap.ReleaseParticipant(actor.PlayerId);
+                if (!_participantSpawner.TryRespawnMatchActor(
+                        actor.PlayerId,
+                        _visibleAssignment,
+                        currentMap.SpawnPoints))
+                {
+                    Debug.LogError($"Could not respawn '{actor.PlayerId}' in the combat test arena.", this);
+                }
+                return;
+            }
+
             _server.TryEliminate(actor.PlayerId, ResolveRecentAttackerId(actor), RingOutCause);
         }
 
@@ -972,6 +1014,37 @@ namespace PawArena.Bootstrap
             isValid &= ValidateReference(_killFeedHud, nameof(_killFeedHud));
             isValid &= ValidateReference(_playerCombat, nameof(_playerCombat));
             return isValid;
+        }
+
+        private void ResolveHudReferences()
+        {
+            _lobbyHud ??= FindAnyObjectByType<LobbyHudView>(FindObjectsInactive.Include);
+            _countdownView ??= FindAnyObjectByType<MatchCountdownView>(FindObjectsInactive.Include);
+            _countdownView ??= CreateRuntimeCountdownView();
+        }
+
+        private MatchCountdownView CreateRuntimeCountdownView()
+        {
+            var canvas = ResolveHudCanvas();
+            if (canvas == null)
+            {
+                Debug.LogError("A Canvas is required to create the match countdown view.", this);
+                return null;
+            }
+
+            return MatchCountdownView.CreateRuntime(canvas.rootCanvas.transform);
+        }
+
+        private Canvas ResolveHudCanvas()
+        {
+            var canvas = _lobbyHud != null
+                ? _lobbyHud.GetComponentInParent<Canvas>(true)
+                : null;
+            canvas ??= _countdownView != null
+                ? _countdownView.GetComponentInParent<Canvas>(true)
+                : null;
+            canvas ??= FindAnyObjectByType<Canvas>(FindObjectsInactive.Include);
+            return canvas != null ? canvas.rootCanvas : null;
         }
 
         private bool ValidateReference(UnityEngine.Object value, string fieldName)

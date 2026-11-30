@@ -19,8 +19,13 @@ namespace PawArena.UI.Shop
         [SerializeField] private TMP_Text _subtitle = null;
         [SerializeField] private TMP_Text _badge = null;
         [SerializeField] private TMP_Text _countdown = null;
+        [Tooltip("Root used by the segmented limited-offer countdown.")]
+        [SerializeField] private GameObject _countdownPanel = null;
+        [SerializeField] private TMP_Text _countdownDays = null;
+        [SerializeField] private TMP_Text _countdownHours = null;
+        [SerializeField] private TMP_Text _countdownMinutes = null;
+        [SerializeField] private TMP_Text _countdownSeconds = null;
         [SerializeField] private GameObject _soldOutOverlay = null;
-
         [Header("Rewards")]
         [SerializeField] private RectTransform _rewardContainer = null;
         [SerializeField] private ShopRewardCardView _rewardTemplate = null;
@@ -30,15 +35,25 @@ namespace PawArena.UI.Shop
         [SerializeField] private TMP_Text _secondaryLabel = null;
         [SerializeField] private Button _primaryButton = null;
         [SerializeField] private TMP_Text _primaryLabel = null;
+        [SerializeField] private TMP_Text _primaryPriceLabel = null;
         [SerializeField] private Button _buyOneButton = null;
         [SerializeField] private TMP_Text _buyOneLabel = null;
         [SerializeField] private Button _buyThreeButton = null;
         [SerializeField] private TMP_Text _buyThreeLabel = null;
+        [SerializeField] private TMP_Text _buyThreeOriginalPriceLabel = null;
+        [SerializeField] private GameObject _buyThreeOriginalPriceStrike = null;
+        [SerializeField] private TMP_Text _buyThreePriceLabel = null;
+        [SerializeField] private TMP_Text _buyThreeDiscountLabel = null;
         [SerializeField] private Button _buyTenButton = null;
         [SerializeField] private TMP_Text _buyTenLabel = null;
+        [SerializeField] private TMP_Text _buyTenOriginalPriceLabel = null;
+        [SerializeField] private GameObject _buyTenOriginalPriceStrike = null;
+        [SerializeField] private TMP_Text _buyTenPriceLabel = null;
+        [SerializeField] private TMP_Text _buyTenDiscountLabel = null;
         [SerializeField] private Button _giftButton = null;
 
-        private readonly List<ShopRewardCardView> _rewardCards = new();
+        private readonly List<ShopRewardCardView> _authoredRewardSlots = new();
+        private readonly List<ShopRewardCardView> _spawnedRewardCards = new();
         private readonly List<ButtonBinding> _buttonBindings = new();
         private string _endsAtUtc = string.Empty;
 
@@ -56,7 +71,7 @@ namespace PawArena.UI.Shop
             ApplyCommon(offer.Title, offer.Subtitle, offer.Artwork, offer.EndsAtUtc);
             SetText(_badge, offer.LimitedTime ? "LIMITED TIME" : string.Empty);
             SetActive(_soldOutOverlay, false);
-            RefreshRewards(offer.Rewards);
+            RefreshRewards(offer.Rewards, true);
 
             ConfigureButton(
                 _secondaryButton,
@@ -67,8 +82,8 @@ namespace PawArena.UI.Shop
                 null);
             ConfigureButton(
                 _primaryButton,
-                _primaryLabel,
-                $"Hatch  {FormatPrice(offer.HatchPrice)}",
+                _primaryPriceLabel,
+                FormatPrice(offer.HatchPrice),
                 true,
                 offer.HatchPrice >= 0,
                 () => onPurchase?.Invoke(new ShopPurchaseRequest(
@@ -87,18 +102,19 @@ namespace PawArena.UI.Shop
                 () => RaiseEggPack(onPurchase, offer, 1, offer.BuyOnePrice, false));
             ConfigureButton(
                 _buyThreeButton,
-                _buyThreeLabel,
-                $"×3  {FormatPrice(offer.BuyThreePrice)}",
+                _buyThreePriceLabel,
+                FormatPrice(offer.BuyThreePrice),
                 offer.BuyThreePrice > 0,
                 true,
                 () => RaiseEggPack(onPurchase, offer, 3, offer.BuyThreePrice, false));
             ConfigureButton(
                 _buyTenButton,
-                _buyTenLabel,
-                $"×10  {FormatPrice(offer.BuyTenPrice)}",
+                _buyTenPriceLabel,
+                FormatPrice(offer.BuyTenPrice),
                 offer.BuyTenPrice > 0,
                 true,
                 () => RaiseEggPack(onPurchase, offer, 10, offer.BuyTenPrice, false));
+            ApplyEggActionLabels(offer);
             ConfigureGiftButton(
                 offer.BuyOnePrice > 0,
                 () => RaiseEggPack(onPurchase, offer, 1, offer.BuyOnePrice, true));
@@ -130,7 +146,15 @@ namespace PawArena.UI.Shop
             ApplyCommon(offer.Title, subtitle, offer.Artwork, endsAt);
             SetText(_badge, egg.IsLimitedTime ? "LIMITED TIME" : string.Empty);
             SetActive(_soldOutOverlay, false);
-            RefreshRewards(offer.Rewards);
+            RefreshRewards(offer.Rewards, true);
+
+            if (offer.RewardCategory != egg.RewardCategory)
+            {
+                Debug.LogError(
+                    $"Egg '{egg.EggId}' presentation category {offer.RewardCategory} " +
+                    $"does not match runtime category {egg.RewardCategory}.",
+                    this);
+            }
 
             var isAvailable = egg.IsAvailable(DateTimeOffset.UtcNow);
             ConfigureButton(
@@ -144,11 +168,10 @@ namespace PawArena.UI.Shop
                     : () => onOdds?.Invoke(egg.EggId));
             ConfigureEggOption(
                 _primaryButton,
-                _primaryLabel,
+                _primaryPriceLabel,
                 egg.EggId,
                 tier,
                 EggHatchOptionIds.CoinsSingle,
-                "Hatch",
                 isAvailable,
                 onPurchase);
             ConfigureEggOption(
@@ -157,27 +180,25 @@ namespace PawArena.UI.Shop
                 egg.EggId,
                 tier,
                 EggHatchOptionIds.PremiumSingle,
-                string.Empty,
                 isAvailable,
                 onPurchase);
             ConfigureEggOption(
                 _buyThreeButton,
-                _buyThreeLabel,
+                _buyThreePriceLabel,
                 egg.EggId,
                 tier,
                 EggHatchOptionIds.PremiumTriple,
-                "×3",
                 isAvailable,
                 onPurchase);
             ConfigureEggOption(
                 _buyTenButton,
-                _buyTenLabel,
+                _buyTenPriceLabel,
                 egg.EggId,
                 tier,
                 EggHatchOptionIds.PremiumTen,
-                "×10",
                 isAvailable,
                 onPurchase);
+            ApplyEggActionLabels(offer);
             ConfigureGiftButton(true, () => onGift?.Invoke(egg.EggId));
             RefreshCountdown(DateTimeOffset.UtcNow);
         }
@@ -201,17 +222,14 @@ namespace PawArena.UI.Shop
                     : offer.SpecialPack ? "SPECIAL" : string.Empty;
             SetText(_badge, badge);
             SetActive(_soldOutOverlay, offer.SoldOut);
-            RefreshRewards(offer.Rewards);
-
-            var priceLabel = offer.OriginalPrice > offer.Price
-                ? $"{FormatPrice(offer.Price)}  (was {FormatPrice(offer.OriginalPrice)})"
-                : FormatPrice(offer.Price);
+            RefreshRewards(offer.Rewards, true);
             ConfigureButton(_secondaryButton, _secondaryLabel, string.Empty, false, false, null);
+            var usesSoldOutReplacement = offer.SoldOut && _soldOutOverlay != null;
             ConfigureButton(
                 _primaryButton,
                 _primaryLabel,
-                offer.SoldOut ? "SOLD OUT" : priceLabel,
-                true,
+                offer.SoldOut ? "SOLD OUT" : FormatPrice(offer.Price),
+                !usesSoldOutReplacement,
                 !offer.SoldOut,
                 () => onPurchase?.Invoke(new ShopPurchaseRequest(
                     ShopPurchaseKind.Bundle,
@@ -224,7 +242,7 @@ namespace PawArena.UI.Shop
             ConfigureButton(_buyThreeButton, _buyThreeLabel, string.Empty, false, false, null);
             ConfigureButton(_buyTenButton, _buyTenLabel, string.Empty, false, false, null);
             ConfigureGiftButton(
-                !offer.SoldOut,
+                true,
                 () => onPurchase?.Invoke(new ShopPurchaseRequest(
                     ShopPurchaseKind.Bundle,
                     offer.Id,
@@ -253,7 +271,7 @@ namespace PawArena.UI.Shop
                 string.Empty);
             SetText(_badge, offer.BonusPercent > 0 ? $"+{offer.BonusPercent}%" : string.Empty);
             SetActive(_soldOutOverlay, false);
-            RefreshRewards(Array.Empty<ShopCatalog.RewardDefinition>());
+            RefreshRewards(Array.Empty<ShopCatalog.RewardDefinition>(), false);
 
             ConfigureButton(_secondaryButton, _secondaryLabel, string.Empty, false, false, null);
             ConfigureButton(
@@ -286,28 +304,62 @@ namespace PawArena.UI.Shop
         /// <summary>Refreshes the countdown using an externally supplied clock value.</summary>
         public void RefreshCountdown(DateTimeOffset now)
         {
-            if (_countdown == null)
+            var hasSegmentedCountdown =
+                _countdownDays != null &&
+                _countdownHours != null &&
+                _countdownMinutes != null &&
+                _countdownSeconds != null;
+            if (_countdown == null && !hasSegmentedCountdown)
             {
                 return;
             }
 
             if (!DateTimeOffset.TryParse(_endsAtUtc, out var endsAt))
             {
-                _countdown.gameObject.SetActive(false);
+                SetActive(_countdownPanel, false);
+                if (_countdown != null)
+                {
+                    _countdown.gameObject.SetActive(false);
+                }
+
                 return;
             }
 
-            _countdown.gameObject.SetActive(true);
+            SetActive(_countdownPanel, true);
+            if (_countdown != null)
+            {
+                _countdown.gameObject.SetActive(true);
+            }
+
             var remaining = endsAt.ToUniversalTime() - now.ToUniversalTime();
             if (remaining <= TimeSpan.Zero)
             {
-                _countdown.text = "Ended";
+                SetCountdownSegments(TimeSpan.Zero);
+                if (!hasSegmentedCountdown)
+                {
+                    SetText(_countdown, "Ended");
+                }
+
                 return;
             }
 
-            _countdown.text = remaining.Days > 0
-                ? $"{remaining.Days:00}d {remaining.Hours:00}h {remaining.Minutes:00}m"
-                : $"{remaining.Hours:00}:{remaining.Minutes:00}:{remaining.Seconds:00}";
+            SetCountdownSegments(remaining);
+            if (!hasSegmentedCountdown)
+            {
+                SetText(
+                    _countdown,
+                    remaining.Days > 0
+                        ? $"{remaining.Days:00}d {remaining.Hours:00}h {remaining.Minutes:00}m"
+                        : $"{remaining.Hours:00}:{remaining.Minutes:00}:{remaining.Seconds:00}");
+            }
+        }
+
+        private void SetCountdownSegments(TimeSpan remaining)
+        {
+            SetText(_countdownDays, Mathf.Max(0, remaining.Days).ToString("00"));
+            SetText(_countdownHours, Mathf.Max(0, remaining.Hours).ToString("00"));
+            SetText(_countdownMinutes, Mathf.Max(0, remaining.Minutes).ToString("00"));
+            SetText(_countdownSeconds, Mathf.Max(0, remaining.Seconds).ToString("00"));
         }
 
         private void OnDestroy() => ResetBindings();
@@ -324,29 +376,79 @@ namespace PawArena.UI.Shop
             }
         }
 
-        private void RefreshRewards(IReadOnlyList<ShopCatalog.RewardDefinition> rewards)
+        private void RefreshRewards(
+            IReadOnlyList<ShopCatalog.RewardDefinition> rewards,
+            bool preserveAuthoredSlots)
         {
-            for (var i = 0; i < _rewardCards.Count; i++)
+            CacheAuthoredRewardSlots();
+            for (var i = 0; i < _spawnedRewardCards.Count; i++)
             {
-                if (_rewardCards[i] != null)
+                if (_spawnedRewardCards[i] != null)
                 {
-                    Destroy(_rewardCards[i].gameObject);
+                    _spawnedRewardCards[i].gameObject.SetActive(false);
+                    Destroy(_spawnedRewardCards[i].gameObject);
                 }
             }
 
-            _rewardCards.Clear();
-            if (_rewardTemplate == null || _rewardContainer == null)
+            _spawnedRewardCards.Clear();
+            if (_rewardContainer == null)
             {
                 return;
             }
 
-            _rewardTemplate.gameObject.SetActive(false);
+            if (_authoredRewardSlots.Count > 0)
+            {
+                for (var i = 0; i < _authoredRewardSlots.Count; i++)
+                {
+                    var slot = _authoredRewardSlots[i];
+                    slot.gameObject.SetActive(true);
+                    if (i < rewards.Count)
+                    {
+                        slot.Bind(rewards[i]);
+                    }
+                }
+
+                if (preserveAuthoredSlots && rewards.Count != _authoredRewardSlots.Count)
+                {
+                    Debug.LogError(
+                        $"Offer '{name}' has {_authoredRewardSlots.Count} authored reward slots " +
+                        $"but {rewards.Count} reward definitions. Authored slots remain visible.",
+                        this);
+                }
+
+                return;
+            }
+
+            if (_rewardTemplate == null)
+            {
+                return;
+            }
+
             for (var i = 0; i < rewards.Count; i++)
             {
                 var card = Instantiate(_rewardTemplate, _rewardContainer);
                 card.name = $"Reward_{i + 1}";
                 card.Bind(rewards[i]);
-                _rewardCards.Add(card);
+                _spawnedRewardCards.Add(card);
+            }
+        }
+
+        private void CacheAuthoredRewardSlots()
+        {
+            _authoredRewardSlots.Clear();
+            if (_rewardContainer == null)
+            {
+                return;
+            }
+
+            var candidates = _rewardContainer.GetComponentsInChildren<ShopRewardCardView>(true);
+            for (var i = 0; i < candidates.Length; i++)
+            {
+                var candidate = candidates[i];
+                if (candidate != null && !_spawnedRewardCards.Contains(candidate))
+                {
+                    _authoredRewardSlots.Add(candidate);
+                }
             }
         }
 
@@ -368,28 +470,23 @@ namespace PawArena.UI.Shop
 
         private void ConfigureEggOption(
             Button button,
-            TMP_Text label,
+            TMP_Text priceLabel,
             string eggId,
             EggTierDescriptor tier,
             string optionId,
-            string prefix,
             bool isAvailable,
             Action<ShopPurchaseRequest> onPurchase)
         {
             if (!tier.TryGetHatchOption(optionId, out var option))
             {
-                ConfigureButton(button, label, string.Empty, false, false, null);
+                ConfigureButton(button, priceLabel, string.Empty, false, false, null);
                 return;
             }
 
-            var currencyMark = option.Currency == CurrencyType.Coins ? "Coins" : "Premium";
-            var text = string.IsNullOrWhiteSpace(prefix)
-                ? $"{currencyMark} {FormatPrice(option.Price)}"
-                : $"{prefix}  {currencyMark} {FormatPrice(option.Price)}";
             ConfigureButton(
                 button,
-                label,
-                text,
+                priceLabel,
+                FormatPrice(option.Price),
                 true,
                 isAvailable,
                 () => onPurchase?.Invoke(new ShopPurchaseRequest(
@@ -399,6 +496,42 @@ namespace PawArena.UI.Shop
                     option.Quantity,
                     option.Currency,
                     option.Price)));
+        }
+
+        private void ApplyEggActionLabels(ShopCatalog.EggOffer offer)
+        {
+            SetText(_primaryLabel, "Hatch");
+            SetText(_buyThreeLabel, "×3");
+            SetText(_buyTenLabel, "×10");
+            SetDiscountPresentation(
+                _buyThreeOriginalPriceLabel,
+                _buyThreeOriginalPriceStrike,
+                _buyThreeDiscountLabel,
+                offer.BuyThreeOriginalPrice,
+                offer.BuyThreeDiscountPercent);
+            SetDiscountPresentation(
+                _buyTenOriginalPriceLabel,
+                _buyTenOriginalPriceStrike,
+                _buyTenDiscountLabel,
+                offer.BuyTenOriginalPrice,
+                offer.BuyTenDiscountPercent);
+        }
+
+        private static void SetDiscountPresentation(
+            TMP_Text originalPriceLabel,
+            GameObject originalPriceStrike,
+            TMP_Text discountLabel,
+            long originalPrice,
+            int discountPercent)
+        {
+            var showDiscount = originalPrice > 0 && discountPercent > 0;
+            SetText(
+                originalPriceLabel,
+                showDiscount ? FormatPrice(originalPrice) : string.Empty);
+            SetActive(originalPriceStrike, showDiscount);
+            SetText(
+                discountLabel,
+                showDiscount ? $"-{discountPercent}%" : string.Empty);
         }
 
         private void ConfigureGiftButton(bool visible, UnityAction action)

@@ -11,7 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b268866e8ea89c9478b9668c9f92bc37, type: 3}
   m_Name: Skin_Russian_Blue
-  _unlockForTesting: 0
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
   _itemId: fur_russian_blue
   _displayName: Russian Blue
@@ -20,11 +19,12 @@ MonoBehaviour:
   _rarity: 1
   _unlockType: 5
   _price: 0
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 4f085dcdba24f654985914e7ced993c1, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 1
     _index: 0
+  _unlockForTesting: 0
   _compatibleMesh: {fileID: -4818945162956550824, guid: 2a27e938618e9514d8d0f5bdd9871e66, type: 3}
   _coatReference:
     m_AssetGUID: 050411edd313a3749a5afd5af0b48a39
@@ -40,5 +40,8 @@ MonoBehaviour:
     m_EditorAssetChanged: 0
   _thumbnail: {fileID: 2800000, guid: 25c4588f25e64cd48a27860507f2e160, type: 3}
   _wearDefaultOutfit: 1
+  _detailMesh: {fileID: 0}
+  _detailMaterial: {fileID: 0}
+  _detailBoneNames: []
   _legacyCoat: {fileID: 0}
   _legacyEyes: {fileID: 0}

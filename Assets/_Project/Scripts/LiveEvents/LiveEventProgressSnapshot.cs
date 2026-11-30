@@ -7,8 +7,9 @@ namespace PawArena.LiveEvents
     [Serializable]
     public sealed class LiveEventProgressSnapshot
     {
-        public int Version = 3;
+        public int Version = 4;
         public string EventId = string.Empty;
+        public long EventCurrencyBalance;
         public string DailyResetKey = string.Empty;
         public int FreeSpinsRemaining;
         public long NextFreeSpinAtUnixTimestamp;

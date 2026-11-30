@@ -6,10 +6,14 @@
 - `PF_Arena_<Name>` nests that model and owns `ArenaMapRuntime`, `GameplaySpawns` and `ArenaMapBounds`. Edit gameplay configuration here; do not regenerate this prefab from Blender.
 - Base Plate, Boxing Ring, Cauldron and Pirate Ships model prefabs have no legacy spawn objects or MapSpawnPoints component. Their spawn configuration lives only in `PF_Arena_<Name>/GameplaySpawns`. Keep future model imports geometry-only.
 - `ScriptableObjects/Configs/Match/Map_<Name>.asset` owns the stable map ID, wrapper reference, matchmaking readiness, player limits, modes and timing.
-- The existing `ArenaMapCatalog.asset` remains the catalog used by Main. The two old test definitions are retained on disk, but are no longer catalog entries.
+- The existing `ArenaMapCatalog.asset` remains the catalog used by Main. On `feature/bot`, it contains only `Map_TestLarge.asset`, repurposed as the dedicated combat test arena.
 - Standalone map scenes remain map-only. Start the existing Main/bootstrap flow to play a match; do not add another HUD, camera, player or match manager to a map scene.
 
 ## Current integration
+
+### Combat test arena
+
+`Map_TestLarge.asset` now runs as **Combat Test Arena**: Solo only, exactly eight participants, and a 1,800-second round. Matchmaking therefore keeps the local player and automatically fills the other seven slots with bots. Its plain 20-by-20 floor and eight surrounding spawn markers intentionally remove map mechanics from combat testing. The complete ability roster is enabled for the local player during this map. Falling below local Y = -5 or leaving the horizontal test boundary returns that participant to the same authoritative match spawn with restored health, state and ability cooldowns; it does not submit an elimination or end the round. Other arenas retain their normal elimination behavior because respawn is enabled per map definition.
 
 ### Whole-map placement
 
@@ -21,7 +25,9 @@ Base Plate supports Solo, Duo and Team with a maximum of six participants and a 
 
 Boxing Ring is enabled with a maximum of eight participants and a 120-second round. Solo supports 2–8, including odd counts. Duo requires 3 or 4 complete pairs (6 or 8 players), enforced by `Minimum Duo Teams = 3` in its map definition. Team supports 2/4/6/8 players split into two equal sides. Its wrapper contains `Solo_8`, `Duo_3Teams`, `Duo_4Teams` and `Team_2Sides`; all markers stand at local Y = 1.19 on the ring canvas. The six-player Duo layout uses three separated pairs, the eight-player layout uses four corner groups, and Team faces across the ring. The standalone BoxingRing scene contains this wrapper only, without cameras/HUD/players. Imported geometry and materials are unchanged except for removing obsolete spawn markers.
 
-Matchmaking keeps the largest eligible count supported by at least one mode, rather than dropping an odd participant just to allow more mode votes. Mode voting only exposes options valid for that fixed count: e.g. Boxing Ring with 7 participants offers Solo only; 6 or 8 offers all three modes; 4 offers Solo and Team. This policy is shared, including Base Plate.
+Matchmaking keeps every eligible human that the selected map can hold, rather than dropping an odd participant just to expose more mode votes. Mode voting only exposes options valid for the locked, backfilled count: e.g. Boxing Ring with 7 participants offers Solo only; 6 or 8 offers all three modes; 4 offers Solo and Team. This policy is shared, including Base Plate.
+
+Automatic bots are server backfill, not permanent lobby members. A map keeps every eligible human it can hold, then adds only the number of bots needed to reach the map minimum or the next complete team size. If the human count already supports a mode, no bot is added. The selected backfilled roster is shown during lobby voting and remains locked for that round.
 
 The shared authoritative elimination tracker now resolves Duo/Team (and legacy Squads) when every active participant belongs to one remaining team. All original members of that team win, including members eliminated earlier. `MatchResult.IsWinner(playerId)` is the victory check used by UI, daily quests and live-event progression; `WinnerId` remains a surviving representative for the spectator camera, not the sole team winner. If every team loses its last member in the same elimination batch, the result is a draw. At the deadline, one remaining team wins; multiple remaining teams draw. Solo keeps the existing last-survivor/last-to-fall rules. These rules apply to all maps using the shared match system, not only Boxing Ring.
 

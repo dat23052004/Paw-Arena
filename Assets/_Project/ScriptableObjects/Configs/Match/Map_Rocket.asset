@@ -15,7 +15,7 @@ MonoBehaviour:
   _mapId: rocket
   _spawnOffset: {x: 0, y: 0, z: 0}
   _displayName: Rocket
-  _thumbnail: {fileID: 0}
+  _thumbnail: {fileID: 21300000, guid: b317140d5b893894aa43d42573650b7d, type: 3}
   _thumbnailTint: {r: 0.18, g: 0.62, b: 0.9, a: 1}
   _showModeSelection: 0
   _enabledForMatchmaking: 1

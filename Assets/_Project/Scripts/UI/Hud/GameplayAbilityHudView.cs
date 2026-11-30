@@ -9,93 +9,99 @@ namespace PawArena.UI.Hud
     [DisallowMultipleComponent]
     public sealed class GameplayAbilityHudView : MonoBehaviour
     {
+        private const string HudRootName = "HUDRoot";
+        private const string LobbyHudRootName = "HUD_LobbyRoot";
+        private const string GameplayHudRootName = "HUD_GameplayRoot";
         private const string EventWindowName = "Window_Event";
         private const string ModalDimmerName = "ModalDimmer";
+        private const float ControlRowHeight = 28f;
+        private const float ControlRowSpacing = 4f;
 
         private static readonly string[] ControlRootNames =
         {
             "Control_Punch",
             "Control_Grab",
             "Control_Lift",
-            "Control_Jump"
+            "Control_Jump",
+            "Control_Ability",
+            "Control_Emote"
         };
 
-        private static readonly string[] EventObjectNames =
-        {
-            "Nav_Event",
-            "EventSparkle",
-            "EventBadge"
-        };
-
-        private static readonly string[] LobbyOnlyRootNames =
+        private static readonly string[] LobbyHudSectionNames =
         {
             "HUD_NavigationPanel",
-            "HUD_CurrencyPanel"
+            "HUD_CurrencyPanel",
+            "HUD_QuestPanel",
+            "HUD_EventPanel",
+            "HUD_ControlHintsPanel"
+        };
+
+        private static readonly string[] GameplayHudSectionNames =
+        {
+            "GameplayControlGuide",
+            "GameplayAbilityHud",
+            "KillFeedHud",
+            "MatchPhaseHUD"
         };
 
         [SerializeField] private Canvas _parentCanvas = null;
         [SerializeField] private Sprite[] _abilityIcons = new Sprite[0];
+        [SerializeField] private Sprite _keyboardKeySprite = null;
 
         [Header("Match Layout")]
-        [SerializeField] private Vector2 _cardPosition = new(-28f, 24f);
-        [SerializeField] private Vector2 _cardSize = new(190f, 210f);
-        [SerializeField] private Vector2 _controlGuideSize = new(270f, 232f);
-        [SerializeField, Min(0f)] private float _columnGap = 12f;
+        [SerializeField] private Vector2 _cardPosition = new(-26f, 24f);
+        [SerializeField] private Vector2 _cardSize = new(156f, 176f);
+        [SerializeField] private Vector2 _controlGuideSize = new(190f, 196f);
+        [SerializeField, Min(0f)] private float _columnGap = 10f;
+        [SerializeField, Min(0.75f)] private float _controlScale = 1.25f;
+
+        [Header("Cooldown Presentation")]
+        [SerializeField, Range(0.05f, 1f)] private float _cooldownIconAlpha = 0.28f;
+        [SerializeField, Range(0.05f, 1f)] private float _readyIconAlpha = 1f;
 
         [Header("Runtime Bindings")]
         [SerializeField] private CanvasGroup _canvasGroup = null;
         [SerializeField] private Image _abilityIcon = null;
-        [SerializeField] private Image _cooldownOverlay = null;
         [SerializeField] private TMP_Text _abilityNameText = null;
-        [SerializeField] private TMP_Text _cooldownText = null;
+        [SerializeField] private GameObject _lobbyHudRoot = null;
+        [SerializeField] private GameObject _gameplayHudRoot = null;
 
-        private readonly RectTransform[] _controlRoots = new RectTransform[4];
-        private readonly Transform[] _originalControlParents = new Transform[4];
-        private readonly int[] _originalControlSiblingIndexes = new int[4];
-        private readonly Vector2[] _originalControlAnchorMin = new Vector2[4];
-        private readonly Vector2[] _originalControlAnchorMax = new Vector2[4];
-        private readonly Vector2[] _originalControlPivots = new Vector2[4];
-        private readonly Vector2[] _originalControlSizes = new Vector2[4];
-        private readonly Vector2[] _originalControlPositions = new Vector2[4];
-        private readonly Vector3[] _originalControlScales = new Vector3[4];
-        private readonly Quaternion[] _originalControlRotations = new Quaternion[4];
-        private readonly GameObject[] _eventObjects = new GameObject[3];
-        private readonly bool[] _eventOriginalActive = new bool[3];
-        private readonly GameObject[] _lobbyOnlyRoots = new GameObject[2];
-        private readonly bool[] _lobbyOnlyOriginalActive = new bool[2];
+        private readonly RectTransform[] _controlRoots = new RectTransform[ControlRootNames.Length];
 
         private RectTransform _matchControlsRoot;
         private GameObject _eventWindow;
         private UIScreen _eventScreen;
         private GameObject _modalDimmer;
         private bool _initialized;
-        private bool _matchLayoutActive;
-        private int _lastCooldownSecond = -1;
+        private bool _lobbyHudOriginalActive;
 
         /// <summary>Gets whether the in-match skill card is visible.</summary>
-        public bool IsVisible => _canvasGroup != null && _canvasGroup.alpha > 0f;
+        public bool IsVisible => _canvasGroup != null && _canvasGroup.gameObject.activeInHierarchy;
 
         private void Awake()
         {
-            if (!EnsureInitialized())
+            if (EnsureInitialized())
             {
-                Debug.LogWarning("Gameplay ability HUD could not find a root canvas.", this);
-                enabled = false;
-                return;
+                Hide();
             }
-
-            Hide();
         }
 
-        private void OnDisable() => SetMatchLayoutActive(false);
+        private void OnDisable()
+        {
+            SetMatchLayoutActive(false);
+            HideCard();
+        }
 
         private void OnValidate()
         {
             _cardSize.x = Mathf.Max(140f, _cardSize.x);
             _cardSize.y = Mathf.Max(160f, _cardSize.y);
-            _controlGuideSize.x = Mathf.Max(220f, _controlGuideSize.x);
-            _controlGuideSize.y = Mathf.Max(208f, _controlGuideSize.y);
+            _controlGuideSize.x = Mathf.Max(170f, _controlGuideSize.x);
+            _controlGuideSize.y = Mathf.Max(190f, _controlGuideSize.y);
             _columnGap = Mathf.Max(0f, _columnGap);
+            _controlScale = Mathf.Max(0.75f, _controlScale);
+            _cooldownIconAlpha = Mathf.Clamp(_cooldownIconAlpha, 0.05f, 1f);
+            _readyIconAlpha = Mathf.Clamp(_readyIconAlpha, _cooldownIconAlpha, 1f);
         }
 
         /// <summary>Shows the selected ability below the control guide and hides Event UI.</summary>
@@ -108,9 +114,9 @@ namespace PawArena.UI.Hud
 
             SetMatchLayoutActive(true);
             CloseOpenEventWindow();
-            if (_matchControlsRoot != null)
+            if (_canvasGroup != null)
             {
-                RuntimeUiState.SetActive(_matchControlsRoot.gameObject, true);
+                RuntimeUiState.SetActive(_canvasGroup.gameObject, true);
             }
 
             RuntimeUiState.SetCanvasGroup(_canvasGroup, 1f, false, false);
@@ -141,41 +147,65 @@ namespace PawArena.UI.Hud
                 }
             }
 
-            _lastCooldownSecond = -1;
             SetCooldown(cooldownNormalized, seconds);
         }
 
-        /// <summary>Updates the dark cooldown mask from the gameplay-owned timer.</summary>
-        public void SetCooldown(float normalized, float seconds)
+        /// <summary>Enables the gameplay-owned HUD root before the ready countdown begins.</summary>
+        public void ShowGameplayLayout()
         {
-            normalized = Mathf.Clamp01(normalized);
-            if (_cooldownOverlay != null)
-            {
-                if (!Mathf.Approximately(_cooldownOverlay.fillAmount, normalized))
-                {
-                    _cooldownOverlay.fillAmount = normalized;
-                }
-
-                RuntimeUiState.SetActive(_cooldownOverlay.gameObject, normalized > 0.001f);
-            }
-
-            var displayedSecond = normalized > 0.001f ? Mathf.CeilToInt(Mathf.Max(0f, seconds)) : 0;
-            if (_cooldownText == null || displayedSecond == _lastCooldownSecond)
+            if (!EnsureInitialized())
             {
                 return;
             }
 
-            _lastCooldownSecond = displayedSecond;
-            RuntimeUiState.SetText(
-                _cooldownText,
-                displayedSecond > 0 ? displayedSecond.ToString() : "READY");
-            Color cooldownColor = displayedSecond > 0
-                ? Color.white
-                : new Color32(139, 255, 143, 255);
-            if (_cooldownText.color != cooldownColor)
+            SetMatchLayoutActive(true);
+            CloseOpenEventWindow();
+        }
+
+        /// <summary>Initializes the ability presentation under the resolved game HUD canvas.</summary>
+        public bool Initialize(Canvas parentCanvas)
+        {
+            if (parentCanvas == null)
             {
-                _cooldownText.color = cooldownColor;
+                return false;
             }
+
+            var rootCanvas = parentCanvas.rootCanvas;
+            if (_initialized && _parentCanvas == rootCanvas)
+            {
+                return true;
+            }
+
+            _parentCanvas = rootCanvas;
+            _initialized = false;
+            if (!EnsureInitialized())
+            {
+                return false;
+            }
+
+            Hide();
+            return true;
+        }
+
+        /// <summary>Dims the ability icon while the gameplay-owned cooldown is active.</summary>
+        public void SetCooldown(float normalized, float seconds)
+        {
+            _ = seconds;
+            normalized = Mathf.Clamp01(normalized);
+            if (_abilityIcon == null)
+            {
+                return;
+            }
+
+            var iconColor = _abilityIcon.color;
+            var targetAlpha = Mathf.Lerp(_readyIconAlpha, _cooldownIconAlpha, normalized);
+            if (Mathf.Approximately(iconColor.a, targetAlpha))
+            {
+                return;
+            }
+
+            iconColor.a = targetAlpha;
+            _abilityIcon.color = iconColor;
         }
 
         /// <summary>Hides the skill card, restores lobby navigation, and returns controls to lobby layout.</summary>
@@ -210,79 +240,34 @@ namespace PawArena.UI.Hud
                 return false;
             }
 
+            var hudRoot = ResolveHudRoot();
+            BindHudOwnershipRoots(hudRoot);
             BindHudElements();
-            EnsureMatchControlsRoot();
-            var existing = _parentCanvas.transform.Find("GameplayAbilityHud");
+            var gameplayRoot = _gameplayHudRoot.transform;
+            EnsureMatchControlsRoot(gameplayRoot);
+            var existing = gameplayRoot.Find("GameplayAbilityHud");
+            var legacy = hudRoot.Find("GameplayAbilityHud") ??
+                         _parentCanvas.transform.Find("GameplayAbilityHud");
+            if (existing == null && legacy != null && legacy != gameplayRoot)
+            {
+                legacy.SetParent(gameplayRoot, false);
+                existing = legacy;
+            }
+
             if (existing != null && BindExisting(existing))
             {
-                ConfigureCardRect((RectTransform)existing);
                 RuntimeUiState.EnsureNonInteractiveNestedCanvas(existing.gameObject);
                 return true;
             }
 
-            BuildView(_parentCanvas.transform);
+            BuildView(gameplayRoot);
             RuntimeUiState.EnsureNonInteractiveNestedCanvas(_canvasGroup?.gameObject);
-            return _canvasGroup != null && _abilityIcon != null && _cooldownOverlay != null &&
-                   _abilityNameText != null && _cooldownText != null;
+            return _canvasGroup != null && _abilityIcon != null && _abilityNameText != null;
         }
 
         private void BindHudElements()
         {
             var transforms = _parentCanvas.GetComponentsInChildren<RectTransform>(true);
-            for (var rootIndex = 0; rootIndex < ControlRootNames.Length; rootIndex++)
-            {
-                for (var index = 0; index < transforms.Length; index++)
-                {
-                    if (transforms[index].name != ControlRootNames[rootIndex])
-                    {
-                        continue;
-                    }
-
-                    var control = transforms[index];
-                    _controlRoots[rootIndex] = control;
-                    _originalControlParents[rootIndex] = control.parent;
-                    _originalControlSiblingIndexes[rootIndex] = control.GetSiblingIndex();
-                    _originalControlAnchorMin[rootIndex] = control.anchorMin;
-                    _originalControlAnchorMax[rootIndex] = control.anchorMax;
-                    _originalControlPivots[rootIndex] = control.pivot;
-                    _originalControlSizes[rootIndex] = control.sizeDelta;
-                    _originalControlPositions[rootIndex] = control.anchoredPosition;
-                    _originalControlScales[rootIndex] = control.localScale;
-                    _originalControlRotations[rootIndex] = control.localRotation;
-                    break;
-                }
-            }
-
-            for (var eventIndex = 0; eventIndex < EventObjectNames.Length; eventIndex++)
-            {
-                for (var index = 0; index < transforms.Length; index++)
-                {
-                    if (transforms[index].name != EventObjectNames[eventIndex])
-                    {
-                        continue;
-                    }
-
-                    _eventObjects[eventIndex] = transforms[index].gameObject;
-                    _eventOriginalActive[eventIndex] = transforms[index].gameObject.activeSelf;
-                    break;
-                }
-            }
-
-            for (var rootIndex = 0; rootIndex < LobbyOnlyRootNames.Length; rootIndex++)
-            {
-                for (var index = 0; index < transforms.Length; index++)
-                {
-                    if (transforms[index].name != LobbyOnlyRootNames[rootIndex])
-                    {
-                        continue;
-                    }
-
-                    _lobbyOnlyRoots[rootIndex] = transforms[index].gameObject;
-                    _lobbyOnlyOriginalActive[rootIndex] = transforms[index].gameObject.activeSelf;
-                    break;
-                }
-            }
-
             for (var index = 0; index < transforms.Length; index++)
             {
                 if (transforms[index].name == EventWindowName)
@@ -297,9 +282,65 @@ namespace PawArena.UI.Hud
             }
         }
 
-        private void EnsureMatchControlsRoot()
+        private void BindHudOwnershipRoots(Transform hudRoot)
         {
-            var existing = _parentCanvas.transform.Find("GameplayControlGuide");
+            var lobbyRoot = EnsureOwnershipRoot(hudRoot, LobbyHudRootName);
+            var gameplayRoot = EnsureOwnershipRoot(hudRoot, GameplayHudRootName);
+            _lobbyHudRoot = lobbyRoot.gameObject;
+            _gameplayHudRoot = gameplayRoot.gameObject;
+            _lobbyHudOriginalActive = _lobbyHudRoot.activeSelf;
+
+            MoveNamedChildren(hudRoot, lobbyRoot, LobbyHudSectionNames);
+            MoveNamedChildren(hudRoot, gameplayRoot, GameplayHudSectionNames);
+        }
+
+        private static RectTransform EnsureOwnershipRoot(Transform hudRoot, string rootName)
+        {
+            var existing = hudRoot.Find(rootName) as RectTransform;
+            if (existing == null)
+            {
+                var rootObject = new GameObject(rootName, typeof(RectTransform));
+                rootObject.transform.SetParent(hudRoot, false);
+                existing = rootObject.GetComponent<RectTransform>();
+            }
+
+            existing.anchorMin = Vector2.zero;
+            existing.anchorMax = Vector2.one;
+            existing.pivot = new Vector2(0.5f, 0.5f);
+            existing.offsetMin = Vector2.zero;
+            existing.offsetMax = Vector2.zero;
+            existing.localScale = Vector3.one;
+            existing.localRotation = Quaternion.identity;
+            return existing;
+        }
+
+        private static void MoveNamedChildren(
+            Transform source,
+            Transform destination,
+            string[] childNames)
+        {
+            for (var index = 0; index < childNames.Length; index++)
+            {
+                var child = source.Find(childNames[index]);
+                if (child != null && child != destination)
+                {
+                    child.SetParent(destination, false);
+                }
+            }
+        }
+
+        private void EnsureMatchControlsRoot(Transform gameplayRoot)
+        {
+            var existing = gameplayRoot.Find("GameplayControlGuide");
+            var hudRoot = ResolveHudRoot();
+            var legacy = hudRoot.Find("GameplayControlGuide") ??
+                         _parentCanvas.transform.Find("GameplayControlGuide");
+            if (existing == null && legacy != null && legacy != gameplayRoot)
+            {
+                legacy.SetParent(gameplayRoot, false);
+                existing = legacy;
+            }
+
             if (existing != null)
             {
                 _matchControlsRoot = existing as RectTransform;
@@ -307,7 +348,7 @@ namespace PawArena.UI.Hud
             else
             {
                 var root = new GameObject("GameplayControlGuide", typeof(RectTransform));
-                root.transform.SetParent(_parentCanvas.transform, false);
+                root.transform.SetParent(gameplayRoot, false);
                 _matchControlsRoot = root.GetComponent<RectTransform>();
             }
 
@@ -318,18 +359,127 @@ namespace PawArena.UI.Hud
             _matchControlsRoot.anchoredPosition = new Vector2(
                 _cardPosition.x,
                 _cardPosition.y + _cardSize.y + _columnGap);
+            BindAuthoredControlRows();
+            EnsureBaseControlRows();
+            EnsureSupplementalControlRows();
+            LayoutControlRows();
             RuntimeUiState.SetActive(_matchControlsRoot.gameObject, false);
+        }
+
+        private void BindAuthoredControlRows()
+        {
+            for (var index = 0; index < ControlRootNames.Length; index++)
+            {
+                _controlRoots[index] =
+                    _matchControlsRoot.Find(ControlRootNames[index]) as RectTransform;
+            }
+        }
+
+        private void EnsureBaseControlRows()
+        {
+            var sourceRoot = FindDescendant(_parentCanvas.transform, "HUD_ControlHintsPanel");
+            if (sourceRoot == null)
+            {
+                return;
+            }
+
+            for (var index = 0; index < 4; index++)
+            {
+                if (_controlRoots[index] != null)
+                {
+                    continue;
+                }
+
+                var source = sourceRoot.Find(ControlRootNames[index]);
+                if (source == null)
+                {
+                    continue;
+                }
+
+                var clone = Instantiate(source.gameObject, _matchControlsRoot, false);
+                clone.name = ControlRootNames[index];
+                _controlRoots[index] = clone.GetComponent<RectTransform>();
+            }
+        }
+
+        private void EnsureSupplementalControlRows()
+        {
+            if (_controlRoots[4] == null)
+            {
+                _controlRoots[4] = CreateControlRow("Control_Ability", "Q", "Ability");
+            }
+
+            if (_controlRoots[5] == null)
+            {
+                _controlRoots[5] = CreateControlRow("Control_Emote", "G", "Emote");
+            }
+        }
+
+        private RectTransform CreateControlRow(string objectName, string key, string action)
+        {
+            var rowObject = new GameObject(objectName, typeof(RectTransform));
+            rowObject.transform.SetParent(_matchControlsRoot, false);
+            var row = rowObject.GetComponent<RectTransform>();
+            row.sizeDelta = new Vector2(_controlGuideSize.x, ControlRowHeight);
+
+            var keyObject = new GameObject("Key", typeof(RectTransform), typeof(Image));
+            keyObject.transform.SetParent(row, false);
+            var keyRect = keyObject.GetComponent<RectTransform>();
+            keyRect.anchorMin = new Vector2(0.5f, 0.5f);
+            keyRect.anchorMax = new Vector2(0.5f, 0.5f);
+            keyRect.pivot = new Vector2(0.5f, 0.5f);
+            keyRect.sizeDelta = new Vector2(38f, 24f);
+            keyRect.anchoredPosition = new Vector2(-38f, 0f);
+            var keyImage = keyObject.GetComponent<Image>();
+            keyImage.sprite = _keyboardKeySprite;
+            keyImage.type = Image.Type.Simple;
+            keyImage.preserveAspect = _keyboardKeySprite != null;
+            keyImage.color = _keyboardKeySprite != null
+                ? Color.white
+                : new Color32(20, 48, 78, 255);
+            keyImage.raycastTarget = false;
+
+            var font = _abilityNameText != null
+                ? _abilityNameText.font
+                : _parentCanvas.GetComponentInChildren<TMP_Text>(true)?.font;
+            CreateAnchoredText(keyObject.transform, "Label", key, Vector2.zero,
+                new Vector2(34f, 22f), 16f, font);
+            CreateAnchoredText(row, "Action", action, new Vector2(25f, 0f),
+                new Vector2(88f, 26f), 17f, font);
+            return row;
+        }
+
+        private void LayoutControlRows()
+        {
+            var top = (_controlGuideSize.y - ControlRowHeight) * 0.5f;
+            for (var index = 0; index < _controlRoots.Length; index++)
+            {
+                var control = _controlRoots[index];
+                if (control == null)
+                {
+                    continue;
+                }
+
+                control.SetParent(_matchControlsRoot, false);
+                control.anchorMin = new Vector2(0.5f, 0.5f);
+                control.anchorMax = new Vector2(0.5f, 0.5f);
+                control.pivot = new Vector2(0.5f, 0.5f);
+                control.sizeDelta = new Vector2(_controlGuideSize.x, ControlRowHeight);
+                control.anchoredPosition = new Vector2(
+                    0f,
+                    top - index * (ControlRowHeight + ControlRowSpacing));
+                control.localScale = Vector3.one * _controlScale;
+                control.localRotation = Quaternion.identity;
+                RuntimeUiState.SetActive(control.gameObject, true);
+            }
         }
 
         private bool BindExisting(Transform root)
         {
             _canvasGroup = root.GetComponent<CanvasGroup>();
             _abilityIcon = root.Find("AbilityIcon")?.GetComponent<Image>();
-            _cooldownOverlay = root.Find("CooldownOverlay")?.GetComponent<Image>();
             _abilityNameText = root.Find("AbilityName")?.GetComponent<TMP_Text>();
-            _cooldownText = root.Find("CooldownText")?.GetComponent<TMP_Text>();
-            return _canvasGroup != null && _abilityIcon != null && _cooldownOverlay != null &&
-                   _abilityNameText != null && _cooldownText != null;
+            return _canvasGroup != null && _abilityIcon != null && _abilityNameText != null;
         }
 
         private void BuildView(Transform parent)
@@ -359,26 +509,7 @@ namespace PawArena.UI.Hud
             _abilityIcon = iconObject.GetComponent<Image>();
             _abilityIcon.raycastTarget = false;
 
-            var cooldownObject = new GameObject("CooldownOverlay", typeof(RectTransform), typeof(Image));
-            cooldownObject.transform.SetParent(root.transform, false);
-            var cooldownRect = cooldownObject.GetComponent<RectTransform>();
-            cooldownRect.anchorMin = iconRect.anchorMin;
-            cooldownRect.anchorMax = iconRect.anchorMax;
-            cooldownRect.pivot = iconRect.pivot;
-            cooldownRect.sizeDelta = iconRect.sizeDelta;
-            cooldownRect.anchoredPosition = iconRect.anchoredPosition;
-            _cooldownOverlay = cooldownObject.GetComponent<Image>();
-            _cooldownOverlay.color = new Color(0f, 0f, 0f, 0.72f);
-            _cooldownOverlay.type = Image.Type.Filled;
-            _cooldownOverlay.fillMethod = Image.FillMethod.Radial360;
-            _cooldownOverlay.fillOrigin = 2;
-            _cooldownOverlay.fillClockwise = false;
-            _cooldownOverlay.raycastTarget = false;
-
             var font = parent.GetComponentInChildren<TMP_Text>(true)?.font;
-            var iconCenterFromBottom = _cardSize.y - 10f - iconSize * 0.5f;
-            _cooldownText = CreateText(root.transform, "CooldownText", string.Empty,
-                new Vector2(0f, iconCenterFromBottom), new Vector2(126f, 46f), 32f, font);
             _abilityNameText = CreateText(root.transform, "AbilityName", string.Empty,
                 new Vector2(0f, 21f), new Vector2(_cardSize.x - 16f, 42f), 25f, font);
 
@@ -408,41 +539,22 @@ namespace PawArena.UI.Hud
 
         private void SetMatchLayoutActive(bool active)
         {
-            if (_matchLayoutActive == active)
+            if (_lobbyHudRoot != null)
             {
-                return;
+                RuntimeUiState.SetActive(
+                    _lobbyHudRoot,
+                    !active && _lobbyHudOriginalActive);
             }
 
-            for (var index = 0; index < _eventObjects.Length; index++)
+            if (_gameplayHudRoot != null)
             {
-                if (_eventObjects[index] != null)
-                {
-                    RuntimeUiState.SetActive(
-                        _eventObjects[index],
-                        !active && _eventOriginalActive[index]);
-                }
+                RuntimeUiState.SetActive(_gameplayHudRoot, active);
             }
 
-            for (var index = 0; index < _lobbyOnlyRoots.Length; index++)
+            if (_matchControlsRoot != null)
             {
-                if (_lobbyOnlyRoots[index] != null)
-                {
-                    RuntimeUiState.SetActive(
-                        _lobbyOnlyRoots[index],
-                        !active && _lobbyOnlyOriginalActive[index]);
-                }
+                RuntimeUiState.SetActive(_matchControlsRoot.gameObject, active);
             }
-
-            if (active)
-            {
-                MoveControlsIntoMatchColumn();
-            }
-            else
-            {
-                RestoreControls();
-            }
-
-            _matchLayoutActive = active;
         }
 
         private void HideCard()
@@ -452,7 +564,7 @@ namespace PawArena.UI.Hud
                 return;
             }
 
-            RuntimeUiState.SetCanvasGroup(_canvasGroup, 0f, false, false);
+            RuntimeUiState.SetActive(_canvasGroup.gameObject, false);
         }
 
         private void CloseOpenEventWindow()
@@ -469,58 +581,42 @@ namespace PawArena.UI.Hud
             RuntimeUiState.SetActive(_modalDimmer, false);
         }
 
-        private void MoveControlsIntoMatchColumn()
+        private static TextMeshProUGUI CreateAnchoredText(
+            Transform parent,
+            string name,
+            string value,
+            Vector2 anchoredPosition,
+            Vector2 size,
+            float fontSize,
+            TMP_FontAsset font)
         {
-            if (_matchControlsRoot == null)
+            var textObject = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+            textObject.transform.SetParent(parent, false);
+            var rect = textObject.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = size;
+            rect.anchoredPosition = anchoredPosition;
+
+            var text = textObject.GetComponent<TextMeshProUGUI>();
+            if (font != null)
             {
-                return;
+                text.font = font;
             }
 
-            RuntimeUiState.SetActive(_matchControlsRoot.gameObject, true);
-            for (var index = 0; index < _controlRoots.Length; index++)
-            {
-                var control = _controlRoots[index];
-                if (control == null)
-                {
-                    continue;
-                }
-
-                control.SetParent(_matchControlsRoot, false);
-                control.anchorMin = new Vector2(0.5f, 0.5f);
-                control.anchorMax = new Vector2(0.5f, 0.5f);
-                control.pivot = new Vector2(0.5f, 0.5f);
-                control.sizeDelta = _originalControlSizes[index];
-                control.anchoredPosition = new Vector2(0f, 90f - index * 60f);
-                control.localScale = Vector3.one;
-                control.localRotation = Quaternion.identity;
-            }
-        }
-
-        private void RestoreControls()
-        {
-            for (var index = 0; index < _controlRoots.Length; index++)
-            {
-                var control = _controlRoots[index];
-                if (control == null || _originalControlParents[index] == null)
-                {
-                    continue;
-                }
-
-                control.SetParent(_originalControlParents[index], false);
-                control.SetSiblingIndex(_originalControlSiblingIndexes[index]);
-                control.anchorMin = _originalControlAnchorMin[index];
-                control.anchorMax = _originalControlAnchorMax[index];
-                control.pivot = _originalControlPivots[index];
-                control.sizeDelta = _originalControlSizes[index];
-                control.anchoredPosition = _originalControlPositions[index];
-                control.localScale = _originalControlScales[index];
-                control.localRotation = _originalControlRotations[index];
-            }
-
-            if (_matchControlsRoot != null)
-            {
-                RuntimeUiState.SetActive(_matchControlsRoot.gameObject, false);
-            }
+            text.text = value;
+            text.fontStyle = FontStyles.Bold;
+            text.fontSize = fontSize;
+            text.enableAutoSizing = true;
+            text.fontSizeMax = fontSize;
+            text.fontSizeMin = Mathf.Max(11f, fontSize - 5f);
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = Color.white;
+            text.outlineColor = new Color32(10, 22, 51, 242);
+            text.outlineWidth = 0.14f;
+            text.raycastTarget = false;
+            return text;
         }
 
         private Canvas FindRootCanvas()
@@ -544,6 +640,28 @@ namespace PawArena.UI.Hud
             }
 
             return fallback;
+        }
+
+        private Transform ResolveHudRoot()
+        {
+            var hudRoot = _parentCanvas != null
+                ? _parentCanvas.transform.Find(HudRootName)
+                : null;
+            return hudRoot != null ? hudRoot : _parentCanvas.transform;
+        }
+
+        private static Transform FindDescendant(Transform parent, string objectName)
+        {
+            var transforms = parent.GetComponentsInChildren<Transform>(true);
+            for (var index = 0; index < transforms.Length; index++)
+            {
+                if (transforms[index].name == objectName)
+                {
+                    return transforms[index];
+                }
+            }
+
+            return null;
         }
 
         private static TextMeshProUGUI CreateText(Transform parent, string name, string value,

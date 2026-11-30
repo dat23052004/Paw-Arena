@@ -28,6 +28,8 @@ namespace PawArena.Gameplay.Combat
         private float _anchorVisualRemaining;
         private float _stepDelta;
         private int _hitCount;
+        private int _punchSequence;
+        private bool _attackHeld;
         private bool _attackRequested;
         private bool _liftRequested;
         private bool _abilityRequested;
@@ -36,10 +38,22 @@ namespace PawArena.Gameplay.Combat
         private bool _actionTriggered;
         private bool _secondTrigger;
         private bool _initialized;
+        private bool _punchUsesLeftArm;
+        private Vector3 _punchAimPoint;
         private CatCombatAbility _castingAbility;
         private CatCombatant _abilityTarget;
 
         public CatCombatAbility SelectedAbility => _selectedAbility;
+        /// <summary>Gets whether this actor may request retained abilities.</summary>
+        public bool AbilitiesEnabled => _abilitiesEnabled;
+        /// <summary>Gets which arm presents the current punch.</summary>
+        public bool PunchUsesLeftArm => _punchUsesLeftArm;
+        /// <summary>Gets the current world-space target used by the procedural punch pose.</summary>
+        public Vector3 PunchAimPoint => _punchAimPoint;
+        /// <summary>Gets the normalized contact time inside the punch action.</summary>
+        public float PunchContactNormalized => _settings == null
+            ? .35f
+            : Mathf.Clamp01(_settings.PunchContactStart / Mathf.Max(.01f, _settings.PunchSeconds));
         public float SelectedCooldown => _cooldowns[(int)_selectedAbility];
         /// <summary>Gets the total configured cooldown for the selected ability.</summary>
         public float SelectedCooldownDuration => _settings == null
@@ -104,6 +118,9 @@ namespace PawArena.Gameplay.Combat
             _attackRequested = true;
         }
 
+        /// <summary>Supplies automatic attack intent for non-device owners such as bots.</summary>
+        public void SetAttackHeld(bool held) => _attackHeld = held;
+
         /// <summary>Map-owned nearby interaction may consume a primary press before punching.</summary>
         public Func<CatPlayerCombat, bool> PrimaryInteraction { get; set; }
 
@@ -116,20 +133,76 @@ namespace PawArena.Gameplay.Combat
         /// <summary>Queues the selected ability without spending cooldown until validation succeeds.</summary>
         public void RequestAbility() => _abilityRequested = _abilitiesEnabled;
 
+        /// <summary>Enables or disables retained abilities for the current map rules.</summary>
+        public void SetAbilitiesEnabled(bool enabled)
+        {
+            _abilitiesEnabled = enabled;
+            if (!enabled)
+            {
+                _abilityRequested = false;
+            }
+        }
+
+        /// <summary>Clears combat intent and cooldowns after an authoritative respawn.</summary>
+        public void ResetForRespawn()
+        {
+            ClearInput();
+            Array.Clear(_cooldowns, 0, _cooldowns.Length);
+            _actionElapsed = 0f;
+            _holdElapsed = 0f;
+            _anchorVisualRemaining = 0f;
+            _punchSequence = 0;
+            _punchAimPoint = transform.position + transform.forward * _settings.PunchRange + Vector3.up * .92f;
+            _abilityTarget = null;
+        }
+
+        /// <summary>Selects and queues one ability for non-device owners such as server bots.</summary>
+        public bool TryRequestAbility(CatCombatAbility ability)
+        {
+            var abilityIndex = (int)ability;
+            if (!_abilitiesEnabled || abilityIndex < 0 || abilityIndex >= _cooldowns.Length ||
+                _cooldowns[abilityIndex] > 0f)
+            {
+                return false;
+            }
+
+            SetSelectedAbility(ability);
+            _abilityRequested = true;
+            return true;
+        }
+
+        /// <summary>Changes the selected ability without reading player input.</summary>
+        public bool SetSelectedAbility(CatCombatAbility ability)
+        {
+            var abilityIndex = (int)ability;
+            if (abilityIndex < 0 || abilityIndex >= _cooldowns.Length)
+            {
+                return false;
+            }
+
+            if (_selectedAbility == ability)
+            {
+                return true;
+            }
+
+            _selectedAbility = ability;
+            AbilityChanged?.Invoke(_selectedAbility);
+            return true;
+        }
+
         /// <summary>Cycles the retained ability roster in either direction.</summary>
         public void CycleAbility(int direction)
         {
             if (!_abilitiesEnabled) { return; }
             var count = Enum.GetValues(typeof(CatCombatAbility)).Length;
             var index = ((int)_selectedAbility + (direction < 0 ? -1 : 1) + count) % count;
-            _selectedAbility = (CatCombatAbility)index;
-            AbilityChanged?.Invoke(_selectedAbility);
+            SetSelectedAbility((CatCombatAbility)index);
         }
 
         /// <summary>Clears device intent and safely drops a held target.</summary>
         public void ClearInput()
         {
-            _attackRequested = _liftRequested = _abilityRequested = _grabHeld = _queuedPunch = false;
+            _attackHeld = _attackRequested = _liftRequested = _abilityRequested = _grabHeld = _queuedPunch = false;
         }
 
         /// <summary>Advances action windows and resolves validated contacts.</summary>
@@ -183,7 +256,7 @@ namespace PawArena.Gameplay.Combat
         private void TickFree()
         {
             if (_abilityRequested && TryActivateAbility()) { return; }
-            if (_attackRequested) { BeginPunch(); return; }
+            if (_attackRequested || _attackHeld) { BeginPunch(); return; }
             if (_grabHeld)
             {
                 BeginAction(CatCombatPhase.Grab);
@@ -192,13 +265,17 @@ namespace PawArena.Gameplay.Combat
 
         private void TickPunch()
         {
-            if (_attackRequested && _actionElapsed >= _settings.PunchSeconds - _settings.ComboBufferSeconds) { _queuedPunch = true; }
+            if (_attackRequested || (_attackHeld &&
+                _actionElapsed >= _settings.PunchSeconds - _settings.ComboBufferSeconds))
+            {
+                _queuedPunch = true;
+            }
             // Resolve when the simulation crosses the contact marker; a long frame must not skip the hit entirely.
             if (!_actionTriggered && _actionElapsed >= _settings.PunchContactStart)
             {
                 _actionTriggered = true;
                 HitCone(_settings.PunchRange, _settings.PunchAngle, _settings.PunchDamage * _actor.DamageMultiplier,
-                    _settings.PunchImpulse * _actor.DamageMultiplier);
+                    _settings.PunchImpulse * _actor.DamageMultiplier, _settings.PunchLiftImpulse);
             }
             if (_actionElapsed < _settings.PunchSeconds) { return; }
             if (_queuedPunch) { BeginPunch(); }
@@ -264,8 +341,20 @@ namespace PawArena.Gameplay.Combat
         private void BeginPunch()
         {
             _queuedPunch = false;
+            SelectPunchPresentation();
             BeginAction(CatCombatPhase.Punch);
             _animation.PlayAction("Cat_Punch", _settings.PunchSeconds, false);
+        }
+
+        private void SelectPunchPresentation()
+        {
+            _punchUsesLeftArm = (_punchSequence & 1) == 0;
+            _punchSequence++;
+
+            var target = FindTarget(_settings.PunchRange, _settings.PunchAngle);
+            _punchAimPoint = target != null
+                ? target.transform.position + Vector3.up * .92f
+                : transform.position + transform.forward * _settings.PunchRange + Vector3.up * .92f;
         }
 
         private bool TryActivateAbility()
@@ -388,9 +477,9 @@ namespace PawArena.Gameplay.Combat
             action();
         }
 
-        private void HitCone(float range, float angle, float damage, float impulse)
+        private void HitCone(float range, float angle, float damage, float impulse, float liftImpulse = 1.2f)
         {
-            HitEnvironment(range, angle, damage, impulse);
+            HitEnvironment(range, angle, damage, impulse, liftImpulse);
             var actors = CatCombatant.Active;
             for (var i = 0; i < actors.Count; i++)
             {
@@ -398,7 +487,7 @@ namespace PawArena.Gameplay.Combat
                 if (!IsTargetInCone(target, range, angle) || WasHit(target)) { continue; }
                 MarkHit(target);
                 var direction = Vector3.ProjectOnPlane(target.transform.position - transform.position, Vector3.up).normalized;
-                target.ReceiveHit(_actor, damage, direction * impulse + Vector3.up * 1.2f);
+                target.ReceiveHit(_actor, damage, direction * impulse + Vector3.up * liftImpulse);
             }
         }
 
@@ -417,7 +506,7 @@ namespace PawArena.Gameplay.Combat
             }
         }
 
-        private void HitEnvironment(float range, float angle, float damage, float impulse)
+        private void HitEnvironment(float range, float angle, float damage, float impulse, float liftImpulse = 1.2f)
         {
             var origin = transform.position + Vector3.up * .8f;
             var count = Physics.OverlapSphereNonAlloc(origin, range, _environmentHits,
@@ -438,7 +527,7 @@ namespace PawArena.Gameplay.Combat
                 var direction = Vector3.ProjectOnPlane(contact - origin, Vector3.up).normalized;
                 if (direction.sqrMagnitude < .001f) { direction = transform.forward; }
                 if (Vector3.Dot(transform.forward, direction) < minimumDot) { continue; }
-                receiver.ApplyImpact(contact, direction * impulse + Vector3.up * 1.2f, damage);
+                receiver.ApplyImpact(contact, direction * impulse + Vector3.up * liftImpulse, damage);
             }
             Array.Clear(_environmentHits, 0, count);
         }

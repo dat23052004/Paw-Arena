@@ -8,6 +8,8 @@ namespace PawArena.Core.Match
     /// </summary>
     public sealed class MatchSelectionService
     {
+        private const string AutomaticBotIdPrefix = "bot-auto-";
+
         private readonly Random _random;
 
         /// <summary>Creates a deterministic selector from a server-owned random seed.</summary>
@@ -17,7 +19,7 @@ namespace PawArena.Core.Match
         }
 
         /// <summary>
-        /// Attempts to create an assignment while excluding AFK members and prioritizing humans.
+        /// Creates an assignment that keeps eligible humans and backfills only the missing valid slots.
         /// </summary>
         public bool TryCreateAssignment(
             IReadOnlyList<LobbyMember> lobbyMembers,
@@ -56,12 +58,11 @@ namespace PawArena.Core.Match
                 return false;
             }
 
-            var eligibleCount = eligibleHumans.Count + eligibleBots.Count;
             var candidateMaps = new List<ArenaMapRule>();
             for (var index = 0; index < maps.Count; index++)
             {
                 var map = maps[index];
-                if (HasValidMode(map, eligibleCount))
+                if (GetBackfilledParticipantCount(map, eligibleHumans.Count) > 0)
                 {
                     candidateMaps.Add(map);
                 }
@@ -73,9 +74,9 @@ namespace PawArena.Core.Match
             }
 
             var selectedMap = candidateMaps[_random.Next(candidateMaps.Count)];
-            var maximumPlayers = Math.Min(selectedMap.MaximumPlayers, eligibleCount);
-            // Do not exclude an eligible player merely to expose more team-mode voting options.
-            var participantCount = GetLargestCompatibleParticipantCount(selectedMap, maximumPlayers);
+            var participantCount = GetBackfilledParticipantCount(
+                selectedMap,
+                eligibleHumans.Count);
             var validModes = GetCompatibleModes(selectedMap, participantCount);
             var selectedMode = validModes[_random.Next(validModes.Count)];
 
@@ -88,10 +89,31 @@ namespace PawArena.Core.Match
                 participants.Add(new MatchParticipant(eligibleHumans[index].PlayerId, false));
             }
 
-            var requiredBots = participantCount - participants.Count;
-            for (var index = 0; index < requiredBots; index++)
+            var requiredBotCount = participantCount - participants.Count;
+            var retainedBotCount = Math.Min(requiredBotCount, eligibleBots.Count);
+            for (var index = 0; index < retainedBotCount; index++)
             {
                 participants.Add(new MatchParticipant(eligibleBots[index].PlayerId, true));
+            }
+
+            if (participants.Count < participantCount)
+            {
+                var usedIds = new HashSet<string>(StringComparer.Ordinal);
+                for (var index = 0; index < lobbyMembers.Count; index++)
+                {
+                    var member = lobbyMembers[index];
+                    if (member != null)
+                    {
+                        usedIds.Add(member.PlayerId);
+                    }
+                }
+
+                var botNumber = 1;
+                while (participants.Count < participantCount)
+                {
+                    var botId = CreateAutomaticBotId(usedIds, ref botNumber);
+                    participants.Add(new MatchParticipant(botId, true));
+                }
             }
 
             assignment = new MatchAssignment(
@@ -103,46 +125,52 @@ namespace PawArena.Core.Match
             return true;
         }
 
-        private static bool HasValidMode(ArenaMapRule map, int eligibleCount)
+        private static int GetBackfilledParticipantCount(
+            ArenaMapRule map,
+            int eligibleHumanCount)
         {
-            var maximumPlayers = Math.Min(map.MaximumPlayers, eligibleCount);
-            for (var participantCount = map.MinimumPlayers;
-                 participantCount <= maximumPlayers;
+            var retainedHumanCount = Math.Min(eligibleHumanCount, map.MaximumPlayers);
+            var firstCandidate = Math.Max(retainedHumanCount, map.MinimumPlayers);
+            for (var participantCount = firstCandidate;
+                 participantCount <= map.MaximumPlayers;
                  participantCount++)
             {
-                for (var modeIndex = 0; modeIndex < map.SupportedModes.Count; modeIndex++)
+                if (HasCompatibleMode(map, participantCount))
                 {
-                    if (map.SupportsParticipantCount(
-                            map.SupportedModes[modeIndex],
-                            participantCount))
-                    {
-                        return true;
-                    }
+                    return participantCount;
                 }
             }
 
-            return false;
-        }
-
-        private static int GetLargestCompatibleParticipantCount(
-            ArenaMapRule map,
-            int maximumPlayers)
-        {
-            for (var participantCount = maximumPlayers;
-                 participantCount >= map.MinimumPlayers;
-                 participantCount--)
+            // When a lobby is larger than the map capacity, retain the largest compatible
+            // human-only snapshot. Bots never displace an eligible human.
+            if (eligibleHumanCount > map.MaximumPlayers)
             {
-                for (var modeIndex = 0; modeIndex < map.SupportedModes.Count; modeIndex++)
+                for (var participantCount = map.MaximumPlayers;
+                     participantCount >= map.MinimumPlayers;
+                     participantCount--)
                 {
-                    if (map.SupportsParticipantCount(
-                            map.SupportedModes[modeIndex],
-                            participantCount))
+                    if (HasCompatibleMode(map, participantCount))
                     {
                         return participantCount;
                     }
                 }
             }
             return 0;
+        }
+
+        private static bool HasCompatibleMode(ArenaMapRule map, int participantCount)
+        {
+            for (var modeIndex = 0; modeIndex < map.SupportedModes.Count; modeIndex++)
+            {
+                if (map.SupportsParticipantCount(
+                        map.SupportedModes[modeIndex],
+                        participantCount))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static List<MatchMode> GetCompatibleModes(
@@ -169,6 +197,21 @@ namespace PawArena.Core.Match
                 var swapIndex = _random.Next(index + 1);
                 (values[index], values[swapIndex]) = (values[swapIndex], values[index]);
             }
+        }
+
+        private static string CreateAutomaticBotId(
+            ISet<string> usedIds,
+            ref int botNumber)
+        {
+            string botId;
+            do
+            {
+                botId = $"{AutomaticBotIdPrefix}{botNumber:00}";
+                botNumber++;
+            }
+            while (!usedIds.Add(botId));
+
+            return botId;
         }
     }
 }

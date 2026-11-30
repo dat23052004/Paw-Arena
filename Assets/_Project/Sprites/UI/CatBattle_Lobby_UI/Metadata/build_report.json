@@ -1,0 +1,16 @@
+{
+  "reference_size": [
+    1536,
+    1024
+  ],
+  "metadata_records": 119,
+  "extracted_records": 75,
+  "reconstructed_records": 38,
+  "composited_records": 6,
+  "assets_requiring_manual_correction": [],
+  "limitations": [
+    "Small secondary controls retain the source atlas resolution.",
+    "Runtime values and localized labels should use TextMeshPro.",
+    "Flattened source composites are retained only as reference files."
+  ]
+}

@@ -34,6 +34,11 @@ namespace PawArena.Core.Settings
         void SetScreenShakeEnabled(bool isEnabled);
 
         /// <summary>
+        /// Enables or disables playback of copyrighted music.
+        /// </summary>
+        void SetCopyrightedMusicEnabled(bool isEnabled);
+
+        /// <summary>
         /// Updates the gift receiving policy.
         /// </summary>
         void SetGiftsPolicy(GiftsPolicy policy);

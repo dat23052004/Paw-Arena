@@ -19,6 +19,7 @@ namespace PawArena.Bootstrap
     public sealed class InventoryBootstrap : MonoBehaviour
     {
         [SerializeField] private InventoryView _view = null;
+        [SerializeField] private EmoteWheelView _emoteView = null;
         [SerializeField] private LobbyHudView _hudView = null;
         [Tooltip("Used by the standalone UI showcase when the application composition root is absent.")]
         [SerializeField] private ItemCatalog _fallbackCatalog = null;
@@ -42,6 +43,7 @@ namespace PawArena.Bootstrap
             }
 
             _view ??= GetComponent<InventoryView>();
+            ResolveEmoteView();
             _hudView ??= GetComponent<LobbyHudView>();
             if (_view == null)
             {
@@ -56,7 +58,8 @@ namespace PawArena.Bootstrap
                 _presentationCatalog = catalog as ItemCatalog ?? _fallbackCatalog;
                 _session = new InventorySession(profile, catalog);
                 BindCharacter(profile.Inventory);
-                _view.Bind(_session, ResolveIcon, ResolveDescription);
+                _view.Bind(_session, ResolveIcon, ResolveDescription, ResolveDetailStats);
+                _emoteView?.Bind(_session, ResolveIcon);
                 _hudView?.Bind(_session.Wallet, () => _session.Save());
             }
             catch (Exception exception)
@@ -83,6 +86,7 @@ namespace PawArena.Bootstrap
                 _view.Unbind();
             }
 
+            _emoteView?.Unbind();
             _hudView?.Unbind();
 
             _session?.Dispose();
@@ -208,9 +212,74 @@ namespace PawArena.Bootstrap
                     : string.Empty;
         }
 
+        private InventoryView.DetailStats ResolveDetailStats(string itemId)
+        {
+            if (_presentationCatalog == null ||
+                !_presentationCatalog.TryGetDefinition(itemId, out var definition))
+            {
+                return default;
+            }
+
+            if (definition is AbilityDefinition ability)
+            {
+                return new InventoryView.DetailStats(
+                    "Cooldown",
+                    FormatSeconds(ability.CooldownSeconds),
+                    "Lasts",
+                    FormatSeconds(ability.DurationSeconds));
+            }
+
+            if (definition is EffectDefinition effect)
+            {
+                return new InventoryView.DetailStats(
+                    "Type",
+                    effect.TriggerType.ToString(),
+                    "Plays",
+                    EffectTriggerLabel(effect.TriggerType));
+            }
+
+            return default;
+        }
+
+        private static string FormatSeconds(float seconds) =>
+            seconds.ToString(seconds % 1f == 0f ? "0" : "0.#") + "s";
+
+        private static string EffectTriggerLabel(EffectTriggerType triggerType) => triggerType switch
+        {
+            EffectTriggerType.Win => "When you win",
+            EffectTriggerType.Knockout => "When knocked out",
+            EffectTriggerType.Footsteps => "As you move",
+            EffectTriggerType.Kill => "When you score",
+            EffectTriggerType.Hit => "When you hit",
+            EffectTriggerType.Trail => "Behind you as you move",
+            _ => triggerType.ToString()
+        };
+
+        private void ResolveEmoteView()
+        {
+            _emoteView ??= GetComponentInChildren<EmoteWheelView>(true);
+            if (_emoteView != null || !Application.isPlaying)
+            {
+                return;
+            }
+
+            var transforms = GetComponentsInChildren<Transform>(true);
+            for (var index = 0; index < transforms.Length; index++)
+            {
+                if (!string.Equals(transforms[index].name, "Window_Emotes", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                _emoteView = transforms[index].gameObject.AddComponent<EmoteWheelView>();
+                return;
+            }
+        }
+
         private void OnValidate()
         {
             _view ??= GetComponent<InventoryView>();
+            _emoteView ??= GetComponentInChildren<EmoteWheelView>(true);
             _hudView ??= GetComponent<LobbyHudView>();
             _standaloneProfileId = string.IsNullOrWhiteSpace(_standaloneProfileId)
                 ? "paw-arena-ui-preview"

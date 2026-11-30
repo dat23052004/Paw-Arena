@@ -19,7 +19,7 @@ MonoBehaviour:
   _rarity: 0
   _unlockType: 0
   _price: 0
-  _icon: {fileID: 21300000, guid: f718d1baf024a2749a8153c97abf4414, type: 3}
+  _icon: {fileID: 21300000, guid: 6f937c9d11160b346879755f301edc60, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 3
