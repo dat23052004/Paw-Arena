@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using PawArena.Core.Control;
 using PawArena.UI.Motion;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace PawArena.UI.Navigation
@@ -29,6 +31,7 @@ namespace PawArena.UI.Navigation
         private readonly Dictionary<UIScreenId, UIScreen> _screenById = new();
         private readonly List<UIScreenId> _history = new();
         private readonly List<ButtonListener> _listeners = new();
+        private InputAction _backAction;
         private bool _initialized;
 
         /// <inheritdoc />
@@ -42,7 +45,23 @@ namespace PawArena.UI.Navigation
         /// <inheritdoc />
         public bool CanGoBack => _history.Count > 0;
 
-        private void Awake() => Initialize();
+        private void Awake()
+        {
+            Initialize();
+            CreateBackAction();
+        }
+
+        private void OnEnable()
+        {
+            BindControls();
+            _backAction?.Enable();
+        }
+
+        private void OnDisable()
+        {
+            _backAction?.Disable();
+            UnbindControls();
+        }
 
         /// <summary>Builds the screen registry and binds authored navigation controls once.</summary>
         public void Initialize()
@@ -53,10 +72,10 @@ namespace PawArena.UI.Navigation
             }
 
             RebuildRegistry();
-            UIRaycastTargetOptimizer.Optimize(transform);
-            BindControls();
+            UIRaycastTargetOptimizer.Optimize(transform, _modalDimmer);
             HideAllScreens(true);
             SetDimmerVisible(false, true);
+            GameplayInputGate.SetUiBlocked(false);
             _initialized = true;
 
             if (_initialScreen != UIScreenId.None)
@@ -67,7 +86,15 @@ namespace PawArena.UI.Navigation
 
         private void OnDestroy()
         {
+            GameplayInputGate.SetUiBlocked(false);
             UnbindControls();
+            if (_backAction != null)
+            {
+                _backAction.performed -= HandleBackPerformed;
+                _backAction.Dispose();
+                _backAction = null;
+            }
+
             _initialized = false;
         }
 
@@ -98,6 +125,7 @@ namespace PawArena.UI.Navigation
 
             _history.Add(screenId);
             Show(nextScreen);
+            SyncGameplayInputGate();
             ScreenChanged?.Invoke(previousId, screenId);
             return true;
         }
@@ -120,6 +148,7 @@ namespace PawArena.UI.Navigation
             _history.Clear();
             _history.Add(screenId);
             Show(nextScreen);
+            SyncGameplayInputGate();
             ScreenChanged?.Invoke(previousId, screenId);
             return true;
         }
@@ -149,6 +178,7 @@ namespace PawArena.UI.Navigation
                 SetDimmerVisible(false);
             }
 
+            SyncGameplayInputGate();
             ScreenChanged?.Invoke(previousId, nextId);
             return true;
         }
@@ -163,18 +193,41 @@ namespace PawArena.UI.Navigation
             if (previousId == UIScreenId.None)
             {
                 SetDimmerVisible(false);
+                SyncGameplayInputGate();
                 return false;
             }
 
             HideAllScreens(false);
             _history.Clear();
             SetDimmerVisible(false);
+            SyncGameplayInputGate();
             ScreenChanged?.Invoke(previousId, UIScreenId.None);
             return true;
         }
 
         /// <summary>Handles an Escape, gamepad back or close-button intent.</summary>
         public void HandleBackRequested() => GoBack();
+
+        private void CreateBackAction()
+        {
+            if (_backAction != null)
+            {
+                return;
+            }
+
+            _backAction = new InputAction("UI Back", InputActionType.Button);
+            _backAction.AddBinding("<Keyboard>/escape");
+            _backAction.AddBinding("<Gamepad>/buttonEast");
+            _backAction.performed += HandleBackPerformed;
+        }
+
+        private void HandleBackPerformed(InputAction.CallbackContext context)
+        {
+            if (CurrentScreen != UIScreenId.None)
+            {
+                GoBack();
+            }
+        }
 
         private void Show(UIScreen screen)
         {
@@ -295,6 +348,9 @@ namespace PawArena.UI.Navigation
             }
         }
 
+        private void SyncGameplayInputGate() =>
+            GameplayInputGate.SetUiBlocked(CurrentScreen != UIScreenId.None);
+
         private void OnValidate()
         {
             RemoveMissing(_screens);
@@ -343,7 +399,7 @@ namespace PawArena.UI.Navigation
         private static readonly HashSet<Graphic> RequiredTargets = new();
 
         /// <summary>Runs once when the UI composition root initializes.</summary>
-        public static void Optimize(Transform root)
+        public static void Optimize(Transform root, GameObject blockingSurface)
         {
             if (root == null)
             {
@@ -354,6 +410,7 @@ namespace PawArena.UI.Navigation
             CollectSelectableTargets(root);
             CollectScrollTargets(root);
             CollectExplicitEventTargets(root);
+            AddGraphic(blockingSurface != null ? blockingSurface.GetComponent<Graphic>() : null);
 
             var graphics = root.GetComponentsInChildren<Graphic>(true);
             for (var i = 0; i < graphics.Length; i++)

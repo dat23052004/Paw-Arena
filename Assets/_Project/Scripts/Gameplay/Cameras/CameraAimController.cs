@@ -1,3 +1,4 @@
+using PawArena.Core.Control;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -71,6 +72,12 @@ namespace PawArena.Gameplay.Cameras
         {
             if (_equipmentActive && _equipmentTarget == null) { EndEquipmentAim(); }
             _planarTurnSpeed = 0;
+            if (GameplayInputGate.IsUiBlocked)
+            {
+                ReleaseCursor();
+                return;
+            }
+
             if (_target == null || !_focused || _inputMode == CameraInputMode.Disabled)
             {
                 ReleaseCursor();

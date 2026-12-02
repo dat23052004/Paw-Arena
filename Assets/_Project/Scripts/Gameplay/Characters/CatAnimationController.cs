@@ -10,10 +10,7 @@ namespace PawArena.Gameplay.Characters
         private const float StanceBlendSeconds = .08f;
         public const string PunchLayerName = "Combat Upper Body";
         public const string RunSpeedParameter = "LocomotionSpeed";
-        public const string PunchSpeedParameter = "PunchSpeed";
         private static readonly int RunSpeedHash = Animator.StringToHash(RunSpeedParameter);
-        private static readonly int PunchSpeedHash = Animator.StringToHash(PunchSpeedParameter);
-        private static readonly int PunchStateHash = Animator.StringToHash(PunchLayerName + ".Cat_Punch");
         private static readonly string[] Clips = { "Cat_Idle", "Cat_Run", "Cat_Punch", "Cat_Grab", "Cat_Lift", "Cat_Jump" };
         public static int PreviewClipCount => Clips.Length;
         [SerializeField] private CatLocomotion _motor;
@@ -114,8 +111,8 @@ namespace PawArena.Gameplay.Characters
             if (IsUpperBodyAction)
             {
                 _animator.speed = 1;
-                _animator.SetFloat(PunchSpeedHash, _actionSpeed);
-                _animator.Play(PunchStateHash, _punchLayer, 0);
+                _punchWeight = 0;
+                _animator.SetLayerWeight(_punchLayer, 0);
                 PresentLocomotion();
             }
             else
@@ -206,12 +203,7 @@ namespace PawArena.Gameplay.Characters
         private void PresentPunchLayer(float delta)
         {
             if (_punchLayer < 0) { return; }
-            if (IsPreviewing || (IsPlayingAction && !IsUpperBodyAction)) { _punchWeight = 0; }
-            else
-            {
-                var active = IsPlayingAction && IsUpperBodyAction;
-                _punchWeight = Mathf.MoveTowards(_punchWeight, active ? 1 : 0, delta / (active ? .04f : StanceBlendSeconds));
-            }
+            _punchWeight = Mathf.MoveTowards(_punchWeight, 0, delta / StanceBlendSeconds);
             _animator.SetLayerWeight(_punchLayer, _punchWeight);
         }
 

@@ -12,8 +12,12 @@ namespace PawArena.UI.Hud
     [DisallowMultipleComponent]
     public sealed class MatchCountdownView : MonoBehaviour
     {
+        private const string RuntimeObjectName = "MatchCountdown";
+        private const string HudRootName = "HUDRoot";
         private const string ModalDimmerName = "ModalDimmer";
         private const string ModalLayerName = "ModalLayer";
+        private const int InitialMapPreviewSeconds = 4;
+        private const int FinalMapPreviewStartsAtSeconds = 5;
 
         private static readonly MatchMode[] DisplayModes =
         {
@@ -25,6 +29,7 @@ namespace PawArena.UI.Hud
         [SerializeField] private CanvasGroup _canvasGroup = null;
         [SerializeField] private Image _rootBackground = null;
         [SerializeField] private TMP_Text _statusText = null;
+        [SerializeField] private TMP_Text _statusTextCount = null;
         [SerializeField] private GameObject _mapPanel = null;
         [SerializeField] private Image _mapThumbnail = null;
         [SerializeField] private TMP_Text _mapNameText = null;
@@ -34,12 +39,74 @@ namespace PawArena.UI.Hud
         private readonly Button[] _modeButtons = new Button[3];
         private readonly TMP_Text[] _modeLabels = new TMP_Text[3];
         private readonly TMP_Text[] _modeCounts = new TMP_Text[3];
+        private readonly TMP_Text[] _modeSelectedMarks = new TMP_Text[3];
         private Image _fallbackMapArt;
         private bool _dynamicPresentationIsolated;
         private MatchMode _thirdDisplayMode = MatchMode.Squads;
 
         /// <summary>Raised when the player submits a vote intent for server validation.</summary>
         public event Action<MatchMode> ModeVoteRequested;
+
+        /// <summary>Creates the fallback countdown presentation under an existing UI root.</summary>
+        public static MatchCountdownView CreateRuntime(Transform parent)
+        {
+            if (parent == null)
+            {
+                return null;
+            }
+
+            parent = ResolveHudRoot(parent);
+
+            var countdownObject = new GameObject(
+                RuntimeObjectName,
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(CanvasGroup),
+                typeof(Image));
+            countdownObject.SetActive(false);
+            var countdownTransform = countdownObject.GetComponent<RectTransform>();
+            countdownTransform.SetParent(parent, false);
+            countdownTransform.anchorMin = Vector2.zero;
+            countdownTransform.anchorMax = Vector2.one;
+            countdownTransform.pivot = new Vector2(0.5f, 0.5f);
+            countdownTransform.anchoredPosition = Vector2.zero;
+            countdownTransform.sizeDelta = Vector2.zero;
+
+            var background = countdownObject.GetComponent<Image>();
+            background.color = Color.clear;
+            background.raycastTarget = false;
+
+            var statusObject = new GameObject(
+                "StatusText",
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(TextMeshProUGUI));
+            var statusTransform = statusObject.GetComponent<RectTransform>();
+            statusTransform.SetParent(countdownTransform, false);
+            statusTransform.anchorMin = new Vector2(0.5f, 1f);
+            statusTransform.anchorMax = new Vector2(0.5f, 1f);
+            statusTransform.pivot = new Vector2(0.5f, 1f);
+            statusTransform.anchoredPosition = new Vector2(0f, -18f);
+            statusTransform.sizeDelta = new Vector2(650f, 82f);
+
+            var statusText = statusObject.GetComponent<TextMeshProUGUI>();
+            statusText.font = TMP_Settings.defaultFontAsset;
+            statusText.fontSize = 42f;
+            statusText.fontStyle = FontStyles.Bold;
+            statusText.alignment = TextAlignmentOptions.Center;
+            statusText.color = Color.white;
+            statusText.raycastTarget = false;
+
+            var countdownView = countdownObject.AddComponent<MatchCountdownView>();
+            countdownObject.SetActive(true);
+            return countdownView;
+        }
+
+        private static Transform ResolveHudRoot(Transform parent)
+        {
+            var root = parent.Find(HudRootName);
+            return root != null ? root : parent;
+        }
 
         private void Awake()
         {
@@ -79,13 +146,15 @@ namespace PawArena.UI.Hud
             MatchModeVoteState voteState = null)
         {
             PreparePresentation();
+            var modeVotingVisible = ShouldShowModeVoting(showModes, seconds);
             SetRootBackgroundVisible(true);
-            SetVisible(true, showModes);
+            SetVisible(true, modeVotingVisible);
+            RuntimeUiState.SetText(_statusText, "Starting in");
             RuntimeUiState.SetText(
-                _statusText,
-                $"Starting in <color=#FFD33D>{Mathf.Max(0, seconds)}</color>");
+                _statusTextCount,
+                $"<color=#FFD33D>{Mathf.Max(0, seconds)}</color>");
 
-            RuntimeUiState.SetActive(_mapPanel, true);
+            RuntimeUiState.SetActive(_mapPanel, !modeVotingVisible);
             RuntimeUiState.SetText(
                 _mapNameText,
                 string.IsNullOrWhiteSpace(mapName) ? "Unknown Map" : mapName);
@@ -120,7 +189,7 @@ namespace PawArena.UI.Hud
                 }
             }
 
-            UpdateModeCards(showModes, selectedMode, supportedModes, voteState);
+            UpdateModeCards(modeVotingVisible, selectedMode, supportedModes, voteState);
         }
 
         /// <summary>Shows a preparation failure without incorrectly labelling the player AFK.</summary>
@@ -130,18 +199,11 @@ namespace PawArena.UI.Hud
             SetRootBackgroundVisible(true);
             SetVisible(true, false);
             SetMatchDetailsVisible(false);
-            RuntimeUiState.SetText(_statusText, "Không thể chuẩn bị map\nĐã hủy bắt đầu trận");
+            SetStatusMessage("Không thể chuẩn bị map\nĐã hủy bắt đầu trận");
         }
 
-        /// <summary>Shows that AFK prevents the local player from receiving an assignment.</summary>
-        public void ShowAfk()
-        {
-            PreparePresentation();
-            SetRootBackgroundVisible(true);
-            SetVisible(true, false);
-            SetMatchDetailsVisible(false);
-            RuntimeUiState.SetText(_statusText, "AFK đang bật\nBạn sẽ không được ghép trận");
-        }
+        /// <summary>Keeps countdown presentation silent while the local player is AFK.</summary>
+        public void ShowAfk() => Hide();
 
         /// <summary>Shows the currently followed active participant.</summary>
         public void ShowSpectating(string playerName, int activeCount)
@@ -150,8 +212,7 @@ namespace PawArena.UI.Hud
             SetRootBackgroundVisible(true);
             SetVisible(true, false);
             SetMatchDetailsVisible(false);
-            RuntimeUiState.SetText(
-                _statusText,
+            SetStatusMessage(
                 $"ĐANG THEO DÕI: {playerName}\nCòn lại: {Mathf.Max(0, activeCount)}\n" +
                 "Tab / phím trái-phải để đổi người xem");
         }
@@ -163,8 +224,7 @@ namespace PawArena.UI.Hud
             SetRootBackgroundVisible(true);
             SetVisible(true, false);
             SetMatchDetailsVisible(false);
-            RuntimeUiState.SetText(
-                _statusText,
+            SetStatusMessage(
                 isLocalPlayer ? "BẠN CHIẾN THẮNG!" : $"NGƯỜI CHIẾN THẮNG: {playerName}");
         }
 
@@ -172,7 +232,7 @@ namespace PawArena.UI.Hud
         public void ShowTeamWinner(int teamIndex, bool isLocalTeam)
         {
             ShowWinner(string.Empty, false);
-            RuntimeUiState.SetText(_statusText, isLocalTeam
+            SetStatusMessage(isLocalTeam
                 ? "ĐỘI CỦA BẠN CHIẾN THẮNG!"
                 : $"ĐỘI {teamIndex + 1} CHIẾN THẮNG!");
         }
@@ -180,7 +240,7 @@ namespace PawArena.UI.Hud
         public void ShowObjectiveWinners(string names, bool isLocalWinner)
         {
             ShowWinner(string.Empty, isLocalWinner);
-            RuntimeUiState.SetText(_statusText, (isLocalWinner ? "BẠN CHIẾN THẮNG!" : "ROCKET ĐÃ PHÓNG!") +
+            SetStatusMessage((isLocalWinner ? "BẠN CHIẾN THẮNG!" : "ROCKET ĐÃ PHÓNG!") +
                 "\nNgười chiến thắng: " + names);
         }
 
@@ -191,7 +251,7 @@ namespace PawArena.UI.Hud
             SetRootBackgroundVisible(true);
             SetVisible(true, false);
             SetMatchDetailsVisible(false);
-            RuntimeUiState.SetText(_statusText, "HÒA!");
+            SetStatusMessage("HÒA!");
         }
 
         /// <summary>Hides the countdown once gameplay starts.</summary>
@@ -209,6 +269,15 @@ namespace PawArena.UI.Hud
             _canvasGroup ??= GetComponent<CanvasGroup>();
             _rootBackground ??= GetComponent<Image>();
             _statusText ??= transform.Find("StatusText")?.GetComponent<TMP_Text>();
+            _statusTextCount ??= transform.Find("StatusTextCount")?.GetComponent<TMP_Text>();
+            EnsureStatusCountText();
+            if (_fallbackMapArt == null && _mapPanel != null)
+            {
+                _fallbackMapArt = _mapPanel.transform
+                    .Find("Thumbnail/FallbackPlatform")
+                    ?.GetComponent<Image>();
+            }
+
             if (_mapPanel != null && _mapThumbnail != null && _mapNameText != null &&
                 _modePanel != null && BindModeCards())
             {
@@ -218,7 +287,11 @@ namespace PawArena.UI.Hud
 
             if (transform is RectTransform rootRect)
             {
-                rootRect.sizeDelta = new Vector2(700f, 440f);
+                rootRect.anchorMin = Vector2.zero;
+                rootRect.anchorMax = Vector2.one;
+                rootRect.pivot = new Vector2(0.5f, 0.5f);
+                rootRect.anchoredPosition = Vector2.zero;
+                rootRect.sizeDelta = Vector2.zero;
             }
 
             var referenceFont = _statusText != null ? _statusText.font : null;
@@ -236,7 +309,36 @@ namespace PawArena.UI.Hud
             }
 
             RuntimeUiState.EnsureNonInteractiveNestedCanvas(_statusText.gameObject);
+            if (_statusTextCount != null)
+            {
+                RuntimeUiState.EnsureNonInteractiveNestedCanvas(_statusTextCount.gameObject);
+            }
+
             _dynamicPresentationIsolated = true;
+        }
+
+        private void SetStatusMessage(string message)
+        {
+            RuntimeUiState.SetText(_statusText, message);
+            RuntimeUiState.SetText(_statusTextCount, string.Empty);
+        }
+
+        private void EnsureStatusCountText()
+        {
+            if (_statusTextCount != null || _statusText == null)
+            {
+                return;
+            }
+
+            _statusTextCount = CreateText(
+                transform,
+                "StatusTextCount",
+                string.Empty,
+                new Vector2(161f, -66f),
+                new Vector2(74f, 76f),
+                48f,
+                _statusText.font,
+                new Vector2(0.5f, 1f));
         }
 
         private void ConfigureStatusText()
@@ -250,11 +352,26 @@ namespace PawArena.UI.Hud
             rect.anchorMin = new Vector2(0.5f, 1f);
             rect.anchorMax = new Vector2(0.5f, 1f);
             rect.pivot = new Vector2(0.5f, 1f);
-            rect.sizeDelta = new Vector2(650f, 82f);
-            rect.anchoredPosition = new Vector2(0f, -18f);
-            _statusText.fontSize = 42f;
+            rect.sizeDelta = new Vector2(320f, 76f);
+            rect.anchoredPosition = new Vector2(-46f, -66f);
+            _statusText.fontSize = 48f;
             _statusText.fontStyle = FontStyles.Bold;
             _statusText.alignment = TextAlignmentOptions.Center;
+
+            if (_statusTextCount == null)
+            {
+                return;
+            }
+
+            var countRect = _statusTextCount.rectTransform;
+            countRect.anchorMin = new Vector2(0.5f, 1f);
+            countRect.anchorMax = new Vector2(0.5f, 1f);
+            countRect.pivot = new Vector2(0.5f, 1f);
+            countRect.sizeDelta = new Vector2(74f, 76f);
+            countRect.anchoredPosition = new Vector2(161f, -66f);
+            _statusTextCount.fontSize = 48f;
+            _statusTextCount.fontStyle = FontStyles.Bold;
+            _statusTextCount.alignment = TextAlignmentOptions.Center;
         }
 
         private void BuildMapPanel(TMP_FontAsset font)
@@ -278,22 +395,22 @@ namespace PawArena.UI.Hud
             rect.anchorMin = new Vector2(0.5f, 1f);
             rect.anchorMax = new Vector2(0.5f, 1f);
             rect.pivot = new Vector2(0.5f, 1f);
-            rect.sizeDelta = new Vector2(410f, 210f);
-            rect.anchoredPosition = new Vector2(0f, -108f);
+            rect.sizeDelta = new Vector2(330f, 190f);
+            rect.anchoredPosition = new Vector2(0f, -210f);
             var background = _mapPanel.GetComponent<Image>();
-            background.color = new Color32(22, 56, 91, 245);
+            background.color = new Color32(29, 78, 119, 245);
             background.raycastTarget = false;
 
-            CreateText(_mapPanel.transform, "MapChosenLabel", "Map chosen", new Vector2(0f, -18f),
-                new Vector2(360f, 36f), 26f, font, new Vector2(0.5f, 1f));
+            CreateText(_mapPanel.transform, "MapChosenLabel", "Map chosen", new Vector2(0f, 20f),
+                new Vector2(300f, 36f), 27f, font, new Vector2(0.5f, 1f));
 
             var thumbnailObject = new GameObject("Thumbnail", typeof(RectTransform), typeof(Image));
             thumbnailObject.transform.SetParent(_mapPanel.transform, false);
             var thumbnailRect = thumbnailObject.GetComponent<RectTransform>();
             thumbnailRect.anchorMin = new Vector2(0.5f, 0.5f);
             thumbnailRect.anchorMax = new Vector2(0.5f, 0.5f);
-            thumbnailRect.sizeDelta = new Vector2(374f, 122f);
-            thumbnailRect.anchoredPosition = new Vector2(0f, -8f);
+            thumbnailRect.sizeDelta = new Vector2(314f, 142f);
+            thumbnailRect.anchoredPosition = new Vector2(0f, 8f);
             _mapThumbnail = thumbnailObject.GetComponent<Image>();
             _mapThumbnail.raycastTarget = false;
 
@@ -302,14 +419,29 @@ namespace PawArena.UI.Hud
             var fallbackRect = fallbackObject.GetComponent<RectTransform>();
             fallbackRect.anchorMin = new Vector2(0.5f, 0.5f);
             fallbackRect.anchorMax = new Vector2(0.5f, 0.5f);
-            fallbackRect.sizeDelta = new Vector2(190f, 92f);
+            fallbackRect.sizeDelta = new Vector2(176f, 82f);
             fallbackRect.anchoredPosition = new Vector2(0f, -4f);
             fallbackRect.localRotation = Quaternion.Euler(0f, 0f, -7f);
             _fallbackMapArt = fallbackObject.GetComponent<Image>();
             _fallbackMapArt.raycastTarget = false;
 
-            _mapNameText = CreateText(_mapPanel.transform, "MapName", string.Empty, new Vector2(0f, 18f),
-                new Vector2(370f, 48f), 31f, font, new Vector2(0.5f, 0f));
+            var nameBackgroundObject = new GameObject(
+                "MapNameBackground",
+                typeof(RectTransform),
+                typeof(Image));
+            nameBackgroundObject.transform.SetParent(_mapPanel.transform, false);
+            var nameBackgroundRect = nameBackgroundObject.GetComponent<RectTransform>();
+            nameBackgroundRect.anchorMin = new Vector2(0.5f, 0f);
+            nameBackgroundRect.anchorMax = new Vector2(0.5f, 0f);
+            nameBackgroundRect.pivot = new Vector2(0.5f, 0f);
+            nameBackgroundRect.sizeDelta = new Vector2(314f, 42f);
+            nameBackgroundRect.anchoredPosition = new Vector2(0f, 8f);
+            var nameBackground = nameBackgroundObject.GetComponent<Image>();
+            nameBackground.color = new Color32(11, 38, 71, 238);
+            nameBackground.raycastTarget = false;
+
+            _mapNameText = CreateText(_mapPanel.transform, "MapName", string.Empty, new Vector2(0f, 29f),
+                new Vector2(296f, 38f), 23f, font, new Vector2(0.5f, 0f));
             _mapNameText.color = new Color32(255, 218, 62, 255);
         }
 
@@ -328,11 +460,11 @@ namespace PawArena.UI.Hud
             _modePanel = new GameObject("ServerModePanel", typeof(RectTransform));
             _modePanel.transform.SetParent(transform, false);
             var panelRect = _modePanel.GetComponent<RectTransform>();
-            panelRect.anchorMin = new Vector2(0.5f, 0f);
-            panelRect.anchorMax = new Vector2(0.5f, 0f);
-            panelRect.pivot = new Vector2(0.5f, 0f);
-            panelRect.sizeDelta = new Vector2(500f, 104f);
-            panelRect.anchoredPosition = new Vector2(0f, 12f);
+            panelRect.anchorMin = new Vector2(0.5f, 1f);
+            panelRect.anchorMax = new Vector2(0.5f, 1f);
+            panelRect.pivot = new Vector2(0.5f, 1f);
+            panelRect.sizeDelta = new Vector2(500f, 196f);
+            panelRect.anchoredPosition = new Vector2(0f, -210f);
 
             for (var index = 0; index < DisplayModes.Length; index++)
             {
@@ -343,18 +475,22 @@ namespace PawArena.UI.Hud
                     typeof(Button));
                 card.transform.SetParent(_modePanel.transform, false);
                 var rect = card.GetComponent<RectTransform>();
-                rect.anchorMin = new Vector2(0.5f, 0.5f);
-                rect.anchorMax = new Vector2(0.5f, 0.5f);
-                rect.sizeDelta = new Vector2(142f, 88f);
-                rect.anchoredPosition = new Vector2((index - 1) * 158f, 0f);
+                rect.anchorMin = new Vector2(0.5f, 1f);
+                rect.anchorMax = new Vector2(0.5f, 1f);
+                rect.pivot = new Vector2(0.5f, 1f);
+                rect.sizeDelta = new Vector2(142f, 170f);
+                rect.anchoredPosition = new Vector2((index - 1) * 158f, -13f);
                 _modeCards[index] = card.GetComponent<Image>();
                 _modeCards[index].raycastTarget = true;
                 _modeButtons[index] = card.GetComponent<Button>();
                 ConfigureModeButton(_modeButtons[index], _modeCards[index]);
                 _modeLabels[index] = CreateText(card.transform, "Label", DisplayModes[index].ToString(),
-                    new Vector2(0f, 4f), new Vector2(124f, 42f), 25f, font, new Vector2(0.5f, 0.5f));
+                    new Vector2(0f, 13f), new Vector2(116f, 36f), 25f, font, new Vector2(0.5f, 0f));
                 _modeCounts[index] = CreateText(card.transform, "Count", string.Empty,
-                    new Vector2(52f, -33f), new Vector2(34f, 28f), 17f, font, new Vector2(0.5f, 1f));
+                    new Vector2(56f, -8f), new Vector2(34f, 28f), 17f, font, new Vector2(0.5f, 1f));
+                _modeSelectedMarks[index] = CreateText(card.transform, "SelectedMark", "✓",
+                    new Vector2(54f, 12f), new Vector2(30f, 30f), 24f, font, new Vector2(0.5f, 0f));
+                _modeSelectedMarks[index].color = new Color32(66, 224, 73, 255);
             }
         }
 
@@ -377,8 +513,24 @@ namespace PawArena.UI.Hud
 
                 _modeLabels[index] = card?.Find("Label")?.GetComponent<TMP_Text>();
                 _modeCounts[index] = card?.Find("Count")?.GetComponent<TMP_Text>();
+                _modeSelectedMarks[index] = card?.Find("SelectedMark")?.GetComponent<TMP_Text>();
+                if (card != null && _modeSelectedMarks[index] == null)
+                {
+                    _modeSelectedMarks[index] = CreateText(
+                        card,
+                        "SelectedMark",
+                        "✓",
+                        new Vector2(54f, 12f),
+                        new Vector2(30f, 30f),
+                        24f,
+                        _statusText != null ? _statusText.font : null,
+                        new Vector2(0.5f, 0f));
+                    _modeSelectedMarks[index].color = new Color32(66, 224, 73, 255);
+                }
+
                 if (_modeCards[index] == null || _modeButtons[index] == null ||
-                    _modeLabels[index] == null || _modeCounts[index] == null)
+                    _modeLabels[index] == null || _modeCounts[index] == null ||
+                    _modeSelectedMarks[index] == null)
                 {
                     return false;
                 }
@@ -414,7 +566,7 @@ namespace PawArena.UI.Hud
                 {
                     MatchMode.Solos => "Solo",
                     MatchMode.Duos => "Duo",
-                    MatchMode.Teams => "Team",
+                    MatchMode.Teams => "Trios",
                     _ => "Squads"
                 });
                 var supported = ContainsMode(supportedModes, mode);
@@ -429,15 +581,13 @@ namespace PawArena.UI.Hud
                 }
 
                 var selected = mode == selectedMode;
-                var cardColor = selected
-                    ? new Color32(255, 196, 48, 255)
-                    : new Color32(61, 160, 218, 230);
+                var cardColor = Color.white;
                 if (_modeCards[index].color != cardColor)
                 {
                     _modeCards[index].color = cardColor;
                 }
 
-                Color labelColor = selected ? new Color32(34, 36, 41, 255) : Color.white;
+                var labelColor = Color.white;
                 if (_modeLabels[index].color != labelColor)
                 {
                     _modeLabels[index].color = labelColor;
@@ -446,7 +596,20 @@ namespace PawArena.UI.Hud
                 RuntimeUiState.SetText(
                     _modeCounts[index],
                     (voteState?.GetVoteCount(mode) ?? 0).ToString());
+                RuntimeUiState.SetActive(_modeSelectedMarks[index].gameObject, selected);
             }
+        }
+
+        private static bool ShouldShowModeVoting(bool mapSupportsVoting, int seconds)
+        {
+            if (!mapSupportsVoting)
+            {
+                return false;
+            }
+
+            var modeVotingStartsAt = AuthoritativeMatchServer.CountdownSeconds -
+                                     InitialMapPreviewSeconds;
+            return seconds <= modeVotingStartsAt && seconds > FinalMapPreviewStartsAtSeconds;
         }
 
         private static bool ContainsMode(IReadOnlyList<MatchMode> modes, MatchMode target)
@@ -594,8 +757,6 @@ namespace PawArena.UI.Hud
             text.fontSizeMax = fontSize;
             text.fontSizeMin = Mathf.Max(12f, fontSize - 8f);
             text.color = Color.white;
-            text.outlineColor = new Color32(10, 22, 51, 242);
-            text.outlineWidth = 0.14f;
             text.raycastTarget = false;
             return text;
         }

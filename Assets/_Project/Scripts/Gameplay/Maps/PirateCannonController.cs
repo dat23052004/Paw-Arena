@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using PawArena.Core.Control;
 using PawArena.Gameplay.Combat;
 using PawArena.Gameplay.Match;
 using PawArena.Gameplay.Player;
@@ -107,6 +108,11 @@ namespace PawArena.Gameplay.Maps
         {
             if (_hasControl && _controlled == null) { ExitControl(); }
             _nearby = null;
+            if (GameplayInputGate.IsUiBlocked)
+            {
+                return;
+            }
+
             if (!_map.HasRoundStarted || _localActor == null || _localActor.IsEliminated || _input == null ||
                 _localActor.Combatant == null || !_localActor.Combatant.CanAct || !Application.isFocused)
             {

@@ -10,6 +10,7 @@ namespace PawArena.LiveEvents
         event Action Changed;
 
         LiveEventDefinition Definition { get; }
+        long EventCurrencyBalance { get; }
         LiveEventWheelDefinition ActiveWheel { get; }
         int FreeSpinsRemaining { get; }
         long PaidSpinsRemaining { get; }
@@ -27,7 +28,7 @@ namespace PawArena.LiveEvents
         bool IsRewardClaimed(string rewardId);
         LiveEventRewardState GetRewardState(string rewardId);
         TimeSpan GetRewardUnlockTimeRemaining(string rewardId);
-        LiveEventClaimAllQuote GetClaimAllQuote(CurrencyType paymentCurrency);
+        LiveEventClaimAllQuote GetClaimAllQuote(LiveEventPaymentCurrency paymentCurrency);
         LiveEventWheelPackQuote GetWheelPackQuote(int spinCount);
         bool IsShopOfferPurchased(string offerId);
         bool IsBundlePurchased(string bundleId);
@@ -36,8 +37,8 @@ namespace PawArena.LiveEvents
         void ReportProgress(LiveEventQuestMetric metric, int amount = 1);
         LiveEventOperationResult TryClaimQuest(string questId);
         LiveEventOperationResult TryClaimReward(string rewardId);
-        LiveEventOperationResult TryClaimReward(string rewardId, CurrencyType paymentCurrency);
-        LiveEventOperationResult TryClaimAllRewards(CurrencyType paymentCurrency);
+        LiveEventOperationResult TryClaimReward(string rewardId, LiveEventPaymentCurrency paymentCurrency);
+        LiveEventOperationResult TryClaimAllRewards(LiveEventPaymentCurrency paymentCurrency);
         LiveEventOperationResult TryPurchaseShopOffer(string offerId);
         LiveEventOperationResult TryPurchaseWheelPack(int spinCount);
         LiveEventSpinResult TrySpin();

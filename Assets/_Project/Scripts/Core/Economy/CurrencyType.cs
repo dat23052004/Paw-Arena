@@ -5,8 +5,7 @@ namespace PawArena.Core.Economy
     /// </summary>
     public enum CurrencyType
     {
-        Coins,
-        Candy,
-        Premium
+        Coins = 0,
+        Premium = 2
     }
 }

@@ -21,9 +21,9 @@ MonoBehaviour:
     _defaultPitch: 1.5
     _minimumPitch: -20
     _maximumPitch: 80
-    _defaultDistance: 7.3
+    _defaultDistance: 3.5
     _minimumDistance: 3.5
-    _maximumDistance: 20
+    _maximumDistance: 15
   _preMatch:
     _inputMode: 1
     _defaultPitch: 1.5

@@ -19,6 +19,7 @@ namespace PawArena.Bootstrap
     public sealed class InventoryBootstrap : MonoBehaviour
     {
         [SerializeField] private InventoryView _view = null;
+        [SerializeField] private EmoteWheelView _emoteView = null;
         [SerializeField] private LobbyHudView _hudView = null;
         [Tooltip("Used by the standalone UI showcase when the application composition root is absent.")]
         [SerializeField] private ItemCatalog _fallbackCatalog = null;
@@ -42,6 +43,7 @@ namespace PawArena.Bootstrap
             }
 
             _view ??= GetComponent<InventoryView>();
+            ResolveEmoteView();
             _hudView ??= GetComponent<LobbyHudView>();
             if (_view == null)
             {
@@ -50,19 +52,44 @@ namespace PawArena.Bootstrap
                 return;
             }
 
+            var phase = "resolving inventory services";
             try
             {
                 ResolveServices(out var profile, out var catalog);
+                phase = "creating the inventory session";
                 _presentationCatalog = catalog as ItemCatalog ?? _fallbackCatalog;
                 _session = new InventorySession(profile, catalog);
-                BindCharacter(profile.Inventory);
-                _view.Bind(_session, ResolveIcon, ResolveDescription);
-                _hudView?.Bind(_session.Wallet, () => _session.Save());
+                phase = "binding the inventory view";
+                _view.Bind(_session, ResolveIcon, ResolveDescription, ResolveDetailStats);
+
+                // Character, emote-wheel and HUD presentation are optional consumers of the
+                // shared session. A broken optional view must not disable the inventory screen.
+                TryBindOptional("character presentation", () => BindCharacter(profile.Inventory));
+                TryBindOptional("emote wheel", () => _emoteView?.Bind(_session, ResolveIcon));
+                TryBindOptional("lobby HUD", () => _hudView?.Bind(_session.Wallet, () => _session.Save()));
             }
             catch (Exception exception)
             {
-                Debug.LogError($"Inventory UI could not start: {exception.Message}", this);
+                Debug.LogError(
+                    $"Inventory UI could not start while {phase}: {exception.Message}",
+                    this);
+                Debug.LogException(exception, this);
                 enabled = false;
+            }
+        }
+
+        private void TryBindOptional(string consumerName, Action bind)
+        {
+            try
+            {
+                bind();
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError(
+                    $"Inventory {consumerName} could not start: {exception.Message}",
+                    this);
+                Debug.LogException(exception, this);
             }
         }
 
@@ -83,6 +110,7 @@ namespace PawArena.Bootstrap
                 _view.Unbind();
             }
 
+            _emoteView?.Unbind();
             _hudView?.Unbind();
 
             _session?.Dispose();
@@ -208,9 +236,74 @@ namespace PawArena.Bootstrap
                     : string.Empty;
         }
 
+        private InventoryView.DetailStats ResolveDetailStats(string itemId)
+        {
+            if (_presentationCatalog == null ||
+                !_presentationCatalog.TryGetDefinition(itemId, out var definition))
+            {
+                return default;
+            }
+
+            if (definition is AbilityDefinition ability)
+            {
+                return new InventoryView.DetailStats(
+                    "Cooldown",
+                    FormatSeconds(ability.CooldownSeconds),
+                    "Lasts",
+                    FormatSeconds(ability.DurationSeconds));
+            }
+
+            if (definition is EffectDefinition effect)
+            {
+                return new InventoryView.DetailStats(
+                    "Type",
+                    effect.TriggerType.ToString(),
+                    "Plays",
+                    EffectTriggerLabel(effect.TriggerType));
+            }
+
+            return default;
+        }
+
+        private static string FormatSeconds(float seconds) =>
+            seconds.ToString(seconds % 1f == 0f ? "0" : "0.#") + "s";
+
+        private static string EffectTriggerLabel(EffectTriggerType triggerType) => triggerType switch
+        {
+            EffectTriggerType.Win => "When you win",
+            EffectTriggerType.Knockout => "When knocked out",
+            EffectTriggerType.Footsteps => "As you move",
+            EffectTriggerType.Kill => "When you score",
+            EffectTriggerType.Hit => "When you hit",
+            EffectTriggerType.Trail => "Behind you as you move",
+            _ => triggerType.ToString()
+        };
+
+        private void ResolveEmoteView()
+        {
+            _emoteView ??= GetComponentInChildren<EmoteWheelView>(true);
+            if (_emoteView != null || !Application.isPlaying)
+            {
+                return;
+            }
+
+            var transforms = GetComponentsInChildren<Transform>(true);
+            for (var index = 0; index < transforms.Length; index++)
+            {
+                if (!string.Equals(transforms[index].name, "Window_Emotes", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                _emoteView = transforms[index].gameObject.AddComponent<EmoteWheelView>();
+                return;
+            }
+        }
+
         private void OnValidate()
         {
             _view ??= GetComponent<InventoryView>();
+            _emoteView ??= GetComponentInChildren<EmoteWheelView>(true);
             _hudView ??= GetComponent<LobbyHudView>();
             _standaloneProfileId = string.IsNullOrWhiteSpace(_standaloneProfileId)
                 ? "paw-arena-ui-preview"

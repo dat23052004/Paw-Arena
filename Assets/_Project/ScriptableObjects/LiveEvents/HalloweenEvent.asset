@@ -14,11 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.LiveEvents::PawArena.LiveEvents.LiveEventDefinition
   _eventId: halloween-2026
   _displayName: Halloween Event
-  _startsAtUtc: 2026-10-01T00:00:00Z
-  _endsAtUtc: 2026-11-08T00:00:00Z
+  _startsAtUtc: 2026-10-28T00:00:00Z
+  _endsAtUtc: 2026-12-05T00:00:00Z
   _dailyResetHourUtc: 0
   _banner: {fileID: 21300000, guid: 6f0393175f8c3d349b6bfc96bdae3c88, type: 3}
-  _currencyIcon: {fileID: 21300000, guid: 7cced8577d3184f4db2618b49a7d246a, type: 3}
+  _currencyId: halloween-candy
+  _currencyDisplayName: Candy
+  _currencyIcon: {fileID: 21300000, guid: 35c1d2149b13504210eb2222d8d80f82, type: 3}
   _primaryColor: {r: 0.23, g: 0.06, b: 0.4, a: 1}
   _accentColor: {r: 1, g: 0.48, b: 0.08, a: 1}
   _dailyQuests:
@@ -26,58 +28,58 @@ MonoBehaviour:
     _title: Play a match
     _metric: 0
     _target: 1
-    _candyReward: 20
+    _eventCurrencyReward: 20
   - _questId: daily-play-5
     _title: Play 5 matches
     _metric: 0
     _target: 5
-    _candyReward: 30
+    _eventCurrencyReward: 30
   - _questId: daily-ko-3
     _title: Knock out 3 cats
     _metric: 2
     _target: 3
-    _candyReward: 30
+    _eventCurrencyReward: 30
   - _questId: daily-emote-3
     _title: Do 3 emotes
     _metric: 4
     _target: 3
-    _candyReward: 20
+    _eventCurrencyReward: 20
   - _questId: daily-obby-1
     _title: Finish the obby
     _metric: 5
     _target: 1
-    _candyReward: 30
+    _eventCurrencyReward: 30
   - _questId: daily-ability-10
     _title: Use an ability 10 times
     _metric: 3
     _target: 10
-    _candyReward: 30
+    _eventCurrencyReward: 30
   _hardQuests:
   - _questId: hard-ko-8
     _title: Knock out 8 cats
     _metric: 2
     _target: 8
-    _candyReward: 150
+    _eventCurrencyReward: 150
   - _questId: hard-play-12
     _title: Play 12 matches
     _metric: 0
     _target: 12
-    _candyReward: 120
+    _eventCurrencyReward: 120
   - _questId: hard-win-2
     _title: Win 2 matches
     _metric: 1
     _target: 2
-    _candyReward: 200
+    _eventCurrencyReward: 200
   - _questId: hard-throw-3
     _title: Grab and throw out 3 cats
     _metric: 6
     _target: 3
-    _candyReward: 130
+    _eventCurrencyReward: 130
   - _questId: hard-obby-2
     _title: Finish the obby twice
     _metric: 5
     _target: 2
-    _candyReward: 100
+    _eventCurrencyReward: 100
   _rewardWeeks:
   - _weekId: week-1
     _title: "TU\u1EA6N 1 \u2022 THE ALIENS LAND"
@@ -102,12 +104,12 @@ MonoBehaviour:
     _weekId: week-1
     _tier: 0
     _cardColor: {r: 0.2, g: 0.42, b: 0.78, a: 1}
-    _candyPrice: 20
+    _eventCurrencyPrice: 20
     _premiumPrice: 2
     _unlockHourOffset: 0
     _title: 50 xu
     _subtitle: "M\u1ED1c 1"
-    _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
     _grant:
       _kind: 0
       _currency: 0
@@ -117,27 +119,27 @@ MonoBehaviour:
     _weekId: week-1
     _tier: 1
     _cardColor: {r: 0.08, g: 0.66, b: 0.86, a: 1}
-    _candyPrice: 40
+    _eventCurrencyPrice: 40
     _premiumPrice: 4
     _unlockHourOffset: 0
     _title: "20 k\u1EB9o"
     _subtitle: "M\u1ED1c 2"
-    _icon: {fileID: 21300000, guid: 7cced8577d3184f4db2618b49a7d246a, type: 3}
+    _icon: {fileID: 21300000, guid: 35c1d2149b13504210eb2222d8d80f82, type: 3}
     _grant:
-      _kind: 0
-      _currency: 1
+      _kind: 2
+      _currency: 0
       _itemId: 
       _amount: 20
   - _rewardId: reward-03
     _weekId: week-1
     _tier: 2
     _cardColor: {r: 0.36, g: 0.2, b: 0.62, a: 1}
-    _candyPrice: 60
+    _eventCurrencyPrice: 60
     _premiumPrice: 5
     _unlockHourOffset: 0
     _title: 100 xu
     _subtitle: "M\u1ED1c 3"
-    _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
     _grant:
       _kind: 0
       _currency: 0
@@ -147,12 +149,12 @@ MonoBehaviour:
     _weekId: week-1
     _tier: 3
     _cardColor: {r: 0.67, g: 0.45, b: 0.08, a: 1}
-    _candyPrice: 80
+    _eventCurrencyPrice: 80
     _premiumPrice: 7
     _unlockHourOffset: 0
     _title: "H\u1ED9p qu\xE0"
     _subtitle: "M\u1ED1c 4"
-    _icon: {fileID: 21300000, guid: 6c75ac11a6f3f084f83a970cbc0a8494, type: 3}
+    _icon: {fileID: 21300000, guid: a2be0fc71691b02c41fa3177e601e3de, type: 3}
     _grant:
       _kind: 0
       _currency: 0
@@ -162,27 +164,27 @@ MonoBehaviour:
     _weekId: week-1
     _tier: 4
     _cardColor: {r: 0.55, g: 0.08, b: 0.28, a: 1}
-    _candyPrice: 110
+    _eventCurrencyPrice: 110
     _premiumPrice: 10
     _unlockHourOffset: 0
     _title: "30 k\u1EB9o"
     _subtitle: "M\u1ED1c 5"
-    _icon: {fileID: 21300000, guid: 7cced8577d3184f4db2618b49a7d246a, type: 3}
+    _icon: {fileID: 21300000, guid: 35c1d2149b13504210eb2222d8d80f82, type: 3}
     _grant:
-      _kind: 0
-      _currency: 1
+      _kind: 2
+      _currency: 0
       _itemId: 
       _amount: 30
   - _rewardId: reward-06
     _weekId: week-2
     _tier: 0
     _cardColor: {r: 0.2, g: 0.42, b: 0.78, a: 1}
-    _candyPrice: 140
+    _eventCurrencyPrice: 140
     _premiumPrice: 12
     _unlockHourOffset: 0
     _title: Wave Emote
     _subtitle: "Bi\u1EC3u c\u1EA3m"
-    _icon: {fileID: 21300000, guid: f67c377e35c903347a52a3b52744676d, type: 3}
+    _icon: {fileID: 21300000, guid: f1696d7c66e41e74580cd7babef36630, type: 3}
     _grant:
       _kind: 1
       _currency: 0
@@ -192,12 +194,12 @@ MonoBehaviour:
     _weekId: week-2
     _tier: 1
     _cardColor: {r: 0.08, g: 0.66, b: 0.86, a: 1}
-    _candyPrice: 180
+    _eventCurrencyPrice: 180
     _premiumPrice: 15
     _unlockHourOffset: 0
     _title: 250 xu
     _subtitle: "M\u1ED1c 7"
-    _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
     _grant:
       _kind: 0
       _currency: 0
@@ -207,27 +209,27 @@ MonoBehaviour:
     _weekId: week-2
     _tier: 2
     _cardColor: {r: 0.36, g: 0.2, b: 0.62, a: 1}
-    _candyPrice: 230
+    _eventCurrencyPrice: 230
     _premiumPrice: 20
     _unlockHourOffset: 0
     _title: "45 k\u1EB9o"
     _subtitle: "M\u1ED1c 8"
-    _icon: {fileID: 21300000, guid: 7cced8577d3184f4db2618b49a7d246a, type: 3}
+    _icon: {fileID: 21300000, guid: 35c1d2149b13504210eb2222d8d80f82, type: 3}
     _grant:
-      _kind: 0
-      _currency: 1
+      _kind: 2
+      _currency: 0
       _itemId: 
       _amount: 45
   - _rewardId: reward-09
     _weekId: week-2
     _tier: 3
     _cardColor: {r: 0.67, g: 0.45, b: 0.08, a: 1}
-    _candyPrice: 290
+    _eventCurrencyPrice: 290
     _premiumPrice: 25
     _unlockHourOffset: 0
     _title: 400 xu
     _subtitle: "M\u1ED1c 9"
-    _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
     _grant:
       _kind: 0
       _currency: 0
@@ -235,14 +237,14 @@ MonoBehaviour:
       _amount: 400
   - _rewardId: reward-10
     _weekId: week-2
-    _tier: 4
-    _cardColor: {r: 0.55, g: 0.08, b: 0.28, a: 1}
-    _candyPrice: 350
+    _tier: 1
+    _cardColor: {r: 0.08, g: 0.66, b: 0.86, a: 1}
+    _eventCurrencyPrice: 350
     _premiumPrice: 30
     _unlockHourOffset: 0
     _title: Sparks Effect
     _subtitle: "Hi\u1EC7u \u1EE9ng"
-    _icon: {fileID: 21300000, guid: af695fa688491ba40b4223314af6be34, type: 3}
+    _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
     _grant:
       _kind: 1
       _currency: 0
@@ -252,12 +254,12 @@ MonoBehaviour:
     _weekId: week-3
     _tier: 0
     _cardColor: {r: 0.2, g: 0.42, b: 0.78, a: 1}
-    _candyPrice: 420
+    _eventCurrencyPrice: 420
     _premiumPrice: 35
     _unlockHourOffset: 0
     _title: 600 xu
     _subtitle: "M\u1ED1c 11"
-    _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
     _grant:
       _kind: 0
       _currency: 0
@@ -267,27 +269,27 @@ MonoBehaviour:
     _weekId: week-3
     _tier: 1
     _cardColor: {r: 0.08, g: 0.66, b: 0.86, a: 1}
-    _candyPrice: 500
+    _eventCurrencyPrice: 500
     _premiumPrice: 42
     _unlockHourOffset: 0
     _title: "80 k\u1EB9o"
     _subtitle: "M\u1ED1c 12"
-    _icon: {fileID: 21300000, guid: 7cced8577d3184f4db2618b49a7d246a, type: 3}
+    _icon: {fileID: 21300000, guid: 35c1d2149b13504210eb2222d8d80f82, type: 3}
     _grant:
-      _kind: 0
-      _currency: 1
+      _kind: 2
+      _currency: 0
       _itemId: 
       _amount: 80
   - _rewardId: reward-13
     _weekId: week-3
     _tier: 2
     _cardColor: {r: 0.36, g: 0.2, b: 0.62, a: 1}
-    _candyPrice: 580
+    _eventCurrencyPrice: 580
     _premiumPrice: 49
     _unlockHourOffset: 720
     _title: 800 xu
     _subtitle: "M\u1EDF \u1EDF tu\u1EA7n cu\u1ED1i"
-    _icon: {fileID: 21300000, guid: 9031ff3ef73ecd04bbfe4357ab222b87, type: 3}
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
     _grant:
       _kind: 0
       _currency: 0
@@ -295,14 +297,14 @@ MonoBehaviour:
       _amount: 800
   - _rewardId: reward-14
     _weekId: week-3
-    _tier: 3
-    _cardColor: {r: 0.67, g: 0.45, b: 0.08, a: 1}
-    _candyPrice: 650
+    _tier: 2
+    _cardColor: {r: 0.36, g: 0.2, b: 0.62, a: 1}
+    _eventCurrencyPrice: 650
     _premiumPrice: 55
     _unlockHourOffset: 720
     _title: Fireworks
     _subtitle: "Hi\u1EC7u \u1EE9ng"
-    _icon: {fileID: 21300000, guid: 2bc9eeaadc6bb5d4f9a4c85472debdec, type: 3}
+    _icon: {fileID: 21300000, guid: ded4a65a4773ff84994a0cbce8eaaa6d, type: 3}
     _grant:
       _kind: 1
       _currency: 0
@@ -312,27 +314,27 @@ MonoBehaviour:
     _weekId: week-3
     _tier: 4
     _cardColor: {r: 0.55, g: 0.08, b: 0.28, a: 1}
-    _candyPrice: 720
+    _eventCurrencyPrice: 720
     _premiumPrice: 60
     _unlockHourOffset: 720
     _title: "120 k\u1EB9o"
     _subtitle: "M\u1ED1c \xE1p ch\xF3t"
-    _icon: {fileID: 21300000, guid: 7cced8577d3184f4db2618b49a7d246a, type: 3}
+    _icon: {fileID: 21300000, guid: 35c1d2149b13504210eb2222d8d80f82, type: 3}
     _grant:
-      _kind: 0
-      _currency: 1
+      _kind: 2
+      _currency: 0
       _itemId: 
       _amount: 120
   - _rewardId: reward-16
     _weekId: week-3
-    _tier: 0
-    _cardColor: {r: 0.2, g: 0.42, b: 0.78, a: 1}
-    _candyPrice: 800
+    _tier: 3
+    _cardColor: {r: 1, g: 0.67, b: 0.08, a: 1}
+    _eventCurrencyPrice: 800
     _premiumPrice: 67
     _unlockHourOffset: 720
     _title: Pumpkin Cat
     _subtitle: "Ph\u1EA7n th\u01B0\u1EDFng l\u1EDBn"
-    _icon: {fileID: 21300000, guid: 9573a46785c304741ab802c754ad8aa0, type: 3}
+    _icon: {fileID: 21300000, guid: 33cea82c687835d4cafd89fcc6e37ec8, type: 3}
     _grant:
       _kind: 1
       _currency: 0
@@ -345,28 +347,28 @@ MonoBehaviour:
     - _offerId: shop-pumpkin
       _title: Pumpkin Cat
       _rarity: LEGENDARY SKIN
-      _icon: {fileID: 21300000, guid: 9573a46785c304741ab802c754ad8aa0, type: 3}
+      _icon: {fileID: 21300000, guid: 33cea82c687835d4cafd89fcc6e37ec8, type: 3}
       _itemId: fur_pumpkin
       _priceCurrency: 0
       _price: 15000
     - _offerId: shop-beam
       _title: Beam Me Up
       _rarity: LEGENDARY EMOTE
-      _icon: {fileID: 21300000, guid: c1a6f86e9686eb14986fc420ba948154, type: 3}
+      _icon: {fileID: 21300000, guid: 91b83cdc1909d1444891db124eca72f6, type: 3}
       _itemId: emote_beam
       _priceCurrency: 0
       _price: 12000
     - _offerId: shop-fireworks
       _title: Fireworks
       _rarity: EPIC EFFECT
-      _icon: {fileID: 21300000, guid: 2bc9eeaadc6bb5d4f9a4c85472debdec, type: 3}
+      _icon: {fileID: 21300000, guid: ded4a65a4773ff84994a0cbce8eaaa6d, type: 3}
       _itemId: effect_fireworks
       _priceCurrency: 0
       _price: 9000
     - _offerId: shop-stomp
       _title: Stomp
       _rarity: EPIC ABILITY
-      _icon: {fileID: 21300000, guid: 1357385d98691e44789244e73e07cff8, type: 3}
+      _icon: {fileID: 21300000, guid: 520ff9f992e64c743b0f06efc5f4354b, type: 3}
       _itemId: ability_stomp
       _priceCurrency: 0
       _price: 10000
@@ -376,28 +378,28 @@ MonoBehaviour:
     - _offerId: shop-widow
       _title: Black Widow
       _rarity: LEGENDARY SKIN
-      _icon: {fileID: 21300000, guid: 73e866f091bf139498e44355c0862da9, type: 3}
+      _icon: {fileID: 21300000, guid: 52a461335a6e3264b82a6f85e5fc9fcd, type: 3}
       _itemId: fur_black_widow
       _priceCurrency: 0
       _price: 16000
     - _offerId: shop-wave
       _title: Wave
       _rarity: RARE EMOTE
-      _icon: {fileID: 21300000, guid: f67c377e35c903347a52a3b52744676d, type: 3}
+      _icon: {fileID: 21300000, guid: f1696d7c66e41e74580cd7babef36630, type: 3}
       _itemId: emote_wave
       _priceCurrency: 0
       _price: 7000
     - _offerId: shop-sparks
       _title: Sparks
       _rarity: EPIC EFFECT
-      _icon: {fileID: 21300000, guid: af695fa688491ba40b4223314af6be34, type: 3}
+      _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
       _itemId: effect_sparks
       _priceCurrency: 0
       _price: 9000
     - _offerId: shop-pounce
       _title: Pounce
       _rarity: EPIC ABILITY
-      _icon: {fileID: 21300000, guid: a37f5d6a28957224f8a14073fecea8f5, type: 3}
+      _icon: {fileID: 21300000, guid: dffdcaaf388f457468690454ca2b98d5, type: 3}
       _itemId: ability_pounce
       _priceCurrency: 0
       _price: 11000
@@ -424,7 +426,7 @@ MonoBehaviour:
     - _prizeId: wheel-25-coins
       _title: 25 Coins
       _typeLabel: Coin reward
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _weight: 32
       _displayOrder: 2
       _grant:
@@ -435,7 +437,7 @@ MonoBehaviour:
     - _prizeId: wheel-50-coins
       _title: 50 Coins
       _typeLabel: Coin reward
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _weight: 28
       _displayOrder: 4
       _grant:
@@ -446,7 +448,7 @@ MonoBehaviour:
     - _prizeId: wheel-100-coins
       _title: 100 Coins
       _typeLabel: Coin reward
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _weight: 21
       _displayOrder: 0
       _grant:
@@ -457,7 +459,7 @@ MonoBehaviour:
     - _prizeId: wheel-250-coins
       _title: 250 Coins
       _typeLabel: Coin reward
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _weight: 15
       _displayOrder: 3
       _grant:
@@ -468,7 +470,7 @@ MonoBehaviour:
     - _prizeId: wheel-beam
       _title: Beam Me Up
       _typeLabel: Legendary effect
-      _icon: {fileID: 21300000, guid: c1a6f86e9686eb14986fc420ba948154, type: 3}
+      _icon: {fileID: 21300000, guid: 91b83cdc1909d1444891db124eca72f6, type: 3}
       _weight: 3
       _displayOrder: 5
       _grant:
@@ -479,7 +481,7 @@ MonoBehaviour:
     - _prizeId: wheel-reaper
       _title: Reaper's Call
       _typeLabel: Divine ability
-      _icon: {fileID: 21300000, guid: fdb6065fa62522842b7ae5f41d125fac, type: 3}
+      _icon: {fileID: 21300000, guid: dd9548a90d879c240bf90ddae9db9e15, type: 3}
       _weight: 1
       _displayOrder: 1
       _grant:
@@ -492,7 +494,7 @@ MonoBehaviour:
     _title: Voltage Bundle
     _description: "Skin, k\u1EF9 n\u0103ng, hi\u1EC7u \u1EE9ng v\xE0 xu trong m\u1ED9t
       g\xF3i gi\u1EDBi h\u1EA1n."
-    _banner: {fileID: 21300000, guid: 73e866f091bf139498e44355c0862da9, type: 3}
+    _banner: {fileID: 21300000, guid: 52a461335a6e3264b82a6f85e5fc9fcd, type: 3}
     _presentation: {fileID: 11400000, guid: a77e0d9abf7f4e16a5a5d9c8d1e31207, type: 2}
     _priceCurrency: 2
     _originalPrice: 2300
@@ -520,7 +522,7 @@ MonoBehaviour:
     _title: Reaper Bundle
     _description: "B\u1ED9 s\u01B0u t\u1EADp t\xEDm d\xE0nh cho tu\u1EA7n cu\u1ED1i
       s\u1EF1 ki\u1EC7n."
-    _banner: {fileID: 21300000, guid: 9573a46785c304741ab802c754ad8aa0, type: 3}
+    _banner: {fileID: 21300000, guid: 33cea82c687835d4cafd89fcc6e37ec8, type: 3}
     _presentation: {fileID: 11400000, guid: a77e0d9abf7f4e16a5a5d9c8d1e31207, type: 2}
     _priceCurrency: 2
     _originalPrice: 1800

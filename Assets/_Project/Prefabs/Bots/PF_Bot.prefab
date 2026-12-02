@@ -316,6 +316,8 @@ GameObject:
   - component: {fileID: 6357608998619064087}
   - component: {fileID: 4456031250479862711}
   - component: {fileID: 7977905637998856436}
+  - component: {fileID: 8843912048754216301}
+  - component: {fileID: 8843912048754216302}
   - component: {fileID: 3769617177859111809}
   m_Layer: 0
   m_Name: PF_Bot
@@ -433,8 +435,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Bots.CatBotController
   _motor: {fileID: 2932329580765966166}
-  _runForTesting: 0
-  _direction: {x: 0, y: 0, z: 1}
+  _combatant: {fileID: 7977905637998856436}
+  _combat: {fileID: 8843912048754216302}
+  _decisionInterval: 0.12
+  _targetRefreshInterval: 0.4
+  _engageDistance: 1.55
+  _targetDropDistance: 30
+  _navigationMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _edgeLookAhead: 0.75
+  _groundProbeHeight: 0.65
+  _groundProbeDepth: 2.5
+  _obstacleDistance: 0.8
+  _jumpCooldown: 1.1
+  _minimumActionInterval: 0.38
+  _maximumActionInterval: 0.62
+  _minimumPunchBurstSeconds: 0.8
+  _maximumPunchBurstSeconds: 1.6
+  _grabHoldSeconds: 3
+  _abilityChance: 0.12
 --- !u!114 &6357608998619064087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -485,6 +505,37 @@ MonoBehaviour:
   _settings: {fileID: 11400000, guid: 026ddaef6ec95514e8fbdbbd322fe08a, type: 2}
   _motor: {fileID: 2932329580765966166}
   _isPlayer: 0
+--- !u!114 &8843912048754216301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2775092986592346047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47da0e0fbb993e842ba2005fa33ae3e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.CatCombatEffects
+  _settings: {fileID: 11400000, guid: 026ddaef6ec95514e8fbdbbd322fe08a, type: 2}
+--- !u!114 &8843912048754216302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2775092986592346047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5758345eb4854c468a3ae9fb66f00a6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.CatPlayerCombat
+  _settings: {fileID: 11400000, guid: 026ddaef6ec95514e8fbdbbd322fe08a, type: 2}
+  _actor: {fileID: 7977905637998856436}
+  _animation: {fileID: 5124653390168884335}
+  _effects: {fileID: 8843912048754216301}
+  _selectedAbility: 0
+  _abilitiesEnabled: 1
 --- !u!114 &3769617177859111809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -498,7 +549,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.CatCombatPose
   _actor: {fileID: 7977905637998856436}
-  _playerCombat: {fileID: 0}
+  _playerCombat: {fileID: 8843912048754216302}
   _animator: {fileID: 5515427180548976275}
   _strength: 0.9
 --- !u!1 &3291534565159579025

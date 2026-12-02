@@ -13,6 +13,10 @@ namespace PawArena.UI.Settings
     public sealed class SettingsView : MonoBehaviour
     {
         private const int AudioBusCount = 3;
+        private const float ToggleHandleInset = 27f;
+        private const float ToggleStateLabelOffset = 18f;
+        private static readonly Color ToggleOnColor = new(0.28f, 0.9f, 0.42f, 1f);
+        private static readonly Color ToggleOffColor = new(0.22f, 0.31f, 0.47f, 1f);
 
         [Header("Screen")]
         [SerializeField] private UIScreen _screen = null;
@@ -24,6 +28,14 @@ namespace PawArena.UI.Settings
         [Header("Preferences")]
         [SerializeField] private Button _screenShakeButton = null;
         [SerializeField] private TMP_Text _screenShakeLabel = null;
+        [SerializeField] private RectTransform _screenShakeHandle = null;
+        [SerializeField] private Image _screenShakeBackground = null;
+        [SerializeField] private Button _copyrightedMusicButton = null;
+        [SerializeField] private TMP_Text _copyrightedMusicLabel = null;
+        [SerializeField] private RectTransform _copyrightedMusicHandle = null;
+        [SerializeField] private Image _copyrightedMusicBackground = null;
+        [SerializeField] private Sprite _toggleOnSprite = null;
+        [SerializeField] private Sprite _toggleOffSprite = null;
 
         private ISettingsService _settings;
         private bool _isBound;
@@ -77,6 +89,7 @@ namespace PawArena.UI.Settings
             VolumeSlider(1)?.onValueChanged.AddListener(HandleSoundsVolumeChanged);
             VolumeSlider(2)?.onValueChanged.AddListener(HandleInterfaceVolumeChanged);
             _screenShakeButton?.onClick.AddListener(HandleScreenShakeRequested);
+            _copyrightedMusicButton?.onClick.AddListener(HandleCopyrightedMusicRequested);
         }
 
         private void RemoveListeners()
@@ -85,6 +98,7 @@ namespace PawArena.UI.Settings
             VolumeSlider(1)?.onValueChanged.RemoveListener(HandleSoundsVolumeChanged);
             VolumeSlider(2)?.onValueChanged.RemoveListener(HandleInterfaceVolumeChanged);
             _screenShakeButton?.onClick.RemoveListener(HandleScreenShakeRequested);
+            _copyrightedMusicButton?.onClick.RemoveListener(HandleCopyrightedMusicRequested);
         }
 
         private void HandleMusicVolumeChanged(float value) => SetVolume(AudioBus.Music, value);
@@ -104,6 +118,14 @@ namespace PawArena.UI.Settings
             if (_settings != null && !_isRefreshing)
             {
                 _settings.SetScreenShakeEnabled(!_settings.Current.ScreenShakeEnabled);
+            }
+        }
+
+        private void HandleCopyrightedMusicRequested()
+        {
+            if (_settings != null && !_isRefreshing)
+            {
+                _settings.SetCopyrightedMusicEnabled(!_settings.Current.CopyrightedMusicEnabled);
             }
         }
 
@@ -128,12 +150,60 @@ namespace PawArena.UI.Settings
             SetVolumePresentation(0, settings.MusicVolume);
             SetVolumePresentation(1, settings.SoundsVolume);
             SetVolumePresentation(2, settings.InterfaceVolume);
-            if (_screenShakeLabel != null)
-            {
-                _screenShakeLabel.text = settings.ScreenShakeEnabled ? "On" : "Off";
-            }
+            SetTogglePresentation(
+                settings.ScreenShakeEnabled,
+                _screenShakeLabel,
+                _screenShakeHandle,
+                _screenShakeBackground);
+            SetTogglePresentation(
+                settings.CopyrightedMusicEnabled,
+                _copyrightedMusicLabel,
+                _copyrightedMusicHandle,
+                _copyrightedMusicBackground);
 
             _isRefreshing = false;
+        }
+
+        private void SetTogglePresentation(
+            bool isEnabled,
+            TMP_Text label,
+            RectTransform handle,
+            Image background)
+        {
+            if (label != null)
+            {
+                label.text = isEnabled ? "On" : "Off";
+                var labelPosition = label.rectTransform.anchoredPosition;
+                labelPosition.x = isEnabled
+                    ? -ToggleStateLabelOffset
+                    : ToggleStateLabelOffset;
+                label.rectTransform.anchoredPosition = labelPosition;
+            }
+
+            if (background != null)
+            {
+                var sprite = isEnabled
+                    ? _toggleOnSprite ?? _toggleOffSprite
+                    : _toggleOffSprite ?? _toggleOnSprite;
+                if (sprite != null)
+                {
+                    background.sprite = sprite;
+                }
+
+                background.color = isEnabled ? ToggleOnColor : ToggleOffColor;
+            }
+
+            if (handle == null)
+            {
+                return;
+            }
+
+            var anchorX = isEnabled ? 1f : 0f;
+            handle.anchorMin = new Vector2(anchorX, 0.5f);
+            handle.anchorMax = new Vector2(anchorX, 0.5f);
+            handle.anchoredPosition = new Vector2(
+                isEnabled ? -ToggleHandleInset : ToggleHandleInset,
+                0f);
         }
 
         private void SetVolumePresentation(int index, float value)
@@ -170,6 +240,16 @@ namespace PawArena.UI.Settings
 
             _screenShakeButton ??= FindComponent<Button>("Btn_ShakeToggle");
             _screenShakeLabel ??= FindComponent<TMP_Text>("ShakeToggleLabel");
+            _screenShakeHandle ??= FindComponent<RectTransform>("Btn_ShakeToggle_Handle");
+            _screenShakeBackground ??= _screenShakeButton?.GetComponent<Image>();
+            _copyrightedMusicButton ??= FindComponent<Button>("Btn_MusicToggle");
+            _copyrightedMusicLabel ??= FindComponent<TMP_Text>("CopyrightMusicToggleLabel");
+            _copyrightedMusicHandle ??= FindComponent<RectTransform>("Btn_MusicToggle_Handle");
+            _copyrightedMusicBackground ??= _copyrightedMusicButton?.GetComponent<Image>();
+
+            _toggleOnSprite ??= _copyrightedMusicBackground != null
+                ? _copyrightedMusicBackground.sprite
+                : _screenShakeBackground?.sprite;
         }
 
         private T FindComponent<T>(string objectName) where T : Component

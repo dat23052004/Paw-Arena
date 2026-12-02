@@ -32,7 +32,8 @@ namespace PawArena.LiveEvents
         /// <summary>Purchases one unique Shop entitlement.</summary>
         public LiveEventOperationResult TryPurchaseShopOffer(
             string eventId,
-            LiveEventShopOfferDefinition offer)
+            LiveEventShopOfferDefinition offer,
+            Func<long, LiveEventOperationResult> tryPayEventCurrency = null)
         {
             if (offer == null || string.IsNullOrWhiteSpace(offer.ItemId) ||
                 !_catalog.TryGet(offer.ItemId, out _))
@@ -46,7 +47,12 @@ namespace PawArena.LiveEvents
             }
 
             var operationId = BuildOperationId(eventId, "shop", offer.OfferId);
-            var payment = TryPay(operationId + ":payment", offer.PriceCurrency, offer.Price, offer.OfferId);
+            var payment = TryPayShopOffer(
+                operationId + ":payment",
+                offer.PriceCurrency,
+                offer.Price,
+                offer.OfferId,
+                tryPayEventCurrency);
             if (payment != LiveEventOperationResult.Success)
             {
                 return payment;
@@ -213,6 +219,35 @@ namespace PawArena.LiveEvents
                 WalletTransactionResult.Success => LiveEventOperationResult.Success,
                 WalletTransactionResult.DuplicateTransaction => LiveEventOperationResult.Success,
                 WalletTransactionResult.InsufficientFunds => LiveEventOperationResult.InsufficientFunds,
+                _ => LiveEventOperationResult.InvalidConfiguration
+            };
+        }
+
+        private LiveEventOperationResult TryPayShopOffer(
+            string transactionId,
+            LiveEventShopPriceCurrency currency,
+            long amount,
+            string sourceId,
+            Func<long, LiveEventOperationResult> tryPayEventCurrency)
+        {
+            if (amount < 0L)
+            {
+                return LiveEventOperationResult.InvalidConfiguration;
+            }
+
+            if (amount == 0L)
+            {
+                return LiveEventOperationResult.Success;
+            }
+
+            return currency switch
+            {
+                LiveEventShopPriceCurrency.Coins =>
+                    TryPay(transactionId, CurrencyType.Coins, amount, sourceId),
+                LiveEventShopPriceCurrency.Premium =>
+                    TryPay(transactionId, CurrencyType.Premium, amount, sourceId),
+                LiveEventShopPriceCurrency.EventCurrency when tryPayEventCurrency != null =>
+                    tryPayEventCurrency(amount),
                 _ => LiveEventOperationResult.InvalidConfiguration
             };
         }

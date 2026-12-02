@@ -37,7 +37,7 @@ namespace PawArena.Core.Match
         /// <summary>Gets the stable participant identifier.</summary>
         public string PlayerId { get; }
 
-        /// <summary>Gets whether the participant is a stationary server bot.</summary>
+        /// <summary>Gets whether the participant is controlled by the authoritative bot system.</summary>
         public bool IsBot { get; }
 
         /// <summary>Gets the zero-based server team index, or <see cref="NoTeam"/> in Solos.</summary>

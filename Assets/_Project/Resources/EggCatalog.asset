@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9000000000000000000000000000012, type: 3}
+  m_Name: EggCatalog
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Eggs.EggCatalog
+  _catalogVersion: 1
+  _eggs:
+  - _eggId: halloween-egg
+    _displayName: Jester Egg
+    _rewardCategory: 1
+    _isLimitedTime: 1
+    _startsAtUtcIso8601: 
+    _endsAtUtcIso8601: 2026-12-07T00:00:00Z
+    _duplicateRefundMultiplierBasisPoints: 10000
+    _tiers:
+    - _tierId: default
+      _displayName: Jester Egg
+      _order: 1
+      _requiredPreviousTierHatches: 0
+      _hatchOptions:
+      - _optionId: coins-x1
+        _quantity: 1
+        _currency: 0
+        _price: 2000
+      - _optionId: premium-x1
+        _quantity: 1
+        _currency: 2
+        _price: 13
+      - _optionId: premium-x3
+        _quantity: 3
+        _currency: 2
+        _price: 35
+      - _optionId: premium-x10
+        _quantity: 10
+        _currency: 2
+        _price: 99
+      _rarityPools:
+      - _rarity: 1
+        _chanceBasisPoints: 6750
+        _itemIds:
+        - fur_pumpkin
+        - fur_mummy
+      - _rarity: 2
+        _chanceBasisPoints: 3000
+        _itemIds:
+        - fur_black_widow
+        - fur_hologram
+        - fur_frankencat
+        - fur_skeleton
+      - _rarity: 3
+        _chanceBasisPoints: 200
+        _itemIds:
+        - fur_snow_leopard
+      - _rarity: 4
+        _chanceBasisPoints: 50
+        _itemIds:
+        - fur_ninja
+  - _eggId: emote-egg
+    _displayName: Emote Egg
+    _rewardCategory: 4
+    _isLimitedTime: 0
+    _startsAtUtcIso8601: 
+    _endsAtUtcIso8601: 
+    _duplicateRefundMultiplierBasisPoints: 9000
+    _tiers:
+    - _tierId: default
+      _displayName: Emote Egg
+      _order: 1
+      _requiredPreviousTierHatches: 0
+      _hatchOptions:
+      - _optionId: coins-x1
+        _quantity: 1
+        _currency: 0
+        _price: 2000
+      - _optionId: premium-x1
+        _quantity: 1
+        _currency: 2
+        _price: 9
+      - _optionId: premium-x3
+        _quantity: 3
+        _currency: 2
+        _price: 25
+      - _optionId: premium-x10
+        _quantity: 10
+        _currency: 2
+        _price: 79
+      _rarityPools:
+      - _rarity: 0
+        _chanceBasisPoints: 8900
+        _itemIds:
+        - emote_wave
+        - emote_stretch
+        - emote_lick_paw
+      - _rarity: 1
+        _chanceBasisPoints: 850
+        _itemIds:
+        - emote_nap_attack
+        - emote_tea_ceremony
+      - _rarity: 3
+        _chanceBasisPoints: 220
+        _itemIds:
+        - emote_beam
+      - _rarity: 4
+        _chanceBasisPoints: 30
+        _itemIds:
+        - emote_nine_lives

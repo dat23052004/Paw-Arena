@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Name: fur_voltage
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  _itemId: fur_voltage
+  _displayName: Voltage
+  _description: Voltage inventory preview reconstructed from the reference video.
+  _category: 1
+  _rarity: 3
+  _unlockType: 5
+  _price: 0
+  _icon: {fileID: 21300000, guid: b1a9d051006f28f48b4cce02923e3ddc, type: 3}
+  _previewPrefab: {fileID: 0}
+  _allowedSlots: []

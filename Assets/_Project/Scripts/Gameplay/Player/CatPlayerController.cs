@@ -1,4 +1,5 @@
 using System;
+using PawArena.Core.Control;
 using PawArena.Gameplay.Cameras;
 using PawArena.Gameplay.Characters;
 using PawArena.Gameplay.Combat;
@@ -47,7 +48,7 @@ namespace PawArena.Gameplay.Player
         private void OnApplicationFocus(bool focused) { _focused = focused; if (!focused) { _motor.ClearInput(); _combat?.ClearInput(); _motion?.SetLookPitch(0); } }
         private void Update()
         {
-            if (!_inputEnabled)
+            if (!_inputEnabled || GameplayInputGate.IsUiBlocked)
             {
                 _motor.ClearInput();
                 _combat?.ClearInput();
@@ -96,7 +97,11 @@ namespace PawArena.Gameplay.Player
         private void LateUpdate()
         {
             if (_motion == null) { return; }
-            if (!_inputEnabled || !_focused || IsPreviewing || _camera == null) { _motion.SetLookPitch(0); return; }
+            if (!_inputEnabled || GameplayInputGate.IsUiBlocked || !_focused || IsPreviewing || _camera == null)
+            {
+                _motion.SetLookPitch(0);
+                return;
+            }
             var forward = _camera.transform.forward;
             var pitch = -Mathf.Asin(Mathf.Clamp(forward.y, -1, 1)) * Mathf.Rad2Deg;
             _motion.SetLookPitch(pitch - _neutralCameraPitch);

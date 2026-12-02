@@ -8,11 +8,17 @@ namespace PawArena.UI.Shop
     [DisallowMultipleComponent]
     public sealed class ShopRewardCardView : MonoBehaviour
     {
+        [SerializeField] private Image _background = null;
         [SerializeField] private Image _icon = null;
         [SerializeField] private TMP_Text _title = null;
         [SerializeField] private TMP_Text _subtitle = null;
         [SerializeField] private TMP_Text _chance = null;
+        [Tooltip("Optional help/odds button. Its onClick event can be wired by the parent view.")]
+        [SerializeField] private Button _helpButton = null;
         [SerializeField] private GameObject _lockedOverlay = null;
+
+        /// <summary>Button used to open reward details or odds information.</summary>
+        public Button HelpButton => _helpButton;
 
         /// <summary>Applies immutable catalog data to this reward card.</summary>
         public void Bind(ShopCatalog.RewardDefinition reward)
@@ -24,6 +30,11 @@ namespace PawArena.UI.Shop
             }
 
             gameObject.SetActive(true);
+            if (_background != null && reward.RarityBackground != null)
+            {
+                _background.sprite = reward.RarityBackground;
+            }
+
             if (_icon != null)
             {
                 _icon.sprite = reward.Icon;

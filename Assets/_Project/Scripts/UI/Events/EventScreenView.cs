@@ -17,13 +17,12 @@ namespace PawArena.UI.Events
     public sealed class EventScreenView : MonoBehaviour
     {
         private const int TabCount = 5;
-        private const int FullyVisibleRewardCards = 3;
-        private const float RewardCardWidth = 188f;
-        private const float RewardCardHeight = 400f;
-        private const float RewardCardSpacing = 12f;
+        private const float RewardCardWidth = 250f;
+        private const float RewardCardHeight = 518f;
+        private const float RewardCardSpacing = 16f;
         private const float RewardWeekHorizontalPadding = 32f;
         private const float RewardWeekWidth = 620f;
-        private const float RewardWeekHeight = 430f;
+        private const float RewardWeekHeight = 572f;
         private const float RewardEndCardWidth = 210f;
         private const float QuestRowHeight = 72f;
         private const float QuestRewardButtonWidth = 250f;
@@ -33,19 +32,25 @@ namespace PawArena.UI.Events
         private const int MaximumBundlePreviewRewards = 4;
         private const int MaximumBundlePageDots = 4;
         private const float WheelRewardRadius = 218f;
-        private const string RewardLayoutResourcePath = "UI/EventRewardsRuntimeLayout";
-
         private static readonly Color QuestDefaultTextColor = Color.white;
         private static readonly Color QuestProgressTextColor = new(0.82f, 0.79f, 1f, 1f);
+        private static readonly Color QuestProgressFillColor = new(0.18f, 0.55f, 1f, 0.62f);
+        private static readonly Color QuestProgressFillCompleteColor = new(0.35f, 0.92f, 0.08f, 0.72f);
+        private static readonly Color QuestProgressFillLockedColor = new(0.32f, 0.28f, 0.48f, 0.52f);
         private static readonly Color QuestClaimedTextColor = new(0.35f, 0.92f, 0.08f, 1f);
         private static readonly Color QuestLockedTextColor = new(0.72f, 0.66f, 0.9f, 1f);
 
         [Header("Header")]
+        [SerializeField] private StarPassLayoutView _starPassLayout = null;
         [SerializeField] private TMP_Text _eventTitle = null;
         [SerializeField] private TMP_Text _eventCountdown = null;
         [SerializeField] private TMP_Text _eventCurrency = null;
         [SerializeField] private Image _eventCurrencyIcon = null;
         [SerializeField] private Image _eventBanner = null;
+
+        [Header("Navigation Badge")]
+        [SerializeField] private GameObject _navigationCountBadge = null;
+        [SerializeField] private TMP_Text _navigationCountText = null;
 
         [Header("Tabs")]
         [SerializeField] private Button[] _tabButtons = new Button[TabCount];
@@ -53,6 +58,8 @@ namespace PawArena.UI.Events
         [SerializeField] private GameObject[] _tabPanels = new GameObject[TabCount];
         [SerializeField] private Sprite _activeTabSprite = null;
         [SerializeField] private Sprite _inactiveTabSprite = null;
+        [SerializeField] private Color _selectedTabColor = new(0.23f, 0.84f, 0.28f, 1f);
+        [SerializeField] private Color _normalTabColor = new(1f, 0.58f, 0.08f, 1f);
         [SerializeField] private TMP_Text _wheelTabLabel = null;
 
         [Header("Quests")]
@@ -71,6 +78,9 @@ namespace PawArena.UI.Events
         [SerializeField] private RectTransform _rewardContent = null;
         [SerializeField] private GameObject _rewardWeekTemplate = null;
         [SerializeField] private GameObject _rewardTemplate = null;
+        [SerializeField] private Sprite _rewardMilestoneCompletedSprite = null;
+        [SerializeField] private Sprite _rewardMilestoneCurrentSprite = null;
+        [SerializeField] private Sprite _rewardMilestoneUpcomingSprite = null;
         [SerializeField] private Button _jumpToLastReward = null;
         [SerializeField] private TMP_Text _jumpToLastRewardLabel = null;
         [SerializeField] private TMP_Text _rewardEndCountdown = null;
@@ -85,7 +95,6 @@ namespace PawArena.UI.Events
         [SerializeField] private Button _grandPrizeAction = null;
         [SerializeField] private TMP_Text _grandPrizeActionLabel = null;
         [SerializeField] private Button _grandPrizePremiumAction = null;
-        [SerializeField] private TMP_Text _grandPrizePremiumActionLabel = null;
 
         [Header("Shop")]
         [SerializeField] private TMP_Text _shopCountdown = null;
@@ -217,6 +226,8 @@ namespace PawArena.UI.Events
         /// <summary>Raised when the featured carousel bundle preview is requested.</summary>
         public event Action<string> BundlePreviewRequested;
 
+        private void Awake() => RefreshNavigationBadge();
+
         /// <summary>Connects seasonal state and wallet balances to the event presentation.</summary>
         public void Bind(ILiveEventService service, IWalletService wallet, IItemCatalog bundleCatalog = null)
         {
@@ -224,8 +235,16 @@ namespace PawArena.UI.Events
             _service = service ?? throw new ArgumentNullException(nameof(service));
             _wallet = wallet ?? throw new ArgumentNullException(nameof(wallet));
             _bundleCatalog = bundleCatalog;
-            EnsureRewardLayout();
-            EnsureQuestLayout();
+            foreach (var preview in GetComponentsInChildren<StarPassEditorPreview>(true))
+            {
+                ReleaseRuntimeObject(preview.gameObject);
+            }
+            if (_starPassLayout == null)
+            {
+                EnsureRewardLayout();
+                EnsureQuestLayout();
+                EnsureEventChromeLayout();
+            }
             ResolveOptionalPresentationReferences();
             BindVisibilityScreen();
             IsolateDynamicPresentation();
@@ -296,6 +315,7 @@ namespace PawArena.UI.Events
             _wasWindowVisible = false;
             _refreshPending = false;
             _fastSpinListener = null;
+            RefreshNavigationBadge();
         }
 
         private void OnDestroy() => Unbind();
@@ -506,81 +526,30 @@ namespace PawArena.UI.Events
 
         private void EnsureRewardLayout()
         {
-            if (_rewardWeekTemplate != null &&
-                _rewardEndCountdown != null &&
-                _claimAllRewards != null &&
-                _grandPrizeAction != null)
+            if (_rewardScroll == null ||
+                _rewardContent == null ||
+                _rewardWeekTemplate == null ||
+                _rewardTemplate == null ||
+                _rewardEndCountdown == null ||
+                _claimAllRewards == null ||
+                _grandPrizeIcon == null ||
+                _grandPrizeTitle == null ||
+                _grandPrizeDescription == null ||
+                _grandPrizeStatus == null ||
+                _grandPrizeAction == null ||
+                _grandPrizeActionLabel == null)
             {
-                ConfigureRewardLayoutSizing();
-                ConfigureGrandPrizeCandyAction();
+                Debug.LogError(
+                    "The serialized Pass Rewards layout is incomplete. Rebind the MainPanel prefab references.",
+                    this);
                 return;
             }
 
-            var rewardsPanel = _tabPanels != null && _tabPanels.Length > 0
-                ? _tabPanels[0]
-                : null;
-            if (rewardsPanel == null)
-            {
-                Debug.LogError("The event Rewards panel is not assigned.", this);
-                return;
-            }
-
-            var layout = Find(rewardsPanel.transform, "EventRewardsRuntimeLayout")?.gameObject;
-            if (layout == null)
-            {
-                var layoutPrefab = Resources.Load<GameObject>(RewardLayoutResourcePath);
-                if (layoutPrefab == null)
-                {
-                    Debug.LogError(
-                        $"Rewards layout resource '{RewardLayoutResourcePath}' could not be loaded.",
-                        this);
-                    return;
-                }
-
-                layout = Instantiate(layoutPrefab, rewardsPanel.transform, false);
-                layout.name = "EventRewardsRuntimeLayout";
-            }
-
-            for (var childIndex = 0; childIndex < rewardsPanel.transform.childCount; childIndex++)
-            {
-                var child = rewardsPanel.transform.GetChild(childIndex);
-                SetActive(child.gameObject, child.gameObject == layout);
-            }
-
-            if (layout.transform is RectTransform layoutRect)
-            {
-                layoutRect.anchorMin = Vector2.zero;
-                layoutRect.anchorMax = Vector2.one;
-                layoutRect.offsetMin = Vector2.zero;
-                layoutRect.offsetMax = Vector2.zero;
-            }
-
-            var root = layout.transform;
-            _rewardProgress = FindText(root, "EventRewardProgress");
-            _rewardScroll = Find(root, "EventRewardScroll")?.GetComponent<ScrollRect>();
-            _rewardContent = Find(root, "EventRewardContent") as RectTransform;
-            _rewardWeekTemplate = Find(root, "EventRewardWeekTemplate")?.gameObject;
-            _rewardTemplate = Find(root, "EventRewardTemplate")?.gameObject;
-            _jumpToLastReward = FindButton(root, "EventRewardJumpEnd");
-            _jumpToLastRewardLabel = FindText(root, "EventRewardJumpEndLabel");
-            _rewardEndCountdown = FindText(root, "EventRewardEndCountdown");
-            _claimAllRewards = FindButton(root, "EventRewardClaimAll");
-            _claimAllRewardsLabel = FindText(root, "EventRewardClaimAllLabel");
-            _grandPrizeIcon = FindImage(root, "EventGrandPrizeIcon");
-            _grandPrizeTitle = FindText(root, "EventGrandPrizeTitle");
-            _grandPrizeDescription = FindText(root, "EventGrandPrizeDescription");
-            _grandPrizeStatus = FindText(root, "EventGrandPrizeStatus");
-            _grandPrizePriceIcon = FindImage(root, "EventGrandPrizePriceIcon");
-            _grandPrizePrice = FindText(root, "EventGrandPrizePrice");
-            _grandPrizeAction = FindButton(root, "EventGrandPrizeAction");
-            _grandPrizeActionLabel = FindText(root, "EventGrandPrizeActionLabel");
-            _grandPrizePremiumAction = FindButton(root, "EventGrandPrizePremiumAction");
-            _grandPrizePremiumActionLabel = FindText(root, "EventGrandPrizePremiumActionLabel");
             ConfigureRewardLayoutSizing();
-            ConfigureGrandPrizeCandyAction();
+            ConfigureGrandPrizeEventCurrencyAction();
         }
 
-        private void ConfigureGrandPrizeCandyAction()
+        private void ConfigureGrandPrizeEventCurrencyAction()
         {
             if (_grandPrizeAction == null)
             {
@@ -934,6 +903,29 @@ namespace PawArena.UI.Events
             infoElement.flexibleWidth = 1f;
             infoElement.flexibleHeight = 0f;
 
+            var progressFill = FindImage(info, "QuestProgressFill");
+            if (progressFill == null)
+            {
+                var fillRect = CreateRect("QuestProgressFill", info);
+                progressFill = GetOrAddComponent<Image>(fillRect.gameObject);
+            }
+
+            progressFill.sprite = rowSprite ?? infoImage.sprite;
+            progressFill.type = Image.Type.Filled;
+            progressFill.fillMethod = Image.FillMethod.Horizontal;
+            progressFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            progressFill.fillClockwise = true;
+            progressFill.fillAmount = 0f;
+            progressFill.color = QuestProgressFillColor;
+            progressFill.raycastTarget = false;
+            SetRect(
+                progressFill.rectTransform,
+                Vector2.zero,
+                Vector2.one,
+                Vector2.zero,
+                new Vector2(-6f, -6f));
+            progressFill.transform.SetAsFirstSibling();
+
             var title = FindText(root, "QuestTitle");
             if (title != null)
             {
@@ -946,6 +938,7 @@ namespace PawArena.UI.Events
                     new Vector2(-8f, 0f));
                 title.alignment = TextAlignmentOptions.MidlineLeft;
                 title.fontSize = 25f;
+                title.transform.SetAsLastSibling();
             }
 
             var progress = FindText(root, "QuestProgress");
@@ -960,6 +953,7 @@ namespace PawArena.UI.Events
                     new Vector2(-22f, 0f));
                 progress.alignment = TextAlignmentOptions.MidlineRight;
                 progress.fontSize = 25f;
+                progress.transform.SetAsLastSibling();
             }
 
             var action = FindButton(root, "QuestAction");
@@ -1164,6 +1158,7 @@ namespace PawArena.UI.Events
                     hard,
                     FindText(instance.transform, "QuestTitle"),
                     FindText(instance.transform, "QuestProgress"),
+                    FindImage(instance.transform, "QuestProgressFill"),
                     button,
                     background,
                     background != null ? background.sprite : null,
@@ -1240,7 +1235,9 @@ namespace PawArena.UI.Events
                 SetImage(_grandPrizeIcon, _grandPrize.Icon);
                 SetText(_grandPrizeTitle, _grandPrize.Title);
                 SetText(_grandPrizeDescription, _grandPrize.Subtitle);
-                BindButton(_grandPrizeAction, () => ClaimReward(_grandPrize.RewardId, CurrencyType.Candy));
+                BindButton(
+                    _grandPrizeAction,
+                    () => ClaimReward(_grandPrize.RewardId, LiveEventPaymentCurrency.EventCurrency));
             }
 
             Canvas.ForceUpdateCanvases();
@@ -1272,7 +1269,7 @@ namespace PawArena.UI.Events
                 layout.flexibleHeight = 0f;
             }
 
-            var background = instance.GetComponent<Image>();
+            var background = FindImage(instance.transform, "WeekBody") ?? instance.GetComponent<Image>();
             var track = FindImage(instance.transform, "RewardWeekTrack");
             var header = FindText(instance.transform, "RewardWeekHeader");
             var count = FindText(instance.transform, "RewardWeekCount");
@@ -1332,24 +1329,25 @@ namespace PawArena.UI.Events
                 FindText(instance.transform, "RewardLevel"),
                 FindText(instance.transform, "RewardTitle"),
                 FindText(instance.transform, "RewardStatus"),
+                FindImage(instance.transform, "MilestoneNode"),
                 Find(instance.transform, "RewardLockOverlay")?.gameObject,
                 FindText(instance.transform, "RewardLockLabel"),
                 Find(instance.transform, "RewardOwnedPanel")?.gameObject,
                 FindText(instance.transform, "RewardOwnedLabel"),
                 Find(instance.transform, "RewardCurrentHighlight")?.gameObject,
-                FindImage(instance.transform, "RewardCandyIcon"),
-                FindButton(instance.transform, "RewardCandyAction"),
-                FindText(instance.transform, "RewardCandyActionLabel"),
+                FindImage(instance.transform, "RewardEventCurrencyIcon"),
+                FindButton(instance.transform, "RewardEventCurrencyAction"),
+                FindText(instance.transform, "RewardEventCurrencyActionLabel"),
                 FindImage(instance.transform, "RewardPremiumIcon"),
                 FindButton(instance.transform, "RewardPremiumAction"),
                 FindText(instance.transform, "RewardPremiumActionLabel"));
             _rewardBindings.Add(binding);
             BindButton(
-                binding.CandyButton,
-                () => ClaimReward(reward.RewardId, CurrencyType.Candy));
+                binding.EventCurrencyButton,
+                () => ClaimReward(reward.RewardId, LiveEventPaymentCurrency.EventCurrency));
             BindButton(
                 binding.PremiumButton,
-                () => ClaimReward(reward.RewardId, CurrencyType.Premium));
+                () => ClaimReward(reward.RewardId, LiveEventPaymentCurrency.Premium));
         }
 
         private void BuildShop()
@@ -1650,13 +1648,21 @@ namespace PawArena.UI.Events
                 {
                     CurrencyType.Coins => _shopCoinIcon,
                     CurrencyType.Premium => _shopPremiumIcon,
-                    CurrencyType.Candy => _service?.Definition.CurrencyIcon,
                     _ => null
                 };
                 return new BundleGrantPresentation(
                     icon,
                     grant.Amount.ToString("N0"),
                     FormatCurrency(grant.Currency).ToUpperInvariant(),
+                    "INCLUDED");
+            }
+
+            if (grant.Kind == LiveEventGrantKind.EventCurrency)
+            {
+                return new BundleGrantPresentation(
+                    _service?.Definition.CurrencyIcon,
+                    grant.Amount.ToString("N0"),
+                    _service?.Definition.CurrencyDisplayName.ToUpperInvariant() ?? "EVENT TOKEN",
                     "INCLUDED");
             }
 
@@ -1721,20 +1727,20 @@ namespace PawArena.UI.Events
 
         private void Refresh()
         {
+            RefreshNavigationBadge();
             if (_service == null)
             {
                 return;
             }
 
-            SetText(_eventTitle, _service.Definition.DisplayName);
+            SetText(_eventTitle, _starPassLayout != null ? "Pass" : _service.Definition.DisplayName);
             SetImage(_eventCurrencyIcon, _service.Definition.CurrencyIcon);
             if (_eventBanner != null)
             {
-                SetImage(_eventBanner, _service.Definition.Banner);
-                _eventBanner.color = _service.Definition.PrimaryColor;
+                SetGraphicVisible(_eventBanner, false);
             }
 
-            SetText(_eventCurrency, _wallet.GetBalance(CurrencyType.Candy).ToString("N0"));
+            SetText(_eventCurrency, _service.EventCurrencyBalance.ToString("N0"));
             RefreshQuests();
             RefreshRewards();
             RefreshShop();
@@ -1753,6 +1759,20 @@ namespace PawArena.UI.Events
                 SetText(binding.Title, binding.Quest.Title);
                 SetText(binding.Progress, $"{progress.Current}/{progress.Target}");
                 SetImage(binding.RewardIcon, _service.Definition.CurrencyIcon);
+
+                if (binding.ProgressFill != null)
+                {
+                    binding.ProgressFill.fillAmount = progress.Target > 0
+                        ? Mathf.Clamp01((float)progress.Current / progress.Target)
+                        : progress.IsCompleted
+                            ? 1f
+                            : 0f;
+                    binding.ProgressFill.color = progress.Claimed
+                        ? QuestProgressFillCompleteColor
+                        : hardLocked
+                            ? QuestProgressFillLockedColor
+                            : QuestProgressFillColor;
+                }
 
                 if (binding.Title != null)
                 {
@@ -1778,7 +1798,7 @@ namespace PawArena.UI.Events
                     showReward && !hardLocked && progress.IsCompleted && _service.IsActive,
                     progress.Claimed
                         ? "Claimed"
-                        : binding.Quest.CandyReward.ToString("N0"));
+                        : binding.Quest.EventCurrencyReward.ToString("N0"));
 
                 if (binding.Background != null)
                 {
@@ -1800,7 +1820,7 @@ namespace PawArena.UI.Events
 
         private void RefreshRewards()
         {
-            var candyBalance = _wallet.GetBalance(CurrencyType.Candy);
+            var eventCurrencyBalance = _service.EventCurrencyBalance;
             var premiumBalance = _wallet.GetBalance(CurrencyType.Premium);
             for (var i = 0; i < _rewardBindings.Count; i++)
             {
@@ -1813,10 +1833,17 @@ namespace PawArena.UI.Events
                 var locked = !owned && !current;
 
                 SetImage(binding.Icon, reward.Icon);
-                SetImage(binding.CandyIcon, _service.Definition.CurrencyIcon);
+                SetImage(binding.EventCurrencyIcon, _service.Definition.CurrencyIcon);
+                SetImage(
+                    binding.MilestoneNode,
+                    owned
+                        ? _rewardMilestoneCompletedSprite
+                        : current
+                            ? _rewardMilestoneCurrentSprite
+                            : _rewardMilestoneUpcomingSprite);
                 SetText(binding.Level, (binding.RewardIndex + 1).ToString());
                 SetText(binding.Title, reward.Title);
-                SetText(binding.CandyLabel, reward.CandyPrice.ToString("N0"));
+                SetText(binding.EventCurrencyLabel, reward.EventCurrencyPrice.ToString("N0"));
                 SetText(binding.PremiumLabel, reward.PremiumPrice.ToString("N0"));
                 SetText(
                     binding.Status,
@@ -1837,13 +1864,13 @@ namespace PawArena.UI.Events
                 SetActive(binding.OwnedPanel, owned);
                 SetText(binding.OwnedLabel, "OWNED");
                 SetActive(binding.CurrentHighlight, current);
-                SetActive(binding.CandyButton, !owned);
+                SetActive(binding.EventCurrencyButton, !owned);
                 SetActive(binding.PremiumButton, current);
                 SetButtonState(
-                    binding.CandyButton,
-                    binding.CandyLabel,
-                    current && _service.IsActive && candyBalance >= reward.CandyPrice,
-                    reward.CandyPrice.ToString("N0"));
+                    binding.EventCurrencyButton,
+                    binding.EventCurrencyLabel,
+                    current && _service.IsActive && eventCurrencyBalance >= reward.EventCurrencyPrice,
+                    reward.EventCurrencyPrice.ToString("N0"));
                 SetButtonState(
                     binding.PremiumButton,
                     binding.PremiumLabel,
@@ -1857,20 +1884,16 @@ namespace PawArena.UI.Events
 
                 if (binding.CanvasGroup != null)
                 {
-                    binding.CanvasGroup.alpha = locked ? 0.62f : 1f;
+                    binding.CanvasGroup.alpha = 1f;
                 }
-
-                var candyRect = binding.CandyButton != null
-                    ? binding.CandyButton.transform as RectTransform
-                    : null;
-                if (candyRect != null)
+                if (binding.Icon != null)
                 {
-                    candyRect.anchoredPosition = new Vector2(0f, current ? 82f : 31f);
+                    binding.Icon.color = locked ? new Color(0.55f, 0.55f, 0.55f, 1f) : Color.white;
                 }
             }
 
             RefreshRewardWeeks();
-            RefreshGrandPrize(candyBalance);
+            RefreshGrandPrize(eventCurrencyBalance);
             RefreshClaimAll(premiumBalance);
             var claimed = CountClaimedRewards();
             SetText(
@@ -1899,18 +1922,18 @@ namespace PawArena.UI.Events
                 SetText(
                     binding.Header,
                     binding.Week != null ? binding.Week.Title : "PHẦN THƯỞNG SỰ KIỆN");
-                SetText(binding.Count, $"{claimed}/{binding.RewardIds.Count} BẬC");
+                SetText(binding.Count, $"{claimed}/{binding.RewardIds.Count}");
                 SetText(
                     binding.Countdown,
                     startsIn > TimeSpan.Zero ? "MỞ SAU " + FormatDuration(startsIn) : string.Empty);
                 if (binding.CanvasGroup != null)
                 {
-                    binding.CanvasGroup.alpha = startsIn > TimeSpan.Zero ? 0.72f : 1f;
+                    binding.CanvasGroup.alpha = 1f;
                 }
             }
         }
 
-        private void RefreshGrandPrize(long candyBalance)
+        private void RefreshGrandPrize(long eventCurrencyBalance)
         {
             if (_grandPrize == null)
             {
@@ -1921,6 +1944,26 @@ namespace PawArena.UI.Events
             var remaining = _service.GetRewardUnlockTimeRemaining(_grandPrize.RewardId);
             var owned = state == LiveEventRewardState.Owned;
             var current = state == LiveEventRewardState.Current && remaining <= TimeSpan.Zero;
+            if (_starPassLayout != null)
+            {
+                var weekTitle = string.Empty;
+                foreach (var week in _service.Definition.RewardWeeks)
+                {
+                    if (week != null && week.WeekId == _grandPrize.WeekId) weekTitle = week.Title;
+                }
+                var rarity = _grandPrize.Rarity.ToString();
+                _starPassLayout.SetGrandPrize(weekTitle, rarity,
+                    Math.Max(1, (int)Math.Ceiling(_grandPrize.UnlockHourOffset / 24f)));
+                SetText(_grandPrizeStatus, owned ? "Owned" : remaining > TimeSpan.Zero
+                    ? FormatCompactEnglishDuration(remaining) : current ? "Available" : "Locked");
+                SetActive(_grandPrizeAction, current && !owned);
+                SetActive(_grandPrizePremiumAction, false);
+                SetButtonState(_grandPrizeAction, _grandPrizeActionLabel,
+                    current && _service.IsActive &&
+                    eventCurrencyBalance >= _grandPrize.EventCurrencyPrice,
+                    _grandPrize.EventCurrencyPrice.ToString("N0"));
+                return;
+            }
             SetImage(_grandPrizePriceIcon, _service.Definition.CurrencyIcon);
             SetText(
                 _grandPrizeStatus,
@@ -1936,14 +1979,23 @@ namespace PawArena.UI.Events
             SetButtonState(
                 _grandPrizeAction,
                 _grandPrizeActionLabel,
-                current && _service.IsActive && candyBalance >= _grandPrize.CandyPrice,
-                owned ? "OWNED" : _grandPrize.CandyPrice.ToString("N0"));
+                current && _service.IsActive &&
+                eventCurrencyBalance >= _grandPrize.EventCurrencyPrice,
+                owned ? "OWNED" : _grandPrize.EventCurrencyPrice.ToString("N0"));
             SetActive(_grandPrizePremiumAction, false);
         }
 
         private void RefreshClaimAll(long premiumBalance)
         {
-            var quote = _service.GetClaimAllQuote(CurrencyType.Premium);
+            var quote = _service.GetClaimAllQuote(LiveEventPaymentCurrency.Premium);
+            if (_starPassLayout != null)
+            {
+                _starPassLayout.SetClaimAllPrice(quote.TotalPrice);
+                SetButtonState(_claimAllRewards, _claimAllRewardsLabel,
+                    _service.IsActive && quote.HasRewards && premiumBalance >= quote.TotalPrice,
+                    quote.HasRewards ? "Claim All" : "All claimed");
+                return;
+            }
             SetButtonState(
                 _claimAllRewards,
                 _claimAllRewardsLabel,
@@ -2081,11 +2133,11 @@ namespace PawArena.UI.Events
             return _shopCommonPreviewSprite;
         }
 
-        private Sprite GetShopCurrencyIcon(CurrencyType currency) => currency switch
+        private Sprite GetShopCurrencyIcon(LiveEventShopPriceCurrency currency) => currency switch
         {
-            CurrencyType.Coins => _shopCoinIcon,
-            CurrencyType.Candy => _service.Definition.CurrencyIcon,
-            CurrencyType.Premium => _shopPremiumIcon,
+            LiveEventShopPriceCurrency.Coins => _shopCoinIcon,
+            LiveEventShopPriceCurrency.EventCurrency => _service?.Definition.CurrencyIcon,
+            LiveEventShopPriceCurrency.Premium => _shopPremiumIcon,
             _ => null
         };
 
@@ -2103,15 +2155,15 @@ namespace PawArena.UI.Events
 
             if (ContainsRarity(rarity, "EPIC"))
             {
-                return new Color32(205, 135, 255, 255);
+                return new Color32(196, 105, 255, 255);
             }
 
             if (ContainsRarity(rarity, "RARE"))
             {
-                return new Color32(77, 211, 255, 255);
+                return new Color32(83, 143, 255, 255);
             }
 
-            return Color.white;
+            return new Color32(81, 224, 255, 255);
         }
 
         private static bool ContainsRarity(string rarity, string value) =>
@@ -2357,12 +2409,13 @@ namespace PawArena.UI.Events
             SetText(
                 _eventCountdown,
                 _service.IsActive
-                    ? "Kết thúc sau " + FormatDuration(_service.EventTimeRemaining)
-                    : "Sự kiện chưa mở hoặc đã kết thúc");
+                    ? FormatCompactEnglishDuration(_service.EventTimeRemaining)
+                    : FormatCompactEnglishDuration(TimeSpan.Zero));
             switch (_activeTab)
             {
                 case 0:
                     SetText(_rewardEndCountdown, GetRewardEndCountdownText());
+                    if (_starPassLayout != null) RefreshGrandPrize(_service.EventCurrencyBalance);
                     break;
                 case 1:
                     SetText(
@@ -2389,6 +2442,7 @@ namespace PawArena.UI.Events
             var previousTab = _activeTab;
             _activeTab = Mathf.Clamp(tabIndex, 0, TabCount - 1);
             var tabChanged = previousTab != _activeTab;
+            _starPassLayout?.ShowPage(_activeTab);
             SetStandalonePresentationChrome(_activeTab == 3 || _activeTab == 4);
             for (var i = 0; i < _tabPanels.Length; i++)
             {
@@ -2400,14 +2454,11 @@ namespace PawArena.UI.Events
 
             for (var i = 0; i < _tabBackgrounds.Length; i++)
             {
-                if (_tabBackgrounds[i] != null)
-                {
-                    _tabBackgrounds[i].sprite = i == _activeTab ? _activeTabSprite : _inactiveTabSprite;
-                }
+                ApplyTabVisual(_tabBackgrounds[i], i == _activeTab);
             }
 
             var isWindowVisible = IsEventWindowVisible();
-            if (tabChanged &&
+            if (Application.isPlaying && tabChanged &&
                 isWindowVisible &&
                 _activeTab < _tabPanels.Length &&
                 _tabPanels[_activeTab] != null)
@@ -2422,17 +2473,96 @@ namespace PawArena.UI.Events
             }
         }
 
+        private void ApplyTabVisual(Image background, bool selected)
+        {
+            if (background == null)
+            {
+                return;
+            }
+
+            var sprite = selected ? _activeTabSprite : _inactiveTabSprite;
+            if (sprite != null)
+            {
+                background.sprite = sprite;
+                background.type = Image.Type.Sliced;
+            }
+
+            background.color = selected ? _selectedTabColor : _normalTabColor;
+            background.enabled = true;
+        }
+
         private void SetStandalonePresentationChrome(bool standaloneActive)
         {
+            if (_starPassLayout != null) return;
             CacheEventChrome();
-            if (_eventWindowBackground != null)
-            {
-                _eventWindowBackground.enabled = !standaloneActive;
-            }
+            SetGraphicVisible(_eventWindowBackground, false);
 
             SetActive(_eventBannerChrome, !standaloneActive);
             SetActive(_eventSidebarChrome, !standaloneActive);
             SetActive(_eventCloseChrome, !standaloneActive);
+
+            SetChromeBackgroundVisible(_eventBannerChrome, false);
+            SetChromeBackgroundVisible(_eventSidebarChrome, false);
+        }
+
+        private void EnsureEventChromeLayout()
+        {
+            CacheEventChrome();
+            SetGraphicVisible(_eventWindowBackground, false);
+            SetChromeBackgroundVisible(_eventBannerChrome, false);
+            SetChromeBackgroundVisible(_eventSidebarChrome, false);
+
+            if (_eventCountdown == null)
+            {
+                return;
+            }
+
+            var header = _eventCountdown.transform.parent;
+            if (header == null)
+            {
+                return;
+            }
+
+            var currencyPanel = FindImage(header, "EventCurrencyCounter");
+            if (currencyPanel == null || currencyPanel.sprite == null)
+            {
+                return;
+            }
+
+            var backgroundRect = Find(header, "EventCountdownBackground") as RectTransform;
+            if (backgroundRect == null)
+            {
+                backgroundRect = CreateRect("EventCountdownBackground", header);
+            }
+
+            var background = GetOrAddComponent<Image>(backgroundRect.gameObject);
+            background.sprite = currencyPanel.sprite;
+            background.type = currencyPanel.type;
+            background.color = currencyPanel.color;
+            background.raycastTarget = false;
+            SetRect(
+                backgroundRect,
+                new Vector2(1f, 0.5f),
+                new Vector2(1f, 0.5f),
+                new Vector2(-230f, 0f),
+                new Vector2(320f, 60f));
+            backgroundRect.SetAsFirstSibling();
+        }
+
+        private static void SetChromeBackgroundVisible(GameObject chrome, bool visible)
+        {
+            SetGraphicVisible(chrome != null ? chrome.GetComponent<Image>() : null, visible);
+        }
+
+        private static void SetGraphicVisible(Image graphic, bool visible)
+        {
+            if (graphic == null)
+            {
+                return;
+            }
+
+            graphic.enabled = visible;
+            graphic.raycastTarget = visible;
         }
 
         private void CacheEventChrome()
@@ -2484,7 +2614,7 @@ namespace PawArena.UI.Events
             Refresh();
         }
 
-        private void ClaimReward(string rewardId, CurrencyType paymentCurrency)
+        private void ClaimReward(string rewardId, LiveEventPaymentCurrency paymentCurrency)
         {
             _service.TryClaimReward(rewardId, paymentCurrency);
             Refresh();
@@ -2492,7 +2622,7 @@ namespace PawArena.UI.Events
 
         private void ClaimAllRewards()
         {
-            _service.TryClaimAllRewards(CurrencyType.Premium);
+            _service.TryClaimAllRewards(LiveEventPaymentCurrency.Premium);
             Refresh();
         }
 
@@ -2685,14 +2815,18 @@ namespace PawArena.UI.Events
 
         private void FocusCurrentReward()
         {
-            if (_rewardScroll == null || _regularRewardCount <= FullyVisibleRewardCards)
+            if (_rewardScroll == null || _rewardBindings.Count == 0)
             {
                 return;
             }
-
-            var currentIndex = Mathf.Clamp(_service.CurrentRewardIndex, 0, _regularRewardCount - 1);
-            var maxFirstVisible = Math.Max(1, _regularRewardCount - FullyVisibleRewardCards);
-            _rewardScroll.horizontalNormalizedPosition = Mathf.Clamp01((float)currentIndex / maxFirstVisible);
+            Canvas.ForceUpdateCanvases();
+            _rewardScroll.horizontalNormalizedPosition = 0f;
+            var index = Mathf.Clamp(_service.CurrentRewardIndex, 0, _rewardBindings.Count - 1);
+            var rect = (RectTransform)_rewardBindings[index].Root.transform;
+            var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_rewardContent, rect);
+            var width = _rewardContent.rect.width - _rewardScroll.viewport.rect.width;
+            if (width > 0f)
+                _rewardScroll.horizontalNormalizedPosition = Mathf.Clamp01((bounds.min.x - _rewardContent.rect.xMin) / width);
         }
 
         private void HandleRewardScrollChanged(Vector2 position) => UpdateJumpEndState();
@@ -2704,23 +2838,25 @@ namespace PawArena.UI.Events
                 return;
             }
 
-            var maxFirstVisible = Math.Max(0, _regularRewardCount - FullyVisibleRewardCards);
-            var normalizedPosition = _rewardScroll != null
-                ? _rewardScroll.horizontalNormalizedPosition
-                : 0f;
-            var firstVisible = Mathf.RoundToInt(normalizedPosition * maxFirstVisible);
-            var lastFullyVisible = Math.Min(
-                _regularRewardCount,
-                firstVisible + FullyVisibleRewardCards);
-            var remaining = Math.Max(0, _regularRewardCount - lastFullyVisible);
-            _jumpToLastReward.interactable = remaining > 0;
-            SetText(
-                _jumpToLastRewardLabel,
-                remaining > 0 ? $"»\n+{remaining}" : "✓\nCUỐI");
+            var remaining = 0;
+            if (_rewardScroll != null && _rewardScroll.viewport != null)
+            {
+                var viewport = _rewardScroll.viewport;
+                foreach (var binding in _rewardBindings)
+                {
+                    var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(
+                        viewport, binding.Root.transform);
+                    if (bounds.min.x >= viewport.rect.xMax - 1f) remaining++;
+                }
+            }
+            _jumpToLastReward.interactable = _rewardScroll != null && _rewardScroll.horizontalNormalizedPosition < 0.999f;
+            SetText(_jumpToLastRewardLabel, _starPassLayout != null ? "»" : remaining > 0 ? $"»\n+{remaining}" : "»");
+            _starPassLayout?.SetJumpRemaining(remaining);
         }
 
         private void HandleServiceChanged()
         {
+            RefreshNavigationBadge();
             if (!IsEventWindowVisible())
             {
                 _refreshPending = true;
@@ -2728,6 +2864,56 @@ namespace PawArena.UI.Events
             }
 
             Refresh();
+        }
+
+        private void RefreshNavigationBadge()
+        {
+            var count = GetNavigationNotificationCount();
+            SetText(_navigationCountText, count > 99 ? "99+" : count.ToString());
+            SetActive(_navigationCountBadge, count > 0);
+        }
+
+        private int GetNavigationNotificationCount()
+        {
+            if (_service == null || !_service.IsActive || _service.Definition == null)
+            {
+                return 0;
+            }
+
+            var count = _service.FreeSpinsRemaining;
+            count += CountClaimableQuests(_service.Definition.DailyQuests);
+            if (_service.IsHardQuestUnlocked)
+            {
+                count += CountClaimableQuests(_service.Definition.HardQuests);
+            }
+
+            return Math.Max(0, count);
+        }
+
+        private int CountClaimableQuests(IReadOnlyList<LiveEventQuestDefinition> quests)
+        {
+            if (quests == null)
+            {
+                return 0;
+            }
+
+            var count = 0;
+            for (var i = 0; i < quests.Count; i++)
+            {
+                var quest = quests[i];
+                if (quest == null)
+                {
+                    continue;
+                }
+
+                var progress = _service.GetQuestProgress(quest);
+                if (progress.IsCompleted && !progress.Claimed)
+                {
+                    count++;
+                }
+            }
+
+            return count;
         }
 
         private void HandleBalanceChanged(CurrencyType currency, long balance)
@@ -2738,12 +2924,7 @@ namespace PawArena.UI.Events
                 return;
             }
 
-            if (currency == CurrencyType.Candy)
-            {
-                SetText(_eventCurrency, balance.ToString("N0"));
-            }
-
-            if ((currency == CurrencyType.Candy || currency == CurrencyType.Premium) && _service != null)
+            if (currency == CurrencyType.Premium && _service != null)
             {
                 RefreshRewards();
             }
@@ -2845,7 +3026,7 @@ namespace PawArena.UI.Events
             {
                 if (_runtimeObjects[i] != null)
                 {
-                    Destroy(_runtimeObjects[i]);
+                    ReleaseRuntimeObject(_runtimeObjects[i]);
                 }
             }
 
@@ -2868,7 +3049,7 @@ namespace PawArena.UI.Events
                 if (root != null)
                 {
                     _runtimeObjects.Remove(root);
-                    Destroy(root);
+                    ReleaseRuntimeObject(root);
                 }
             }
 
@@ -2886,12 +3067,26 @@ namespace PawArena.UI.Events
                 }
 
                 _runtimeObjects.Remove(root);
-                Destroy(root);
+                ReleaseRuntimeObject(root);
             }
 
             _wheelRuntimeObjects.Clear();
             _wheelDisplayPrizes.Clear();
             _selectedWheelPrize = null;
+        }
+
+        private static void ReleaseRuntimeObject(GameObject instance)
+        {
+            // Stop participating in layout immediately, even when Destroy is deferred until frame end.
+            instance.SetActive(false);
+            if (Application.isPlaying)
+            {
+                Destroy(instance);
+            }
+            else
+            {
+                DestroyImmediate(instance);
+            }
         }
 
         private void BindButton(Button button, UnityAction action)
@@ -3030,7 +3225,6 @@ namespace PawArena.UI.Events
         private static string FormatCurrency(CurrencyType currency) => currency switch
         {
             CurrencyType.Coins => "xu",
-            CurrencyType.Candy => "kẹo",
             CurrencyType.Premium => "xu nạp",
             _ => currency.ToString()
         };
@@ -3064,6 +3258,12 @@ namespace PawArena.UI.Events
             if (duration <= TimeSpan.Zero)
             {
                 return "0m";
+            }
+
+            if (duration.TotalDays >= 7d)
+            {
+                var totalDays = (int)duration.TotalDays;
+                return $"{totalDays / 7}w {totalDays % 7}d {duration.Hours}h";
             }
 
             if (duration.TotalDays >= 1d)
@@ -3100,6 +3300,7 @@ namespace PawArena.UI.Events
                 bool hard,
                 TMP_Text title,
                 TMP_Text progress,
+                Image progressFill,
                 Button button,
                 Image background,
                 Sprite normalSprite,
@@ -3111,6 +3312,7 @@ namespace PawArena.UI.Events
                 Hard = hard;
                 Title = title;
                 Progress = progress;
+                ProgressFill = progressFill;
                 Button = button;
                 Background = background;
                 NormalSprite = normalSprite;
@@ -3123,6 +3325,7 @@ namespace PawArena.UI.Events
             public bool Hard { get; }
             public TMP_Text Title { get; }
             public TMP_Text Progress { get; }
+            public Image ProgressFill { get; }
             public Button Button { get; }
             public Image Background { get; }
             public Sprite NormalSprite { get; }
@@ -3143,14 +3346,15 @@ namespace PawArena.UI.Events
                 TMP_Text level,
                 TMP_Text title,
                 TMP_Text status,
+                Image milestoneNode,
                 GameObject lockOverlay,
                 TMP_Text lockLabel,
                 GameObject ownedPanel,
                 TMP_Text ownedLabel,
                 GameObject currentHighlight,
-                Image candyIcon,
-                Button candyButton,
-                TMP_Text candyLabel,
+                Image eventCurrencyIcon,
+                Button eventCurrencyButton,
+                TMP_Text eventCurrencyLabel,
                 Image premiumIcon,
                 Button premiumButton,
                 TMP_Text premiumLabel)
@@ -3164,14 +3368,15 @@ namespace PawArena.UI.Events
                 Level = level;
                 Title = title;
                 Status = status;
+                MilestoneNode = milestoneNode;
                 LockOverlay = lockOverlay;
                 LockLabel = lockLabel;
                 OwnedPanel = ownedPanel;
                 OwnedLabel = ownedLabel;
                 CurrentHighlight = currentHighlight;
-                CandyIcon = candyIcon;
-                CandyButton = candyButton;
-                CandyLabel = candyLabel;
+                EventCurrencyIcon = eventCurrencyIcon;
+                EventCurrencyButton = eventCurrencyButton;
+                EventCurrencyLabel = eventCurrencyLabel;
                 PremiumIcon = premiumIcon;
                 PremiumButton = premiumButton;
                 PremiumLabel = premiumLabel;
@@ -3186,14 +3391,15 @@ namespace PawArena.UI.Events
             public TMP_Text Level { get; }
             public TMP_Text Title { get; }
             public TMP_Text Status { get; }
+            public Image MilestoneNode { get; }
             public GameObject LockOverlay { get; }
             public TMP_Text LockLabel { get; }
             public GameObject OwnedPanel { get; }
             public TMP_Text OwnedLabel { get; }
             public GameObject CurrentHighlight { get; }
-            public Image CandyIcon { get; }
-            public Button CandyButton { get; }
-            public TMP_Text CandyLabel { get; }
+            public Image EventCurrencyIcon { get; }
+            public Button EventCurrencyButton { get; }
+            public TMP_Text EventCurrencyLabel { get; }
             public Image PremiumIcon { get; }
             public Button PremiumButton { get; }
             public TMP_Text PremiumLabel { get; }

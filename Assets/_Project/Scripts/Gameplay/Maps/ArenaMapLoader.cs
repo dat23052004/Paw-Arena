@@ -67,7 +67,7 @@ namespace PawArena.Gameplay.Maps
 
                 UnloadGameplayMap();
                 CurrentMap = runtime;
-                runtime.ConfigureTimeline(definition.Timing);
+                runtime.Configure(definition);
                 candidate.SetActive(true);
                 spawnPoints = runtime.SpawnPoints;
                 candidate = null;

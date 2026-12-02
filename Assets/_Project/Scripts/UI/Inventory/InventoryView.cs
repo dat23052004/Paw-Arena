@@ -14,7 +14,44 @@ namespace PawArena.UI.Inventory
     [DisallowMultipleComponent]
     public sealed class InventoryView : MonoBehaviour
     {
+        /// <summary>Provides the optional two-row metadata shown for abilities and effects.</summary>
+        public readonly struct DetailStats
+        {
+            /// <summary>Creates a pair of detail rows.</summary>
+            public DetailStats(
+                string firstLabel,
+                string firstValue,
+                string secondLabel,
+                string secondValue)
+            {
+                FirstLabel = firstLabel ?? string.Empty;
+                FirstValue = firstValue ?? string.Empty;
+                SecondLabel = secondLabel ?? string.Empty;
+                SecondValue = secondValue ?? string.Empty;
+            }
+
+            /// <summary>Gets the first row label.</summary>
+            public string FirstLabel { get; }
+
+            /// <summary>Gets the first row value.</summary>
+            public string FirstValue { get; }
+
+            /// <summary>Gets the second row label.</summary>
+            public string SecondLabel { get; }
+
+            /// <summary>Gets the second row value.</summary>
+            public string SecondValue { get; }
+
+            /// <summary>Gets whether the two rows contain displayable data.</summary>
+            public bool HasRows =>
+                !string.IsNullOrWhiteSpace(FirstLabel) &&
+                !string.IsNullOrWhiteSpace(SecondLabel);
+        }
+
         private const int CategoryCount = 5;
+        private const int RarityCount = 5;
+        private const float ScrollbarContentEpsilon = 0.5f;
+        private const string PreviewItemPrefix = "PreviewItem_";
 
         private static readonly ItemCategory[] Categories =
         {
@@ -30,7 +67,7 @@ namespace PawArena.UI.Inventory
         [SerializeField] private Button[] _categoryButtons = new Button[CategoryCount];
         [SerializeField] private Image[] _categoryBackgrounds = new Image[CategoryCount];
         [SerializeField] private RectTransform[] _categoryPages = new RectTransform[CategoryCount];
-        [SerializeField] private GameObject[] _itemTemplates = new GameObject[CategoryCount];
+        [SerializeField] private GameObject _itemTemplate = null;
         [SerializeField] private TMP_InputField _searchInput = null;
 
         [Header("Details")]
@@ -43,33 +80,49 @@ namespace PawArena.UI.Inventory
         [SerializeField] private TMP_Text _actionLabel = null;
 
         [Header("States")]
-        [SerializeField] private Sprite _activeTabSprite = null;
-        [SerializeField] private Sprite _inactiveTabSprite = null;
         [SerializeField] private Sprite _ownedCardSprite = null;
         [SerializeField] private Sprite _lockedCardSprite = null;
-        [SerializeField] private Sprite _selectedCardSprite = null;
-        [SerializeField] private Sprite _equippedCardSprite = null;
+
+        [Header("Rarity Cards")]
+        [SerializeField] private Sprite[] _rarityCardSprites = new Sprite[RarityCount];
+
+        [Header("Rarity Details")]
+        [SerializeField] private Sprite[] _rarityBadgeSprites = new Sprite[RarityCount];
+        [SerializeField] private Sprite _detailRowSprite = null;
+        [SerializeField] private Sprite _acquisitionIconSprite = null;
 
         private readonly Dictionary<string, CardBinding> _cards = new(StringComparer.Ordinal);
+        private readonly List<CardBinding> _orderedCards = new();
         private readonly List<ButtonBinding> _buttons = new();
+        private readonly List<RectTransform> _runtimeContents = new();
+        private readonly List<ScrollRect> _runtimeScrollRects = new();
         private InventorySession _session;
         private Func<string, Sprite> _iconResolver;
         private Func<string, string> _descriptionResolver;
+        private Func<string, DetailStats> _detailStatsResolver;
         private string _searchQuery = string.Empty;
         private int _activeCategory;
         private bool _listening;
         private bool _built;
+        private Image _detailIconBackground;
+        private Image _detailRarityBackground;
+        private DetailRowBinding _detailFirstRow;
+        private DetailRowBinding _detailSecondRow;
+
+        private void Awake() => HideAuthoredPreviewItems();
 
         /// <summary>Binds live inventory state and presentation resolvers to this view.</summary>
         public void Bind(
             InventorySession session,
             Func<string, Sprite> iconResolver,
-            Func<string, string> descriptionResolver)
+            Func<string, string> descriptionResolver,
+            Func<string, DetailStats> detailStatsResolver = null)
         {
             Unbind();
             _session = session ?? throw new ArgumentNullException(nameof(session));
             _iconResolver = iconResolver;
             _descriptionResolver = descriptionResolver;
+            _detailStatsResolver = detailStatsResolver;
             Build();
             Listen();
             SwitchCategory(_activeCategory);
@@ -91,10 +144,12 @@ namespace PawArena.UI.Inventory
 
             _buttons.Clear();
             _cards.Clear();
+            _orderedCards.Clear();
             DestroyRuntimeLists();
             _session = null;
             _iconResolver = null;
             _descriptionResolver = null;
+            _detailStatsResolver = null;
             _searchQuery = string.Empty;
             _built = false;
         }
@@ -122,7 +177,10 @@ namespace PawArena.UI.Inventory
             }
 
             ResolveFallbackReferences();
+            EnsureDetailIconBackground();
+            EnsureDetailDecorations();
             _cards.Clear();
+            _orderedCards.Clear();
             if (_actionButton != null)
             {
                 BindButton(_actionButton, HandleActionRequested);
@@ -139,6 +197,8 @@ namespace PawArena.UI.Inventory
                 BuildCategory(index);
             }
 
+            _orderedCards.Sort(CompareCardsByRarity);
+
             if (_searchInput != null)
             {
                 _searchInput.onValueChanged.AddListener(HandleSearchChanged);
@@ -149,20 +209,28 @@ namespace PawArena.UI.Inventory
 
         private void BuildCategory(int categoryIndex)
         {
-            if (categoryIndex >= _categoryPages.Length || categoryIndex >= _itemTemplates.Length)
+            if (categoryIndex >= _categoryPages.Length)
             {
                 return;
             }
 
             var page = _categoryPages[categoryIndex];
-            var template = _itemTemplates[categoryIndex];
-            if (page == null || template == null)
+            if (page == null || _itemTemplate == null)
             {
+                Debug.LogError(
+                    $"Inventory category {categoryIndex} is missing its page or shared item template.",
+                    this);
                 return;
             }
 
-            HideAuthoredCards(page, categoryIndex);
-            CreateRuntimeList(page, categoryIndex, out var ownedGrid, out var unownedGrid);
+            if (!TryUseAuthoredList(page, out var ownedGrid, out var unownedGrid))
+            {
+                Debug.LogError(
+                    $"InvPage_{categoryIndex} does not contain the approved InventoryScroll hierarchy.",
+                    page);
+                return;
+            }
+
             for (var i = 0; i < _session.Items.Count; i++)
             {
                 var item = _session.Items[i];
@@ -172,148 +240,76 @@ namespace PawArena.UI.Inventory
                 }
 
                 var owned = _session.Inventory.IsOwned(item.ItemId);
-                var cardObject = Instantiate(template, owned ? ownedGrid : unownedGrid, false);
+                var cardObject = Instantiate(_itemTemplate, owned ? ownedGrid : unownedGrid, false);
                 cardObject.name = "RuntimeItem_" + item.ItemId;
                 cardObject.SetActive(true);
+                var cardBackground = cardObject.GetComponent<Image>();
+                var cardButton = cardObject.GetComponent<Button>();
+                if (cardBackground == null || cardButton == null)
+                {
+                    Debug.LogError("InventoryItemTemplate requires Image and Button components.", cardObject);
+                    Destroy(cardObject);
+                    continue;
+                }
+
+                cardButton.targetGraphic = cardBackground;
                 var card = new CardBinding(
                     item,
                     cardObject,
-                    cardObject.GetComponent<Button>(),
-                    cardObject.GetComponent<Image>(),
+                    cardButton,
+                    cardBackground,
                     FindChildComponent<Image>(cardObject.transform, "ItemIcon_"),
                     FindChildComponent<TMP_Text>(cardObject.transform, "ItemName_"),
                     FindChildComponent<Transform>(cardObject.transform, "ItemLock_"),
                     FindChildComponent<Transform>(cardObject.transform, "ItemCheck_"),
                     FindChildComponent<TMP_Text>(cardObject.transform, "ItemPrice_"),
+                    null,
                     ownedGrid,
                     unownedGrid);
+                card.AcquisitionIcon = EnsureCardAcquisitionIcon(card);
                 _cards.Add(item.ItemId, card);
+                _orderedCards.Add(card);
 
                 var itemId = item.ItemId;
                 BindButton(card.Button, () => _session?.Select(itemId));
             }
         }
 
-        private static void HideAuthoredCards(RectTransform page, int categoryIndex)
-        {
-            var prefix = "Item_" + categoryIndex + "_";
-            var authoredCards = page.GetComponentsInChildren<Transform>(true);
-            for (var i = 0; i < authoredCards.Length; i++)
-            {
-                if (authoredCards[i].name.StartsWith(prefix, StringComparison.Ordinal))
-                {
-                    authoredCards[i].gameObject.SetActive(false);
-                }
-            }
-        }
-
-        private void CreateRuntimeList(
+        private bool TryUseAuthoredList(
             RectTransform page,
-            int categoryIndex,
             out RectTransform ownedGrid,
             out RectTransform unownedGrid)
         {
-            var viewportObject = new GameObject(
-                "RuntimeInventoryViewport_" + categoryIndex,
-                typeof(RectTransform),
-                typeof(Image),
-                typeof(RectMask2D),
-                typeof(ScrollRect));
-            var viewport = (RectTransform)viewportObject.transform;
-            viewport.SetParent(page, false);
-            Stretch(viewport, new Vector2(18f, 14f), new Vector2(-18f, -14f));
-            var viewportImage = viewportObject.GetComponent<Image>();
-            viewportImage.color = new Color(0f, 0f, 0f, 0f);
+            ownedGrid = null;
+            unownedGrid = null;
+            var scrollTransform = page.Find("InventoryScroll") as RectTransform;
+            var viewport = scrollTransform?.Find("Viewport") as RectTransform;
+            var content = viewport?.Find("Content") as RectTransform;
+            var ownedGroup = content?.Find("OwnedGroup");
+            var unownedGroup = content?.Find("UnownedGroup");
+            ownedGrid = ownedGroup?.Find("Items") as RectTransform;
+            unownedGrid = unownedGroup?.Find("Items") as RectTransform;
+            if (scrollTransform == null || viewport == null || content == null ||
+                ownedGrid == null || unownedGrid == null)
+            {
+                return false;
+            }
 
-            var contentObject = new GameObject(
-                "RuntimeInventoryContent_" + categoryIndex,
-                typeof(RectTransform),
-                typeof(VerticalLayoutGroup),
-                typeof(ContentSizeFitter));
-            var content = (RectTransform)contentObject.transform;
-            content.SetParent(viewport, false);
-            content.anchorMin = new Vector2(0f, 1f);
-            content.anchorMax = new Vector2(1f, 1f);
-            content.pivot = new Vector2(0.5f, 1f);
-            content.anchoredPosition = Vector2.zero;
-            content.sizeDelta = Vector2.zero;
+            var scroll = scrollTransform.GetComponent<ScrollRect>();
+            if (scroll == null)
+            {
+                return false;
+            }
 
-            var vertical = contentObject.GetComponent<VerticalLayoutGroup>();
-            vertical.padding = new RectOffset(6, 6, 0, 18);
-            vertical.spacing = 10f;
-            vertical.childAlignment = TextAnchor.UpperCenter;
-            vertical.childControlWidth = true;
-            vertical.childControlHeight = true;
-            vertical.childForceExpandWidth = true;
-            vertical.childForceExpandHeight = false;
-
-            var fitter = contentObject.GetComponent<ContentSizeFitter>();
-            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-            CreateSectionHeader(content, "OwnedHeader_" + categoryIndex, "SỞ HỮU");
-            ownedGrid = CreateGrid(content, "OwnedGrid_" + categoryIndex);
-            CreateSectionHeader(content, "UnownedHeader_" + categoryIndex, "CHƯA SỞ HỮU");
-            unownedGrid = CreateGrid(content, "UnownedGrid_" + categoryIndex);
-
-            var scroll = viewportObject.GetComponent<ScrollRect>();
             scroll.content = content;
             scroll.viewport = viewport;
             scroll.horizontal = false;
             scroll.vertical = true;
             scroll.movementType = ScrollRect.MovementType.Clamped;
             scroll.scrollSensitivity = 36f;
-        }
-
-        private void CreateSectionHeader(Transform parent, string objectName, string label)
-        {
-            var headerObject = new GameObject(
-                objectName,
-                typeof(RectTransform),
-                typeof(CanvasRenderer),
-                typeof(TextMeshProUGUI),
-                typeof(LayoutElement));
-            var header = (RectTransform)headerObject.transform;
-            header.SetParent(parent, false);
-            var text = headerObject.GetComponent<TextMeshProUGUI>();
-            text.font = _detailName != null ? _detailName.font : TMP_Settings.defaultFontAsset;
-            text.text = "────────  " + label + "  ────────";
-            text.fontSize = 30;
-            text.fontStyle = FontStyles.Bold;
-            text.alignment = TextAlignmentOptions.Center;
-            text.color = Color.white;
-            text.raycastTarget = false;
-            text.outlineColor = new Color32(5, 20, 51, 242);
-            text.outlineWidth = 0.18f;
-            headerObject.GetComponent<LayoutElement>().preferredHeight = 54f;
-        }
-
-        private static RectTransform CreateGrid(Transform parent, string objectName)
-        {
-            var gridObject = new GameObject(
-                objectName,
-                typeof(RectTransform),
-                typeof(GridLayoutGroup),
-                typeof(ContentSizeFitter),
-                typeof(LayoutElement));
-            var gridRect = (RectTransform)gridObject.transform;
-            gridRect.SetParent(parent, false);
-
-            var grid = gridObject.GetComponent<GridLayoutGroup>();
-            grid.padding = new RectOffset(10, 10, 4, 8);
-            grid.cellSize = new Vector2(159f, 201f);
-            grid.spacing = new Vector2(18f, 16f);
-            grid.startCorner = GridLayoutGroup.Corner.UpperLeft;
-            grid.startAxis = GridLayoutGroup.Axis.Horizontal;
-            grid.childAlignment = TextAnchor.UpperLeft;
-            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            grid.constraintCount = 5;
-
-            var fitter = gridObject.GetComponent<ContentSizeFitter>();
-            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            gridObject.GetComponent<LayoutElement>().minHeight = 12f;
-            return gridRect;
+            _runtimeContents.Add(content);
+            _runtimeScrollRects.Add(scroll);
+            return true;
         }
 
         private void SwitchCategory(int categoryIndex)
@@ -333,10 +329,10 @@ namespace PawArena.UI.Inventory
 
                 if (i < _categoryBackgrounds.Length && _categoryBackgrounds[i] != null)
                 {
-                    _categoryBackgrounds[i].sprite = i == categoryIndex
-                        ? _activeTabSprite ?? _categoryBackgrounds[i].sprite
-                        : _inactiveTabSprite ?? _categoryBackgrounds[i].sprite;
-                    _categoryBackgrounds[i].color = Color.white;
+                    var background = _categoryBackgrounds[i];
+                    background.enabled = true;
+                    background.color = Color.white;
+                    background.gameObject.SetActive(i == categoryIndex);
                 }
             }
 
@@ -351,14 +347,15 @@ namespace PawArena.UI.Inventory
 
         private void SelectFirstItemInCategory(int categoryIndex)
         {
-            for (var i = 0; i < _session.Items.Count; i++)
+            for (var i = 0; i < _orderedCards.Count; i++)
             {
-                if (_session.Items[i].Category != Categories[categoryIndex])
+                var item = _orderedCards[i].Item;
+                if (item.Category != Categories[categoryIndex])
                 {
                     continue;
                 }
 
-                _session.Select(_session.Items[i].ItemId);
+                _session.Select(item.ItemId);
                 return;
             }
         }
@@ -416,15 +413,28 @@ namespace PawArena.UI.Inventory
                 _detailIcon.preserveAspect = true;
             }
 
+            if (_detailIconBackground != null)
+            {
+                _detailIconBackground.sprite = ResolveRaritySprite(selected.Rarity);
+                _detailIconBackground.color = Color.white;
+            }
+
             if (_detailName != null)
             {
                 _detailName.text = selected.DisplayName;
+                ConfigureRarityText(_detailName, selected.Rarity);
             }
 
             if (_detailRarity != null)
             {
                 _detailRarity.text = RarityLabel(selected.Rarity);
-                _detailRarity.color = RarityColor(selected.Rarity);
+                _detailRarity.color = Color.white;
+            }
+
+            if (_detailRarityBackground != null)
+            {
+                _detailRarityBackground.sprite = ResolveRarityBadgeSprite(selected.Rarity);
+                _detailRarityBackground.color = Color.white;
             }
 
             if (_detailDescription != null)
@@ -435,12 +445,20 @@ namespace PawArena.UI.Inventory
                     description = CategoryDescription(selected.Category);
                 }
 
-                _detailDescription.text = string.IsNullOrWhiteSpace(_session.Status)
-                    ? description
-                    : description + "\n\n" + _session.Status;
+                var showDetailRows =
+                    selected.Category == ItemCategory.Ability ||
+                    selected.Category == ItemCategory.Effect;
+                var detailStats = _detailStatsResolver?.Invoke(selected.ItemId) ?? default;
+                if (showDetailRows && !detailStats.HasRows)
+                {
+                    detailStats = DefaultDetailStats(selected.Category);
+                }
+
+                RefreshDetailRows(detailStats, showDetailRows);
+                _detailDescription.text = BuildDetailDescription(description, _session.Status);
                 _detailDescription.color = _session.HasSaveError
                     ? new Color(1f, 0.55f, 0.55f)
-                    : new Color(0.84f, 0.91f, 1f);
+                    : Color.white;
             }
 
             RefreshAction(selected, owned, equipped);
@@ -448,10 +466,39 @@ namespace PawArena.UI.Inventory
 
         private void RefreshCards()
         {
-            foreach (var pair in _cards)
+            for (var i = 0; i < _orderedCards.Count; i++)
             {
-                RefreshCard(pair.Value);
+                RefreshCard(_orderedCards[i]);
             }
+
+            ApplyCardOrder();
+
+            RebuildRuntimeLayouts();
+        }
+
+        private void ApplyCardOrder()
+        {
+            for (var i = 0; i < _orderedCards.Count; i++)
+            {
+                _orderedCards[i].Root.transform.SetAsLastSibling();
+            }
+        }
+
+        private static int CompareCardsByRarity(CardBinding left, CardBinding right)
+        {
+            var rarityComparison = left.Item.Rarity.CompareTo(right.Item.Rarity);
+            if (rarityComparison != 0)
+            {
+                return rarityComparison;
+            }
+
+            var nameComparison = string.Compare(
+                left.Item.DisplayName,
+                right.Item.DisplayName,
+                StringComparison.OrdinalIgnoreCase);
+            return nameComparison != 0
+                ? nameComparison
+                : string.CompareOrdinal(left.Item.ItemId, right.Item.ItemId);
         }
 
         private void RefreshCard(CardBinding card)
@@ -473,12 +520,13 @@ namespace PawArena.UI.Inventory
             {
                 card.Icon.sprite = _iconResolver?.Invoke(card.Item.ItemId);
                 card.Icon.preserveAspect = true;
+                card.Icon.color = owned ? Color.white : new Color(0.68f, 0.68f, 0.72f, 0.82f);
             }
 
             if (card.Name != null)
             {
                 card.Name.text = card.Item.DisplayName;
-                card.Name.color = RarityColor(card.Item.Rarity);
+                ConfigureRarityText(card.Name, card.Item.Rarity);
             }
 
             if (card.Lock != null)
@@ -493,31 +541,126 @@ namespace PawArena.UI.Inventory
 
             if (card.Price != null)
             {
-                card.Price.text = !owned && card.Item.UnlockType == UnlockType.Coins && card.Item.Price > 0L
-                    ? card.Item.Price.ToString("N0")
-                    : string.Empty;
+                card.Price.text = owned ? string.Empty : CardUnlockLabel(card.Item);
+                var showCoinPrice =
+                    !owned &&
+                    card.Item.UnlockType == UnlockType.Coins &&
+                    card.Item.Price > 0L;
+                card.Price.rectTransform.anchoredPosition = showCoinPrice
+                    ? new Vector2(12f, card.Price.rectTransform.anchoredPosition.y)
+                    : new Vector2(0f, card.Price.rectTransform.anchoredPosition.y);
+                card.Price.rectTransform.sizeDelta = new Vector2(
+                    showCoinPrice ? 106f : 130f,
+                    card.Price.rectTransform.sizeDelta.y);
+            }
+
+            if (card.AcquisitionIcon != null)
+            {
+                var showCoinIcon =
+                    !owned &&
+                    card.Item.UnlockType == UnlockType.Coins &&
+                    card.Item.Price > 0L;
+                card.AcquisitionIcon.gameObject.SetActive(showCoinIcon);
             }
 
             if (card.Background != null)
             {
-                card.Background.sprite = ResolveCardSprite(card.Item.ItemId, owned, equipped) ?? card.Background.sprite;
+                card.Background.sprite = ResolveCardSprite(card.Item.Rarity, owned) ?? card.Background.sprite;
                 card.Background.color = Color.white;
+            }
+
+            RefreshSelectionOutline(card, card.Item.ItemId == _session.SelectedItemId);
+        }
+
+        private void RebuildRuntimeLayouts()
+        {
+            Canvas.ForceUpdateCanvases();
+            for (var i = 0; i < _runtimeContents.Count; i++)
+            {
+                if (_runtimeContents[i] != null)
+                {
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(_runtimeContents[i]);
+                }
+            }
+
+            Canvas.ForceUpdateCanvases();
+            for (var i = 0; i < _runtimeScrollRects.Count; i++)
+            {
+                RefreshScrollbarSize(_runtimeScrollRects[i]);
             }
         }
 
-        private Sprite ResolveCardSprite(string itemId, bool owned, bool equipped)
+        private static void RefreshScrollbarSize(ScrollRect scrollRect)
         {
-            if (itemId == _session.SelectedItemId && _selectedCardSprite != null)
+            if (scrollRect == null ||
+                scrollRect.verticalScrollbar == null ||
+                scrollRect.viewport == null ||
+                scrollRect.content == null)
             {
-                return _selectedCardSprite;
+                return;
             }
 
-            if (equipped && _equippedCardSprite != null)
+            var contentHeight = scrollRect.content.rect.height;
+            var viewportHeight = scrollRect.viewport.rect.height;
+            var handleSize = contentHeight <= ScrollbarContentEpsilon
+                ? 1f
+                : Mathf.Clamp01(viewportHeight / contentHeight);
+            scrollRect.verticalScrollbar.size = handleSize;
+        }
+
+        private Sprite ResolveCardSprite(ItemRarity rarity, bool owned)
+        {
+            var raritySprite = ResolveRaritySprite(rarity);
+            if (raritySprite != null)
             {
-                return _equippedCardSprite;
+                return raritySprite;
             }
 
             return owned ? _ownedCardSprite : _lockedCardSprite;
+        }
+
+        private Sprite ResolveRaritySprite(ItemRarity rarity)
+        {
+            var index = (int)rarity;
+            if (_rarityCardSprites == null || index < 0 || index >= _rarityCardSprites.Length)
+            {
+                return null;
+            }
+
+            return _rarityCardSprites[index];
+        }
+
+        private Sprite ResolveRarityBadgeSprite(ItemRarity rarity)
+        {
+            var index = (int)rarity;
+            if (_rarityBadgeSprites == null || index < 0 || index >= _rarityBadgeSprites.Length)
+            {
+                return null;
+            }
+
+            return _rarityBadgeSprites[index];
+        }
+
+        private static void RefreshSelectionOutline(CardBinding card, bool selected)
+        {
+            if (card.Background == null)
+            {
+                return;
+            }
+
+            var outline = card.Root.GetComponent<Outline>();
+            if (outline == null)
+            {
+                outline = card.Root.AddComponent<Outline>();
+            }
+
+            // Match the clear, rounded white selection ring used by the reference UI.
+            // Keep it on the shared card prefab so selecting an item never creates an
+            // extra visual child or changes the rarity artwork.
+            outline.effectColor = Color.white;
+            outline.effectDistance = new Vector2(4f, -4f);
+            outline.useGraphicAlpha = false;
+            outline.enabled = selected;
         }
 
         private void RefreshAction(ItemDescriptor item, bool owned, bool equipped)
@@ -530,7 +673,7 @@ namespace PawArena.UI.Inventory
             if (_session.HasSaveError)
             {
                 _actionButton.interactable = true;
-                _actionLabel.text = "Thử lưu lại";
+                _actionLabel.text = "Retry Save";
                 return;
             }
 
@@ -539,15 +682,15 @@ namespace PawArena.UI.Inventory
                 var purchasable = item.UnlockType == UnlockType.Coins && item.Price > 0L;
                 _actionButton.interactable = purchasable;
                 _actionLabel.text = purchasable
-                    ? item.Price.ToString("N0") + " xu • Mở khóa"
+                    ? "Buy  •  " + item.Price.ToString("N0")
                     : UnlockLabel(item.UnlockType);
                 return;
             }
 
             _actionButton.interactable = item.AllowedSlots.Count > 0;
             _actionLabel.text = item.AllowedSlots.Count == 0
-                ? "Đã sở hữu"
-                : equipped ? "Tháo" : "Trang bị";
+                ? "Owned"
+                : equipped ? "Equipped" : "Equip";
         }
 
         private void RefreshEmptyDetails()
@@ -559,7 +702,7 @@ namespace PawArena.UI.Inventory
 
             if (_detailName != null)
             {
-                _detailName.text = "Chưa có vật phẩm";
+                _detailName.text = "No items yet";
             }
 
             if (_detailRarity != null)
@@ -567,11 +710,18 @@ namespace PawArena.UI.Inventory
                 _detailRarity.text = string.Empty;
             }
 
+            if (_detailRarityBackground != null)
+            {
+                _detailRarityBackground.sprite = null;
+            }
+
             if (_detailDescription != null)
             {
-                _detailDescription.text = "Danh mục này chưa có dữ liệu được thiết kế.";
+                _detailDescription.text = "This category does not have any designed items yet.";
                 _detailDescription.color = new Color(0.84f, 0.91f, 1f);
             }
+
+            SetDetailRowsVisible(false);
 
             if (_actionButton != null)
             {
@@ -580,7 +730,7 @@ namespace PawArena.UI.Inventory
 
             if (_actionLabel != null)
             {
-                _actionLabel.text = "Không khả dụng";
+                _actionLabel.text = "Unavailable";
             }
         }
 
@@ -642,38 +792,394 @@ namespace PawArena.UI.Inventory
             _actionButton ??= FindComponent<Button>("Btn_Equip");
             _actionLabel ??= FindComponent<TMP_Text>("EquipButtonLabel");
             _searchInput ??= FindComponent<TMP_InputField>("InventorySearchPanel");
+            _acquisitionIconSprite ??= FindComponent<Image>("HUD_CoinIcon")?.sprite;
 
             EnsureArraySize(ref _categoryButtons);
             EnsureArraySize(ref _categoryBackgrounds);
             EnsureArraySize(ref _categoryPages);
-            EnsureArraySize(ref _itemTemplates);
             for (var i = 0; i < CategoryCount; i++)
             {
                 _categoryButtons[i] ??= FindComponent<Button>("InvTab_" + i);
                 _categoryBackgrounds[i] ??= FindComponent<Image>("TabBackground_" + i);
                 _categoryPages[i] ??= FindTransform("InvPage_" + i) as RectTransform;
-                _itemTemplates[i] ??= FindTemplate(i);
+
+                ConfigureCategoryButton(_categoryButtons[i]);
+                var categoryLabel = FindComponent<TMP_Text>("InvTabLabel_" + i);
+                if (categoryLabel != null)
+                {
+                    categoryLabel.gameObject.SetActive(true);
+                    categoryLabel.enabled = true;
+                }
+
+                if (_categoryBackgrounds[i] != null)
+                {
+                    _categoryBackgrounds[i].enabled = true;
+                    _categoryBackgrounds[i].raycastTarget = false;
+                    _categoryBackgrounds[i].color = Color.white;
+                    _categoryBackgrounds[i].gameObject.SetActive(false);
+                }
+            }
+
+            _itemTemplate ??= FindTransform("InventoryItemTemplate")?.gameObject;
+
+            ConfigureDetailLayout();
+        }
+
+        private static void ConfigureCategoryButton(Button button)
+        {
+            if (button == null)
+            {
+                return;
+            }
+
+            button.gameObject.SetActive(true);
+            button.enabled = true;
+            button.interactable = true;
+
+            var hitArea = button.GetComponent<Image>();
+            if (hitArea == null)
+            {
+                hitArea = button.gameObject.AddComponent<Image>();
+            }
+
+            hitArea.color = new Color(1f, 1f, 1f, 0f);
+            hitArea.raycastTarget = true;
+            button.targetGraphic = hitArea;
+
+            var navigation = button.navigation;
+            navigation.mode = UnityEngine.UI.Navigation.Mode.None;
+            button.navigation = navigation;
+        }
+
+        private void ConfigureDetailLayout()
+        {
+            if (_detailDescription == null)
+            {
+                return;
+            }
+
+            _detailDescription.alignment = TextAlignmentOptions.Top;
+            _detailDescription.textWrappingMode = TextWrappingModes.Normal;
+            _detailDescription.richText = true;
+
+            var content = _detailDescription.transform.parent as RectTransform;
+            if (content == null)
+            {
+                return;
+            }
+
+            var layout = content.GetComponent<VerticalLayoutGroup>();
+            if (layout != null)
+            {
+                layout.childControlWidth = true;
+                layout.childControlHeight = true;
+                layout.childForceExpandWidth = true;
+                layout.childForceExpandHeight = false;
+            }
+
+            var fitter = content.GetComponent<ContentSizeFitter>();
+            if (fitter != null)
+            {
+                fitter.verticalFit = ContentSizeFitter.FitMode.Unconstrained;
+            }
+
+            ConfigureDetailLayoutElement(_detailDescription.gameObject, 100f, 116f, 1f);
+        }
+
+        private void EnsureDetailIconBackground()
+        {
+            if (_detailIcon == null)
+            {
+                return;
+            }
+
+            var iconTransform = _detailIcon.rectTransform;
+            var existing = iconTransform.parent.Find("Inventory_IconBackground");
+            if (existing != null)
+            {
+                _detailIconBackground = existing.GetComponent<Image>();
+                return;
+            }
+
+            var backgroundObject = new GameObject(
+                "Inventory_IconBackground",
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image));
+            var backgroundTransform = (RectTransform)backgroundObject.transform;
+            backgroundTransform.SetParent(iconTransform.parent, false);
+            backgroundTransform.anchorMin = iconTransform.anchorMin;
+            backgroundTransform.anchorMax = iconTransform.anchorMax;
+            backgroundTransform.pivot = iconTransform.pivot;
+            backgroundTransform.anchoredPosition = iconTransform.anchoredPosition;
+            backgroundTransform.sizeDelta = iconTransform.sizeDelta;
+            backgroundTransform.SetSiblingIndex(iconTransform.GetSiblingIndex());
+
+            _detailIconBackground = backgroundObject.GetComponent<Image>();
+            _detailIconBackground.raycastTarget = false;
+            _detailIconBackground.type = Image.Type.Sliced;
+
+            iconTransform.sizeDelta = Vector2.Scale(iconTransform.sizeDelta, new Vector2(0.78f, 0.78f));
+            iconTransform.SetSiblingIndex(backgroundTransform.GetSiblingIndex() + 1);
+        }
+
+        private void EnsureDetailDecorations()
+        {
+            if (_detailRarity != null)
+            {
+                var rarityContainer = _detailRarity.transform.parent;
+                var authoredBackground = rarityContainer != null &&
+                    string.Equals(
+                        rarityContainer.name,
+                        "Inventory_RarityBackground",
+                        StringComparison.Ordinal)
+                    ? rarityContainer.GetComponent<Image>()
+                    : null;
+                if (authoredBackground != null)
+                {
+                    _detailRarityBackground = authoredBackground;
+                    var duplicateBackground = rarityContainer.Find("Inventory_RarityBackground");
+                    if (duplicateBackground != null)
+                    {
+                        duplicateBackground.gameObject.SetActive(false);
+                    }
+                }
+                else
+                {
+                    _detailRarityBackground = EnsureBackingImage(
+                        _detailRarity.rectTransform,
+                        "Inventory_RarityBackground",
+                        _detailRarity.rectTransform.sizeDelta,
+                        Vector2.zero,
+                        ResolveRarityBadgeSprite(ItemRarity.Common));
+                }
+            }
+
+            if (_detailDescription == null)
+            {
+                return;
+            }
+
+            var descriptionTransform = _detailDescription.rectTransform;
+            _detailFirstRow = EnsureDetailRow(
+                descriptionTransform.parent,
+                "Inventory_DetailTypeRow",
+                _detailRowSprite);
+            _detailSecondRow = EnsureDetailRow(
+                descriptionTransform.parent,
+                "Inventory_DetailSourceRow",
+                _detailRowSprite);
+
+            _detailFirstRow?.Background.transform.SetSiblingIndex(0);
+            _detailSecondRow?.Background.transform.SetSiblingIndex(1);
+            descriptionTransform.SetSiblingIndex(2);
+            SetDetailRowsVisible(false);
+        }
+
+        private void RefreshDetailRows(DetailStats stats, bool visible)
+        {
+            _detailFirstRow?.Set(stats.FirstLabel, stats.FirstValue);
+            _detailSecondRow?.Set(stats.SecondLabel, stats.SecondValue);
+            SetDetailRowsVisible(visible);
+        }
+
+        private void SetDetailRowsVisible(bool visible)
+        {
+            _detailFirstRow?.SetVisible(visible);
+            _detailSecondRow?.SetVisible(visible);
+
+            if (_detailDescription?.transform.parent is RectTransform content)
+            {
+                var descriptionLayout = _detailDescription.GetComponent<LayoutElement>();
+                if (descriptionLayout != null)
+                {
+                    descriptionLayout.minHeight = visible ? 100f : 210f;
+                    descriptionLayout.preferredHeight = visible ? 116f : 210f;
+                    descriptionLayout.flexibleHeight = visible ? 1f : 0f;
+                }
+
+                _detailDescription.alignment = TextAlignmentOptions.Top;
+                Canvas.ForceUpdateCanvases();
+                LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             }
         }
 
-        private GameObject FindTemplate(int categoryIndex)
+        private DetailRowBinding EnsureDetailRow(
+            Transform parent,
+            string objectName,
+            Sprite sprite)
         {
-            var page = categoryIndex < _categoryPages.Length ? _categoryPages[categoryIndex] : null;
-            if (page == null)
+            var existing = parent.Find(objectName);
+            var image = existing != null ? existing.GetComponent<Image>() : null;
+            RectTransform row;
+            if (image == null)
+            {
+                var rowObject = new GameObject(
+                    objectName,
+                    typeof(RectTransform),
+                    typeof(CanvasRenderer),
+                    typeof(Image));
+                row = (RectTransform)rowObject.transform;
+                row.SetParent(parent, false);
+                image = rowObject.GetComponent<Image>();
+            }
+            else
+            {
+                row = image.rectTransform;
+            }
+
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced;
+            image.color = sprite != null ? Color.white : new Color(0.015f, 0.055f, 0.16f, 0.92f);
+            image.raycastTarget = false;
+            ConfigureDetailLayoutElement(row.gameObject, 42f, 42f, 0f);
+
+            var label = EnsureDetailRowText(row, "Label", TextAlignmentOptions.MidlineLeft);
+            var value = EnsureDetailRowText(row, "Value", TextAlignmentOptions.MidlineRight);
+            ConfigureDetailRowText(label.rectTransform, true);
+            ConfigureDetailRowText(value.rectTransform, false);
+            return new DetailRowBinding(image, label, value);
+        }
+
+        private static void ConfigureDetailLayoutElement(
+            GameObject target,
+            float minHeight,
+            float preferredHeight,
+            float flexibleHeight)
+        {
+            var layoutElement = target.GetComponent<LayoutElement>();
+            if (layoutElement == null)
+            {
+                layoutElement = target.AddComponent<LayoutElement>();
+            }
+
+            layoutElement.minHeight = minHeight;
+            layoutElement.preferredHeight = preferredHeight;
+            layoutElement.flexibleHeight = flexibleHeight;
+        }
+
+        private TMP_Text EnsureDetailRowText(
+            RectTransform parent,
+            string objectName,
+            TextAlignmentOptions alignment)
+        {
+            var existing = parent.Find(objectName);
+            var text = existing != null ? existing.GetComponent<TMP_Text>() : null;
+            if (text == null)
+            {
+                var textObject = new GameObject(
+                    objectName,
+                    typeof(RectTransform),
+                    typeof(CanvasRenderer),
+                    typeof(TextMeshProUGUI));
+                textObject.transform.SetParent(parent, false);
+                text = textObject.GetComponent<TMP_Text>();
+            }
+
+            var detailFont = _detailDescription != null ? _detailDescription.font : null;
+            text.font = detailFont != null ? detailFont : TMP_Settings.defaultFontAsset;
+            text.fontSize = 23f;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 14f;
+            text.fontSizeMax = 23f;
+            text.fontStyle = FontStyles.Bold;
+            text.alignment = alignment;
+            text.color = Color.white;
+            text.raycastTarget = false;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.overflowMode = TextOverflowModes.Ellipsis;
+            return text;
+        }
+
+        private static void ConfigureDetailRowText(RectTransform rect, bool isLabel)
+        {
+            rect.anchorMin = new Vector2(isLabel ? 0f : 0.42f, 0f);
+            rect.anchorMax = new Vector2(isLabel ? 0.58f : 1f, 1f);
+            rect.offsetMin = new Vector2(isLabel ? 14f : 4f, 2f);
+            rect.offsetMax = new Vector2(isLabel ? -4f : -14f, -2f);
+        }
+
+        private static Image EnsureBackingImage(
+            RectTransform foreground,
+            string objectName,
+            Vector2 size,
+            Vector2 offset,
+            Sprite sprite)
+        {
+            var parent = foreground.parent;
+            var existing = parent.Find(objectName);
+            var image = existing != null ? existing.GetComponent<Image>() : null;
+            RectTransform rect;
+            if (image == null)
+            {
+                var backgroundObject = new GameObject(
+                    objectName,
+                    typeof(RectTransform),
+                    typeof(CanvasRenderer),
+                    typeof(Image));
+                rect = (RectTransform)backgroundObject.transform;
+                rect.SetParent(parent, false);
+                image = backgroundObject.GetComponent<Image>();
+            }
+            else
+            {
+                rect = image.rectTransform;
+            }
+
+            rect.anchorMin = foreground.anchorMin;
+            rect.anchorMax = foreground.anchorMax;
+            rect.pivot = foreground.pivot;
+            rect.anchoredPosition = foreground.anchoredPosition + offset;
+            rect.sizeDelta = size;
+            rect.SetSiblingIndex(foreground.GetSiblingIndex());
+            foreground.SetSiblingIndex(rect.GetSiblingIndex() + 1);
+
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced;
+            image.color = sprite != null ? Color.white : Color.clear;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        private Image EnsureCardAcquisitionIcon(CardBinding card)
+        {
+            if (card.Price == null || _acquisitionIconSprite == null)
             {
                 return null;
             }
 
-            var descendants = page.GetComponentsInChildren<Transform>(true);
-            for (var i = 0; i < descendants.Length; i++)
+            var authoredIcon = FindChildComponent<Image>(card.Root.transform, "coinIcon_");
+            if (authoredIcon != null)
             {
-                if (descendants[i].name.StartsWith("Item_" + categoryIndex + "_", StringComparison.Ordinal))
-                {
-                    return descendants[i].gameObject;
-                }
+                authoredIcon.sprite = _acquisitionIconSprite;
+                authoredIcon.preserveAspect = true;
+                authoredIcon.raycastTarget = false;
+                return authoredIcon;
             }
 
-            return null;
+            var priceTransform = card.Price.rectTransform;
+            var iconObject = new GameObject(
+                "ItemAcquisitionIcon_" + card.Item.ItemId,
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image));
+            var iconTransform = (RectTransform)iconObject.transform;
+            iconTransform.SetParent(priceTransform.parent, false);
+            iconTransform.anchorMin = priceTransform.anchorMin;
+            iconTransform.anchorMax = priceTransform.anchorMax;
+            iconTransform.pivot = priceTransform.pivot;
+            iconTransform.anchoredPosition = priceTransform.anchoredPosition + new Vector2(-48f, 0f);
+            iconTransform.sizeDelta = new Vector2(28f, 28f);
+            iconTransform.SetSiblingIndex(priceTransform.GetSiblingIndex());
+
+            priceTransform.anchoredPosition += new Vector2(12f, 0f);
+            priceTransform.sizeDelta = new Vector2(106f, priceTransform.sizeDelta.y);
+
+            var image = iconObject.GetComponent<Image>();
+            image.sprite = _acquisitionIconSprite;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            return image;
         }
 
         private Transform FindTransform(string objectName)
@@ -698,9 +1204,15 @@ namespace PawArena.UI.Inventory
             var descendants = parent.GetComponentsInChildren<Transform>(true);
             for (var i = 0; i < descendants.Length; i++)
             {
-                if (descendants[i].name.StartsWith(namePrefix, StringComparison.Ordinal))
+                if (!descendants[i].name.StartsWith(namePrefix, StringComparison.Ordinal))
                 {
-                    return descendants[i].GetComponent<T>();
+                    continue;
+                }
+
+                var component = descendants[i].GetComponent<T>();
+                if (component != null)
+                {
+                    return component;
                 }
             }
 
@@ -709,10 +1221,21 @@ namespace PawArena.UI.Inventory
 
         private void DestroyRuntimeLists()
         {
+            _runtimeContents.Clear();
+            _runtimeScrollRects.Clear();
             var transforms = GetComponentsInChildren<Transform>(true);
             for (var i = transforms.Length - 1; i >= 0; i--)
             {
-                if (!transforms[i].name.StartsWith("RuntimeInventoryViewport_", StringComparison.Ordinal))
+                var isRuntimeItem = transforms[i].name.StartsWith(
+                    "RuntimeItem_",
+                    StringComparison.Ordinal);
+                var isLegacyViewport = transforms[i].name.StartsWith(
+                    "RuntimeInventoryViewport_",
+                    StringComparison.Ordinal);
+                var isRuntimeScroll = transforms[i].name.StartsWith(
+                    "RuntimeInventoryScroll_",
+                    StringComparison.Ordinal);
+                if (!isRuntimeItem && !isLegacyViewport && !isRuntimeScroll)
                 {
                     continue;
                 }
@@ -730,13 +1253,16 @@ namespace PawArena.UI.Inventory
             }
         }
 
-        private static void Stretch(RectTransform rect, Vector2 offsetMin, Vector2 offsetMax)
+        private void HideAuthoredPreviewItems()
         {
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = offsetMin;
-            rect.offsetMax = offsetMax;
-            rect.pivot = new Vector2(0.5f, 0.5f);
+            var transforms = GetComponentsInChildren<Transform>(true);
+            for (var i = 0; i < transforms.Length; i++)
+            {
+                if (transforms[i].name.StartsWith(PreviewItemPrefix, StringComparison.Ordinal))
+                {
+                    transforms[i].gameObject.SetActive(false);
+                }
+            }
         }
 
         private static void EnsureArraySize<T>(ref T[] array) where T : UnityEngine.Object
@@ -757,41 +1283,112 @@ namespace PawArena.UI.Inventory
 
         private static string RarityLabel(ItemRarity rarity) => rarity switch
         {
-            ItemRarity.Common => "Thường",
-            ItemRarity.Rare => "Hiếm",
-            ItemRarity.Epic => "Sử thi",
-            ItemRarity.Legendary => "Huyền thoại",
-            ItemRarity.Mythic => "Thần thoại",
+            ItemRarity.Common => "Common",
+            ItemRarity.Rare => "Rare",
+            ItemRarity.Epic => "Epic",
+            ItemRarity.Legendary => "Legendary",
+            ItemRarity.Mythic => "Mythic",
             _ => rarity.ToString()
         };
 
         private static Color RarityColor(ItemRarity rarity) => rarity switch
         {
-            ItemRarity.Rare => new Color(0.28f, 0.83f, 1f),
-            ItemRarity.Epic => new Color(0.79f, 0.39f, 1f),
-            ItemRarity.Legendary => new Color(1f, 0.79f, 0.25f),
-            ItemRarity.Mythic => new Color(1f, 0.38f, 0.55f),
+            ItemRarity.Common => new Color32(81, 224, 255, 255),
+            ItemRarity.Rare => new Color32(83, 143, 255, 255),
+            ItemRarity.Epic => new Color32(196, 105, 255, 255),
+            ItemRarity.Legendary => new Color32(255, 196, 35, 255),
+            ItemRarity.Mythic => new Color32(255, 73, 131, 255),
             _ => Color.white
+        };
+
+        private static void ConfigureRarityText(TMP_Text text, ItemRarity rarity)
+        {
+            text.color = RarityColor(rarity);
+            text.fontStyle |= FontStyles.Bold;
+        }
+
+        private static DetailStats DefaultDetailStats(ItemCategory category) => category switch
+        {
+            ItemCategory.Ability => new DetailStats("Cooldown", "—", "Lasts", "—"),
+            ItemCategory.Effect => new DetailStats("Type", "—", "Plays", "—"),
+            _ => default
         };
 
         private static string UnlockLabel(UnlockType unlockType) => unlockType switch
         {
-            UnlockType.Event => "Mở qua sự kiện",
-            UnlockType.Egg => "Mở từ trứng",
-            UnlockType.Pack => "Mở từ gói",
-            UnlockType.Grant => "Mở từ phần thưởng",
-            _ => "Chưa mở khóa"
+            UnlockType.Event => "Event only",
+            UnlockType.Egg => "Eggs only",
+            UnlockType.Pack => "Bundle",
+            UnlockType.Grant => "Reward only",
+            _ => "Locked"
+        };
+
+        private static string CardUnlockLabel(ItemDescriptor item) => item.UnlockType switch
+        {
+            UnlockType.Coins when item.Price > 0L => item.Price.ToString("N0"),
+            UnlockType.Egg => "Eggs",
+            UnlockType.Pack => "Pack",
+            UnlockType.Event => "Event",
+            UnlockType.Grant => "Reward",
+            _ => string.Empty
         };
 
         private static string CategoryDescription(ItemCategory category) => category switch
         {
-            ItemCategory.Fur => "Thay đổi ngoại hình nhân vật.",
-            ItemCategory.Ability => "Kỹ năng có thể trang bị.",
-            ItemCategory.Gear => "Phụ kiện trang trí, không tăng chỉ số.",
-            ItemCategory.Effect => "Hiệu ứng được phát theo sự kiện tương ứng.",
-            ItemCategory.Emote => "Biểu cảm có thể dùng trong trận đấu.",
+            ItemCategory.Fur => "Changes your cat's coat and appearance. Cosmetic only.",
+            ItemCategory.Ability => "An active skill that can be equipped for matches.",
+            ItemCategory.Gear => "A cosmetic accessory for your cat. No stat bonus.",
+            ItemCategory.Effect => "A visual effect that plays when its trigger occurs.",
+            ItemCategory.Emote => "A social animation you can use during a match.",
             _ => string.Empty
         };
+
+        private static string BuildDetailDescription(string description, string status)
+        {
+            var result = "<color=#DCEBFFFF>" + description + "</color>";
+
+            if (!string.IsNullOrWhiteSpace(status))
+            {
+                result += "\n\n<color=#9FB9DFFF>" + status + "</color>";
+            }
+
+            return result;
+        }
+
+        private sealed class DetailRowBinding
+        {
+            public DetailRowBinding(Image background, TMP_Text label, TMP_Text value)
+            {
+                Background = background;
+                Label = label;
+                Value = value;
+            }
+
+            public Image Background { get; }
+            public TMP_Text Label { get; }
+            public TMP_Text Value { get; }
+
+            public void Set(string label, string value)
+            {
+                if (Label != null)
+                {
+                    Label.text = label ?? string.Empty;
+                }
+
+                if (Value != null)
+                {
+                    Value.text = value ?? string.Empty;
+                }
+            }
+
+            public void SetVisible(bool visible)
+            {
+                if (Background != null)
+                {
+                    Background.gameObject.SetActive(visible);
+                }
+            }
+        }
 
         private sealed class CardBinding
         {
@@ -805,6 +1402,7 @@ namespace PawArena.UI.Inventory
                 Transform itemLock,
                 Transform check,
                 TMP_Text price,
+                Image acquisitionIcon,
                 RectTransform ownedParent,
                 RectTransform unownedParent)
             {
@@ -817,6 +1415,7 @@ namespace PawArena.UI.Inventory
                 Lock = itemLock;
                 Check = check;
                 Price = price;
+                AcquisitionIcon = acquisitionIcon;
                 OwnedParent = ownedParent;
                 UnownedParent = unownedParent;
             }
@@ -830,6 +1429,7 @@ namespace PawArena.UI.Inventory
             public Transform Lock { get; }
             public Transform Check { get; }
             public TMP_Text Price { get; }
+            public Image AcquisitionIcon { get; set; }
             public RectTransform OwnedParent { get; }
             public RectTransform UnownedParent { get; }
         }

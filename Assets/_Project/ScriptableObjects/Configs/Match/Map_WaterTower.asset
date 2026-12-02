@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapDefinition
   _mapId: water-tower
   _displayName: Water Tower
-  _thumbnail: {fileID: 0}
+  _thumbnail: {fileID: 21300000, guid: c226f72a59ac0414aabefd0fdfe2f536, type: 3}
   _thumbnailTint: {r: 0.18, g: 0.62, b: 0.9, a: 1}
   _showModeSelection: 1
   _spawnOffset: {x: 0, y: 0, z: -10}

@@ -14,112 +14,112 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.UI::PawArena.UI.Shop.ShopCatalog
   _eggs:
   - _id: halloween-egg
-    _title: Halloween Egg
+    _title: Jester Egg
     _subtitle: Limited seasonal rewards
-    _artwork: {fileID: 21300000, guid: 217924715b69eb34f825dcd451d3fd6a, type: 3}
+    _artwork: {fileID: 21300000, guid: 19f7429be2f14563a8757b26bff9200b, type: 3}
+    _rewardCategory: 1
     _limitedTime: 1
-    _endsAtUtc: 
+    _endsAtUtc: 2026-12-07T00:00:00Z
     _hatchCurrency: 0
-    _hatchPrice: 12000
+    _hatchPrice: 2000
     _packCurrency: 2
-    _buyOnePrice: 99
-    _buyThreePrice: 249
-    _buyTenPrice: 699
+    _buyOnePrice: 13
+    _buyThreePrice: 35
+    _buyThreeOriginalPrice: 39
+    _buyThreeDiscountPercent: 10
+    _buyTenPrice: 99
+    _buyTenOriginalPrice: 130
+    _buyTenDiscountPercent: 24
     _showTiers: 0
     _rewards:
     - _title: Pumpkin Fur
-      _subtitle: Legendary
-      _icon: {fileID: 21300000, guid: 9573a46785c304741ab802c754ad8aa0, type: 3}
+      _subtitle: Rare Fur
+      _icon: {fileID: 21300000, guid: 33cea82c687835d4cafd89fcc6e37ec8, type: 3}
+      _category: 1
+      _rarity: 1
+      _rarityBackground: {fileID: 21300000, guid: 28615c7bd38fbac9b491c0f9707318a0, type: 3}
       _chancePercent: 67.5
       _locked: 0
     - _title: Black Widow
-      _subtitle: Legendary
-      _icon: {fileID: 21300000, guid: 73e866f091bf139498e44355c0862da9, type: 3}
+      _subtitle: Epic Fur
+      _icon: {fileID: 21300000, guid: 52a461335a6e3264b82a6f85e5fc9fcd, type: 3}
+      _category: 1
+      _rarity: 2
+      _rarityBackground: {fileID: 21300000, guid: 86274e38438c48550168d98fbce8cfc4, type: 3}
       _chancePercent: 30
       _locked: 0
-    - _title: Fireworks
-      _subtitle: Effect
-      _icon: {fileID: 21300000, guid: 2bc9eeaadc6bb5d4f9a4c85472debdec, type: 3}
+    - _title: Snow Leopard
+      _subtitle: Legendary Fur
+      _icon: {fileID: 21300000, guid: 27308c2e36c466b40b79a3211a5cf864, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: 07bdc117ebd5535d501a915028e65e69, type: 3}
       _chancePercent: 2
       _locked: 0
-    - _title: Nine Lives
-      _subtitle: Ability
-      _icon: {fileID: 21300000, guid: fdb6065fa62522842b7ae5f41d125fac, type: 3}
+    - _title: Ninja
+      _subtitle: Mythic Fur
+      _icon: {fileID: 21300000, guid: d3e0512272080654d971a6d3fdf94dba, type: 3}
+      _category: 1
+      _rarity: 4
+      _rarityBackground: {fileID: 21300000, guid: 036863a1f07401ef3b8d28748e45beb6, type: 3}
       _chancePercent: 0.5
       _locked: 0
-  - _id: alien-egg
-    _title: Alien Egg
-    _subtitle: Milestone rewards unlock as you hatch
-    _artwork: {fileID: 21300000, guid: 585b1258dd9ba044db4921d5bab971ff, type: 3}
-    _limitedTime: 0
-    _endsAtUtc: 
-    _hatchCurrency: 0
-    _hatchPrice: 15000
-    _packCurrency: 2
-    _buyOnePrice: 129
-    _buyThreePrice: 329
-    _buyTenPrice: 899
-    _showTiers: 1
-    _rewards:
-    - _title: Beam Me Up
-      _subtitle: Emote
-      _icon: {fileID: 21300000, guid: c1a6f86e9686eb14986fc420ba948154, type: 3}
-      _chancePercent: 55
-      _locked: 0
-    - _title: Crystal Fur
-      _subtitle: Epic
-      _icon: {fileID: 21300000, guid: 585b1258dd9ba044db4921d5bab971ff, type: 3}
-      _chancePercent: 30
-      _locked: 0
-    - _title: Hologram Fur
-      _subtitle: Legendary
-      _icon: {fileID: 21300000, guid: af695fa688491ba40b4223314af6be34, type: 3}
-      _chancePercent: 12
-      _locked: 1
-    - _title: Alien Ability
-      _subtitle: Mythic
-      _icon: {fileID: 21300000, guid: 325f2ef169d00414589ae38d46eb510e, type: 3}
-      _chancePercent: 3
-      _locked: 1
   - _id: emote-egg
     _title: Emote Egg
     _subtitle: Unlock expressive arena emotes
-    _artwork: {fileID: 21300000, guid: f67c377e35c903347a52a3b52744676d, type: 3}
+    _artwork: {fileID: 21300000, guid: 19f7429be2f14563a8757b26bff9200a, type: 3}
+    _rewardCategory: 4
     _limitedTime: 0
     _endsAtUtc: 
     _hatchCurrency: 0
-    _hatchPrice: 7500
+    _hatchPrice: 2000
     _packCurrency: 2
-    _buyOnePrice: 79
-    _buyThreePrice: 199
-    _buyTenPrice: 549
+    _buyOnePrice: 9
+    _buyThreePrice: 25
+    _buyThreeOriginalPrice: 27
+    _buyThreeDiscountPercent: 7
+    _buyTenPrice: 79
+    _buyTenOriginalPrice: 90
+    _buyTenDiscountPercent: 12
     _showTiers: 0
     _rewards:
     - _title: Wave
       _subtitle: Emote
-      _icon: {fileID: 21300000, guid: f67c377e35c903347a52a3b52744676d, type: 3}
+      _icon: {fileID: 21300000, guid: f1696d7c66e41e74580cd7babef36630, type: 3}
+      _category: 4
+      _rarity: 0
+      _rarityBackground: {fileID: 21300000, guid: c530c994168e8e58a774ce62be307c10, type: 3}
       _chancePercent: 45
       _locked: 0
     - _title: Stretch
       _subtitle: Emote
-      _icon: {fileID: 21300000, guid: d1fbba053547cfb4792eb5c4ea7a9ace, type: 3}
+      _icon: {fileID: 21300000, guid: 6e845f927ec0cc54cb478d9436c48f0d, type: 3}
+      _category: 4
+      _rarity: 0
+      _rarityBackground: {fileID: 21300000, guid: c530c994168e8e58a774ce62be307c10, type: 3}
       _chancePercent: 35
       _locked: 0
     - _title: Beam Me Up
       _subtitle: Emote
-      _icon: {fileID: 21300000, guid: c1a6f86e9686eb14986fc420ba948154, type: 3}
+      _icon: {fileID: 21300000, guid: 91b83cdc1909d1444891db124eca72f6, type: 3}
+      _category: 4
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: 07bdc117ebd5535d501a915028e65e69, type: 3}
       _chancePercent: 15
       _locked: 0
-    - _title: Star Wand
+    - _title: Nine Lives
       _subtitle: Emote
-      _icon: {fileID: 21300000, guid: ec2347a6fd12b3a438a9c85bf3261945, type: 3}
+      _icon: {fileID: 21300000, guid: dd9548a90d879c240bf90ddae9db9e15, type: 3}
+      _category: 4
+      _rarity: 4
+      _rarityBackground: {fileID: 21300000, guid: 036863a1f07401ef3b8d28748e45beb6, type: 3}
       _chancePercent: 5
       _locked: 0
   _bundles:
   - _id: grave-warlock
     _title: Grave Warlock Bundle
     _subtitle: Limited Halloween collection
-    _artwork: {fileID: 21300000, guid: 73e866f091bf139498e44355c0862da9, type: 3}
+    _artwork: {fileID: 21300000, guid: ad8ce29fc5fb2414b8ef8cc2809bc4fa, type: 3}
     _soldOut: 1
     _specialPack: 0
     _endsAtUtc: 
@@ -130,23 +130,30 @@ MonoBehaviour:
     _rewards:
     - _title: Featured Item
       _subtitle: Exclusive
-      _icon: {fileID: 21300000, guid: 73e866f091bf139498e44355c0862da9, type: 3}
+      _icon: {fileID: 21300000, guid: ad8ce29fc5fb2414b8ef8cc2809bc4fa, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Effect
       _subtitle: Bundle
-      _icon: {fileID: 21300000, guid: af695fa688491ba40b4223314af6be34, type: 3}
+      _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
+      _chancePercent: 0
+      _locked: 0
+    - _title: Bonus Item
+      _subtitle: Bundle
+      _icon: {fileID: 21300000, guid: ad8ce29fc5fb2414b8ef8cc2809bc4fa, type: 3}
+      _rarity: 0
+      _rarityBackground: {fileID: 0}
       _chancePercent: 0
       _locked: 0
   - _id: oni-ronin
     _title: Oni Ronin Bundle
     _subtitle: Exclusive warrior collection
-    _artwork: {fileID: 21300000, guid: 39ab2863708522c43a386176f7431f10, type: 3}
+    _artwork: {fileID: 21300000, guid: e5dede3e1bb226140b64f0845048e3bb, type: 3}
     _soldOut: 1
     _specialPack: 0
     _endsAtUtc: 
@@ -157,23 +164,30 @@ MonoBehaviour:
     _rewards:
     - _title: Featured Item
       _subtitle: Exclusive
-      _icon: {fileID: 21300000, guid: 39ab2863708522c43a386176f7431f10, type: 3}
+      _icon: {fileID: 21300000, guid: e5dede3e1bb226140b64f0845048e3bb, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Effect
       _subtitle: Bundle
-      _icon: {fileID: 21300000, guid: af695fa688491ba40b4223314af6be34, type: 3}
+      _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
+      _chancePercent: 0
+      _locked: 0
+    - _title: Bonus Item
+      _subtitle: Bundle
+      _icon: {fileID: 21300000, guid: e5dede3e1bb226140b64f0845048e3bb, type: 3}
+      _rarity: 0
+      _rarityBackground: {fileID: 0}
       _chancePercent: 0
       _locked: 0
   - _id: voltage
     _title: Voltage Bundle
     _subtitle: Four electric rewards in one pack
-    _artwork: {fileID: 21300000, guid: 325f2ef169d00414589ae38d46eb510e, type: 3}
+    _artwork: {fileID: 21300000, guid: b1a9d051006f28f48b4cce02923e3ddc, type: 3}
     _soldOut: 0
     _specialPack: 0
     _endsAtUtc: 
@@ -184,23 +198,30 @@ MonoBehaviour:
     _rewards:
     - _title: Featured Item
       _subtitle: Exclusive
-      _icon: {fileID: 21300000, guid: 325f2ef169d00414589ae38d46eb510e, type: 3}
+      _icon: {fileID: 21300000, guid: b1a9d051006f28f48b4cce02923e3ddc, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Effect
       _subtitle: Bundle
-      _icon: {fileID: 21300000, guid: af695fa688491ba40b4223314af6be34, type: 3}
+      _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
+      _chancePercent: 0
+      _locked: 0
+    - _title: Bonus Item
+      _subtitle: Bundle
+      _icon: {fileID: 21300000, guid: b1a9d051006f28f48b4cce02923e3ddc, type: 3}
+      _rarity: 0
+      _rarityBackground: {fileID: 0}
       _chancePercent: 0
       _locked: 0
   - _id: vip
     _title: VIP
     _subtitle: "\xD71.25 Coins from every match"
-    _artwork: {fileID: 21300000, guid: 52bef2e5a8f935d4d8eb3733451c838a, type: 3}
+    _artwork: {fileID: 21300000, guid: 1fce6cc7c27e4902890d4c48c7afc30b, type: 3}
     _soldOut: 0
     _specialPack: 1
     _endsAtUtc: 
@@ -211,23 +232,23 @@ MonoBehaviour:
     _rewards:
     - _title: Featured Item
       _subtitle: Exclusive
-      _icon: {fileID: 21300000, guid: 52bef2e5a8f935d4d8eb3733451c838a, type: 3}
+      _icon: {fileID: 21300000, guid: 1fce6cc7c27e4902890d4c48c7afc30b, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Effect
       _subtitle: Bundle
-      _icon: {fileID: 21300000, guid: af695fa688491ba40b4223314af6be34, type: 3}
+      _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
       _chancePercent: 0
       _locked: 0
   - _id: double-coins
     _title: Double Coins
     _subtitle: "\xD72 Coins from every match"
-    _artwork: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+    _artwork: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
     _soldOut: 0
     _specialPack: 1
     _endsAtUtc: 
@@ -238,41 +259,46 @@ MonoBehaviour:
     _rewards:
     - _title: Featured Item
       _subtitle: Exclusive
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
-      _icon: {fileID: 21300000, guid: 0bf3ad2d218a36a4993598deb8bf1191, type: 3}
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Effect
       _subtitle: Bundle
-      _icon: {fileID: 21300000, guid: af695fa688491ba40b4223314af6be34, type: 3}
+      _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
       _chancePercent: 0
       _locked: 0
   _coinPacks:
   - _id: coins-750
     _title: 750 Coins
-    _artwork: {fileID: 21300000, guid: d1a1336c125b59a44bfe0062eb3ee502, type: 3}
+    _artwork: {fileID: 21300000, guid: b270d2d02b0afa04abfc2ebe52260658, type: 3}
     _coinAmount: 750
     _premiumPrice: 49
     _bonusPercent: 0
   - _id: coins-2500
     _title: 2,500 Coins
-    _artwork: {fileID: 21300000, guid: d1a1336c125b59a44bfe0062eb3ee502, type: 3}
+    _artwork: {fileID: 21300000, guid: b270d2d02b0afa04abfc2ebe52260658, type: 3}
     _coinAmount: 2500
     _premiumPrice: 149
     _bonusPercent: 10
   - _id: coins-7500
     _title: 7,500 Coins
-    _artwork: {fileID: 21300000, guid: d1a1336c125b59a44bfe0062eb3ee502, type: 3}
+    _artwork: {fileID: 21300000, guid: b270d2d02b0afa04abfc2ebe52260658, type: 3}
     _coinAmount: 7500
     _premiumPrice: 399
     _bonusPercent: 23
   - _id: coins-20000
     _title: 20,000 Coins
-    _artwork: {fileID: 21300000, guid: d1a1336c125b59a44bfe0062eb3ee502, type: 3}
+    _artwork: {fileID: 21300000, guid: b270d2d02b0afa04abfc2ebe52260658, type: 3}
     _coinAmount: 20000
     _premiumPrice: 999
     _bonusPercent: 31
+  _eggStandardPrefab: {fileID: 498471903150366580, guid: d72d3ee04e0947540a5095af31629a7d, type: 3}
+  _eggLimitedPrefab: {fileID: 498471903150366580, guid: 236afd57746ec174b944e7aa9cf39cfd, type: 3}
+  _bundlePrefab: {fileID: 8938178614079820399, guid: 37187cde52e8f6e4d930723821592ed6, type: 3}
+  _specialPackPrefab: {fileID: 974765326853270464, guid: 75ef2590b90097f4b86818297f20a962, type: 3}
+  _coinPackPrefab: {fileID: 9154942937895309938, guid: 4b293b868540c754ba8a961205b5d4a4, type: 3}

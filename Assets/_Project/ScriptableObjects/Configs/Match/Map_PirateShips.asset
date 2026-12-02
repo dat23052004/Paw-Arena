@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapDefinition
   _mapId: pirate-ships
   _displayName: Pirate Ships
-  _thumbnail: {fileID: 0}
+  _thumbnail: {fileID: 21300000, guid: 100ec07511495b247b30b2852aa364e2, type: 3}
   _thumbnailTint: {r: 0.18, g: 0.62, b: 0.9, a: 1}
   _showModeSelection: 0
   _spawnOffset: {x: 0, y: -2, z: -18.5}

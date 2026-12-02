@@ -27,6 +27,10 @@ namespace PawArena.Gameplay.Maps
         /// <summary>Submits objective completion while this round is active.</summary>
         public void CompleteObjective(IReadOnlyList<string> winners)
         { if (HasRoundStarted) { ObjectiveCompleted?.Invoke(winners); } }
+        /// <summary>Whether this arena resets ringed-out actors instead of eliminating them.</summary>
+        public bool RespawnAfterRingOut { get; private set; }
+        /// <summary>Whether this arena enables the complete retained ability roster.</summary>
+        public bool EnableAllAbilities { get; private set; }
         /// <summary>True after this round's Sudden Death milestone.</summary>
         public bool IsSuddenDeath { get; private set; }
         /// <summary>Next event currently inside its final-seconds warning window.</summary>
@@ -34,8 +38,19 @@ namespace PawArena.Gameplay.Maps
         /// <summary>Whole seconds remaining to the warned event.</summary>
         public int WarningSeconds { get; private set; }
 
-        /// <summary>Binds immutable timing data before this map is activated.</summary>
-        public void ConfigureTimeline(ArenaMapTiming timing) => _milestones = timing.Milestones;
+        /// <summary>Binds immutable round rules before this map is activated.</summary>
+        public void Configure(ArenaMapDefinition definition)
+        {
+            if (definition == null)
+            {
+                Debug.LogError($"{nameof(ArenaMapDefinition)} is required to configure a map runtime.", this);
+                return;
+            }
+
+            _milestones = definition.Timing.Milestones;
+            RespawnAfterRingOut = definition.RespawnAfterRingOut;
+            EnableAllAbilities = definition.EnableAllAbilities;
+        }
 
         /// <summary>Advances from authoritative elapsed time; no independent map timer or duplicate firing.</summary>
         public void AdvanceTimeline(double elapsedSeconds)

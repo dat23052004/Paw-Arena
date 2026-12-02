@@ -11,7 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b268866e8ea89c9478b9668c9f92bc37, type: 3}
   m_Name: Skin_Grey
-  _unlockForTesting: 0
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
   _itemId: fur_grey
   _displayName: Grey
@@ -20,11 +19,12 @@ MonoBehaviour:
   _rarity: 0
   _unlockType: 1
   _price: 250
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 385e8c6bc583d594caa57849e4bfe05c, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 1
     _index: 0
+  _unlockForTesting: 0
   _compatibleMesh: {fileID: -4818945162956550824, guid: 2a27e938618e9514d8d0f5bdd9871e66, type: 3}
   _coatReference:
     m_AssetGUID: f93ff20440f23d74781a16c17d846b39
@@ -40,5 +40,8 @@ MonoBehaviour:
     m_EditorAssetChanged: 0
   _thumbnail: {fileID: 2800000, guid: 6db9a341d59935742a3b0e7030615e06, type: 3}
   _wearDefaultOutfit: 1
+  _detailMesh: {fileID: 0}
+  _detailMaterial: {fileID: 0}
+  _detailBoneNames: []
   _legacyCoat: {fileID: 0}
   _legacyEyes: {fileID: 0}

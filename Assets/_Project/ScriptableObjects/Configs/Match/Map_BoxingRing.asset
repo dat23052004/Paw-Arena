@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Maps.ArenaMapDefinition
   _mapId: boxing-ring
   _displayName: Boxing Ring
-  _thumbnail: {fileID: 0}
+  _thumbnail: {fileID: 21300000, guid: 3847f84a29e50eb42b3f4abd467ba912, type: 3}
   _thumbnailTint: {r: 0.18, g: 0.62, b: 0.9, a: 1}
   _showModeSelection: 1
   _spawnOffset: {x: 0, y: 0, z: -10}

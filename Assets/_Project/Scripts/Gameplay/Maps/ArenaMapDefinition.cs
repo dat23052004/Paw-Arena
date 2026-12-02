@@ -34,6 +34,13 @@ namespace PawArena.Gameplay.Maps
         [SerializeField, Min(1)] private int _spawnPointCount = 4;
         [SerializeField] private MatchMode[] _supportedModes = { MatchMode.Solos };
         [SerializeField, Min(2)] private int _minimumDuoTeams = 2;
+
+        [Header("Round Rules")]
+        [SerializeField, Tooltip("Return ringed-out participants to their authored match spawn instead of eliminating them.")]
+        private bool _respawnAfterRingOut;
+        [SerializeField, Tooltip("Enable the complete retained ability roster for the local player during this round.")]
+        private bool _enableAllAbilities;
+
         [Header("Round Timing")]
         [SerializeField] private ArenaMapTiming _timing = new();
 
@@ -62,6 +69,12 @@ namespace PawArena.Gameplay.Maps
 
         /// <summary>Gets whether the client should display the server-selected mode cards.</summary>
         public bool ShowModeSelection => _showModeSelection;
+
+        /// <summary>Gets whether ring-outs reset actors instead of eliminating them.</summary>
+        public bool RespawnAfterRingOut => _respawnAfterRingOut;
+
+        /// <summary>Gets whether the local player may test the complete ability roster.</summary>
+        public bool EnableAllAbilities => _enableAllAbilities;
 
         /// <summary>Gets the minimum supported participant count.</summary>
         public int MinimumPlayers => _minimumPlayers;

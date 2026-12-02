@@ -1,0 +1,85 @@
+{
+  "sheets": [
+    {
+      "source": "C:/Users/MY PC/Downloads/Bộ giao diện sprite hoạt hình rực rỡ.png",
+      "assets": [
+        { "name": "UI_Button_Blue_BG", "rect": [20, 145, 291, 305], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Button_Gold_BG", "rect": [291, 145, 538, 305], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Button_Pink_BG", "rect": [538, 145, 794, 305], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Button_Green_BG", "rect": [794, 145, 1030, 305], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Button_Green_Disabled_BG", "rect": [1030, 145, 1270, 305], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Button_Gray_Disabled_BG", "rect": [1270, 145, 1535, 305], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Card_Pink_BG", "rect": [35, 345, 285, 590], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Card_Blue_BG", "rect": [285, 345, 535, 590], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Pill_Navy_BG", "rect": [525, 375, 1055, 560], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Badge_PinkBurst_BG", "rect": [1045, 320, 1350, 600], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Dice_Icon", "rect": [25, 625, 270, 895], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Egg_Icon", "rect": [275, 625, 510, 895], "mask": "alpha", "padding": 3 },
+        { "name": "UI_ShopCart_Icon", "rect": [510, 625, 770, 895], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Gift_Icon", "rect": [750, 625, 1035, 895], "mask": "alpha", "padding": 3 },
+        { "name": "UI_Info_Icon", "rect": [1030, 625, 1240, 895], "mask": "alpha", "padding": 3 },
+        { "name": "UI_ShopCart_Disabled_Icon", "rect": [1230, 625, 1520, 895], "mask": "alpha", "padding": 3 }
+      ]
+    },
+    {
+      "source": "C:/Users/MY PC/Downloads/Nút điều hướng xanh bóng trên nền trong suốt.png",
+      "assets": [
+        { "name": "UI_Navigation_Left_Icon", "rect": [650, 250, 810, 470], "mask": "neutral_component", "padding": 3 },
+        { "name": "UI_Navigation_Right_Icon", "rect": [1360, 250, 1525, 470], "mask": "neutral_component", "padding": 3 }
+      ]
+    },
+    {
+      "source": "C:/Users/MY PC/Downloads/Bộ giao diện bánh xe biểu cảm xanh lam.png",
+      "assets": [
+        { "name": "UI_EmoteWheel_BG", "rect": [35, 20, 1005, 1005], "mask": "white_checker", "padding": 3 },
+        { "name": "UI_EmoteSlot_Normal_BG", "rect": [1060, 190, 1415, 530], "mask": "white_checker", "padding": 3, "canvas": [300, 305] },
+        { "name": "UI_EmoteSlot_Selected_BG", "rect": [1060, 515, 1415, 855], "mask": "white_checker", "padding": 3, "canvas": [300, 305] }
+      ]
+    },
+    {
+      "source": "C:/Users/MY PC/Downloads/Bảng giao diện banner thú cưng huyền ảo.png",
+      "assets": [
+        { "name": "Shop_Banner_FestiveRed_BG", "rect": [35, 35, 800, 305], "mask": "alpha_component", "min_alpha": 180, "padding": 3 },
+        { "name": "Shop_Banner_PawGold_BG", "rect": [735, 35, 1510, 305], "mask": "alpha_component", "min_alpha": 180, "padding": 3 },
+        { "name": "Shop_Bundle_Porcelain_BG", "rect": [35, 270, 1510, 510], "mask": "alpha_component", "min_alpha": 180, "padding": 3 },
+        { "name": "Shop_Bundle_Ruins_BG", "rect": [35, 465, 1510, 710], "mask": "alpha_component", "min_alpha": 180, "padding": 3 },
+        { "name": "Shop_Bundle_Tentacle_BG", "rect": [35, 655, 1510, 895], "mask": "alpha_component", "min_alpha": 180, "padding": 3 },
+        { "name": "Shop_Bundle_Timer_BG", "rect": [50, 855, 535, 1020], "mask": "alpha_component", "min_alpha": 180, "padding": 3 }
+      ]
+    },
+    {
+      "source": "C:/Users/MY PC/Downloads/Bộ giao diện phần thưởng hoạt hình rực rỡ.png",
+      "assets": [
+        { "name": "Shop_Coin_Reward_BG", "rect": [45, 5, 470, 250], "mask": "alpha", "padding": 3 },
+        { "name": "Shop_Crown_Reward_BG", "rect": [475, 5, 990, 250], "mask": "alpha", "padding": 3 },
+        { "name": "Shop_LikeGoal_BG", "rect": [45, 245, 1490, 465], "mask": "alpha", "padding": 3 },
+        { "name": "Shop_DailyBoost_BG", "rect": [45, 555, 1490, 740], "mask": "alpha", "padding": 3 },
+        { "name": "Shop_Community_Ticket_BG", "rect": [45, 730, 770, 920], "mask": "alpha", "padding": 3 },
+        { "name": "Shop_Group_Reward_BG", "rect": [760, 730, 1490, 920], "mask": "alpha", "padding": 3 },
+        { "name": "Shop_Code_Input_BG", "rect": [45, 915, 720, 1020], "mask": "alpha", "padding": 3 }
+      ]
+    },
+    {
+      "source": "C:/Users/MY PC/Downloads/Bộ huy hiệu tiến trình cửa hàng.png",
+      "assets": [
+        { "name": "Shop_Progress_Track_BG", "rect": [25, 95, 1750, 275], "mask": "alpha", "padding": 3 },
+        { "name": "Shop_Progress_Fill_BG", "rect": [25, 290, 1750, 455], "mask": "alpha", "padding": 3 },
+        { "name": "Shop_Milestone_Completed_BG", "rect": [25, 450, 610, 835], "mask": "alpha", "padding": 3, "canvas": [560, 325] },
+        { "name": "Shop_Milestone_Current_BG", "rect": [595, 450, 1180, 835], "mask": "alpha", "padding": 3, "canvas": [560, 325] },
+        { "name": "Shop_Milestone_Locked_BG", "rect": [1165, 450, 1750, 835], "mask": "alpha", "padding": 3, "canvas": [560, 325] }
+      ]
+    }
+  ],
+  "manual_review": [
+    {
+      "source": "Nút điều hướng xanh bóng trên nền trong suốt.png",
+      "item": "Blue navigation button background",
+      "reason": "The arrows cover the center of each button and the checkerboard is baked into an RGB source. An exact independent background cannot be recovered without inventing hidden pixels, so only the two arrow icons are exported."
+    },
+    {
+      "source": "Bộ giao diện phần thưởng hoạt hình rực rỡ.png",
+      "item": "Progress track, fill, and milestone badges",
+      "reason": "These are visually duplicated at higher resolution in Bộ huy hiệu tiến trình cửa hàng.png. Only the cleaner high-resolution variants are exported."
+    }
+  ]
+}
