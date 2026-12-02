@@ -12,9 +12,10 @@ namespace PawArena.UI.Hud
     public sealed class LobbyHudView : MonoBehaviour
     {
         private const long CoinTestGrant = 500L;
+        private const float ToggleHandleInset = 27f;
+        private const float ToggleStateLabelOffset = 18f;
         private static readonly Color ToggleOnColor = new(0.28f, 0.9f, 0.42f, 1f);
         private static readonly Color ToggleOffColor = new(0.22f, 0.31f, 0.47f, 1f);
-
         [Header("Currency")]
         [SerializeField] private TMP_Text _coinText = null;
         [SerializeField] private Button _addCoinButton = null;
@@ -129,7 +130,7 @@ namespace PawArena.UI.Hud
             {
                 _afkStateText.text = _isAfk ? "On" : "Off";
                 var statePosition = _afkStateText.rectTransform.anchoredPosition;
-                statePosition.x = _isAfk ? -18f : 18f;
+                statePosition.x = _isAfk ? -ToggleStateLabelOffset : ToggleStateLabelOffset;
                 _afkStateText.rectTransform.anchoredPosition = statePosition;
             }
 
@@ -148,9 +149,12 @@ namespace PawArena.UI.Hud
 
             if (_afkToggleKnob != null)
             {
-                var position = _afkToggleKnob.anchoredPosition;
-                position.x = _isAfk ? 23f : -23f;
-                _afkToggleKnob.anchoredPosition = position;
+                var anchorX = _isAfk ? 1f : 0f;
+                _afkToggleKnob.anchorMin = new Vector2(anchorX, 0.5f);
+                _afkToggleKnob.anchorMax = new Vector2(anchorX, 0.5f);
+                _afkToggleKnob.anchoredPosition = new Vector2(
+                    _isAfk ? -ToggleHandleInset : ToggleHandleInset,
+                    0f);
             }
         }
     }

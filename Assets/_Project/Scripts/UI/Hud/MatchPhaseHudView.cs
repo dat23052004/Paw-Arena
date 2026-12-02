@@ -315,8 +315,6 @@ namespace PawArena.UI.Hud
             label.fontSize = size;
             label.fontStyle = FontStyles.Bold;
             label.alignment = TextAlignmentOptions.Center;
-            label.outlineWidth = 0.15f;
-            label.outlineColor = new Color32(20, 30, 35, 255);
             label.raycastTarget = false;
             return label;
         }

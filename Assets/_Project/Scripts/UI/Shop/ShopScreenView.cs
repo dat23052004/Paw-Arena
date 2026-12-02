@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using PawArena.Core.Eggs;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -12,6 +13,7 @@ namespace PawArena.UI.Shop
     public sealed class ShopScreenView : MonoBehaviour
     {
         private const float CountdownRefreshInterval = 1f;
+        private const float SectionScrollDuration = 0.42f;
         private const float TabHitAreaAlpha = 0.001f;
 
         [Header("Data")]
@@ -57,6 +59,7 @@ namespace PawArena.UI.Shop
         private float _nextCountdownRefresh;
         private ShopSection _selectedSection = ShopSection.Eggs;
         private EggShopRuntimeController _eggRuntimeController;
+        private Tween _sectionScrollTween;
 
         /// <summary>Raised when a purchase button is pressed; no transaction is executed by the view.</summary>
         public event Action<ShopPurchaseRequest> PurchaseRequested;
@@ -100,9 +103,11 @@ namespace PawArena.UI.Shop
             }
 
             RebuildLayoutHierarchy();
-            SelectSection(ShopSection.Eggs, true);
+            SelectSection(ShopSection.Eggs, true, false);
             RefreshCountdowns();
         }
+
+        private void OnDisable() => KillSectionScrollTween();
 
         private void Update()
         {
@@ -116,6 +121,7 @@ namespace PawArena.UI.Shop
 
         private void OnDestroy()
         {
+            KillSectionScrollTween();
             if (!_initialized)
             {
                 return;
@@ -510,7 +516,7 @@ namespace PawArena.UI.Shop
             SelectSection(FindVisibleSection(), false);
         }
 
-        private void SelectSection(ShopSection section, bool scroll)
+        private void SelectSection(ShopSection section, bool scroll, bool animated = true)
         {
             _selectedSection = section;
             ApplyTabVisuals();
@@ -525,10 +531,10 @@ namespace PawArena.UI.Shop
                 ShopSection.Coins => _coinsSection,
                 _ => _eggsSection
             };
-            ScrollTo(target);
+            ScrollTo(target, animated);
         }
 
-        private void ScrollTo(RectTransform section)
+        private void ScrollTo(RectTransform section, bool animated)
         {
             if (section == null)
             {
@@ -543,9 +549,43 @@ namespace PawArena.UI.Shop
                 ? 1f
                 : 1f - Mathf.Clamp01(distanceFromTop / scrollableHeight);
 
-            _isProgrammaticScroll = true;
+            KillSectionScrollTween();
             _scrollRect.StopMovement();
-            _scrollRect.verticalNormalizedPosition = normalized;
+            if (!animated || Mathf.Approximately(_scrollRect.verticalNormalizedPosition, normalized))
+            {
+                _isProgrammaticScroll = true;
+                _scrollRect.verticalNormalizedPosition = normalized;
+                _isProgrammaticScroll = false;
+                return;
+            }
+
+            _isProgrammaticScroll = true;
+            _sectionScrollTween = DOTween.To(
+                    () => _scrollRect.verticalNormalizedPosition,
+                    value => _scrollRect.verticalNormalizedPosition = value,
+                    normalized,
+                    SectionScrollDuration)
+                .SetEase(Ease.OutCubic)
+                .SetUpdate(true)
+                .SetTarget(this)
+                .SetLink(gameObject, LinkBehaviour.KillOnDestroy)
+                .OnComplete(CompleteSectionScroll);
+        }
+
+        private void CompleteSectionScroll()
+        {
+            _sectionScrollTween = null;
+            _isProgrammaticScroll = false;
+        }
+
+        private void KillSectionScrollTween()
+        {
+            if (_sectionScrollTween != null && _sectionScrollTween.IsActive())
+            {
+                _sectionScrollTween.Kill(false);
+            }
+
+            _sectionScrollTween = null;
             _isProgrammaticScroll = false;
         }
 

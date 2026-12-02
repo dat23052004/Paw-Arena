@@ -18,8 +18,6 @@ namespace PawArena.Editor.UI
             "Assets/_Project/Sprites/UI/Extracted/GameUI";
         private const string PluginIconFolder =
             "Assets/Plugins/PawArenaUI/Sprites/Icons";
-        private const string ObsoleteNormalSlotPath =
-            "Assets/_Project/Sprites/UI/Extracted/GameUI/UI_EmoteSlot_Normal_BG.png";
         private const string PendingFileName = "PawArenaEmotesVisual.pending";
         private const string ResultFileName = "PawArenaEmotesVisual.result";
         private const int GroupCount = 3;
@@ -118,7 +116,6 @@ namespace PawArena.Editor.UI
             ValidateRequiredAssets();
             RebuildStandaloneWindow();
             RebuildCanvasWindow();
-            DeleteObsoleteNormalSlotAsset();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             ValidateSavedPrefab(WindowPrefabPath);
@@ -271,6 +268,7 @@ namespace PawArena.Editor.UI
             int groupIndex,
             int layer)
         {
+            var normalSprite = LoadSprite("UI_EmoteSlot_Normal_BG");
             var selectedSprite = LoadSprite("UI_EmoteSlot_Selected_BG");
             for (var slotIndex = 0; slotIndex < SlotCount; slotIndex++)
             {
@@ -281,14 +279,14 @@ namespace PawArena.Editor.UI
                 var slot = CreateButton(
                     $"EmoteSlot_{slotIndex}",
                     group,
-                    null,
+                    normalSprite,
                     Image.Type.Simple,
                     layer);
                 SetCenteredRect(
                     slot.image.rectTransform,
                     new Vector2(SlotHitAreaSize, SlotHitAreaSize),
                     position);
-                slot.image.color = Color.clear;
+                slot.image.color = Color.white;
 
                 var selection = CreateImage(
                     "SelectionVisual",
@@ -302,7 +300,7 @@ namespace PawArena.Editor.UI
                     Vector2.zero);
                 selection.preserveAspect = false;
                 selection.raycastTarget = false;
-                selection.gameObject.SetActive(slotIndex == 0);
+                selection.gameObject.SetActive(false);
 
                 var iconName = GroupIconNames[groupIndex][slotIndex];
                 var icon = CreateImage(
@@ -581,6 +579,7 @@ namespace PawArena.Editor.UI
             }
 
             LoadSprite("UI_EmoteWheel_BG");
+            LoadSprite("UI_EmoteSlot_Normal_BG");
             LoadSprite("UI_EmoteSlot_Selected_BG");
             LoadSprite("UI_Button_Blue_BG");
             LoadSprite("UI_Navigation_Left_Icon");
@@ -593,20 +592,6 @@ namespace PawArena.Editor.UI
                 {
                     LoadPluginIcon(icon);
                 }
-            }
-        }
-
-        private static void DeleteObsoleteNormalSlotAsset()
-        {
-            if (AssetDatabase.LoadMainAssetAtPath(ObsoleteNormalSlotPath) == null)
-            {
-                return;
-            }
-
-            if (!AssetDatabase.DeleteAsset(ObsoleteNormalSlotPath))
-            {
-                throw new InvalidOperationException(
-                    $"Could not delete obsolete sprite: {ObsoleteNormalSlotPath}");
             }
         }
 
@@ -698,11 +683,12 @@ namespace PawArena.Editor.UI
                         : FindDirectChild(slot, $"EmoteIcon_{slotIndex}");
                     var slotImage = slot?.GetComponent<Image>();
                     if (slot == null || selection == null || icon == null ||
-                        slotImage == null || slotImage.sprite != null)
+                        slotImage == null || slotImage.sprite == null ||
+                        slotImage.color.a < 0.99f)
                     {
                         throw new InvalidOperationException(
                             $"EmoteGroup_{groupIndex}/EmoteSlot_{slotIndex} " +
-                            "must use a transparent hit area with SelectionVisual and icon children.");
+                            "must use the authored normal background with SelectionVisual and icon children.");
                     }
                 }
             }

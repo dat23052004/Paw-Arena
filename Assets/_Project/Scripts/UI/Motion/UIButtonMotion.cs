@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,16 +15,23 @@ namespace PawArena.UI.Motion
         private const float DefaultPressDuration = 0.07f;
         private const float DefaultReleaseDuration = 0.12f;
         private const float DefaultHoverDuration = 0.12f;
+        private const float DefaultHoverScale = 1.035f;
 
         [SerializeField] private Selectable _selectable = null;
         [SerializeField] private RectTransform _visualRoot = null;
         [SerializeField] private UIAnimationProfile _profile = null;
-        [SerializeField, Min(1f)] private float _hoverScale = 1f;
+        [SerializeField, Range(1f, 1.1f)] private float _hoverScale = DefaultHoverScale;
 
         private Tween _activeTween;
         private Vector3 _restingScale = Vector3.one;
         private bool _initialized;
         private bool _pointerInside;
+
+        /// <summary>Raised when a pointer enters this selectable's interactive area.</summary>
+        public event Action PointerEntered;
+
+        /// <summary>Raised when a pointer leaves this selectable's interactive area.</summary>
+        public event Action PointerExited;
 
         public void Configure(
             Selectable selectable,
@@ -51,6 +59,7 @@ namespace PawArena.UI.Motion
         {
             EnsureInitialized();
             _pointerInside = true;
+            PointerEntered?.Invoke();
             if (_hoverScale <= 1f || _selectable == null || !_selectable.IsInteractable())
             {
                 return;
@@ -75,6 +84,7 @@ namespace PawArena.UI.Motion
         public void OnPointerExit(PointerEventData eventData)
         {
             _pointerInside = false;
+            PointerExited?.Invoke();
             Release();
         }
 
@@ -92,6 +102,11 @@ namespace PawArena.UI.Motion
         private void OnDisable()
         {
             KillActiveTween();
+            if (_pointerInside)
+            {
+                PointerExited?.Invoke();
+            }
+
             _pointerInside = false;
             if (_visualRoot != null)
             {

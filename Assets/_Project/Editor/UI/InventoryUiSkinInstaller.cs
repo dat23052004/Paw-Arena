@@ -586,11 +586,6 @@ namespace PawArena.Editor.UI
             headerText.alignment = TextAlignmentOptions.Center;
             headerText.color = Color.white;
             headerText.raycastTarget = false;
-            if (headerText.fontSharedMaterial != null)
-            {
-                headerText.outlineColor = new Color32(5, 20, 51, 242);
-                headerText.outlineWidth = 0.18f;
-            }
 
             var items = EnsureChild(section, "Items");
             var grid = EnsureComponent<GridLayoutGroup>(items.gameObject);
@@ -844,11 +839,6 @@ namespace PawArena.Editor.UI
             text.raycastTarget = false;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.overflowMode = TextOverflowModes.Ellipsis;
-            if (text.fontSharedMaterial != null)
-            {
-                text.outlineColor = new Color32(5, 20, 51, 230);
-                text.outlineWidth = 0.12f;
-            }
         }
 
         private static void ConfigureDetailContent(

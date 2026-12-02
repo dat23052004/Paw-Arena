@@ -485,15 +485,15 @@ namespace PawArena.Editor.UI
 
             if (Contains(rarity, "EPIC"))
             {
-                return new Color32(191, 104, 255, 255);
+                return new Color32(196, 105, 255, 255);
             }
 
             if (Contains(rarity, "RARE"))
             {
-                return new Color32(87, 193, 255, 255);
+                return new Color32(83, 143, 255, 255);
             }
 
-            return new Color32(92, 139, 224, 255);
+            return new Color32(81, 224, 255, 255);
         }
 
         private static bool Contains(string value, string token) =>

@@ -1768,8 +1768,6 @@ namespace PawArena.Editor.UI
             text.fontSizeMax = maximumFontSize;
             text.fontSizeMin = minimumFontSize;
             text.color = color;
-            text.outlineColor = new Color32(10, 22, 51, 242);
-            text.outlineWidth = 0.16f;
             text.raycastTarget = false;
             return text;
         }

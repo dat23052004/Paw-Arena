@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PawArena.Core.Control;
 using PawArena.Gameplay.Cameras;
 using PawArena.Gameplay.Player;
 using UnityEngine;
@@ -28,7 +29,7 @@ namespace PawArena.Gameplay.Match
 
         private void Update()
         {
-            if (!IsSpectating)
+            if (!IsSpectating || GameplayInputGate.IsUiBlocked)
             {
                 return;
             }

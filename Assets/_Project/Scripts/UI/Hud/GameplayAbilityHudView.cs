@@ -613,8 +613,6 @@ namespace PawArena.UI.Hud
             text.fontSizeMin = Mathf.Max(11f, fontSize - 5f);
             text.alignment = TextAlignmentOptions.Center;
             text.color = Color.white;
-            text.outlineColor = new Color32(10, 22, 51, 242);
-            text.outlineWidth = 0.14f;
             text.raycastTarget = false;
             return text;
         }
@@ -689,8 +687,6 @@ namespace PawArena.UI.Hud
             text.fontSizeMin = Mathf.Max(12f, fontSize - 8f);
             text.alignment = TextAlignmentOptions.Center;
             text.color = Color.white;
-            text.outlineColor = new Color32(10, 22, 51, 242);
-            text.outlineWidth = 0.16f;
             text.raycastTarget = false;
             return text;
         }

@@ -1,4 +1,5 @@
 using System;
+using PawArena.Core.Control;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -26,6 +27,8 @@ namespace PawArena.Gameplay.Player
         private InputAction _liftAction;
         private InputAction _jumpAction;
         private InputAction _abilityAction;
+        private Vector2 _moveInput;
+        private bool _isGrabHeld;
 
         /// <summary>
         /// Raised when the player requests a punch.
@@ -60,12 +63,12 @@ namespace PawArena.Gameplay.Player
         /// <summary>
         /// Gets the latest normalized movement input.
         /// </summary>
-        public Vector2 MoveInput { get; private set; }
+        public Vector2 MoveInput => GameplayInputGate.IsUiBlocked ? Vector2.zero : _moveInput;
 
         /// <summary>
         /// Gets whether grab is currently held.
         /// </summary>
-        public bool IsGrabHeld { get; private set; }
+        public bool IsGrabHeld => !GameplayInputGate.IsUiBlocked && _isGrabHeld;
 
         private void Awake()
         {
@@ -113,6 +116,7 @@ namespace PawArena.Gameplay.Player
             _liftAction.performed += HandleLift;
             _jumpAction.performed += HandleJump;
             _abilityAction.performed += HandleAbility;
+            GameplayInputGate.UiBlockChanged += HandleUiBlockChanged;
             _playerActions.Enable();
         }
 
@@ -132,8 +136,8 @@ namespace PawArena.Gameplay.Player
             _liftAction.performed -= HandleLift;
             _jumpAction.performed -= HandleJump;
             _abilityAction.performed -= HandleAbility;
-            MoveInput = Vector2.zero;
-            IsGrabHeld = false;
+            GameplayInputGate.UiBlockChanged -= HandleUiBlockChanged;
+            ClearState();
         }
 
         private InputAction FindRequiredAction(string actionName)
@@ -147,22 +151,80 @@ namespace PawArena.Gameplay.Player
             return action;
         }
 
-        private void HandleMove(InputAction.CallbackContext context) => MoveInput = context.ReadValue<Vector2>();
-        private void HandlePunch(InputAction.CallbackContext context) => PunchPressed?.Invoke();
-        private void HandleLift(InputAction.CallbackContext context) => LiftPressed?.Invoke();
-        private void HandleJump(InputAction.CallbackContext context) => JumpPressed?.Invoke();
-        private void HandleAbility(InputAction.CallbackContext context) => AbilityPressed?.Invoke();
+        private void HandleMove(InputAction.CallbackContext context)
+        {
+            _moveInput = GameplayInputGate.IsUiBlocked
+                ? Vector2.zero
+                : context.ReadValue<Vector2>();
+        }
+
+        private void HandlePunch(InputAction.CallbackContext context)
+        {
+            if (!GameplayInputGate.IsUiBlocked)
+            {
+                PunchPressed?.Invoke();
+            }
+        }
+
+        private void HandleLift(InputAction.CallbackContext context)
+        {
+            if (!GameplayInputGate.IsUiBlocked)
+            {
+                LiftPressed?.Invoke();
+            }
+        }
+
+        private void HandleJump(InputAction.CallbackContext context)
+        {
+            if (!GameplayInputGate.IsUiBlocked)
+            {
+                JumpPressed?.Invoke();
+            }
+        }
+
+        private void HandleAbility(InputAction.CallbackContext context)
+        {
+            if (!GameplayInputGate.IsUiBlocked)
+            {
+                AbilityPressed?.Invoke();
+            }
+        }
 
         private void HandleGrabStarted(InputAction.CallbackContext context)
         {
-            IsGrabHeld = true;
+            if (GameplayInputGate.IsUiBlocked)
+            {
+                _isGrabHeld = false;
+                return;
+            }
+
+            _isGrabHeld = true;
             GrabStarted?.Invoke();
         }
 
         private void HandleGrabReleased(InputAction.CallbackContext context)
         {
-            IsGrabHeld = false;
+            _isGrabHeld = false;
+            if (GameplayInputGate.IsUiBlocked)
+            {
+                return;
+            }
+
             GrabReleased?.Invoke();
+        }
+
+        private void HandleUiBlockChanged(bool blocked)
+        {
+            if (blocked)
+            {
+                ClearState();
+            }
+        }
+
+        private void ClearState()
+        {
+            _moveInput = Vector2.zero;
+            _isGrabHeld = false;
         }
     }
 }

@@ -652,11 +652,14 @@ namespace PawArena.UI.Inventory
             if (outline == null)
             {
                 outline = card.Root.AddComponent<Outline>();
-                outline.effectColor = new Color(0.92f, 0.97f, 1f, 1f);
-                outline.effectDistance = new Vector2(3f, -3f);
-                outline.useGraphicAlpha = false;
             }
 
+            // Match the clear, rounded white selection ring used by the reference UI.
+            // Keep it on the shared card prefab so selecting an item never creates an
+            // extra visual child or changes the rarity artwork.
+            outline.effectColor = Color.white;
+            outline.effectDistance = new Vector2(4f, -4f);
+            outline.useGraphicAlpha = false;
             outline.enabled = selected;
         }
 
@@ -1073,9 +1076,8 @@ namespace PawArena.UI.Inventory
                 text = textObject.GetComponent<TMP_Text>();
             }
 
-            text.font = _detailDescription != null
-                ? _detailDescription.font
-                : TMP_Settings.defaultFontAsset;
+            var detailFont = _detailDescription != null ? _detailDescription.font : null;
+            text.font = detailFont != null ? detailFont : TMP_Settings.defaultFontAsset;
             text.fontSize = 23f;
             text.enableAutoSizing = true;
             text.fontSizeMin = 14f;
@@ -1086,8 +1088,6 @@ namespace PawArena.UI.Inventory
             text.raycastTarget = false;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.overflowMode = TextOverflowModes.Ellipsis;
-            text.outlineColor = new Color32(5, 20, 51, 230);
-            text.outlineWidth = 0.12f;
             return text;
         }
 
@@ -1293,11 +1293,11 @@ namespace PawArena.UI.Inventory
 
         private static Color RarityColor(ItemRarity rarity) => rarity switch
         {
-            ItemRarity.Common => new Color(0.18f, 0.72f, 1f, 1f),
-            ItemRarity.Rare => new Color(0.16f, 0.38f, 0.82f, 1f),
-            ItemRarity.Epic => new Color(0.69f, 0.3f, 1f, 1f),
-            ItemRarity.Legendary => new Color(1f, 0.72f, 0.08f, 1f),
-            ItemRarity.Mythic => new Color(1f, 0.2f, 0.46f, 1f),
+            ItemRarity.Common => new Color32(81, 224, 255, 255),
+            ItemRarity.Rare => new Color32(83, 143, 255, 255),
+            ItemRarity.Epic => new Color32(196, 105, 255, 255),
+            ItemRarity.Legendary => new Color32(255, 196, 35, 255),
+            ItemRarity.Mythic => new Color32(255, 73, 131, 255),
             _ => Color.white
         };
 
@@ -1305,10 +1305,6 @@ namespace PawArena.UI.Inventory
         {
             text.color = RarityColor(rarity);
             text.fontStyle |= FontStyles.Bold;
-            text.outlineColor = rarity is ItemRarity.Common or ItemRarity.Rare or ItemRarity.Epic
-                ? new Color32(232, 246, 255, 245)
-                : new Color32(7, 21, 54, 245);
-            text.outlineWidth = 0.16f;
         }
 
         private static DetailStats DefaultDetailStats(ItemCategory category) => category switch

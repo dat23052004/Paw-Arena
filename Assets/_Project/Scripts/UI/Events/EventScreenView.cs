@@ -2155,15 +2155,15 @@ namespace PawArena.UI.Events
 
             if (ContainsRarity(rarity, "EPIC"))
             {
-                return new Color32(205, 135, 255, 255);
+                return new Color32(196, 105, 255, 255);
             }
 
             if (ContainsRarity(rarity, "RARE"))
             {
-                return new Color32(41, 97, 209, 255);
+                return new Color32(83, 143, 255, 255);
             }
 
-            return new Color32(46, 184, 255, 255);
+            return new Color32(81, 224, 255, 255);
         }
 
         private static bool ContainsRarity(string rarity, string value) =>

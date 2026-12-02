@@ -435,6 +435,7 @@ GameObject:
   - component: {fileID: 5760231457130442266}
   - component: {fileID: 6621552099029990554}
   - component: {fileID: 8705262853736945100}
+  - component: {fileID: 7878057121744729026}
   m_Layer: 0
   m_Name: Nav_Rewards
   m_TagString: Untagged
@@ -482,7 +483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8d37e283c55d3044b97d83bda0954b27, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -544,6 +545,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7878057121744729026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459927534875636538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c1ce610a5246e9a8d9265f821a6124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PawArena.UI::PawArena.UI.Motion.UIButtonGlowFrame
+  _selectable: {fileID: 8705262853736945100}
+  _accentColor: {r: 1, g: 0.8666667, b: 0.34509805, a: 1}
+  _radiusScale: 1
 --- !u!1 &463035054649090328
 GameObject:
   m_ObjectHideFlags: 0
@@ -6461,6 +6477,7 @@ GameObject:
   - component: {fileID: 5308642434146947631}
   - component: {fileID: 8673438126291973932}
   - component: {fileID: 847301383333869283}
+  - component: {fileID: 938632866723363589}
   m_Layer: 0
   m_Name: Nav_Emotes
   m_TagString: Untagged
@@ -6509,7 +6526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8d37e283c55d3044b97d83bda0954b27, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -6571,6 +6588,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &938632866723363589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7632970888262844962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c1ce610a5246e9a8d9265f821a6124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PawArena.UI::PawArena.UI.Motion.UIButtonGlowFrame
+  _selectable: {fileID: 847301383333869283}
+  _accentColor: {r: 1, g: 0.40784314, b: 0.78039217, a: 1}
+  _radiusScale: 1
 --- !u!1 &7647395302234936570
 GameObject:
   m_ObjectHideFlags: 0
@@ -6583,6 +6615,7 @@ GameObject:
   - component: {fileID: 1914633575628386619}
   - component: {fileID: 725367979715854566}
   - component: {fileID: 1250087688894581592}
+  - component: {fileID: 2863448282650594378}
   m_Layer: 0
   m_Name: Nav_Event
   m_TagString: Untagged
@@ -6631,7 +6664,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8d37e283c55d3044b97d83bda0954b27, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -6693,6 +6726,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2863448282650594378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7647395302234936570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c1ce610a5246e9a8d9265f821a6124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PawArena.UI::PawArena.UI.Motion.UIButtonGlowFrame
+  _selectable: {fileID: 1250087688894581592}
+  _accentColor: {r: 1, g: 0.5921569, b: 0.24313726, a: 1}
+  _radiusScale: 1
 --- !u!1 &8043907594039008749
 GameObject:
   m_ObjectHideFlags: 0
@@ -6741,6 +6789,7 @@ GameObject:
   - component: {fileID: 6074282630382978234}
   - component: {fileID: 1609450098955151533}
   - component: {fileID: 4789449914107211762}
+  - component: {fileID: 501719600672455335}
   m_Layer: 0
   m_Name: Nav_Inventory
   m_TagString: Untagged
@@ -6789,7 +6838,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8d37e283c55d3044b97d83bda0954b27, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -6851,6 +6900,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &501719600672455335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8263852248781305112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c1ce610a5246e9a8d9265f821a6124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PawArena.UI::PawArena.UI.Motion.UIButtonGlowFrame
+  _selectable: {fileID: 4789449914107211762}
+  _accentColor: {r: 0.74509805, g: 0.44705883, b: 1, a: 1}
+  _radiusScale: 1
 --- !u!1 &8269700793339187283
 GameObject:
   m_ObjectHideFlags: 0
@@ -7329,6 +7393,7 @@ GameObject:
   - component: {fileID: 4122472419228486742}
   - component: {fileID: 4978999011662045259}
   - component: {fileID: 3870511396808420423}
+  - component: {fileID: 1667418191341666312}
   m_Layer: 0
   m_Name: Nav_Shop
   m_TagString: Untagged
@@ -7377,7 +7442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8d37e283c55d3044b97d83bda0954b27, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -7439,6 +7504,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1667418191341666312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8849349264209245414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c1ce610a5246e9a8d9265f821a6124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PawArena.UI::PawArena.UI.Motion.UIButtonGlowFrame
+  _selectable: {fileID: 3870511396808420423}
+  _accentColor: {r: 1, g: 0.8235294, b: 0.29803923, a: 1}
+  _radiusScale: 1
 --- !u!1 &8898135414415269489
 GameObject:
   m_ObjectHideFlags: 0

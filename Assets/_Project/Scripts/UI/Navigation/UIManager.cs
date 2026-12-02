@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PawArena.Core.Control;
 using PawArena.UI.Motion;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -74,6 +75,7 @@ namespace PawArena.UI.Navigation
             UIRaycastTargetOptimizer.Optimize(transform, _modalDimmer);
             HideAllScreens(true);
             SetDimmerVisible(false, true);
+            GameplayInputGate.SetUiBlocked(false);
             _initialized = true;
 
             if (_initialScreen != UIScreenId.None)
@@ -84,6 +86,7 @@ namespace PawArena.UI.Navigation
 
         private void OnDestroy()
         {
+            GameplayInputGate.SetUiBlocked(false);
             UnbindControls();
             if (_backAction != null)
             {
@@ -122,6 +125,7 @@ namespace PawArena.UI.Navigation
 
             _history.Add(screenId);
             Show(nextScreen);
+            SyncGameplayInputGate();
             ScreenChanged?.Invoke(previousId, screenId);
             return true;
         }
@@ -144,6 +148,7 @@ namespace PawArena.UI.Navigation
             _history.Clear();
             _history.Add(screenId);
             Show(nextScreen);
+            SyncGameplayInputGate();
             ScreenChanged?.Invoke(previousId, screenId);
             return true;
         }
@@ -173,6 +178,7 @@ namespace PawArena.UI.Navigation
                 SetDimmerVisible(false);
             }
 
+            SyncGameplayInputGate();
             ScreenChanged?.Invoke(previousId, nextId);
             return true;
         }
@@ -187,12 +193,14 @@ namespace PawArena.UI.Navigation
             if (previousId == UIScreenId.None)
             {
                 SetDimmerVisible(false);
+                SyncGameplayInputGate();
                 return false;
             }
 
             HideAllScreens(false);
             _history.Clear();
             SetDimmerVisible(false);
+            SyncGameplayInputGate();
             ScreenChanged?.Invoke(previousId, UIScreenId.None);
             return true;
         }
@@ -339,6 +347,9 @@ namespace PawArena.UI.Navigation
                 _modalDimmer.SetActive(visible);
             }
         }
+
+        private void SyncGameplayInputGate() =>
+            GameplayInputGate.SetUiBlocked(CurrentScreen != UIScreenId.None);
 
         private void OnValidate()
         {

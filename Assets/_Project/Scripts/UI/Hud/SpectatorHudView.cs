@@ -499,12 +499,6 @@ namespace PawArena.UI.Hud
             text.fontSizeMax = maximumFontSize;
             text.fontSizeMin = minimumFontSize;
             text.color = Color.white;
-            if (text.fontSharedMaterial != null)
-            {
-                text.outlineColor = new Color32(10, 22, 51, 242);
-                text.outlineWidth = 0.18f;
-            }
-
             text.raycastTarget = false;
             return text;
         }

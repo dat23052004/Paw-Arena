@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using PawArena.Core.Quests;
 using TMPro;
 using UnityEngine;
@@ -19,9 +20,16 @@ namespace PawArena.UI.Hud
         private const float InviteButtonWidth = 90f;
         private const float InviteButtonHeight = 40f;
         private const float InviteButtonGap = 10f;
-
+        private const float ProgressTweenDuration = 0.22f;
         private static readonly Color IncompleteColor = Color.white;
         private static readonly Color ClaimableColor = Color.white;
+        private static readonly Color QuestHeaderColor = new Color32(112, 227, 253, 255);
+        private static readonly Color[] ProgressFillColors =
+        {
+            new Color32(154, 240, 255, 115),
+            new Color32(255, 222, 102, 115),
+            new Color32(255, 132, 190, 115)
+        };
         [SerializeField] private Canvas _parentCanvas = null;
         [SerializeField] private GameObject _presentationRoot = null;
         [SerializeField] private GameObject _questRoot = null;
@@ -34,6 +42,8 @@ namespace PawArena.UI.Hud
         private readonly TMP_Text[] _questTexts = new TMP_Text[QuestCount];
         private readonly TMP_Text[] _questProgressTexts = new TMP_Text[QuestCount];
         private readonly TMP_Text[] _questRewardTexts = new TMP_Text[QuestCount];
+        private readonly Image[] _questProgressFills = new Image[QuestCount];
+        private readonly Tween[] _questProgressTweens = new Tween[QuestCount];
         private readonly bool[] _questClaimed = new bool[QuestCount];
         private DateTimeOffset _resetAtUtc;
         private int _lastDisplayedMinute = -1;
@@ -50,7 +60,11 @@ namespace PawArena.UI.Hud
 
         private void OnEnable() => BindListeners();
 
-        private void OnDisable() => UnbindListeners();
+        private void OnDisable()
+        {
+            UnbindListeners();
+            KillProgressTweens();
+        }
 
         private void Update()
         {
@@ -103,6 +117,12 @@ namespace PawArena.UI.Hud
             }
 
             DisableObsoleteFriendOverlay();
+            var questHeader = FindDescendant(_questRoot.transform, "QuestHeader")?.GetComponent<TMP_Text>();
+            if (questHeader != null)
+            {
+                questHeader.color = QuestHeaderColor;
+            }
+
             _presentationVisible = _presentationRoot.activeSelf;
             _initialized = true;
             BindListeners();
@@ -146,6 +166,7 @@ namespace PawArena.UI.Hud
             _questClaimed[index] = progress.IsClaimed;
             _questTexts[index].text = title;
             _questRewardTexts[index].text = progress.CoinReward.ToString();
+            SetProgressFill(index, progress.Progress, progress.Target);
             if (progress.IsClaimed)
             {
                 _questProgressTexts[index].text = "CLAIMED";
@@ -250,6 +271,7 @@ namespace PawArena.UI.Hud
                 _questBackgrounds[index] = background;
                 _questButtons[index] = row.GetComponent<Button>() ?? row.gameObject.AddComponent<Button>();
                 ConfigureQuestButton(_questButtons[index], background);
+                EnsureProgressFill(index, row);
             }
 
             _resetText = root.Find("QuestTimer")?.GetComponent<TMP_Text>();
@@ -261,7 +283,7 @@ namespace PawArena.UI.Hud
             _inviteButton = ResolveInviteButton(root);
             if (_inviteButton == null)
             {
-                _inviteButton = BuildInviteButton(root.parent, _questTexts[2].font);
+                _inviteButton = BuildInviteButton(root, _questTexts[2].font);
             }
 
             ConfigureFriendPresentation(root);
@@ -329,12 +351,13 @@ namespace PawArena.UI.Hud
                     new Vector2(54f, 40f),
                     18f,
                     font);
+                EnsureProgressFill(index, row.transform);
             }
 
             _resetText = CreateText(root.transform, "QuestTimer", string.Empty,
                 new Vector2(0f, -105f), new Vector2(340f, 30f), 18f, font);
             _resetText.color = new Color32(255, 142, 174, 255);
-            _inviteButton = BuildInviteButton(root.transform.parent, font);
+            _inviteButton = BuildInviteButton(root.transform, font);
             ConfigureFriendPresentation(root.transform);
         }
 
@@ -365,51 +388,136 @@ namespace PawArena.UI.Hud
             }
 
             var friendRowRect = (RectTransform)_questRows[2].transform;
-            PositionInviteOutsidePanel((RectTransform)questRoot, friendRowRect);
+            PositionInviteBesideFriendQuest((RectTransform)questRoot, friendRowRect);
         }
 
-        private void PositionInviteOutsidePanel(RectTransform questRoot, RectTransform friendRow)
+        private void PositionInviteBesideFriendQuest(RectTransform questRoot, RectTransform friendRow)
         {
-            if (questRoot.parent is not RectTransform presentationParent)
+            if (questRoot == null || friendRow == null)
             {
                 return;
             }
 
-            var rootLeftWorld = questRoot.TransformPoint(new Vector3(questRoot.rect.xMin, 0f, 0f));
+            Canvas.ForceUpdateCanvases();
+            if (friendRow.parent is RectTransform friendLayout)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(friendLayout);
+            }
+
+            var friendLeftWorld = friendRow.TransformPoint(
+                new Vector3(friendRow.rect.xMin, friendRow.rect.center.y, 0f));
             var friendCenterWorld = friendRow.TransformPoint(friendRow.rect.center);
 
             var inviteRect = (RectTransform)_inviteButton.transform;
-            inviteRect.SetParent(presentationParent, false);
+            inviteRect.SetParent(questRoot, false);
             inviteRect.name = InviteButtonName;
             inviteRect.anchorMin = new Vector2(0.5f, 0.5f);
             inviteRect.anchorMax = new Vector2(0.5f, 0.5f);
             inviteRect.pivot = new Vector2(0.5f, 0.5f);
             inviteRect.sizeDelta = new Vector2(InviteButtonWidth, InviteButtonHeight);
 
-            var rootLeftLocal = presentationParent.InverseTransformPoint(rootLeftWorld);
-            var friendCenterLocal = presentationParent.InverseTransformPoint(friendCenterWorld);
-            inviteRect.localPosition = new Vector3(
-                rootLeftLocal.x - InviteButtonGap - InviteButtonWidth * 0.5f,
-                friendCenterLocal.y,
-                0f);
+            var friendLeftLocal = questRoot.InverseTransformPoint(friendLeftWorld);
+            var friendCenterLocal = questRoot.InverseTransformPoint(friendCenterWorld);
+            inviteRect.anchoredPosition = new Vector2(
+                friendLeftLocal.x - InviteButtonGap - InviteButtonWidth * 0.5f,
+                friendCenterLocal.y);
             inviteRect.SetAsLastSibling();
         }
 
         private static Button ResolveInviteButton(Transform questRoot)
         {
-            var external = questRoot.parent?.Find(InviteButtonName)?.GetComponent<Button>();
             var nested = FindDescendant(questRoot, InviteButtonName)?.GetComponent<Button>();
-            if (external != null)
+            if (nested != null)
             {
-                if (nested != null && nested != external)
-                {
-                    nested.gameObject.SetActive(false);
-                }
-
-                return external;
+                return nested;
             }
 
-            return nested;
+            return questRoot.parent?.Find(InviteButtonName)?.GetComponent<Button>();
+        }
+
+        private void EnsureProgressFill(int index, Transform row)
+        {
+            var fillName = $"QuestProgressFill_{index}";
+            var legacyTrack = row.Find($"QuestProgressTrack_{index}");
+            if (legacyTrack != null)
+            {
+                legacyTrack.gameObject.SetActive(false);
+            }
+
+            var fill = row.Find(fillName)?.GetComponent<Image>();
+            var created = fill == null;
+            if (fill == null)
+            {
+                var fillObject = new GameObject(fillName, typeof(RectTransform), typeof(Image));
+                fillObject.transform.SetParent(row, false);
+                fill = fillObject.GetComponent<Image>();
+            }
+
+            var fillRect = fill.rectTransform;
+            fillRect.anchorMin = Vector2.zero;
+            fillRect.anchorMax = Vector2.one;
+            fillRect.pivot = new Vector2(0.5f, 0.5f);
+            fillRect.offsetMin = Vector2.zero;
+            fillRect.offsetMax = Vector2.zero;
+            fill.sprite = _questBackgrounds[index].sprite;
+            fill.overrideSprite = _questBackgrounds[index].overrideSprite;
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            fill.fillClockwise = true;
+            fill.preserveAspect = false;
+            if (created)
+            {
+                fill.fillAmount = 0f;
+            }
+
+            fill.color = ProgressFillColors[index];
+            fill.raycastTarget = false;
+            fill.transform.SetAsFirstSibling();
+            _questProgressFills[index] = fill;
+        }
+
+        private void SetProgressFill(int index, int progress, int target)
+        {
+            var fill = _questProgressFills[index];
+            if (fill == null)
+            {
+                return;
+            }
+
+            var normalized = target > 0
+                ? Mathf.Clamp01((float)progress / target)
+                : 0f;
+            KillProgressTween(index);
+            _questProgressTweens[index] = DOTween.To(
+                    () => fill.fillAmount,
+                    value => fill.fillAmount = value,
+                    normalized,
+                    ProgressTweenDuration)
+                .SetEase(Ease.OutCubic)
+                .SetUpdate(true)
+                .SetTarget(this)
+                .SetLink(fill.gameObject, LinkBehaviour.KillOnDestroy)
+                .OnComplete(() => _questProgressTweens[index] = null);
+        }
+
+        private void KillProgressTweens()
+        {
+            for (var index = 0; index < _questProgressTweens.Length; index++)
+            {
+                KillProgressTween(index);
+            }
+        }
+
+        private void KillProgressTween(int index)
+        {
+            var tween = _questProgressTweens[index];
+            if (tween != null && tween.IsActive())
+            {
+                tween.Kill(false);
+            }
+
+            _questProgressTweens[index] = null;
         }
 
         private void RefreshPresentationVisibility()
@@ -586,8 +694,6 @@ namespace PawArena.UI.Hud
             text.fontSizeMin = Mathf.Max(11f, fontSize - 8f);
             text.alignment = TextAlignmentOptions.Center;
             text.color = Color.white;
-            text.outlineColor = new Color32(10, 22, 51, 242);
-            text.outlineWidth = 0.14f;
             text.raycastTarget = false;
             return text;
         }

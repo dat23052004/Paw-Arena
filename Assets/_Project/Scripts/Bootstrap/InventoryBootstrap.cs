@@ -52,20 +52,44 @@ namespace PawArena.Bootstrap
                 return;
             }
 
+            var phase = "resolving inventory services";
             try
             {
                 ResolveServices(out var profile, out var catalog);
+                phase = "creating the inventory session";
                 _presentationCatalog = catalog as ItemCatalog ?? _fallbackCatalog;
                 _session = new InventorySession(profile, catalog);
-                BindCharacter(profile.Inventory);
+                phase = "binding the inventory view";
                 _view.Bind(_session, ResolveIcon, ResolveDescription, ResolveDetailStats);
-                _emoteView?.Bind(_session, ResolveIcon);
-                _hudView?.Bind(_session.Wallet, () => _session.Save());
+
+                // Character, emote-wheel and HUD presentation are optional consumers of the
+                // shared session. A broken optional view must not disable the inventory screen.
+                TryBindOptional("character presentation", () => BindCharacter(profile.Inventory));
+                TryBindOptional("emote wheel", () => _emoteView?.Bind(_session, ResolveIcon));
+                TryBindOptional("lobby HUD", () => _hudView?.Bind(_session.Wallet, () => _session.Save()));
             }
             catch (Exception exception)
             {
-                Debug.LogError($"Inventory UI could not start: {exception.Message}", this);
+                Debug.LogError(
+                    $"Inventory UI could not start while {phase}: {exception.Message}",
+                    this);
+                Debug.LogException(exception, this);
                 enabled = false;
+            }
+        }
+
+        private void TryBindOptional(string consumerName, Action bind)
+        {
+            try
+            {
+                bind();
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError(
+                    $"Inventory {consumerName} could not start: {exception.Message}",
+                    this);
+                Debug.LogException(exception, this);
             }
         }
 
