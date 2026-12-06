@@ -1,0 +1,17 @@
+flowchart TD
+  n0["Intent"]
+  n1["ActionState"]
+  n2["ProceduralMotion"]
+  n3["ActivePhysicalControl"]
+  n4["Physics"]
+  n5["Deformation"]
+  n6["Presentation"]
+  n7["Feedback"]
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4
+  n4 --> n5
+  n5 --> n6
+  n4 --> n7
+  n7 --> n1

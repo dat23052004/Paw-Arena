@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "same_actor_pairs": [
+      {
+        "a": "Pelvis",
+        "b": "UpperTorso",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "Head",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "LeftUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "LeftLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "LeftHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "LeftUpperLeg",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "LeftLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "LeftFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "RightUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "RightLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "RightUpperLeg",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Pelvis",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "Head",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "LeftUpperArm",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "LeftLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "LeftHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "LeftUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "LeftLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "LeftFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "RightUpperArm",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "RightLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "UpperTorso",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "LeftUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "LeftLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "LeftHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "LeftUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "LeftLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "LeftFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "RightUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "RightLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "Head",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "LeftLowerArm",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "LeftHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "LeftUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "LeftLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "LeftFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "RightUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "RightLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperArm",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "LeftHand",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "LeftUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "LeftLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "LeftFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "RightUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "RightLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerArm",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftHand",
+        "b": "LeftUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftHand",
+        "b": "LeftLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftHand",
+        "b": "LeftFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftHand",
+        "b": "RightUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftHand",
+        "b": "RightLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftHand",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftHand",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftHand",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftHand",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperLeg",
+        "b": "LeftLowerLeg",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperLeg",
+        "b": "LeftFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperLeg",
+        "b": "RightUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperLeg",
+        "b": "RightLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperLeg",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperLeg",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperLeg",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftUpperLeg",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerLeg",
+        "b": "LeftFoot",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerLeg",
+        "b": "RightUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerLeg",
+        "b": "RightLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerLeg",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerLeg",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerLeg",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftLowerLeg",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftFoot",
+        "b": "RightUpperArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftFoot",
+        "b": "RightLowerArm",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftFoot",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftFoot",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftFoot",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "LeftFoot",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightUpperArm",
+        "b": "RightLowerArm",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "RightUpperArm",
+        "b": "RightHand",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightUpperArm",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightUpperArm",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightUpperArm",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightLowerArm",
+        "b": "RightHand",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "RightLowerArm",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightLowerArm",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightLowerArm",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightHand",
+        "b": "RightUpperLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightHand",
+        "b": "RightLowerLeg",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightHand",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightUpperLeg",
+        "b": "RightLowerLeg",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      },
+      {
+        "a": "RightUpperLeg",
+        "b": "RightFoot",
+        "collides": true,
+        "reason": "nonadjacent physical self contact",
+        "symmetric": true
+      },
+      {
+        "a": "RightLowerLeg",
+        "b": "RightFoot",
+        "collides": false,
+        "reason": "structurally adjacent",
+        "symmetric": true
+      }
+    ],
+    "world": "all bodies collide",
+    "other_actor": "all physical body pairs collide",
+    "UI_visuals": "no collision",
+    "triggers": "actor identity routed through body registry",
+    "held_object": "specific hand pairs ignored by reference-counted lease",
+    "runtime_global_layer_mutation": false,
+    "neutral_overlap_test": "REQUIRES_PROTOTYPE_TUNING"
+  }
+}

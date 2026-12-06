@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "classification": "DERIVED",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": [
+    {
+      "id": "CatLocomotion",
+      "decision": "REPLACE",
+      "current_responsibility": "Capsule velocity/rotation motor",
+      "target_contract": "ICharacterIntentSink + bounded physical motor",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Characters/CatLocomotion.cs",
+      "risk": "Root velocity erases interaction response; direct Warp must become whole-rig lifecycle",
+      "dependencies": [
+        "CatLocomotionSettings"
+      ],
+      "regression_tests": "Run/Jump/bounce/traction/warp parity",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 3,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatLocomotionSettings",
+      "decision": "ADAPT",
+      "current_responsibility": "Validated movement tuning asset",
+      "target_contract": "Split motor/gait/balance profiles; keep reference intent speeds",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Characters/CatLocomotionSettings.cs",
+      "risk": "Old units/gains are not interchangeable",
+      "dependencies": [],
+      "regression_tests": "Profile unit/hash validation",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 3,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatAnimationController",
+      "decision": "RETIRE",
+      "current_responsibility": "Legacy clip selection and preview timing",
+      "target_contract": "Keep isolated V20 preview; remove from R06 physical play",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Characters/CatAnimationController.cs",
+      "risk": "Animator cannot share visual bone authority",
+      "dependencies": [
+        "CatLocomotion"
+      ],
+      "regression_tests": "No duplicate writer; preview still works",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 9,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatRigBones",
+      "decision": "ADAPT",
+      "current_responsibility": "Generic/Humanoid bone lookup",
+      "target_contract": "Use explicit CharacterBoneRegistry cached binding",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Characters/CatRigBones.cs",
+      "risk": "Already Generic-compatible; not a proven Humanoid blocker",
+      "dependencies": [],
+      "regression_tests": "22 exact names and parent map",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 9,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatActiveRagdoll",
+      "decision": "REPLACE",
+      "current_responsibility": "Capsule-following visual puppet",
+      "target_contract": "15-body authoritative tree and simulation coordinator",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdoll.cs",
+      "risk": "Kinematic wrists and world-position tracking conflict with target design",
+      "dependencies": [
+        "CatActiveRagdollPoseRestorer",
+        "CatActiveRagdollSettings",
+        "CatCombatant",
+        "CatLocomotion",
+        "CatRigBones"
+      ],
+      "regression_tests": "Passive/drive/contact/impulse gates",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 3,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatActiveRagdollSettings",
+      "decision": "REPLACE",
+      "current_responsibility": "Presentation puppet acceleration settings",
+      "target_contract": "Typed physical force/muscle profiles",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdollSettings.cs",
+      "risk": "Different authority and units; do not copy gains",
+      "dependencies": [],
+      "regression_tests": "Mass/gain/limits units validated",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 3,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatActiveRagdollPoseRestorer",
+      "decision": "RETIRE",
+      "current_responsibility": "Restores previous animation locals",
+      "target_contract": "Not present on candidate; single writer needs no restore cycle",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdollPoseRestorer.cs",
+      "risk": "Can overwrite mapped actual pose",
+      "dependencies": [
+        "CatActiveRagdoll"
+      ],
+      "regression_tests": "Writer instrumentation",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 3,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatSecondaryMotion",
+      "decision": "REFACTOR",
+      "current_responsibility": "Visual torso/arm/tail springs",
+      "target_contract": "Physical soft arms; retain only visual-tail math where useful",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Characters/CatSecondaryMotion.cs",
+      "risk": "Restoring arm rotations after physics violates ownership",
+      "dependencies": [
+        "CatLocomotion",
+        "CatRigBones"
+      ],
+      "regression_tests": "Arm passive/soft/medium/strong trials",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 9,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatCombatPose",
+      "decision": "REFACTOR",
+      "current_responsibility": "LateUpdate procedural punch/torso bone writes",
+      "target_contract": "Reuse reach timing as target generator, never bone writer",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatPose.cs",
+      "risk": "Existing arm geometry/look reference useful, old rest offsets unsafe",
+      "dependencies": [
+        "CatCombatant",
+        "CatPlayerCombat",
+        "CatRigBones"
+      ],
+      "regression_tests": "Independent arm combinations",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 9,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatPlayerController",
+      "decision": "ADAPT",
+      "current_responsibility": "Human input/UI/camera modes",
+      "target_contract": "Intent adapter; lifecycle and preview interfaces",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Player/CatPlayerController.cs",
+      "risk": "Concrete motor/animation dependencies",
+      "dependencies": [
+        "CatAnimationController",
+        "CatCombatant",
+        "CatLocomotion",
+        "CatPlayerCombat",
+        "CatSecondaryMotion"
+      ],
+      "regression_tests": "Focus/UI-block/keyboard/mouse parity",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatPlayerCombat",
+      "decision": "REFACTOR",
+      "current_responsibility": "Exclusive action timers, abilities, hit cone",
+      "target_contract": "Separate action state, game rules and physical requests",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Combat/CatPlayerCombat.cs",
+      "risk": "Update velocity writes and hit cone duplicate physical contacts",
+      "dependencies": [
+        "CatAnimationController",
+        "CatCombatant"
+      ],
+      "regression_tests": "Cooldown/abilities/hit dedup/independent hands",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 9,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatCombatant",
+      "decision": "REFACTOR",
+      "current_responsibility": "Health/status/hold/respawn",
+      "target_contract": "Keep health/attribution/events; extract physical grip/lifecycle",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatant.cs",
+      "risk": "Kinematic hold and capsule API assumptions",
+      "dependencies": [
+        "CatActiveRagdoll",
+        "CatLocomotion"
+      ],
+      "regression_tests": "Health/KO/grab/release/respawn/ring-out",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 9,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatSkinController",
+      "decision": "ADAPT",
+      "current_responsibility": "Inventory-driven materials/detail renderers",
+      "target_contract": "R06 compatibility catalog keyed by mesh contract version",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinController.cs",
+      "risk": "CompatibleMesh equality currently rejects R06",
+      "dependencies": [
+        "CatSkinDefinition"
+      ],
+      "regression_tests": "Equip/unequip/load-cancel/default-fallback",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 14,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatSkinDefinition",
+      "decision": "ADAPT",
+      "current_responsibility": "Skin identity and old mesh binding",
+      "target_contract": "Keep item IDs; new R06 material/detail binding metadata",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+      "risk": "Name match does not prove bindpose compatibility",
+      "dependencies": [],
+      "regression_tests": "Every approved skin on R06",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 14,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatGearController",
+      "decision": "ADAPT",
+      "current_responsibility": "Slot renderers and bone-name mapping",
+      "target_contract": "Preserve slot/event flow; validate R06 bindpose assets",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Inventory/CatGearController.cs",
+      "risk": "Old bindposes cannot be corrected by name lookup",
+      "dependencies": [],
+      "regression_tests": "Gear attach, deformation, bounds and release",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 14,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatGearDefinition",
+      "decision": "ADAPT",
+      "current_responsibility": "Gear mesh/material/bones/transform",
+      "target_contract": "Versioned compatible R06 gear resources",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+      "risk": "Rest-space/scale assumptions",
+      "dependencies": [],
+      "regression_tests": "Per-gear bind and clipping review",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 14,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "LocalParticipantSpawner",
+      "decision": "ADAPT",
+      "current_responsibility": "Roster spawn and bot reuse",
+      "target_contract": "Actor factory/lifecycle interface",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Match/LocalParticipantSpawner.cs",
+      "risk": "ReadyHold currently suspends capsule motor",
+      "dependencies": [
+        "CatBotController",
+        "CatCombatant",
+        "CatLocomotion",
+        "CatPlayerCombat",
+        "CatPlayerController",
+        "LocalMatchActor"
+      ],
+      "regression_tests": "Lobby/match/respawn/pool reuse",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "LocalMatchActor",
+      "decision": "ADAPT",
+      "current_responsibility": "Participant ID and concrete motor handle",
+      "target_contract": "Keep identity/team; expose read-only actor pose/lifecycle",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Match/LocalMatchActor.cs",
+      "risk": "Transform points to stable container in target design",
+      "dependencies": [
+        "CatCombatant",
+        "CatLocomotion"
+      ],
+      "regression_tests": "Ring-out/camera/map reference correctness",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CatBotController",
+      "decision": "ADAPT",
+      "current_responsibility": "Decisions/navigation/target selection",
+      "target_contract": "Same decisions emit shared intent contract",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Bots/CatBotController.cs",
+      "risk": "Concrete movement/combat APIs and root position",
+      "dependencies": [
+        "CatCombatant",
+        "CatLocomotion",
+        "CatPlayerCombat",
+        "LocalMatchActor"
+      ],
+      "regression_tests": "Bots run/jump/fight with no player input",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CinemachineCameraDirector",
+      "decision": "ADAPT",
+      "current_responsibility": "Lobby/match/spectator camera routing",
+      "target_contract": "Follow presentation anchor via actor adapter",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Cameras/CinemachineCameraDirector.cs",
+      "risk": "Root transform no longer follows COM",
+      "dependencies": [],
+      "regression_tests": "Lobby/match/spectator/KO camera",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "InventoryBootstrap",
+      "decision": "KEEP",
+      "current_responsibility": "Inventory/UI/service composition",
+      "target_contract": "Preserve services; inject candidate appearance adapter at migration",
+      "evidence_path": "Assets/_Project/Scripts/Bootstrap/InventoryBootstrap.cs",
+      "risk": "Discovery of old controller needs boundary update",
+      "dependencies": [
+        "CatGearController",
+        "CatGearDefinition",
+        "CatPlayerController",
+        "CatSkinController",
+        "CatSkinDefinition"
+      ],
+      "regression_tests": "Inventory persistence and previews",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 14,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "LocalSkinInventoryBootstrap",
+      "decision": "ADAPT",
+      "current_responsibility": "Profile inventory binds skin/gear",
+      "target_contract": "Bind candidate visual adapter, no physics in preview",
+      "evidence_path": "Assets/_Project/Scripts/Bootstrap/LocalSkinInventoryBootstrap.cs",
+      "risk": "Serialized old visual component refs",
+      "dependencies": [
+        "CatGearController",
+        "CatSkinController"
+      ],
+      "regression_tests": "Appearance binding and unsubscribe",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 14,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "LocalMatchSession",
+      "decision": "ADAPT",
+      "current_responsibility": "Local server/client composition",
+      "target_contract": "Preserve match rules; read actor snapshot adapters",
+      "evidence_path": "Assets/_Project/Scripts/Bootstrap/LocalMatchSession.cs",
+      "risk": "Authoritative domain is not a network physics transport",
+      "dependencies": [
+        "CatPlayerCombat",
+        "CinemachineCameraDirector",
+        "LocalMatchActor",
+        "LocalParticipantSpawner",
+        "RocketRoundController"
+      ],
+      "regression_tests": "Map switch/countdown/elimination/win",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CharacterBoneRegistry",
+      "decision": "KEEP",
+      "current_responsibility": "Explicit imported 22-bone validation",
+      "target_contract": "Extend read-only mapping data outside the locked prefab if needed",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Characters/CharacterBoneRegistry.cs",
+      "risk": "No physics ownership currently",
+      "dependencies": [],
+      "regression_tests": "Missing/duplicate/parent/hash checks",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 2,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "WaterTowerChain",
+      "decision": "ADAPT",
+      "current_responsibility": "Physical chain links between two actor root bodies",
+      "target_contract": "Coordinator-managed external constraints to approved pelvis anchors",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Maps/WaterTowerChain.cs",
+      "risk": "Legacy Motor.Body/root-local anchors and infinite break force; shared authority island required",
+      "dependencies": [
+        "LocalMatchActor"
+      ],
+      "regression_tests": "Duo chain pull, release-before-respawn, map unload",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "RocketJumpPad",
+      "decision": "ADAPT",
+      "current_responsibility": "Capsule-bottom spring pad detection",
+      "target_contract": "Support footprint plus one launch request",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Maps/RocketJumpPad.cs",
+      "risk": "Capsule bounds and motor velocity assumptions",
+      "dependencies": [
+        "LocalMatchActor"
+      ],
+      "regression_tests": "Pad edge/fast descent/duplicate jump arbitration",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "RocketRoundController",
+      "decision": "REFACTOR",
+      "current_responsibility": "Seat capture, held root motion and ejection",
+      "target_contract": "External seat constraint/lease plus lifecycle and launch requests",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Maps/RocketRoundController.cs",
+      "risk": "Direct MovePosition, suspension and velocity writes",
+      "dependencies": [
+        "CatCombatant",
+        "CatPlayerCombat",
+        "CatPlayerController",
+        "LocalMatchActor"
+      ],
+      "regression_tests": "Board/hit/eject/KO/launch/map unload",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CauldronWaterInteractor",
+      "decision": "ADAPT",
+      "current_responsibility": "Capsule/motor water sensing",
+      "target_contract": "Body registry and actor support/volume query",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronWaterInteractor.cs",
+      "risk": "Root capsule and warp callback assumptions",
+      "dependencies": [
+        "CatCombatant",
+        "CatLocomotion",
+        "CatPlayerCombat",
+        "CatPlayerController"
+      ],
+      "regression_tests": "Enter/leave/water reset and KO",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "PirateCannonball",
+      "decision": "ADAPT",
+      "current_responsibility": "Projectile sweep and hit impulse",
+      "target_contract": "Actor ID hit request once with physical body point",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Maps/PirateCannonball.cs",
+      "risk": "Direct fallback Body.AddForce and child-collider identity",
+      "dependencies": [
+        "CatCombatant"
+      ],
+      "regression_tests": "Multi-collider dedup, immunity and knockback",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "GrinderMechanism",
+      "decision": "ADAPT",
+      "current_responsibility": "Rotors test actor root body contact",
+      "target_contract": "Body registry resolves any physical body to actor ID",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Maps/GrinderMechanism.cs",
+      "risk": "Single Motor.Body equality misses limb contacts",
+      "dependencies": [
+        "LocalMatchActor"
+      ],
+      "regression_tests": "Limb contact, no duplicate elimination",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    },
+    {
+      "id": "CauldronTiles",
+      "decision": "ADAPT",
+      "current_responsibility": "Tile detects actor root Rigidbody",
+      "target_contract": "Actor ID dedup across physical body contacts",
+      "evidence_path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronTiles.cs",
+      "risk": "Single Motor.Body equality",
+      "dependencies": [],
+      "regression_tests": "Multi-foot/body tile contact and elimination",
+      "rollback": "Select unchanged legacy factory/prefabs and old binding catalog; never delete original",
+      "phase": 13,
+      "confidence": "CONFIRMED source behavior; target migration NOT VERIFIED"
+    }
+  ]
+}

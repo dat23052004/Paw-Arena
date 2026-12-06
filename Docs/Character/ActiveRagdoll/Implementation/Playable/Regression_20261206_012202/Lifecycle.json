@@ -1,0 +1,806 @@
+{
+    "passed": true,
+    "scope": "100 disable/enable/reset transactions; one actual local PhysX step after each reset; original passive prefab with gravity.",
+    "cycles": [
+        {
+            "cycle": 1,
+            "generation": 4,
+            "resetAnchor": 4.995781637262553e-7,
+            "simulatedAnchor": 2.45758002392904e-7,
+            "maximumSpeed": 0.1960054486989975,
+            "passed": true
+        },
+        {
+            "cycle": 2,
+            "generation": 6,
+            "resetAnchor": 4.782901328326261e-7,
+            "simulatedAnchor": 2.682209014892578e-7,
+            "maximumSpeed": 0.19600486755371095,
+            "passed": true
+        },
+        {
+            "cycle": 3,
+            "generation": 8,
+            "resetAnchor": 5.383012080528715e-7,
+            "simulatedAnchor": 3.3717478231665157e-7,
+            "maximumSpeed": 0.19600504636764527,
+            "passed": true
+        },
+        {
+            "cycle": 4,
+            "generation": 10,
+            "resetAnchor": 4.908343953502481e-7,
+            "simulatedAnchor": 3.73719217350299e-7,
+            "maximumSpeed": 0.19600459933280946,
+            "passed": true
+        },
+        {
+            "cycle": 5,
+            "generation": 12,
+            "resetAnchor": 5.462856051963172e-7,
+            "simulatedAnchor": 2.682209014892578e-7,
+            "maximumSpeed": 0.1960044652223587,
+            "passed": true
+        },
+        {
+            "cycle": 6,
+            "generation": 14,
+            "resetAnchor": 5.724839411413996e-7,
+            "simulatedAnchor": 5.462856051963172e-7,
+            "maximumSpeed": 0.19600476324558259,
+            "passed": true
+        },
+        {
+            "cycle": 7,
+            "generation": 16,
+            "resetAnchor": 4.887944555775903e-7,
+            "simulatedAnchor": 4.806057631867589e-7,
+            "maximumSpeed": 0.19600489735603333,
+            "passed": true
+        },
+        {
+            "cycle": 8,
+            "generation": 18,
+            "resetAnchor": 5.127385520609096e-7,
+            "simulatedAnchor": 2.731428025981586e-7,
+            "maximumSpeed": 0.1960056871175766,
+            "passed": true
+        },
+        {
+            "cycle": 9,
+            "generation": 20,
+            "resetAnchor": 5.20475168741541e-7,
+            "simulatedAnchor": 3.488272284357663e-7,
+            "maximumSpeed": 0.19600464403629304,
+            "passed": true
+        },
+        {
+            "cycle": 10,
+            "generation": 22,
+            "resetAnchor": 4.951133405484143e-7,
+            "simulatedAnchor": 5.031211003370117e-7,
+            "maximumSpeed": 0.196005180478096,
+            "passed": true
+        },
+        {
+            "cycle": 11,
+            "generation": 24,
+            "resetAnchor": 4.924151539853483e-7,
+            "simulatedAnchor": 3.0538294026882797e-7,
+            "maximumSpeed": 0.19600507616996766,
+            "passed": true
+        },
+        {
+            "cycle": 12,
+            "generation": 26,
+            "resetAnchor": 7.208220154097944e-7,
+            "simulatedAnchor": 2.6656007889869218e-7,
+            "maximumSpeed": 0.196006640791893,
+            "passed": true
+        },
+        {
+            "cycle": 13,
+            "generation": 28,
+            "resetAnchor": 5.051032303526881e-7,
+            "simulatedAnchor": 3.816559512870299e-7,
+            "maximumSpeed": 0.19600489735603333,
+            "passed": true
+        },
+        {
+            "cycle": 14,
+            "generation": 30,
+            "resetAnchor": 5.990308409309364e-7,
+            "simulatedAnchor": 5.01574049849296e-7,
+            "maximumSpeed": 0.19600698351860047,
+            "passed": true
+        },
+        {
+            "cycle": 15,
+            "generation": 32,
+            "resetAnchor": 5.331600050340057e-7,
+            "simulatedAnchor": 5.332372552402376e-7,
+            "maximumSpeed": 0.19600559771060944,
+            "passed": true
+        },
+        {
+            "cycle": 16,
+            "generation": 34,
+            "resetAnchor": 3.223614157832344e-7,
+            "simulatedAnchor": 2.4755667027420716e-7,
+            "maximumSpeed": 0.19600625336170197,
+            "passed": true
+        },
+        {
+            "cycle": 17,
+            "generation": 36,
+            "resetAnchor": 5.96791039697564e-7,
+            "simulatedAnchor": 4.924151539853483e-7,
+            "maximumSpeed": 0.19600588083267213,
+            "passed": true
+        },
+        {
+            "cycle": 18,
+            "generation": 38,
+            "resetAnchor": 3.3717478231665157e-7,
+            "simulatedAnchor": 3.375039057118556e-7,
+            "maximumSpeed": 0.19600504636764527,
+            "passed": true
+        },
+        {
+            "cycle": 19,
+            "generation": 40,
+            "resetAnchor": 5.230286319601873e-7,
+            "simulatedAnchor": 4.924151539853483e-7,
+            "maximumSpeed": 0.19600433111190797,
+            "passed": true
+        },
+        {
+            "cycle": 20,
+            "generation": 42,
+            "resetAnchor": 5.397430413722759e-7,
+            "simulatedAnchor": 3.2098083124765255e-7,
+            "maximumSpeed": 0.1960044652223587,
+            "passed": true
+        },
+        {
+            "cycle": 21,
+            "generation": 44,
+            "resetAnchor": 3.5762786865234377e-7,
+            "simulatedAnchor": 4.951133405484143e-7,
+            "maximumSpeed": 0.19600717723369599,
+            "passed": true
+        },
+        {
+            "cycle": 22,
+            "generation": 46,
+            "resetAnchor": 2.980232238769531e-7,
+            "simulatedAnchor": 4.918653075947077e-7,
+            "maximumSpeed": 0.19600620865821839,
+            "passed": true
+        },
+        {
+            "cycle": 23,
+            "generation": 48,
+            "resetAnchor": 4.915124804938387e-7,
+            "simulatedAnchor": 2.682209014892578e-7,
+            "maximumSpeed": 0.19600550830364228,
+            "passed": true
+        },
+        {
+            "cycle": 24,
+            "generation": 50,
+            "resetAnchor": 4.2981520209650628e-7,
+            "simulatedAnchor": 2.980232238769531e-7,
+            "maximumSpeed": 0.19600626826286317,
+            "passed": true
+        },
+        {
+            "cycle": 25,
+            "generation": 52,
+            "resetAnchor": 5.120885475662362e-7,
+            "simulatedAnchor": 5.20475168741541e-7,
+            "maximumSpeed": 0.19600652158260346,
+            "passed": true
+        },
+        {
+            "cycle": 26,
+            "generation": 54,
+            "resetAnchor": 4.924151539853483e-7,
+            "simulatedAnchor": 2.731428025981586e-7,
+            "maximumSpeed": 0.1960047036409378,
+            "passed": true
+        },
+        {
+            "cycle": 27,
+            "generation": 56,
+            "resetAnchor": 5.462856051963172e-7,
+            "simulatedAnchor": 4.915124804938387e-7,
+            "maximumSpeed": 0.1960056722164154,
+            "passed": true
+        },
+        {
+            "cycle": 28,
+            "generation": 58,
+            "resetAnchor": 4.915689828521863e-7,
+            "simulatedAnchor": 4.92203753310605e-7,
+            "maximumSpeed": 0.19600540399551392,
+            "passed": true
+        },
+        {
+            "cycle": 29,
+            "generation": 60,
+            "resetAnchor": 4.917383193969727e-7,
+            "simulatedAnchor": 4.76837158203125e-7,
+            "maximumSpeed": 0.19600889086723329,
+            "passed": true
+        },
+        {
+            "cycle": 30,
+            "generation": 62,
+            "resetAnchor": 4.796808639184746e-7,
+            "simulatedAnchor": 3.3848931479951718e-7,
+            "maximumSpeed": 0.196006640791893,
+            "passed": true
+        },
+        {
+            "cycle": 31,
+            "generation": 64,
+            "resetAnchor": 5.051032303526881e-7,
+            "simulatedAnchor": 4.924151539853483e-7,
+            "maximumSpeed": 0.1960073858499527,
+            "passed": true
+        },
+        {
+            "cycle": 32,
+            "generation": 66,
+            "resetAnchor": 4.995779363525799e-7,
+            "simulatedAnchor": 2.682209014892578e-7,
+            "maximumSpeed": 0.1960056573152542,
+            "passed": true
+        },
+        {
+            "cycle": 33,
+            "generation": 68,
+            "resetAnchor": 5.405651677392598e-7,
+            "simulatedAnchor": 4.805480102731963e-7,
+            "maximumSpeed": 0.196004256606102,
+            "passed": true
+        },
+        {
+            "cycle": 34,
+            "generation": 70,
+            "resetAnchor": 7.289394829967932e-7,
+            "simulatedAnchor": 2.862419705706998e-7,
+            "maximumSpeed": 0.19600628316402436,
+            "passed": true
+        },
+        {
+            "cycle": 35,
+            "generation": 72,
+            "resetAnchor": 4.995779363525799e-7,
+            "simulatedAnchor": 3.5762786865234377e-7,
+            "maximumSpeed": 0.19600559771060944,
+            "passed": true
+        },
+        {
+            "cycle": 36,
+            "generation": 74,
+            "resetAnchor": 5.057621592641226e-7,
+            "simulatedAnchor": 3.5762786865234377e-7,
+            "maximumSpeed": 0.19600428640842439,
+            "passed": true
+        },
+        {
+            "cycle": 37,
+            "generation": 76,
+            "resetAnchor": 5.127385520609096e-7,
+            "simulatedAnchor": 2.5463114639023845e-7,
+            "maximumSpeed": 0.1960047036409378,
+            "passed": true
+        },
+        {
+            "cycle": 38,
+            "generation": 78,
+            "resetAnchor": 5.306152388584451e-7,
+            "simulatedAnchor": 2.682209014892578e-7,
+            "maximumSpeed": 0.1960049271583557,
+            "passed": true
+        },
+        {
+            "cycle": 39,
+            "generation": 80,
+            "resetAnchor": 4.951133405484143e-7,
+            "simulatedAnchor": 3.424026147058612e-7,
+            "maximumSpeed": 0.1960059255361557,
+            "passed": true
+        },
+        {
+            "cycle": 40,
+            "generation": 82,
+            "resetAnchor": 5.075152671452088e-7,
+            "simulatedAnchor": 3.5762786865234377e-7,
+            "maximumSpeed": 0.1960064321756363,
+            "passed": true
+        },
+        {
+            "cycle": 41,
+            "generation": 84,
+            "resetAnchor": 3.5770545991908877e-7,
+            "simulatedAnchor": 2.811545414260763e-7,
+            "maximumSpeed": 0.1960076540708542,
+            "passed": true
+        },
+        {
+            "cycle": 42,
+            "generation": 86,
+            "resetAnchor": 5.335884907253785e-7,
+            "simulatedAnchor": 3.3883762284858678e-7,
+            "maximumSpeed": 0.19600637257099152,
+            "passed": true
+        },
+        {
+            "cycle": 43,
+            "generation": 88,
+            "resetAnchor": 4.998001372769068e-7,
+            "simulatedAnchor": 2.995096224367444e-7,
+            "maximumSpeed": 0.19600529968738557,
+            "passed": true
+        },
+        {
+            "cycle": 44,
+            "generation": 90,
+            "resetAnchor": 5.112206054036506e-7,
+            "simulatedAnchor": 3.111453850124235e-7,
+            "maximumSpeed": 0.1960075944662094,
+            "passed": true
+        },
+        {
+            "cycle": 45,
+            "generation": 92,
+            "resetAnchor": 6.051045602362137e-7,
+            "simulatedAnchor": 5.057621592641226e-7,
+            "maximumSpeed": 0.1960066854953766,
+            "passed": true
+        },
+        {
+            "cycle": 46,
+            "generation": 94,
+            "resetAnchor": 4.995779363525799e-7,
+            "simulatedAnchor": 3.111453850124235e-7,
+            "maximumSpeed": 0.1960061937570572,
+            "passed": true
+        },
+        {
+            "cycle": 47,
+            "generation": 96,
+            "resetAnchor": 7.306128964046366e-7,
+            "simulatedAnchor": 3.475518042250769e-7,
+            "maximumSpeed": 0.19600580632686616,
+            "passed": true
+        },
+        {
+            "cycle": 48,
+            "generation": 98,
+            "resetAnchor": 4.339283634635649e-7,
+            "simulatedAnchor": 5.462856051963172e-7,
+            "maximumSpeed": 0.1960083246231079,
+            "passed": true
+        },
+        {
+            "cycle": 49,
+            "generation": 100,
+            "resetAnchor": 2.823612703650724e-7,
+            "simulatedAnchor": 5.335884907253785e-7,
+            "maximumSpeed": 0.19600556790828706,
+            "passed": true
+        },
+        {
+            "cycle": 50,
+            "generation": 102,
+            "resetAnchor": 5.20475168741541e-7,
+            "simulatedAnchor": 2.980232238769531e-7,
+            "maximumSpeed": 0.19600431621074677,
+            "passed": true
+        },
+        {
+            "cycle": 51,
+            "generation": 104,
+            "resetAnchor": 5.092622927804769e-7,
+            "simulatedAnchor": 4.915124804938387e-7,
+            "maximumSpeed": 0.19600433111190797,
+            "passed": true
+        },
+        {
+            "cycle": 52,
+            "generation": 106,
+            "resetAnchor": 7.306128964046366e-7,
+            "simulatedAnchor": 5.057621592641226e-7,
+            "maximumSpeed": 0.19600528478622437,
+            "passed": true
+        },
+        {
+            "cycle": 53,
+            "generation": 108,
+            "resetAnchor": 5.057621592641226e-7,
+            "simulatedAnchor": 2.682209014892578e-7,
+            "maximumSpeed": 0.19600722193717957,
+            "passed": true
+        },
+        {
+            "cycle": 54,
+            "generation": 110,
+            "resetAnchor": 5.405651677392598e-7,
+            "simulatedAnchor": 4.777675712830387e-7,
+            "maximumSpeed": 0.19600707292556764,
+            "passed": true
+        },
+        {
+            "cycle": 55,
+            "generation": 112,
+            "resetAnchor": 4.929221972815867e-7,
+            "simulatedAnchor": 2.431447683193255e-7,
+            "maximumSpeed": 0.19600458443164826,
+            "passed": true
+        },
+        {
+            "cycle": 56,
+            "generation": 114,
+            "resetAnchor": 5.333283752406715e-7,
+            "simulatedAnchor": 3.5832567846227905e-7,
+            "maximumSpeed": 0.1960054636001587,
+            "passed": true
+        },
+        {
+            "cycle": 57,
+            "generation": 116,
+            "resetAnchor": 4.915124804938387e-7,
+            "simulatedAnchor": 4.917383193969727e-7,
+            "maximumSpeed": 0.19600482285022736,
+            "passed": true
+        },
+        {
+            "cycle": 58,
+            "generation": 118,
+            "resetAnchor": 4.971274165654904e-7,
+            "simulatedAnchor": 2.731428025981586e-7,
+            "maximumSpeed": 0.19600655138492585,
+            "passed": true
+        },
+        {
+            "cycle": 59,
+            "generation": 120,
+            "resetAnchor": 5.432285661299829e-7,
+            "simulatedAnchor": 5.331201577973843e-7,
+            "maximumSpeed": 0.19600582122802735,
+            "passed": true
+        },
+        {
+            "cycle": 60,
+            "generation": 122,
+            "resetAnchor": 5.462856051963172e-7,
+            "simulatedAnchor": 2.6697625798988158e-7,
+            "maximumSpeed": 0.19600442051887513,
+            "passed": true
+        },
+        {
+            "cycle": 61,
+            "generation": 124,
+            "resetAnchor": 7.344020218624792e-7,
+            "simulatedAnchor": 2.731428025981586e-7,
+            "maximumSpeed": 0.19600597023963929,
+            "passed": true
+        },
+        {
+            "cycle": 62,
+            "generation": 126,
+            "resetAnchor": 5.230286319601873e-7,
+            "simulatedAnchor": 2.528810796320613e-7,
+            "maximumSpeed": 0.19600550830364228,
+            "passed": true
+        },
+        {
+            "cycle": 63,
+            "generation": 128,
+            "resetAnchor": 4.805480102731963e-7,
+            "simulatedAnchor": 4.851466428590356e-7,
+            "maximumSpeed": 0.19600510597229005,
+            "passed": true
+        },
+        {
+            "cycle": 64,
+            "generation": 130,
+            "resetAnchor": 7.257339689203945e-7,
+            "simulatedAnchor": 3.3320009151793786e-7,
+            "maximumSpeed": 0.1960047036409378,
+            "passed": true
+        },
+        {
+            "cycle": 65,
+            "generation": 132,
+            "resetAnchor": 4.995779363525799e-7,
+            "simulatedAnchor": 2.920019426255749e-7,
+            "maximumSpeed": 0.1960054337978363,
+            "passed": true
+        },
+        {
+            "cycle": 66,
+            "generation": 134,
+            "resetAnchor": 5.462856051963172e-7,
+            "simulatedAnchor": 3.488272284357663e-7,
+            "maximumSpeed": 0.19600434601306916,
+            "passed": true
+        },
+        {
+            "cycle": 67,
+            "generation": 136,
+            "resetAnchor": 5.024586471336079e-7,
+            "simulatedAnchor": 2.4620757699267417e-7,
+            "maximumSpeed": 0.19600676000118257,
+            "passed": true
+        },
+        {
+            "cycle": 68,
+            "generation": 138,
+            "resetAnchor": 4.971274165654904e-7,
+            "simulatedAnchor": 2.6697625798988158e-7,
+            "maximumSpeed": 0.19600512087345124,
+            "passed": true
+        },
+        {
+            "cycle": 69,
+            "generation": 140,
+            "resetAnchor": 4.935412221129809e-7,
+            "simulatedAnchor": 4.3213367462158205e-7,
+            "maximumSpeed": 0.19600676000118257,
+            "passed": true
+        },
+        {
+            "cycle": 70,
+            "generation": 142,
+            "resetAnchor": 5.472120392369106e-7,
+            "simulatedAnchor": 2.982326918754552e-7,
+            "maximumSpeed": 0.19600790739059449,
+            "passed": true
+        },
+        {
+            "cycle": 71,
+            "generation": 144,
+            "resetAnchor": 4.924151539853483e-7,
+            "simulatedAnchor": 2.6915060402643578e-7,
+            "maximumSpeed": 0.19600515067577363,
+            "passed": true
+        },
+        {
+            "cycle": 72,
+            "generation": 146,
+            "resetAnchor": 4.7706993200336e-7,
+            "simulatedAnchor": 3.3717478231665157e-7,
+            "maximumSpeed": 0.19600482285022736,
+            "passed": true
+        },
+        {
+            "cycle": 73,
+            "generation": 148,
+            "resetAnchor": 5.075152671452088e-7,
+            "simulatedAnchor": 2.4027400513659816e-7,
+            "maximumSpeed": 0.1960049420595169,
+            "passed": true
+        },
+        {
+            "cycle": 74,
+            "generation": 150,
+            "resetAnchor": 5.170509780327848e-7,
+            "simulatedAnchor": 3.816559512870299e-7,
+            "maximumSpeed": 0.1960078626871109,
+            "passed": true
+        },
+        {
+            "cycle": 75,
+            "generation": 152,
+            "resetAnchor": 4.995779363525799e-7,
+            "simulatedAnchor": 3.5762786865234377e-7,
+            "maximumSpeed": 0.1960059255361557,
+            "passed": true
+        },
+        {
+            "cycle": 76,
+            "generation": 154,
+            "resetAnchor": 5.106230105411669e-7,
+            "simulatedAnchor": 3.129243850708008e-7,
+            "maximumSpeed": 0.19600646197795869,
+            "passed": true
+        },
+        {
+            "cycle": 77,
+            "generation": 156,
+            "resetAnchor": 7.468440799129894e-7,
+            "simulatedAnchor": 2.6656007889869218e-7,
+            "maximumSpeed": 0.19600586593151093,
+            "passed": true
+        },
+        {
+            "cycle": 78,
+            "generation": 158,
+            "resetAnchor": 5.057621592641226e-7,
+            "simulatedAnchor": 3.816559512870299e-7,
+            "maximumSpeed": 0.19600576162338258,
+            "passed": true
+        },
+        {
+            "cycle": 79,
+            "generation": 160,
+            "resetAnchor": 5.112206054036506e-7,
+            "simulatedAnchor": 2.731428025981586e-7,
+            "maximumSpeed": 0.19600650668144227,
+            "passed": true
+        },
+        {
+            "cycle": 80,
+            "generation": 162,
+            "resetAnchor": 4.851466428590356e-7,
+            "simulatedAnchor": 4.924151539853483e-7,
+            "maximumSpeed": 0.19600458443164826,
+            "passed": true
+        },
+        {
+            "cycle": 81,
+            "generation": 164,
+            "resetAnchor": 4.851466428590356e-7,
+            "simulatedAnchor": 4.76837158203125e-7,
+            "maximumSpeed": 0.1960049420595169,
+            "passed": true
+        },
+        {
+            "cycle": 82,
+            "generation": 166,
+            "resetAnchor": 5.127385520609096e-7,
+            "simulatedAnchor": 2.995096224367444e-7,
+            "maximumSpeed": 0.19600456953048707,
+            "passed": true
+        },
+        {
+            "cycle": 83,
+            "generation": 168,
+            "resetAnchor": 4.9427177373218e-7,
+            "simulatedAnchor": 2.682209014892578e-7,
+            "maximumSpeed": 0.19600456953048707,
+            "passed": true
+        },
+        {
+            "cycle": 84,
+            "generation": 170,
+            "resetAnchor": 5.331331749403034e-7,
+            "simulatedAnchor": 7.251433089550119e-7,
+            "maximumSpeed": 0.19600673019886018,
+            "passed": true
+        },
+        {
+            "cycle": 85,
+            "generation": 172,
+            "resetAnchor": 4.929221972815867e-7,
+            "simulatedAnchor": 2.682209014892578e-7,
+            "maximumSpeed": 0.19600559771060944,
+            "passed": true
+        },
+        {
+            "cycle": 86,
+            "generation": 174,
+            "resetAnchor": 5.383012080528715e-7,
+            "simulatedAnchor": 4.76837158203125e-7,
+            "maximumSpeed": 0.19600452482700349,
+            "passed": true
+        },
+        {
+            "cycle": 87,
+            "generation": 176,
+            "resetAnchor": 4.915124804938387e-7,
+            "simulatedAnchor": 4.777675712830387e-7,
+            "maximumSpeed": 0.1960052102804184,
+            "passed": true
+        },
+        {
+            "cycle": 88,
+            "generation": 178,
+            "resetAnchor": 3.0538294026882797e-7,
+            "simulatedAnchor": 4.842304406338371e-7,
+            "maximumSpeed": 0.19600453972816468,
+            "passed": true
+        },
+        {
+            "cycle": 89,
+            "generation": 180,
+            "resetAnchor": 5.092622927804769e-7,
+            "simulatedAnchor": 2.980232238769531e-7,
+            "maximumSpeed": 0.1960047483444214,
+            "passed": true
+        },
+        {
+            "cycle": 90,
+            "generation": 182,
+            "resetAnchor": 5.20475168741541e-7,
+            "simulatedAnchor": 5.623090828521526e-7,
+            "maximumSpeed": 0.19600750505924226,
+            "passed": true
+        },
+        {
+            "cycle": 91,
+            "generation": 184,
+            "resetAnchor": 4.792901222572255e-7,
+            "simulatedAnchor": 5.379926051318762e-7,
+            "maximumSpeed": 0.1960066258907318,
+            "passed": true
+        },
+        {
+            "cycle": 92,
+            "generation": 186,
+            "resetAnchor": 4.995779363525799e-7,
+            "simulatedAnchor": 2.702825838696299e-7,
+            "maximumSpeed": 0.19600526988506318,
+            "passed": true
+        },
+        {
+            "cycle": 93,
+            "generation": 188,
+            "resetAnchor": 4.915124804938387e-7,
+            "simulatedAnchor": 4.915124804938387e-7,
+            "maximumSpeed": 0.1960049718618393,
+            "passed": true
+        },
+        {
+            "cycle": 94,
+            "generation": 190,
+            "resetAnchor": 4.995779363525799e-7,
+            "simulatedAnchor": 2.4755667027420716e-7,
+            "maximumSpeed": 0.19600601494312287,
+            "passed": true
+        },
+        {
+            "cycle": 95,
+            "generation": 192,
+            "resetAnchor": 9.684608812676743e-7,
+            "simulatedAnchor": 2.980232238769531e-7,
+            "maximumSpeed": 0.19600500166416169,
+            "passed": true
+        },
+        {
+            "cycle": 96,
+            "generation": 194,
+            "resetAnchor": 4.777675712830387e-7,
+            "simulatedAnchor": 4.915839326713467e-7,
+            "maximumSpeed": 0.19600516557693482,
+            "passed": true
+        },
+        {
+            "cycle": 97,
+            "generation": 196,
+            "resetAnchor": 5.97720486439357e-7,
+            "simulatedAnchor": 4.951133405484143e-7,
+            "maximumSpeed": 0.19600877165794373,
+            "passed": true
+        },
+        {
+            "cycle": 98,
+            "generation": 198,
+            "resetAnchor": 5.092699666420231e-7,
+            "simulatedAnchor": 4.770028567691043e-7,
+            "maximumSpeed": 0.1960061937570572,
+            "passed": true
+        },
+        {
+            "cycle": 99,
+            "generation": 200,
+            "resetAnchor": 6.74514183174324e-7,
+            "simulatedAnchor": 4.771653721036273e-7,
+            "maximumSpeed": 0.19600962102413178,
+            "passed": true
+        },
+        {
+            "cycle": 100,
+            "generation": 202,
+            "resetAnchor": 5.01574049849296e-7,
+            "simulatedAnchor": 3.039252476355614e-7,
+            "maximumSpeed": 0.1960061490535736,
+            "passed": true
+        }
+    ]
+}

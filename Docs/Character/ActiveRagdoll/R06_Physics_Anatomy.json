@@ -1,0 +1,1921 @@
+{
+  "schema_version": 1,
+  "classification": "DERIVED",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "source": {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Physics_Anatomy.json",
+      "sha256": "0e5b5547627c71b82779502fabda8602c9ee4736b2a036112fc5828a1249c5da",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    "bones": [
+      {
+        "name": "Root",
+        "parent": "",
+        "head_metres": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tail_metres": [
+          0.0,
+          0.11545731067876197,
+          0.0
+        ],
+        "length_metres": 0.11545731067876197,
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 0,
+        "weighted_region_bounds": null,
+        "collider_candidate": {
+          "type": "none",
+          "endpoint_a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "endpoint_b": [
+            0.0,
+            0.11545731067876197,
+            0.0
+          ],
+          "weighted_surface_radius_p90_metres": null,
+          "bone_span_metres": 0.11545731067876197,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -1.0,
+            -1.2789297954549951e-14,
+            -1.5099578831723193e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999998807907104,
+            -1.1920928244535389e-07,
+            0.0
+          ],
+          [
+            1.5099580252808664e-07,
+            -5.960464477539063e-08,
+            -0.9999998807907104,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Hips",
+        "parent": "Root",
+        "head_metres": [
+          0.0,
+          0.5943540104488712,
+          0.004803884393446367
+        ],
+        "tail_metres": [
+          0.0,
+          0.8252686318063951,
+          0.01273240842838419
+        ],
+        "length_metres": 0.23105069541133444,
+        "direction": [
+          0.0,
+          0.9994110640802519,
+          0.03431508405903236
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 891,
+        "weighted_region_bounds": {
+          "min": [
+            -0.3725539991624025,
+            0.27935515806761657,
+            -0.2965691645319737
+          ],
+          "max": [
+            0.372507334055328,
+            0.9003075804462348,
+            0.3232851131078167
+          ],
+          "center": [
+            -2.3332553537258605e-05,
+            0.5898313692569257,
+            0.013357974287921515
+          ],
+          "size": [
+            0.7450613332177305,
+            0.6209524223786183,
+            0.6198542776397904
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.0,
+            0.5943540104488712,
+            0.004803884393446367
+          ],
+          "endpoint_b": [
+            0.0,
+            0.8252686318063951,
+            0.01273240842838419
+          ],
+          "weighted_surface_radius_p90_metres": 0.3584084481141147,
+          "bone_span_metres": 0.23105069541133444,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -1.0,
+            5.1814201817990124e-09,
+            -5.7774613537731057e-08,
+            7.253587175348741e-10
+          ],
+          [
+            3.1958284907318557e-09,
+            0.9994109272956848,
+            0.03431496024131775,
+            0.594353973865509
+          ],
+          [
+            5.79184273874489e-08,
+            0.034315019845962524,
+            -0.9994109272956848,
+            0.004803848452866077
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Spine",
+        "parent": "Hips",
+        "head_metres": [
+          0.0,
+          0.8252686318063951,
+          0.01273240842838419
+        ],
+        "tail_metres": [
+          0.0,
+          1.1023661541319996,
+          0.011681423994396312
+        ],
+        "length_metres": 0.27709951542229255,
+        "direction": [
+          0.0,
+          0.999992807289161,
+          -0.0037928050230842335
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 927,
+        "weighted_region_bounds": {
+          "min": [
+            -0.44831928640705065,
+            0.6784555442651126,
+            -0.2965691645319737
+          ],
+          "max": [
+            0.4497312408827785,
+            1.228796552095588,
+            0.3232851131078167
+          ],
+          "center": [
+            0.0007059772378639195,
+            0.9536260481803502,
+            0.013357974287921515
+          ],
+          "size": [
+            0.8980505272898291,
+            0.5503410078304753,
+            0.6198542776397904
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.0,
+            0.8252686318063951,
+            0.01273240842838419
+          ],
+          "endpoint_b": [
+            0.0,
+            1.1023661541319996,
+            0.011681423994396312
+          ],
+          "weighted_surface_radius_p90_metres": 0.38492089985542066,
+          "bone_span_metres": 0.27709951542229255,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -1.0,
+            -5.727094909424579e-10,
+            -4.8782027306515374e-08,
+            1.9225292469116084e-09
+          ],
+          [
+            -3.8768468990646454e-10,
+            0.9999926090240479,
+            -0.003792922478169203,
+            0.8252685070037842
+          ],
+          [
+            4.878389603391042e-08,
+            -0.0037928628735244274,
+            -0.9999926090240479,
+            0.012732356786727905
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Chest",
+        "parent": "Spine",
+        "head_metres": [
+          0.0,
+          1.1023661541319996,
+          0.011681423994396312
+        ],
+        "tail_metres": [
+          0.0,
+          1.4661246836185455,
+          0.001424305290584016
+        ],
+        "length_metres": 0.363903113834326,
+        "direction": [
+          0.0,
+          0.999602684499573,
+          -0.02818639993413755
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 496,
+        "weighted_region_bounds": {
+          "min": [
+            -0.4415917334704744,
+            0.9854828195351146,
+            -0.29418668069450504
+          ],
+          "max": [
+            0.4413120923793912,
+            1.4482522389018087,
+            0.3216178113607935
+          ],
+          "center": [
+            -0.0001398205455416246,
+            1.2168675292184616,
+            0.01371556533314422
+          ],
+          "size": [
+            0.8829038258498656,
+            0.462769419366694,
+            0.6158044920552985
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.0,
+            1.1023661541319996,
+            0.011681423994396312
+          ],
+          "endpoint_b": [
+            0.0,
+            1.4661246836185455,
+            0.001424305290584016
+          ],
+          "weighted_surface_radius_p90_metres": 0.39154696114393417,
+          "bone_span_metres": 0.363903113834326,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -1.0,
+            -4.256038632632908e-09,
+            -7.964245440916784e-08,
+            1.763831414258732e-09
+          ],
+          [
+            -2.0095092256866565e-09,
+            0.9996024370193481,
+            -0.028186514973640442,
+            1.1023660898208618
+          ],
+          [
+            7.973081039835961e-08,
+            -0.028186455368995667,
+            -0.9996024370193481,
+            0.01168135553598404
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Head",
+        "parent": "Chest",
+        "head_metres": [
+          0.0,
+          1.4661246836185455,
+          0.001424305290584016
+        ],
+        "tail_metres": [
+          0.0,
+          1.8318558479684413,
+          0.008905340769777947
+        ],
+        "length_metres": 0.3658076686847494,
+        "direction": [
+          0.0,
+          0.9997908618615658,
+          0.020450734414868263
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 4006,
+        "weighted_region_bounds": {
+          "min": [
+            -0.3771797288774046,
+            1.3031948313440438,
+            -0.29310263452735263
+          ],
+          "max": [
+            0.37707495085608933,
+            2.1214724358733577,
+            0.33476691414417203
+          ],
+          "center": [
+            -5.2389010657627466e-05,
+            1.7123336336087007,
+            0.0208321398084097
+          ],
+          "size": [
+            0.7542546797334939,
+            0.8182776045293139,
+            0.6278695486715247
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.0,
+            1.4661246836185455,
+            0.001424305290584016
+          ],
+          "endpoint_b": [
+            0.0,
+            1.8318558479684413,
+            0.008905340769777947
+          ],
+          "weighted_surface_radius_p90_metres": 0.3283303628453368,
+          "bone_span_metres": 0.3658076686847494,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -1.0,
+            3.0879649948190036e-09,
+            -5.5969259449284436e-08,
+            2.150455369331894e-10
+          ],
+          [
+            1.9427055519827263e-09,
+            0.9997906684875488,
+            0.020450638607144356,
+            1.4661246538162231
+          ],
+          [
+            5.602075248134497e-08,
+            0.020450694486498833,
+            -0.999790608882904,
+            0.0014242189936339855
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "LeftClavicle",
+        "parent": "Chest",
+        "head_metres": [
+          -0.08009678938144615,
+          1.3781054363747884,
+          -0.0019390779324197638
+        ],
+        "tail_metres": [
+          -0.36407630080556963,
+          1.3194258993732433,
+          -0.0019700714866814906
+        ],
+        "length_metres": 0.2899787094460557,
+        "direction": [
+          -0.9793115914151337,
+          -0.2023580873010997,
+          -0.0001068821718702506
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 0,
+        "weighted_region_bounds": null,
+        "collider_candidate": {
+          "type": "none",
+          "endpoint_a": [
+            -0.08009678938144615,
+            1.3781054363747884,
+            -0.0019390779324197638
+          ],
+          "endpoint_b": [
+            -0.36407630080556963,
+            1.3194258993732433,
+            -0.0019700714866814906
+          ],
+          "weighted_surface_radius_p90_metres": null,
+          "bone_span_metres": 0.2899787094460557,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -0.00010887755342992023,
+            -0.9793112277984619,
+            0.20235995948314667,
+            -0.0800967887043953
+          ],
+          [
+            -1.117552272944522e-08,
+            -0.20235992968082428,
+            -0.9793109893798828,
+            1.3781055212020874
+          ],
+          [
+            0.9999998807907104,
+            -0.00010668172762962058,
+            2.1977433789288625e-05,
+            -0.0019391472451388836
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "LeftUpperArm",
+        "parent": "LeftClavicle",
+        "head_metres": [
+          -0.36407630080556963,
+          1.3194258993732433,
+          -0.0019700714866814906
+        ],
+        "tail_metres": [
+          -0.6233704439380787,
+          1.0390530807683263,
+          -0.00011049362561366431
+        ],
+        "length_metres": 0.38189766705900313,
+        "direction": [
+          -0.6789623647856644,
+          -0.7341569294310444,
+          0.004869309297929075
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 692,
+        "weighted_region_bounds": {
+          "min": [
+            -0.7550964868054955,
+            0.9278595684965758,
+            -0.20191474786417896
+          ],
+          "max": [
+            -0.2504834679723249,
+            1.3935276425480296,
+            0.21778793355535253
+          ],
+          "center": [
+            -0.5027899773889102,
+            1.1606936055223027,
+            0.007936592845586787
+          ],
+          "size": [
+            0.5046130188331706,
+            0.46566807405145383,
+            0.4197026814195315
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            -0.36407630080556963,
+            1.3194258993732433,
+            -0.0019700714866814906
+          ],
+          "endpoint_b": [
+            -0.6233704439380787,
+            1.0390530807683263,
+            -0.00011049362561366431
+          ],
+          "weighted_surface_radius_p90_metres": 0.18566850689781275,
+          "bone_span_metres": 0.38189766705900313,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            0.7341669797897339,
+            -0.678960919380188,
+            -0.0033063883893191814,
+            -0.3640761971473694
+          ],
+          [
+            -0.6789687871932983,
+            -0.7341581583023071,
+            -0.0035750078968703747,
+            1.319425344467163
+          ],
+          [
+            -1.845913004672184e-07,
+            0.004869517404586077,
+            -0.9999879002571106,
+            -0.0019700825214385986
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "LeftLowerArm",
+        "parent": "LeftUpperArm",
+        "head_metres": [
+          -0.6233704439380787,
+          1.0390530807683263,
+          -0.00011049362561366431
+        ],
+        "tail_metres": [
+          -0.9012140836498297,
+          0.742552428303668,
+          0.0062254915844406344
+        ],
+        "length_metres": 0.40638635526900185,
+        "direction": [
+          -0.6836933280592952,
+          -0.7296028732765739,
+          0.015591038251912472
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 886,
+        "weighted_region_bounds": {
+          "min": [
+            -1.0462454496309874,
+            0.6008356248716957,
+            -0.15606282834374774
+          ],
+          "max": [
+            -0.5002544920065546,
+            1.1480046288508774,
+            0.1678671779010994
+          ],
+          "center": [
+            -0.773249970818771,
+            0.8744201268612866,
+            0.005902174778675828
+          ],
+          "size": [
+            0.5459909576244328,
+            0.5471690039791817,
+            0.32393000624484714
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            -0.6233704439380787,
+            1.0390530807683263,
+            -0.00011049362561366431
+          ],
+          "endpoint_b": [
+            -0.9012140836498297,
+            0.742552428303668,
+            0.0062254915844406344
+          ],
+          "weighted_surface_radius_p90_metres": 0.15646245238563342,
+          "bone_span_metres": 0.40638635526900185,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            0.7296929359436035,
+            -0.6836918592453003,
+            -0.010661041364073753,
+            -0.6233697533607483
+          ],
+          [
+            -0.6837748289108276,
+            -0.729604184627533,
+            -0.01137679722160101,
+            1.0390520095825195
+          ],
+          [
+            -1.8404570312213764e-07,
+            0.015591248869895935,
+            -0.9998782873153687,
+            -0.00011042264668503776
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "LeftHand",
+        "parent": "LeftLowerArm",
+        "head_metres": [
+          -0.9012140836498297,
+          0.742552428303668,
+          0.0062254915844406344
+        ],
+        "tail_metres": [
+          -0.9874933224628819,
+          0.6394692067760595,
+          0.008106219927217051
+        ],
+        "length_metres": 0.1344388141489244,
+        "direction": [
+          -0.6417732807243935,
+          -0.7667668164152224,
+          0.01398947435443043
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 553,
+        "weighted_region_bounds": {
+          "min": [
+            -1.054908963666989,
+            0.578041438693333,
+            -0.15606282834374774
+          ],
+          "max": [
+            -0.7396721833240711,
+            0.9022647767910144,
+            0.1678671779010994
+          ],
+          "center": [
+            -0.8972905734955301,
+            0.7401531077421737,
+            0.005902174778675828
+          ],
+          "size": [
+            0.3152367803429179,
+            0.32422333809768134,
+            0.32393000624484714
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            -0.9012140836498297,
+            0.742552428303668,
+            0.0062254915844406344
+          ],
+          "endpoint_b": [
+            -0.9874933224628819,
+            0.6394692067760595,
+            0.008106219927217051
+          ],
+          "weighted_surface_radius_p90_metres": 0.15850813164386005,
+          "bone_span_metres": 0.1344388141489244,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            0.7668429613113403,
+            -0.641771674156189,
+            -0.00897934939712286,
+            -0.9012128710746765
+          ],
+          [
+            -0.6418343186378479,
+            -0.7667679190635681,
+            -0.010727747343480587,
+            0.7425510287284851
+          ],
+          [
+            -3.73099084072237e-07,
+            0.01398968230932951,
+            -0.9999018907546997,
+            0.006225647404789925
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "RightClavicle",
+        "parent": "Chest",
+        "head_metres": [
+          0.08009678938144615,
+          1.3781054363747884,
+          -0.0019390779324197638
+        ],
+        "tail_metres": [
+          0.36407630080556963,
+          1.3194258993732433,
+          -0.0019700714866814906
+        ],
+        "length_metres": 0.2899787094460557,
+        "direction": [
+          0.9793115914151337,
+          -0.2023580873010997,
+          -0.0001068821718702506
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 0,
+        "weighted_region_bounds": null,
+        "collider_candidate": {
+          "type": "none",
+          "endpoint_a": [
+            0.08009678938144615,
+            1.3781054363747884,
+            -0.0019390779324197638
+          ],
+          "endpoint_b": [
+            0.36407630080556963,
+            1.3194258993732433,
+            -0.0019700714866814906
+          ],
+          "weighted_surface_radius_p90_metres": null,
+          "bone_span_metres": 0.2899787094460557,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -0.00010909661796176806,
+            0.9793105721473694,
+            -0.20236356556415558,
+            0.0800967887043953
+          ],
+          [
+            -2.6076992298840196e-07,
+            -0.20236364006996155,
+            -0.9793102741241455,
+            1.3781055212020874
+          ],
+          [
+            -0.9999998211860657,
+            -0.00010694231605157256,
+            2.2410655219573528e-05,
+            -0.001939175184816122
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "RightUpperArm",
+        "parent": "RightClavicle",
+        "head_metres": [
+          0.36407630080556963,
+          1.3194258993732433,
+          -0.0019700714866814906
+        ],
+        "tail_metres": [
+          0.6233704439380787,
+          1.0390530807683263,
+          -0.00011049362561366431
+        ],
+        "length_metres": 0.38189766705900313,
+        "direction": [
+          0.6789623647856644,
+          -0.7341569294310444,
+          0.004869309297929075
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 696,
+        "weighted_region_bounds": {
+          "min": [
+            0.25473975102501356,
+            0.9278716862771894,
+            -0.2066489841483774
+          ],
+          "max": [
+            0.7553948288945449,
+            1.392518487760583,
+            0.21221066676937905
+          ],
+          "center": [
+            0.5050672899597792,
+            1.1601950870188862,
+            0.0027808413105008256
+          ],
+          "size": [
+            0.5006550778695313,
+            0.46464680148339355,
+            0.41885965091775645
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.36407630080556963,
+            1.3194258993732433,
+            -0.0019700714866814906
+          ],
+          "endpoint_b": [
+            0.6233704439380787,
+            1.0390530807683263,
+            -0.00011049362561366431
+          ],
+          "weighted_surface_radius_p90_metres": 0.18438013217930949,
+          "bone_span_metres": 0.38189766705900313,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            0.7341695427894592,
+            0.6789582967758179,
+            0.003306186990812421,
+            0.36407598853111267
+          ],
+          [
+            0.6789661645889282,
+            -0.7341607213020325,
+            -0.003574992995709181,
+            1.3194242715835571
+          ],
+          [
+            -7.554090331041152e-08,
+            0.004869405645877123,
+            -0.9999879598617554,
+            -0.0019701821729540825
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "RightLowerArm",
+        "parent": "RightUpperArm",
+        "head_metres": [
+          0.6233704439380787,
+          1.0390530807683263,
+          -0.00011049362561366431
+        ],
+        "tail_metres": [
+          0.9012140836498297,
+          0.742552428303668,
+          0.0062254915844406344
+        ],
+        "length_metres": 0.40638635526900185,
+        "direction": [
+          0.6836933280592952,
+          -0.7296028732765739,
+          0.015591038251912472
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 883,
+        "weighted_region_bounds": {
+          "min": [
+            0.4978988071069814,
+            0.6001028486959363,
+            -0.156311271975607
+          ],
+          "max": [
+            1.046169946536395,
+            1.1474893901405565,
+            0.16829144586897726
+          ],
+          "center": [
+            0.7720343768216882,
+            0.8737961194182464,
+            0.005990086946685125
+          ],
+          "size": [
+            0.5482711394294135,
+            0.5473865414446202,
+            0.3246027178445843
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.6233704439380787,
+            1.0390530807683263,
+            -0.00011049362561366431
+          ],
+          "endpoint_b": [
+            0.9012140836498297,
+            0.742552428303668,
+            0.0062254915844406344
+          ],
+          "weighted_surface_radius_p90_metres": 0.15625133071229838,
+          "bone_span_metres": 0.40638635526900185,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            0.7296953797340393,
+            0.6836892366409302,
+            0.010660805739462376,
+            0.623368501663208
+          ],
+          [
+            0.683772087097168,
+            -0.7296067476272583,
+            -0.01137679722160101,
+            1.0390499830245972
+          ],
+          [
+            -6.811763597625031e-08,
+            0.015591120347380638,
+            -0.9998783469200134,
+            -0.00011056806397391483
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "RightHand",
+        "parent": "RightLowerArm",
+        "head_metres": [
+          0.9012140836498297,
+          0.742552428303668,
+          0.0062254915844406344
+        ],
+        "tail_metres": [
+          0.9874933224628819,
+          0.6394692067760595,
+          0.008106219927217051
+        ],
+        "length_metres": 0.1344388141489244,
+        "direction": [
+          0.6417732807243935,
+          -0.7667668164152224,
+          0.01398947435443043
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 553,
+        "weighted_region_bounds": {
+          "min": [
+            0.7396445687663267,
+            0.5776264629658776,
+            -0.156311271975607
+          ],
+          "max": [
+            1.0548809995578807,
+            0.9021393461099514,
+            0.16829144586897726
+          ],
+          "center": [
+            0.8972627841621037,
+            0.7398829045379145,
+            0.005990086946685125
+          ],
+          "size": [
+            0.31523643079155406,
+            0.3245128831440738,
+            0.3246027178445843
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.9012140836498297,
+            0.742552428303668,
+            0.0062254915844406344
+          ],
+          "endpoint_b": [
+            0.9874933224628819,
+            0.6394692067760595,
+            0.008106219927217051
+          ],
+          "weighted_surface_radius_p90_metres": 0.1585361906846941,
+          "bone_span_metres": 0.1344388141489244,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            0.7668453454971313,
+            0.6417689323425293,
+            0.008979118429124355,
+            0.9012105464935303
+          ],
+          [
+            0.6418315768241882,
+            -0.7667703032493591,
+            -0.010727728717029095,
+            0.7425476908683777
+          ],
+          [
+            1.1476974748347857e-07,
+            0.013989563100039959,
+            -0.9999019503593445,
+            0.0062254504300653934
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "LeftUpperLeg",
+        "parent": "Hips",
+        "head_metres": [
+          -0.19845462630122856,
+          0.5712625890941112,
+          0.003218435924125629
+        ],
+        "tail_metres": [
+          -0.242203033101827,
+          0.23946703631838062,
+          0.010986515883054437
+        ],
+        "length_metres": 0.33475745698280057,
+        "direction": [
+          -0.13068687758267378,
+          -0.9911520889369698,
+          0.02320509908559833
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 441,
+        "weighted_region_bounds": {
+          "min": [
+            -0.4078293537263793,
+            0.24428190245050807,
+            -0.2593870364074533
+          ],
+          "max": [
+            0.03633586427262969,
+            0.6501965885813767,
+            0.2709743145678516
+          ],
+          "center": [
+            -0.1857467447268748,
+            0.4472392455159424,
+            0.005793639080199142
+          ],
+          "size": [
+            0.444165217999009,
+            0.4059146861308687,
+            0.5303613509753049
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            -0.19845462630122856,
+            0.5712625890941112,
+            0.003218435924125629
+          ],
+          "endpoint_b": [
+            -0.242203033101827,
+            0.23946703631838062,
+            0.010986515883054437
+          ],
+          "weighted_surface_radius_p90_metres": 0.24823595672354304,
+          "bone_span_metres": 0.33475745698280057,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -0.9914141297340393,
+            -0.13068616390228271,
+            4.412368070916273e-06,
+            -0.19845463335514069
+          ],
+          [
+            0.13064920902252197,
+            -0.9911516904830933,
+            0.023405903950333595,
+            0.5712624788284302
+          ],
+          [
+            -0.0030544246546924114,
+            0.023205729201436043,
+            0.9997239112854004,
+            0.003218427998945117
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "LeftLowerLeg",
+        "parent": "LeftUpperLeg",
+        "head_metres": [
+          -0.242203033101827,
+          0.23946703631838062,
+          0.010986515883054437
+        ],
+        "tail_metres": [
+          -0.2622399581221089,
+          0.12900520787437753,
+          0.02751641937848881
+        ],
+        "length_metres": 0.11347480608940974,
+        "direction": [
+          -0.17657597938078218,
+          -0.9734480476394677,
+          0.14567025109000878
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 433,
+        "weighted_region_bounds": {
+          "min": [
+            -0.43019598032818784,
+            0.1351716871780475,
+            -0.18403167096012485
+          ],
+          "max": [
+            -0.02614597230663862,
+            0.4010718850189132,
+            0.21774796818275188
+          ],
+          "center": [
+            -0.22817097631741323,
+            0.26812178609848036,
+            0.016858148611313517
+          ],
+          "size": [
+            0.4040500080215492,
+            0.2659001978408657,
+            0.40177963914287673
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            -0.242203033101827,
+            0.23946703631838062,
+            0.010986515883054437
+          ],
+          "endpoint_b": [
+            -0.2622399581221089,
+            0.12900520787437753,
+            0.02751641937848881
+          ],
+          "weighted_surface_radius_p90_metres": 0.19674729792848505,
+          "bone_span_metres": 0.11347480608940974,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -0.9842774868011475,
+            -0.1765746772289276,
+            4.574667855195003e-06,
+            -0.24220280349254608
+          ],
+          [
+            0.17463010549545288,
+            -0.9734475016593933,
+            0.14799551665782928,
+            0.23946699500083923
+          ],
+          [
+            -0.02612796612083912,
+            0.14567062258720398,
+            0.9889858961105347,
+            0.010986722074449062
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "LeftFoot",
+        "parent": "LeftLowerLeg",
+        "head_metres": [
+          -0.2622399581221089,
+          0.12900520787437753,
+          0.02751641937848881
+        ],
+        "tail_metres": [
+          -0.2622399581221089,
+          0.08564293881371654,
+          0.14074796356849006
+        ],
+        "length_metres": 0.12125043908267452,
+        "direction": [
+          0.0,
+          -0.35762566625506775,
+          0.9338650238849396
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 947,
+        "weighted_region_bounds": {
+          "min": [
+            -0.44442633286780797,
+            0.00037325218659350554,
+            -0.17931294601769743
+          ],
+          "max": [
+            -0.06985117674336072,
+            0.292079788978155,
+            0.23741943725212433
+          ],
+          "center": [
+            -0.25713875480558435,
+            0.14622652058237426,
+            0.029053245617213452
+          ],
+          "size": [
+            0.37457515612444725,
+            0.2917065367915615,
+            0.41673238326982176
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            -0.2622399581221089,
+            0.12900520787437753,
+            0.02751641937848881
+          ],
+          "endpoint_b": [
+            -0.2622399581221089,
+            0.08564293881371654,
+            0.14074796356849006
+          ],
+          "weighted_surface_radius_p90_metres": 0.18679329180793525,
+          "bone_span_metres": 0.12125043908267452,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -0.9999903440475464,
+            4.277424068277469e-06,
+            2.9070722575852415e-06,
+            -0.26223963499069214
+          ],
+          [
+            -1.1832436257463996e-06,
+            -0.35762545466423035,
+            0.9338641166687012,
+            0.12900517880916595
+          ],
+          [
+            5.083765245217364e-06,
+            0.9338631629943848,
+            0.35762494802474976,
+            0.027516672387719154
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "RightUpperLeg",
+        "parent": "Hips",
+        "head_metres": [
+          0.19845462630122856,
+          0.5712625890941112,
+          0.003218435924125629
+        ],
+        "tail_metres": [
+          0.242203033101827,
+          0.23946703631838062,
+          0.010986515883054437
+        ],
+        "length_metres": 0.33475745698280057,
+        "direction": [
+          0.13068687758267378,
+          -0.9911520889369698,
+          0.02320509908559833
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 448,
+        "weighted_region_bounds": {
+          "min": [
+            -0.015552368541776329,
+            0.24358871296670515,
+            -0.26206439594961317
+          ],
+          "max": [
+            0.40781292481227815,
+            0.6499788763402563,
+            0.27619340772299594
+          ],
+          "center": [
+            0.1961302781352509,
+            0.4467837946534807,
+            0.007064505886691386
+          ],
+          "size": [
+            0.4233652933540545,
+            0.40639016337355116,
+            0.5382578036726091
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.19845462630122856,
+            0.5712625890941112,
+            0.003218435924125629
+          ],
+          "endpoint_b": [
+            0.242203033101827,
+            0.23946703631838062,
+            0.010986515883054437
+          ],
+          "weighted_surface_radius_p90_metres": 0.2477459749824094,
+          "bone_span_metres": 0.33475745698280057,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -0.9914138913154602,
+            0.13068616390228271,
+            -4.177203663857654e-06,
+            0.19845463335514069
+          ],
+          [
+            -0.1306491643190384,
+            -0.991151750087738,
+            0.023405922576785088,
+            0.5712624788284302
+          ],
+          [
+            0.003054658882319927,
+            0.02320571057498455,
+            0.9997239112854004,
+            0.0032183686271309853
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "RightLowerLeg",
+        "parent": "RightUpperLeg",
+        "head_metres": [
+          0.242203033101827,
+          0.23946703631838062,
+          0.010986515883054437
+        ],
+        "tail_metres": [
+          0.2622399581221089,
+          0.12900520787437753,
+          0.02751641937848881
+        ],
+        "length_metres": 0.11347480608940974,
+        "direction": [
+          0.17657597938078218,
+          -0.9734480476394677,
+          0.14567025109000878
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 426,
+        "weighted_region_bounds": {
+          "min": [
+            0.017114358837538424,
+            0.13508660055022936,
+            -0.18573707380580817
+          ],
+          "max": [
+            0.42693385048358046,
+            0.36962172928815207,
+            0.21880145773484738
+          ],
+          "center": [
+            0.22202410466055944,
+            0.2523541649191907,
+            0.016532191964519605
+          ],
+          "size": [
+            0.40981949164604203,
+            0.2345351287379227,
+            0.40453853154065555
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.242203033101827,
+            0.23946703631838062,
+            0.010986515883054437
+          ],
+          "endpoint_b": [
+            0.2622399581221089,
+            0.12900520787437753,
+            0.02751641937848881
+          ],
+          "weighted_surface_radius_p90_metres": 0.196781357352795,
+          "bone_span_metres": 0.11347480608940974,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -0.9842771887779236,
+            0.1765747368335724,
+            -4.362303570815129e-06,
+            0.24220281839370728
+          ],
+          [
+            -0.1746300905942917,
+            -0.9734476804733276,
+            0.14799551665782928,
+            0.23946699500083923
+          ],
+          [
+            0.026128185912966728,
+            0.1456705927848816,
+            0.9889860153198242,
+            0.01098665688186884
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "RightFoot",
+        "parent": "RightLowerLeg",
+        "head_metres": [
+          0.2622399581221089,
+          0.12900520787437753,
+          0.02751641937848881
+        ],
+        "tail_metres": [
+          0.2622399581221089,
+          0.08564293881371654,
+          0.14074796356849006
+        ],
+        "length_metres": 0.12125043908267452,
+        "direction": [
+          0.0,
+          -0.35762566625506775,
+          0.9338650238849396
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 937,
+        "weighted_region_bounds": {
+          "min": [
+            0.07004305131283628,
+            0.0001915158156486343,
+            -0.17728693174815913
+          ],
+          "max": [
+            0.44447719259124874,
+            0.2843297109144647,
+            0.23758623151124336
+          ],
+          "center": [
+            0.2572601219520425,
+            0.14226061336505666,
+            0.030149649881542118
+          ],
+          "size": [
+            0.37443414127841246,
+            0.28413819509881605,
+            0.4148731632594025
+          ]
+        },
+        "collider_candidate": {
+          "type": "capsule",
+          "endpoint_a": [
+            0.2622399581221089,
+            0.12900520787437753,
+            0.02751641937848881
+          ],
+          "endpoint_b": [
+            0.2622399581221089,
+            0.08564293881371654,
+            0.14074796356849006
+          ],
+          "weighted_surface_radius_p90_metres": 0.1863249639478565,
+          "bone_span_metres": 0.12125043908267452,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -0.9999901056289673,
+            -4.097028522664914e-06,
+            -1.496220875196741e-06,
+            0.26223963499069214
+          ],
+          [
+            2.5573372113285586e-06,
+            -0.35762548446655273,
+            0.9338644742965698,
+            0.12900517880916595
+          ],
+          [
+            -4.4168268686917145e-06,
+            0.9338632225990295,
+            0.357624888420105,
+            0.02751660905778408
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Tail_01",
+        "parent": "Hips",
+        "head_metres": [
+          0.0,
+          0.5165335650897234,
+          -0.2541282691725115
+        ],
+        "tail_metres": [
+          0.0,
+          0.5853606947010732,
+          -0.49857577158164545
+        ],
+        "length_metres": 0.2539522695401659,
+        "direction": [
+          0.0,
+          0.27102388073150857,
+          -0.9625726237916976
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 576,
+        "weighted_region_bounds": {
+          "min": [
+            -0.07862219238838764,
+            0.44161381346495787,
+            -0.6295559883557189
+          ],
+          "max": [
+            0.07862219238838764,
+            0.6925380365778224,
+            -0.22601359081420647
+          ],
+          "center": [
+            0.0,
+            0.5670759250213901,
+            -0.4277847895849627
+          ],
+          "size": [
+            0.15724438477677527,
+            0.25092422311286455,
+            0.40354239754151244
+          ]
+        },
+        "collider_candidate": {
+          "type": "none",
+          "endpoint_a": [
+            0.0,
+            0.5165335650897234,
+            -0.2541282691725115
+          ],
+          "endpoint_b": [
+            0.0,
+            0.5853606947010732,
+            -0.49857577158164545
+          ],
+          "weighted_surface_radius_p90_metres": 0.0971548933502557,
+          "bone_span_metres": 0.2539522695401659,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -1.0,
+            -1.453444156140904e-07,
+            -4.092348149242753e-08,
+            -3.837230266867664e-08
+          ],
+          [
+            2.8865794405089334e-15,
+            0.2710238993167877,
+            -0.962572455406189,
+            0.516533374786377
+          ],
+          [
+            1.5099580252808664e-07,
+            -0.9625723958015442,
+            -0.2710239589214325,
+            -0.25412827730178833
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Tail_02",
+        "parent": "Tail_01",
+        "head_metres": [
+          0.0,
+          0.5853606947010732,
+          -0.49857577158164545
+        ],
+        "tail_metres": [
+          0.0,
+          0.8242171230453614,
+          -0.6204287944355649
+        ],
+        "length_metres": 0.2681427838671552,
+        "direction": [
+          0.0,
+          0.8907807433767221,
+          -0.45443334740004987
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 765,
+        "weighted_region_bounds": {
+          "min": [
+            -0.08251498571658855,
+            0.464401416425968,
+            -0.7027839696379914
+          ],
+          "max": [
+            0.08251489104642751,
+            0.9520983922031867,
+            -0.3762941113678
+          ],
+          "center": [
+            -4.733508052190416e-08,
+            0.7082499043145773,
+            -0.5395390405028957
+          ],
+          "size": [
+            0.16502987676301606,
+            0.4876969757772187,
+            0.3264898582701914
+          ]
+        },
+        "collider_candidate": {
+          "type": "none",
+          "endpoint_a": [
+            0.0,
+            0.5853606947010732,
+            -0.49857577158164545
+          ],
+          "endpoint_b": [
+            0.0,
+            0.8242171230453614,
+            -0.6204287944355649
+          ],
+          "weighted_surface_radius_p90_metres": 0.10498621668997732,
+          "bone_span_metres": 0.2681427838671552,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -1.0,
+            -6.86175098962849e-08,
+            -1.5294801869458752e-08,
+            -7.528285550506553e-08
+          ],
+          [
+            -5.4172680563624453e-08,
+            0.890780508518219,
+            -0.4544332027435303,
+            0.5853605270385742
+          ],
+          [
+            4.480643411852725e-08,
+            -0.4544331431388855,
+            -0.8907805681228638,
+            -0.49857574701309204
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Tail_03",
+        "parent": "Tail_02",
+        "head_metres": [
+          0.0,
+          0.8242171230453614,
+          -0.6204287944355649
+        ],
+        "tail_metres": [
+          0.0,
+          1.0880686877305195,
+          -0.5404598898770487
+        ],
+        "length_metres": 0.2757039605865233,
+        "direction": [
+          0.0,
+          0.9570104256893848,
+          0.2900535211332945
+        ],
+        "source_weight_region_threshold": 0.25,
+        "region_vertex_count": 788,
+        "weighted_region_bounds": {
+          "min": [
+            -0.08349629291204819,
+            0.6747561839228844,
+            -0.7027839696379914
+          ],
+          "max": [
+            0.08349605259548554,
+            1.1507621230432008,
+            -0.4763243221542268
+          ],
+          "center": [
+            -1.2015828132483364e-07,
+            0.9127591534830426,
+            -0.5895541458961091
+          ],
+          "size": [
+            0.16699234550753372,
+            0.4760059391203164,
+            0.22645964748376457
+          ]
+        },
+        "collider_candidate": {
+          "type": "none",
+          "endpoint_a": [
+            0.0,
+            0.8242171230453614,
+            -0.6204287944355649
+          ],
+          "endpoint_b": [
+            0.0,
+            1.0880686877305195,
+            -0.5404598898770487
+          ],
+          "weighted_surface_radius_p90_metres": 0.09089103461111973,
+          "bone_span_metres": 0.2757039605865233,
+          "fit_status": "WEIGHTED_REGION_ESTIMATE_ONLY_NOT_APPROVED; excludes lowest-weight vertices and may include adjacent segments; fit collisions and overlap separately"
+        },
+        "physics_bind_matrix": null,
+        "physics_to_visual_offset": null,
+        "offset_status": "PENDING_PHYSICS_RIG_BIND",
+        "deform_bind_matrix": [
+          [
+            -1.0,
+            4.379687013056355e-08,
+            -8.489990932503133e-08,
+            -9.368213227389788e-08
+          ],
+          [
+            1.7288524389869053e-08,
+            0.9570102691650391,
+            0.2900535464286804,
+            0.824216902256012
+          ],
+          [
+            9.395354538810352e-08,
+            0.2900536060333252,
+            -0.9570102095603943,
+            -0.6204286813735962
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "derived": {
+      "upper_leg_share": 0.7468392718729198,
+      "shoulder_span_m": 0.7281526016111393,
+      "hip_span_m": 0.39690925260245713,
+      "arm_chain_span_m": 0.9227228364769293
+    },
+    "caveats": [
+      "Weighted regions are not sealed anatomical volumes.",
+      "No measured final collider fit, density or physics mass.",
+      "Knee support-loop suitability not re-audited; rest pivots remain locked."
+    ]
+  }
+}

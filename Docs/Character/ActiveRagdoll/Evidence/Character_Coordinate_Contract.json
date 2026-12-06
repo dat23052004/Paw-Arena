@@ -1,0 +1,32 @@
+{
+  "source_up": "+Z",
+  "source_forward": "-Y",
+  "unity_up": "+Y",
+  "unity_forward": "+Z",
+  "source_to_unity_point": "scale * C * p",
+  "C": [
+    [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "exporter_forward": "-Z",
+  "exporter_up": "Y",
+  "export_only_world_frame_rotation": "180 degrees about Blender Z, applied once to rig/body world matrices after saving clean .blend",
+  "bake_space_transform": false,
+  "unity_bake_axis_conversion": true,
+  "reason": "FBX axis metadata is normalized by Unity and does not declare character facing. Explicit export-only world-frame conversion verified against actual pivots and surface; no bone-rest or mesh-data changes.",
+  "bone_pivot_max_error_metres": 5.9123989630855445e-06,
+  "root_ownership": "Existing gameplay capsule owns translation/yaw. Candidate visual has no runtime transform writer; future pose resolver owns deform bones."
+}

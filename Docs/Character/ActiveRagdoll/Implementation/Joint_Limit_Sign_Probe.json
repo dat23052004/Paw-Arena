@@ -1,0 +1,5 @@
+{
+    "purpose": "Isolated convention diagnostic only; kinematic parent is NOT a character configuration",
+    "positiveTorqueAngle": 0.0,
+    "negativeTorqueAngle": -105.0
+}

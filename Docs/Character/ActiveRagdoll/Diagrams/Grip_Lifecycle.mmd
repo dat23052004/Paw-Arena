@@ -1,0 +1,18 @@
+flowchart TD
+  n0["None"]
+  n1["Candidate"]
+  n2["PendingAuthority"]
+  n3["Attached"]
+  n4["Breaking"]
+  n5["ReleaseRequested"]
+  n6["CleanupLease"]
+  n7["Released"]
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4
+  n3 --> n5
+  n4 --> n6
+  n5 --> n6
+  n6 --> n7
+  n7 --> n0

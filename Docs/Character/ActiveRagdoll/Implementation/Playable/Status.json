@@ -1,0 +1,120 @@
+{
+  "generatedUtc": "2026-12-06T05:49:37.9777958Z",
+  "status": "PLAYABLE_PROTOTYPE_PARTIAL_ENGINEERING_VALIDATION_PENDING",
+  "runtimeRevision": "Playable10-grip-loop-preprocessing-off-fault-release",
+  "rigFingerprint": "249520b4bf2a4cd215bb00191c1ce042",
+  "primaryEvidence": "Run_20261206_011943/Functional_Observation.json",
+  "continuousRecording": "Run_20261206_011943/Continuous_Gameplay.mp4",
+  "recordingScope": "Uncut automatic main-project Play Mode camera frames, scripted input, explicit reset labelled at 24s. Stopped at 38.48s for serious structural separation before the combined lift/release stages.",
+  "isolatedLiftEvidence": "Run_20261206_011326/Functional_Observation.json",
+  "isolatedLiftRecording": "Run_20261206_011326/Continuous_Gameplay.mp4",
+  "isolatedLiftScope": "Earlier 64/16 solver trial; drag omitted and lift requested at 33.5s. Failed at 35s, full-body clearance 0. No successful lift claim.",
+  "scene": "Assets/_Project/Scenes/Tests/PawArena_R06_PlayablePrototype.unity",
+  "prefab": "Assets/_Project/Prefabs/Characters/Cat/R06/PhysicsFirst/PF_R06_PlayableCandidate.prefab",
+  "milestones": [
+    {
+      "id": "M1",
+      "status": "EXPERIMENTAL_FUNCTIONAL",
+      "result": "Stands under actual physics: observed minimum pelvis 0.512m, maximum tilt 5.77deg in the 2-4s idle window."
+    },
+    {
+      "id": "M2",
+      "status": "EXPERIMENTAL_FUNCTIONAL",
+      "result": "Run command 0.8m/s; mean forward speed 0.831382m/s; 3.814m forward travel. Turning and stopping exercised."
+    },
+    {
+      "id": "M3",
+      "status": "EXPERIMENTAL_FUNCTIONAL",
+      "result": "Idle and running jumps accepted once each. Idle rise 0.305m; returns to Run for all 50 samples at 19-20s, no Falling samples before interaction reset."
+    },
+    {
+      "id": "M4",
+      "status": "PARTIAL_CONTACT_RANGE_REMAINS",
+      "result": "Independent states and real contact hits implemented. Current sequence: left 0/right 2; earlier 64/16 trial recorded left 1/right 1. Left hit reliability at this approach distance is not accepted."
+    },
+    {
+      "id": "M5",
+      "status": "PARTIAL_LOAD_STABILITY_REMAINS",
+      "result": "Real second R06, two real contact grips held 4.00s. Release/break implemented; sustained loaded stability incomplete."
+    },
+    {
+      "id": "M6",
+      "status": "PARTIAL_BLOCKED_BY_STRUCTURAL_INSTABILITY",
+      "result": "Target dragged 0.335m while dynamic, original 12kg and gravity retained. One grip breaks, later target shoulder separation 314.0mm aborts scenario."
+    },
+    {
+      "id": "M7",
+      "status": "BLOCKED",
+      "result": "Two-hand KO lift is implemented but no whole-body clearance was achieved. Isolated lift run failed at target LeftHand separation 348.7mm. Current combined sequence aborts before lift."
+    },
+    {
+      "id": "M8",
+      "status": "PARTIAL",
+      "result": "Run + jump + punch lands and continues; left grab persists through 26 samples of right PunchStrike. Drag/lift, resistance and complete moving release are not accepted."
+    }
+  ],
+  "changes": [
+    "Isolated playable copy with HeavyExtremities masses, all 15 bodies dynamic, 14 structural joints, 22 visual bindings and 72 correctives.",
+    "Playable ankle pitch -75/+45, corrected stance height and landing target refresh; bounded PI horizontal motor and internal swing-leg force pair.",
+    "Arm target starts at actual current hand position when a new action begins; moving-punch initial target error measured 16.5mm.",
+    "Actor-aware two-hand grips, whole-actor load counted once, incoming-grip lifecycle cleanup and yaw-relative coordinated hold targets.",
+    "Optional 30% air balance torque budget; no vertical hover force, kinematic motor or pose teleport.",
+    "Playable structural fault guard releases grips and disables actuation at 80mm; dynamic passive motion continues. A transient 314mm error still occurred after release, so this is containment only, not a stability fix."
+  ],
+  "formalEngineering": {
+    "accepted": false,
+    "status": "P02_ANGULAR_INCREMENTAL_AND_LOADED_RUNTIME_GATES_OPEN",
+    "historicalFoundation": "Recovery_20261205_170247: 18/18 positional scenarios and 100/100 lifecycle; angular/chain gates remain failed.",
+    "playablePassiveRegression": {
+      "evidence": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/Passive_Regression.json",
+      "passed": 17,
+      "total": 18,
+      "lifecycleCycles": 100,
+      "lifecyclePassed": true,
+      "maxAnchorMetres": 0.030017396435141563,
+      "maxTwistViolationDegrees": 24.149139404296875,
+      "maxLockedSwingDegrees": 13.866910934448242,
+      "failedScenarios": [
+        "TwoRagdolls"
+      ]
+    },
+    "editModeTests": {
+      "evidence": "EditMode_20261206.xml",
+      "total": 35,
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "protection": {
+    "verifiedFiles": 1260,
+    "changedFiles": 0,
+    "referenceSha256": "74CD155CB0B354BDA93765507BA155141D192045139DBBE28D53ABC80C6B4E46",
+    "projectPhysicsSha256": "FDE8E0F7EFAA336FB222E41719AB5B0CC8A616C9BB23DFA0382D556CB76EEF53"
+  },
+  "manualInputCheck": {
+    "status": "DESKTOP_OPEN_VERIFIED_GAMEPLAY_HARDWARE_INPUT_UNVERIFIED",
+    "sceneOpened": true,
+    "playModeEntered": true,
+    "twoR06Visible": true,
+    "editorShortcutResponded": true,
+    "observation": "Desktop automation opened the saved scene, entered Play Mode and showed both R06 characters. With Game view focused, injected F2/F5/Space produced no observable gameplay state change; Ctrl+P exited Play Mode. Cause not established; no physical keyboard or held-input verification claim.",
+    "log": "Logs/R06_Playable_Interactive02.log"
+  },
+  "diagnosticFindings": [
+    "The stale world-space hand target was a confirmed cause of moving-punch instability and is fixed.",
+    "Loaded target structural-arm instability reproduces even without drag (Run_20261206_011122), so drag locomotion alone is not the cause.",
+    "64/16 solver iterations did not remove the failure; final candidate retains 24/8.",
+    "Disabling preprocessing on grip edges produced identical metrics in runs 011624 and 011943; it did not resolve the loaded constraint-chain failure.",
+    "Next investigation: passive wrist/shoulder constraint dynamics under external load; capture angular velocity and physical joint-frame errors before divergence. Do not relax acceptance thresholds."
+  ],
+  "inputIntegration": {
+    "evidence": "Input_Integration.json",
+    "passed": 19,
+    "total": 19,
+    "scope": "Synthetic keyboard/mouse Input System events through enabled controls Update in actual automatic Play Mode; temporary devices/settings restored. Not hardware verification, contact-hit proof or loaded lift acceptance.",
+    "forwardTravelMetres": 1.544,
+    "jumpRiseMetres": 0.308,
+    "targetResistanceTravelMetres": 0.556
+  }
+}

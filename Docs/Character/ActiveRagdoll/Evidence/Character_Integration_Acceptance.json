@@ -1,0 +1,25 @@
+{
+  "status": "CHARACTER INTEGRATION CANDIDATE — BLOCKERS REMAIN",
+  "source_preserved": true,
+  "import_data": "PASS",
+  "visual_review": "PASS",
+  "idle_skeleton": "PASS",
+  "prefab_reopen": "PASS",
+  "scene_reopen": "PASS",
+  "compilation": "PASS",
+  "legacy_protection": "PASS",
+  "production_player_replaced": false,
+  "gameplay_regression": "NOT VERIFIED",
+  "runtime_correctives": "DEFERRED",
+  "physics_rig": "DEFERRED",
+  "inspector_ui_screenshot": "NOT CAPTURED; serialized inspection snapshot and working custom Inspector provided",
+  "blockers": [
+    "Skin CompatibleMesh and skinned cosmetic bind poses remain tied to V20.",
+    "Legacy controller state bindings, rest orientations and secondary-motion/ragdoll offsets require migration and testing.",
+    "No replacement gameplay/preview/network regression has been executed."
+  ],
+  "historical_R06_acceptance": "CONDITIONAL; shoulder, ankle, compression folds, neck attachment, tail faceting and clavicle translation caveats unchanged",
+  "candidate_prefab": "Assets/_Project/Prefabs/Characters/Cat/R06/PF_Cat_R06_Visual.prefab",
+  "test_scene": "Assets/_Project/Scenes/Tests/PawArena_CharacterIntegration_Test.unity",
+  "production_assets_modified": []
+}

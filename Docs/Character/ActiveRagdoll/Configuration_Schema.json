@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "source_of_truth": "immutable ScriptableObject profiles, not mutable prefab overrides",
+    "generator_artifact": "profile hash + source lock hash + schema/generator version",
+    "profiles": {
+      "Rig": {
+        "body_ids": [
+          "Pelvis",
+          "UpperTorso",
+          "Head",
+          "LeftUpperArm",
+          "LeftLowerArm",
+          "LeftHand",
+          "LeftUpperLeg",
+          "LeftLowerLeg",
+          "LeftFoot",
+          "RightUpperArm",
+          "RightLowerArm",
+          "RightHand",
+          "RightUpperLeg",
+          "RightLowerLeg",
+          "RightFoot"
+        ],
+        "mass_total_kg": 12,
+        "collider_fit": "provisional seeds",
+        "source_hash": "required"
+      },
+      "JointFrames": {
+        "table": "Joint_Frame_Contract.json",
+        "anchor_unit": "m",
+        "limits_unit": "degrees"
+      },
+      "Muscles": {
+        "schema": "Muscle_Profile_Schema.json",
+        "production_gains": null
+      },
+      "MotorBalance": {
+        "horizontalForceCap_N": null,
+        "uprightTorqueCap_Nm": null,
+        "turnTorqueCap_Nm": null,
+        "impactYieldSeconds": null,
+        "airControlCap_N": null
+      },
+      "Locomotion": {
+        "runSpeed_m_s": null,
+        "stepFrequency_Hz": null,
+        "stride_m": null,
+        "clearance_m": null,
+        "jumpImpulseCap_Ns": null
+      },
+      "ArmActions": {
+        "durations_s": null,
+        "reachLimit_m": null,
+        "hitSpeedThreshold_m_s": null
+      },
+      "Grip": {
+        "breakForce_N": null,
+        "breakTorque_Nm": null,
+        "separationTolerance_m": null,
+        "sharedEffortCap_Nm": null
+      },
+      "Collision": {
+        "pairs": "Collision_Policy_Matrix.json",
+        "friction": "requires prototype tuning"
+      },
+      "Deformation": {
+        "visualBones": 22,
+        "correctiveNames": 72,
+        "bindOffsets": "derived at construction",
+        "driverMapHash": "required"
+      }
+    },
+    "null_semantics": "REQUIRES_PROTOTYPE_TUNING, never interpreted as zero",
+    "runtime_asset_mutation": false,
+    "validation": [
+      "finite values",
+      "unit scale",
+      "hash match",
+      "valid unique IDs",
+      "positive mass",
+      "lower<=upper",
+      "no frame determinant <=0",
+      "no missing corrective"
+    ]
+  }
+}

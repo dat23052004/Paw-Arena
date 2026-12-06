@@ -1,0 +1,106 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace PawArena.Editor.Characters
+{
+    /// <summary>Isolated architecture evidence only. No production physics implementation or asset saves.</summary>
+    public static class R06ArchitectureSpike
+    {
+        private const string Output="E:/Unity_/Paw Arena/Docs/Character/ActiveRagdoll/Evidence";
+        public static void BeginIsolatedPlayMode()
+        {
+            SessionState.SetBool("R06ArchitectureSpike.Pending", true);
+            EditorApplication.isPlaying = true;
+        }
+        [InitializeOnLoadMethod]
+        private static void RegisterPlayModeProbe()
+        {
+            EditorApplication.playModeStateChanged += state =>
+            {
+                if (state != PlayModeStateChange.EnteredPlayMode || !SessionState.GetBool("R06ArchitectureSpike.Pending", false)) return;
+                SessionState.SetBool("R06ArchitectureSpike.Pending", false);
+                try { Run(); EditorApplication.Exit(0); }
+                catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+            };
+        }
+        [Serializable] private sealed class TestResult { public string name; public float finalAngleDegrees,anchorErrorMetres,mathIdentityErrorDegrees; public bool passed; }
+        [Serializable] private sealed class Result
+        {
+            public string unityVersion,scope,simulationMode;public float fixedDeltaTime;public Vector3 gravity;
+            public TestResult[] tests;public string[] playerLoop;
+        }
+        public static void Run()
+        {
+            Directory.CreateDirectory(Output);
+            var result=new Result {unityVersion=Application.unityVersion,scope="Real PhysX in temporary isolated local PhysicsScene, no PlayMode gameplay or loaded production scene simulation.",
+                simulationMode=Physics.simulationMode.ToString(),fixedDeltaTime=Time.fixedDeltaTime,gravity=Physics.gravity};
+            var loop=new List<string>();ReadLoop(UnityEngine.LowLevel.PlayerLoop.GetCurrentPlayerLoop(),loop);result.playerLoop=loop.ToArray();
+            var tests=new List<TestResult>();
+            var cases=new[]{("Neutral",Vector3.zero),("PositiveX",new Vector3(30,0,0)),("NegativeX",new Vector3(-30,0,0)),
+                ("PositiveY",new Vector3(0,25,0)),("NegativeY",new Vector3(0,-25,0)),("PositiveZ",new Vector3(0,0,20)),
+                ("NegativeZ",new Vector3(0,0,-20)),("Compound",new Vector3(25,-20,15)),("MirroredFrame",new Vector3(25,20,-15)),
+                ("ParentRotated",new Vector3(20,15,0)),("WholeCharacterRotated",new Vector3(25,15,-10)),
+                ("DifferentVisualBind",new Vector3(10,25,15)),("QuaternionNegativeSign",new Vector3(25,-20,15)),
+                ("Near180",new Vector3(179,0,0)),("HingeXYAndZ",new Vector3(35,0,0))};
+            foreach(var c in cases)tests.Add(Test(c.Item1,c.Item2));result.tests=tests.ToArray();
+            File.WriteAllText(Output+"/Unity_Architecture_Spike.json",JsonUtility.ToJson(result,true));
+            Debug.Log("R06 architecture spike: "+tests.Count(t=>t.passed)+"/"+tests.Count+" passed. No production asset writes.");
+        }
+        private static TestResult Test(string name,Vector3 angles)
+        {
+            var scene=SceneManager.CreateScene("R06JointSpike_"+name,new CreateSceneParameters(LocalPhysicsMode.Physics3D));
+            try
+            {
+                var parentObject=new GameObject("Parent");SceneManager.MoveGameObjectToScene(parentObject,scene);
+                var childObject=new GameObject("Child");SceneManager.MoveGameObjectToScene(childObject,scene);
+                var parent=parentObject.AddComponent<Rigidbody>();parent.isKinematic=true;
+                var initialParent=name=="WholeCharacterRotated"?Quaternion.Euler(40,70,-20):Quaternion.Euler(10,20,5);
+                var rest=Quaternion.Euler(17,-23,11);var frame=name=="MirroredFrame"?Quaternion.Euler(15,180,30):Quaternion.Euler(15,35,25);
+                parentObject.transform.rotation=initialParent;parent.rotation=initialParent;childObject.transform.rotation=initialParent*rest;
+                childObject.AddComponent<SphereCollider>().radius=.2f;
+                var child=childObject.AddComponent<Rigidbody>();child.useGravity=false;child.mass=1;child.maxAngularVelocity=50;child.solverIterations=12;child.solverVelocityIterations=4;
+                Physics.SyncTransforms(); // Capture the joint rest frame only after both initial poses agree.
+                var joint=childObject.AddComponent<ConfigurableJoint>();joint.connectedBody=parent;joint.autoConfigureConnectedAnchor=false;
+                joint.anchor=Vector3.zero;joint.connectedAnchor=Vector3.zero;joint.axis=frame*Vector3.right;joint.secondaryAxis=frame*Vector3.up;
+                joint.configuredInWorldSpace=false;joint.swapBodies=false;joint.enableCollision=false;joint.projectionMode=JointProjectionMode.None;
+                joint.xMotion=joint.yMotion=joint.zMotion=ConfigurableJointMotion.Locked;
+                joint.angularXMotion=joint.angularYMotion=joint.angularZMotion=ConfigurableJointMotion.Free;
+                var drive=new JointDrive {positionSpring=80,positionDamper=3,maximumForce=200};
+                var delta=Quaternion.Euler(angles);var desired=rest*delta;
+                if(name=="HingeXYAndZ")
+                {
+                    joint.angularYMotion=joint.angularZMotion=ConfigurableJointMotion.Locked;
+                    joint.rotationDriveMode=RotationDriveMode.XYAndZ;joint.angularXDrive=drive;
+                    desired=rest*frame*Quaternion.AngleAxis(35,Vector3.right)*Quaternion.Inverse(frame);
+                }
+                else {joint.rotationDriveMode=RotationDriveMode.Slerp;joint.slerpDrive=drive;}
+                if(name=="DifferentVisualBind")
+                {
+                    var offset=Quaternion.Euler(-30,60,15);var desiredVisual=desired*offset;
+                    desired=desiredVisual*Quaternion.Inverse(offset);
+                }
+                if(name=="QuaternionNegativeSign")desired=new Quaternion(-desired.x,-desired.y,-desired.z,-desired.w);
+                joint.targetRotation=Quaternion.Inverse(frame)*Quaternion.Inverse(desired)*rest*frame;
+                var reconstructed=rest*frame*Quaternion.Inverse(joint.targetRotation)*Quaternion.Inverse(frame);
+                for(var step=0;step<300;step++)
+                {
+                    if(step==100 && name=="ParentRotated")parent.rotation=Quaternion.Euler(-25,95,30);
+                    scene.GetPhysicsScene().Simulate(.02f);
+                }
+                var error=Quaternion.Angle(Quaternion.Inverse(parent.rotation)*child.rotation,desired);
+                var anchor=Vector3.Distance(child.transform.TransformPoint(joint.anchor),parent.transform.TransformPoint(joint.connectedAnchor));
+                return new TestResult {name=name,finalAngleDegrees=error,anchorErrorMetres=anchor,mathIdentityErrorDegrees=Quaternion.Angle(reconstructed,desired),
+                    passed=float.IsFinite(error)&&error<.25f&&anchor<.0001f};
+            }
+            finally {if (Application.isPlaying) SceneManager.UnloadSceneAsync(scene); else EditorSceneManager.CloseScene(scene,true);}
+        }
+        private static void ReadLoop(UnityEngine.LowLevel.PlayerLoopSystem node,List<string> output)
+        {if(node.type!=null)output.Add(node.type.FullName);if(node.subSystemList!=null)foreach(var child in node.subSystemList)ReadLoop(child,output);}
+    }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "REFERENCE_CANDIDATE_ONLY",
+  "project": "E:\\Unity_\\Paw Arena",
+  "unity": "6000.4.2f1",
+  "run": "Recovery_20261205_170247",
+  "compilation": "PASS",
+  "localPhysics": "Actual PlayMode local PhysicsScene tests in main project; raw rows retained.",
+  "unitTests": "Passed",
+  "correctives": true,
+  "protectedFiles": {
+    "passed": true,
+    "changed": [],
+    "count": 1260
+  },
+  "solverSettingsHash": "FDE8E0F7EFAA336FB222E41719AB5B0CC8A616C9BB23DFA0382D556CB76EEF53",
+  "solverSettingsRestored": true,
+  "savedPrefab": "Assets/_Project/Prefabs/Characters/Cat/R06/PhysicsFirst/Recovery/PF_R06_HeavyExtremities.prefab",
+  "automaticRuntime": "Not promoted",
+  "interactivePlayMode": "Not newly certified",
+  "presentation": "22 bones/72 correctives protected; golden parity checked; no new visual acceptance.",
+  "logs": [
+    "Logs/R06_Foundation_Recovery_Final.log",
+    "Logs/R06_Foundation_Recovery_Angular_Retry.log",
+    "Logs/R06_Foundation_Recovery_Verified.log",
+    "Logs/R06_Foundation_Recovery_EditMode_Verified.log"
+  ],
+  "warnings": "Existing GetInstanceID obsolescence and optional package/assembly, analytics/licensing messages retained in logs; no claim of warning-free Editor."
+}

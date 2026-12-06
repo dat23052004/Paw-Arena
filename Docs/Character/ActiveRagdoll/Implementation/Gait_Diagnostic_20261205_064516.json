@@ -1,0 +1,57 @@
+{
+    "scope": "Whole dynamic character: stand 2s, run 6s. Temporary cloned profiles; no assets changed.",
+    "rows": [
+        {
+            "response": 0.3499999940395355,
+            "stride": 0.10000000149011612,
+            "cadence": 2.200000047683716,
+            "targetRadiansPerSecond": 5.0,
+            "ankleLow": -20.0,
+            "meanSpeed": 0.12284815311431885,
+            "forwardTravel": 0.5198690295219421,
+            "maxAnchor": 0.024201607331633569,
+            "maxTilt": 9.874242782592774,
+            "clearance": 0.06380967795848847,
+            "finite": true
+        },
+        {
+            "response": 0.3499999940395355,
+            "stride": 0.10000000149011612,
+            "cadence": 2.200000047683716,
+            "targetRadiansPerSecond": 12.0,
+            "ankleLow": -20.0,
+            "meanSpeed": 0.16922886669635774,
+            "forwardTravel": 0.6390043497085571,
+            "maxAnchor": 0.041241150349378589,
+            "maxTilt": 40.81591796875,
+            "clearance": 0.09307913482189179,
+            "finite": true
+        },
+        {
+            "response": 0.3499999940395355,
+            "stride": 0.18000000715255738,
+            "cadence": 2.200000047683716,
+            "targetRadiansPerSecond": 12.0,
+            "ankleLow": -20.0,
+            "meanSpeed": 0.08805174380540848,
+            "forwardTravel": -0.13439348340034486,
+            "maxAnchor": 0.03510938957333565,
+            "maxTilt": 8.901061058044434,
+            "clearance": 0.061433345079422,
+            "finite": true
+        },
+        {
+            "response": 0.3499999940395355,
+            "stride": 0.18000000715255738,
+            "cadence": 2.200000047683716,
+            "targetRadiansPerSecond": 18.0,
+            "ankleLow": -20.0,
+            "meanSpeed": 0.1090981587767601,
+            "forwardTravel": -0.1902402937412262,
+            "maxAnchor": 0.053923457860946658,
+            "maxTilt": 9.86942195892334,
+            "clearance": 0.07466031610965729,
+            "finite": true
+        }
+    ]
+}

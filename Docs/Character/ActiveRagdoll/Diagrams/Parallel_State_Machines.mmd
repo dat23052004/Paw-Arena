@@ -1,0 +1,16 @@
+flowchart TD
+  n0["GlobalGate"]
+  n1["Locomotion"]
+  n2["LeftArm"]
+  n3["RightArm"]
+  n4["LeftGrip"]
+  n5["RightGrip"]
+  n6["PoseResolver"]
+  n0 --> n1
+  n0 --> n2
+  n0 --> n3
+  n2 --> n4
+  n3 --> n5
+  n1 --> n6
+  n2 --> n6
+  n3 --> n6

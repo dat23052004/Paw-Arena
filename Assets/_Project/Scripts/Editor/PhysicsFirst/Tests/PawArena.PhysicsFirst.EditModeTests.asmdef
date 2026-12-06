@@ -1,0 +1,8 @@
+{
+  "name": "PawArena.PhysicsFirst.EditModeTests",
+  "references": ["PawArena.PhysicsFirst", "PawArena.PhysicsFirst.Editor"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "cross_arm_states": [
+      {
+        "left": "Relaxed",
+        "right": "Relaxed",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Relaxed",
+        "right": "PunchWindup",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Relaxed",
+        "right": "Strike",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Relaxed",
+        "right": "PunchRecovery",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Relaxed",
+        "right": "GrabReach",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Relaxed",
+        "right": "GrabHold",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Relaxed",
+        "right": "Lift",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Relaxed",
+        "right": "Release",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Relaxed",
+        "right": "Disabled",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "PunchWindup",
+        "right": "Relaxed",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchWindup",
+        "right": "PunchWindup",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchWindup",
+        "right": "Strike",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchWindup",
+        "right": "PunchRecovery",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchWindup",
+        "right": "GrabReach",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchWindup",
+        "right": "GrabHold",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchWindup",
+        "right": "Lift",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchWindup",
+        "right": "Release",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchWindup",
+        "right": "Disabled",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Strike",
+        "right": "Relaxed",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Strike",
+        "right": "PunchWindup",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Strike",
+        "right": "Strike",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Strike",
+        "right": "PunchRecovery",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Strike",
+        "right": "GrabReach",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Strike",
+        "right": "GrabHold",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Strike",
+        "right": "Lift",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Strike",
+        "right": "Release",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Strike",
+        "right": "Disabled",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "PunchRecovery",
+        "right": "Relaxed",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchRecovery",
+        "right": "PunchWindup",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchRecovery",
+        "right": "Strike",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchRecovery",
+        "right": "PunchRecovery",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchRecovery",
+        "right": "GrabReach",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchRecovery",
+        "right": "GrabHold",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchRecovery",
+        "right": "Lift",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchRecovery",
+        "right": "Release",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "PunchRecovery",
+        "right": "Disabled",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "GrabReach",
+        "right": "Relaxed",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabReach",
+        "right": "PunchWindup",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabReach",
+        "right": "Strike",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabReach",
+        "right": "PunchRecovery",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabReach",
+        "right": "GrabReach",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabReach",
+        "right": "GrabHold",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabReach",
+        "right": "Lift",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabReach",
+        "right": "Release",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabReach",
+        "right": "Disabled",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "GrabHold",
+        "right": "Relaxed",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabHold",
+        "right": "PunchWindup",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabHold",
+        "right": "Strike",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabHold",
+        "right": "PunchRecovery",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabHold",
+        "right": "GrabReach",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabHold",
+        "right": "GrabHold",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabHold",
+        "right": "Lift",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabHold",
+        "right": "Release",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "GrabHold",
+        "right": "Disabled",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Lift",
+        "right": "Relaxed",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Lift",
+        "right": "PunchWindup",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Lift",
+        "right": "Strike",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Lift",
+        "right": "PunchRecovery",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Lift",
+        "right": "GrabReach",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Lift",
+        "right": "GrabHold",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Lift",
+        "right": "Lift",
+        "compatible": true,
+        "condition": "same object: coordinate load; different objects: reject coordinated lift"
+      },
+      {
+        "left": "Lift",
+        "right": "Release",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Lift",
+        "right": "Disabled",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Release",
+        "right": "Relaxed",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Release",
+        "right": "PunchWindup",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Release",
+        "right": "Strike",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Release",
+        "right": "PunchRecovery",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Release",
+        "right": "GrabReach",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Release",
+        "right": "GrabHold",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Release",
+        "right": "Lift",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Release",
+        "right": "Release",
+        "compatible": true,
+        "condition": "independent chains; bounded shared torso/effort"
+      },
+      {
+        "left": "Release",
+        "right": "Disabled",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Disabled",
+        "right": "Relaxed",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Disabled",
+        "right": "PunchWindup",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Disabled",
+        "right": "Strike",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Disabled",
+        "right": "PunchRecovery",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Disabled",
+        "right": "GrabReach",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Disabled",
+        "right": "GrabHold",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Disabled",
+        "right": "Lift",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Disabled",
+        "right": "Release",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      },
+      {
+        "left": "Disabled",
+        "right": "Disabled",
+        "compatible": true,
+        "condition": "disabled arm produces no action; other arm only if global state permits"
+      }
+    ],
+    "same_hand": "Attached grip blocks Punch until Release completes",
+    "global_overrides": {
+      "Disabled": "both disabled, release all",
+      "KO": "release all, passive",
+      "Stunned": "reject new strike; finite reduced hold until timeout/break"
+    },
+    "examples": [
+      "Run+LeftGrab+RightPunch",
+      "Jump+Grab",
+      "Run+Lift",
+      "LeftRelease+RightHold"
+    ],
+    "policy_status": "PROVISIONAL_GAMEPLAY_POLICY_NOT_CURRENT_V20_BEHAVIOR"
+  }
+}

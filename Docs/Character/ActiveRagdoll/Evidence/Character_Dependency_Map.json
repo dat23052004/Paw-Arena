@@ -1,0 +1,989 @@
+{
+  "asset_references": [
+    {
+      "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Characters/CatLocomotion.cs",
+        "Assets/_Project/ScriptableObjects/Characters/CatLocomotion.asset",
+        "Assets/_Project/Scripts/Gameplay/Bots/CatBotController.cs",
+        "Assets/_Project/ScriptableObjects/Characters/CatMovement.physicsMaterial",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Scripts/Gameplay/Combat/CatCombatant.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Glint.mat",
+        "Assets/_Project/Models/Characters/Cat/V20/CatV20_IdleRun.controller",
+        "Assets/_Project/Scripts/Gameplay/Characters/CatSecondaryMotion.cs",
+        "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdoll.cs",
+        "Assets/_Project/Scripts/Gameplay/Combat/CatCombatPose.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Ink.mat",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/ScriptableObjects/Characters/CatActiveRagdollSettings.asset",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Nose.mat",
+        "Assets/_Project/Scripts/Gameplay/Characters/CatAnimationController.cs",
+        "Assets/_Project/Scripts/Gameplay/Combat/CatCombatEffects.cs",
+        "Assets/_Project/ScriptableObjects/Characters/CatCombat.asset",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinController.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Fur.mat",
+        "Assets/_Project/Scripts/Gameplay/Combat/CatPlayerCombat.cs"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Glint.mat",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Models/Characters/Cat/V20/CatV20_IdleRun.controller",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Ink.mat",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Nose.mat",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinController.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Fur.mat"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/R06/PF_Cat_R06_Visual.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Materials/Characters/Cat/R06/M_Cat_R06_2.mat",
+        "Assets/_Project/Materials/Characters/Cat/R06/M_Cat_R06_3.mat",
+        "Assets/_Project/Scripts/Gameplay/Characters/CharacterBoneRegistry.cs",
+        "Assets/_Project/Materials/Characters/Cat/R06/M_Cat_R06_0.mat",
+        "Assets/_Project/Models/Characters/Cat/R06/PawArena_Cat_Base.fbx",
+        "Assets/_Project/Materials/Characters/Cat/R06/M_Cat_R06_1.mat"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Black.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Black_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Black_Widow.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Black_Widow_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Calico.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Calico_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Crystal.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Crystal_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Frankencat.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Frankencat_Coat.mat",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Geode.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/Skins/Geode/MSH_Geode_Crystals.asset",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Glint.mat",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Models/Characters/Cat/V20/CatV20_IdleRun.controller",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Ink.mat",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Nose.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Geode_Crystals.mat",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinController.cs",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Geode_Coat.mat"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Ginger.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Ginger_Coat.mat",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Gold.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Gold_Coat.mat",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Grey.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Grey_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Hologram.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Hologram_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Mummy.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Mummy_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Ninja.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Ninja_Coat.mat",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Pumpkin.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Pumpkin_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Russian_Blue.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Russian_Blue_Coat.mat",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Siamese.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Siamese_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Skeleton.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Skeleton_Coat.mat",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Snow_Leopard.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Snow_Leopard_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Tiger.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Tiger_Coat.mat",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Tuxedo.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Tuxedo_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_White.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_White_Coat.mat",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/README.md",
+      "kind": ".md",
+      "dependencies": []
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Characters/CatLocomotion.cs",
+        "Assets/_Project/ScriptableObjects/Characters/CatLocomotion.asset",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Glint.mat",
+        "Assets/_Project/ScriptableObjects/Characters/CatMovement.physicsMaterial",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Scripts/Gameplay/Combat/CatCombatant.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/CatV20_IdleRun.controller",
+        "Assets/_Project/Scripts/Gameplay/Characters/CatSecondaryMotion.cs",
+        "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdoll.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Ink.mat",
+        "Assets/_Project/Materials/Characters/Cat/Outfits/BlackDefault/M_BlackDefault_Fabric.mat",
+        "Assets/_Project/Scripts/Gameplay/Combat/CatCombatPose.cs",
+        "Assets/_Project/ScriptableObjects/Characters/CatActiveRagdollSettings.asset",
+        "Assets/_Project/Scripts/Gameplay/Player/CatPlayerController.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Nose.mat",
+        "Assets/_Project/Scripts/Gameplay/Characters/CatAnimationController.cs",
+        "Assets/_Project/Scripts/Gameplay/Combat/CatCombatEffects.cs",
+        "Assets/_Project/ScriptableObjects/Characters/CatCombat.asset",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinController.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/M_V20_Fur.mat",
+        "Assets/_Project/Scripts/Gameplay/Combat/CatPlayerCombat.cs"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Prefabs/UI/PF_LocalSkinInventoryRoom.prefab",
+      "kind": ".prefab",
+      "dependencies": [
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatSkinCatalog.asset",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearController.cs",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatInventoryIdle.controller",
+        "Assets/_Project/Scripts/UI/Inventory/SkinInventoryView.cs",
+        "Assets/_Project/Scripts/Bootstrap/LocalSkinInventoryBootstrap.cs",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/InventoryPanelSettings.asset",
+        "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinController.cs",
+        "Assets/_Project/UI/Inventory/SkinInventory.uss",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatSkinLibrary.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatGear/CatGearLibrary.asset"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Scenes/Main.unity",
+      "kind": ".unity",
+      "dependencies": [
+        "Assets/_Project/Resources/Fonts/PawArena UI SDF.asset",
+        "Assets/_Project/Prefabs/UI/PawArenaUI/EventSystem.prefab",
+        "Assets/_Project/Settings/Cameras/CameraSystemConfig.asset",
+        "Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalCameraData.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Refresh/RarityBadge_Legendary.png",
+        "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+        "Assets/_Project/ScriptableObjects/Configs/Match/ArenaMapCatalog.asset",
+        "Assets/_Project/Scripts/Gameplay/Cameras/CameraAimController.cs",
+        "Assets/_Project/Scripts/Gameplay/Maps/ArenaMapLoader.cs",
+        "Assets/_Project/Scripts/UI/Hud/SpectatorHudView.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Refresh/ColorVariants/RarityBadges/RarityBadge_Legendary_Gold.png",
+        "Assets/_Project/Scripts/UI/Hud/GameplayAbilityHudView.cs",
+        "Assets/_Project/Scripts/Gameplay/Match/LocalParticipantSpawner.cs",
+        "Assets/_Project/Scripts/Bootstrap/LocalMatchSession.cs",
+        "Packages/com.unity.ugui/Runtime/TMP/TextMeshProUGUI.cs",
+        "Packages/com.unity.cinemachine/Runtime/Components/CinemachineThirdPersonFollow.cs",
+        "Assets/_Project/Scripts/Gameplay/Maps/MapSpawnPoints.cs",
+        "Assets/_Project/Scripts/Bootstrap/CharacterReviewSession.cs",
+        "Assets/_Project/Scripts/Gameplay/Cameras/CinemachineCameraDirector.cs",
+        "Assets/_Project/Scripts/Gameplay/Player/CatPlayerController.cs",
+        "Packages/com.unity.cinemachine/Runtime/Components/CinemachineRotationComposer.cs",
+        "Packages/com.unity.cinemachine/Runtime/Impulse/CinemachineImpulseListener.cs",
+        "Assets/_Project/Scripts/Gameplay/Match/MatchManager.cs",
+        "Assets/_Project/Scripts/Gameplay/Match/LocalSpectatorController.cs",
+        "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+        "Assets/_Project/Scripts/Gameplay/Flow/GameFlowController.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Refresh/ColorVariants/RarityBadges/RarityBadge_Green_Light.png",
+        "Packages/com.unity.cinemachine/Runtime/Behaviours/CinemachineBrain.cs",
+        "Assets/_Project/Prefabs/Maps/PF_Map_MainLobby.prefab",
+        "Packages/com.unity.cinemachine/Runtime/Behaviours/CinemachineCamera.cs",
+        "Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalLightData.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Refresh/RarityBadge_Common.png",
+        "Assets/_Project/Sprites/UI/CatBattle_Lobby_UI/Currency/Remade/Bar_BG.png",
+        "Assets/_Project/Scripts/UI/Hud/LobbyDailyQuestHudView.cs",
+        "Packages/com.unity.cinemachine/Runtime/Components/CinemachineOrbitalFollow.cs",
+        "Assets/_Project/Scripts/Gameplay/Combat/CatPlayerCombat.cs",
+        "Assets/_Project/Prefabs/UI/PawArenaUI/PawArenaCanvas.prefab"
+      ]
+    },
+    {
+      "path": "Assets/_Project/Scenes/Tests/PawArena_CharacterIntegration_Test.unity",
+      "kind": ".unity",
+      "dependencies": [
+        "Assets/_Project/Prefabs/Characters/Cat/R06/PF_Cat_R06_Visual.prefab",
+        "Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalCameraData.cs",
+        "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+        "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/CatActiveRagdollSettings.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdollSettings.cs"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/CatCombat.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Combat/CatCombatSettings.cs"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/CatLocomotion.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Characters/CatLocomotionSettings.cs"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/CatMovement.physicsMaterial",
+      "kind": ".physicsMaterial",
+      "dependencies": []
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Configs/Match/ArenaMapCatalog.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Maps/ArenaMapCatalog.cs",
+        "Assets/_Project/ScriptableObjects/Configs/Match/Map_TestLarge.asset"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Configs/Player/PlayerMovementConfig.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Player/PlayerMovementConfig.cs"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Configs/UI/MainShopCatalog.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Sprites/UI/Inventory_Refresh/ColorVariants/ItemCards/ItemCard_Mythic_RedPink.png",
+        "Assets/_Project/Sprites/UI/Rewards/UI_Rewards_FurEggTier4.png",
+        "Assets/_Project/Sprites/UI/Inventory_Refresh/ColorVariants/ItemCards/ItemCard_Legendary_Gold.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Emotes/emote_wave.png",
+        "Assets/_Project/Prefabs/UI/PawArenaUI/Shop/PF_ShopSpecialPack.prefab",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Abilities/ability_nine_lives.png",
+        "Assets/_Project/Prefabs/UI/PawArenaUI/Shop/PF_ShopEggOfferStandard.prefab",
+        "Assets/_Project/Sprites/UI/Inventory_Refresh/ColorVariants/ItemCards/ItemCard_Common_DarkBlue.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_snow_leopard.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_pumpkin.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_voltage.png",
+        "Assets/_Project/Sprites/UI/CatBattle_Lobby_UI/Currency/Remade/PawCoin_Icon.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_black.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Effects/effect_sparks.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_ninja.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Emotes/emote_stretch.png",
+        "Assets/_Project/Prefabs/UI/PawArenaUI/Shop/PF_ShopBundleOffer.prefab",
+        "Assets/_Project/Prefabs/UI/PawArenaUI/Shop/PF_ShopEggOfferLimited.prefab",
+        "Assets/_Project/Sprites/UI/Extracted/GameUI/Shop_Coin_Reward_BG.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Emotes/emote_beam_me_up.png",
+        "Assets/_Project/Sprites/UI/Inventory_Refresh/ColorVariants/ItemCards/ItemCard_Rare_LightBlue.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_grave_warlock.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_oni_ronin.png",
+        "Assets/_Project/Sprites/UI/CatBattle_Lobby_UI/Currency/UI_PremiumCurrency_Token_Octagonal.png",
+        "Assets/_Project/Sprites/UI/Inventory_Refresh/ColorVariants/ItemCards/ItemCard_Epic_Purple.png",
+        "Assets/_Project/Sprites/UI/Rewards/UI_Rewards_EmoteEgg.png",
+        "Assets/_Project/Prefabs/UI/PawArenaUI/Shop/PF_ShopCoinPack.prefab",
+        "Assets/_Project/Scripts/UI/Shop/ShopCatalog.cs"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatGear/CatGearLibrary.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearLibrary.cs"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Black_Mawashi.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+        "Assets/_Project/Textures/Characters/Cat/Gear/Icon_Black_Mawashi.png",
+        "Assets/_Project/Models/Characters/Cat/Gear/MSH_Gear_Black_Mawashi.asset",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Gear/gear_black_mawashi.png",
+        "Assets/_Project/Materials/Characters/Cat/Gear/M_Gear_Black_Mawashi.mat"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Crimson_Mawashi.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/Gear/MSH_Gear_Crimson_Mawashi.asset",
+        "Assets/_Project/Materials/Characters/Cat/Gear/M_Gear_Crimson_Mawashi.mat",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Gear/gear_crimson_mawashi.png",
+        "Assets/_Project/Textures/Characters/Cat/Gear/Icon_Crimson_Mawashi.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Gyoji_Fan.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+        "Assets/_Project/Textures/Characters/Cat/Gear/Icon_Gyoji_Fan.png",
+        "Assets/_Project/Models/Characters/Cat/Gear/MSH_Gear_Gyoji_Fan.asset",
+        "Assets/_Project/Materials/Characters/Cat/Gear/M_Gear_Gyoji_Fan.mat",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Gear/gear_gyoji_fan.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Hachimaki.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+        "Assets/_Project/Textures/Characters/Cat/Gear/Icon_Hachimaki.png",
+        "Assets/_Project/Models/Characters/Cat/Gear/MSH_Gear_Hachimaki.asset",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Gear/gear_hachimaki.png",
+        "Assets/_Project/Materials/Characters/Cat/Gear/M_Gear_Hachimaki.mat"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Indigo_Mawashi.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Gear/gear_indigo_mawashi.png",
+        "Assets/_Project/Models/Characters/Cat/Gear/MSH_Gear_Indigo_Mawashi.asset",
+        "Assets/_Project/Textures/Characters/Cat/Gear/Icon_Indigo_Mawashi.png",
+        "Assets/_Project/Materials/Characters/Cat/Gear/M_Gear_Indigo_Mawashi.mat"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Kesho_Mawashi.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Textures/Characters/Cat/Gear/Icon_Kesho_Mawashi.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Gear/gear_kesho_mawashi.png",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/Gear/MSH_Gear_Kesho_Mawashi.asset",
+        "Assets/_Project/Materials/Characters/Cat/Gear/M_Gear_Kesho_Mawashi.mat"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Topknot.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Materials/Characters/Cat/Gear/M_Gear_Topknot.mat",
+        "Assets/_Project/Textures/Characters/Cat/Gear/Icon_Topknot.png",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Gear/gear_topknot.png",
+        "Assets/_Project/Models/Characters/Cat/Gear/MSH_Gear_Topknot.asset"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Yokozuna_Rope.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Textures/Characters/Cat/Gear/Icon_Yokozuna_Rope.png",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+        "Assets/_Project/Materials/Characters/Cat/Gear/M_Gear_Yokozuna_Rope.mat",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Gear/gear_yokozuna_rope.png",
+        "Assets/_Project/Models/Characters/Cat/Gear/MSH_Gear_Yokozuna_Rope.asset"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatInventoryIdle.controller",
+      "kind": ".controller",
+      "dependencies": [
+        "Assets/_Project/Animations/Characters/Cat/Base/AN_Cat_Idle.fbx"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatSkinCatalog.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_grave_warlock.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_wild_card.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Emotes/Emote_Lick_Paw.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Emotes/Emote_Nap_Attack.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Abilities/Ability_Pounce.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Black_Widow.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_cathulhu.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_scarecrow.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_strings_attached.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_gone_batty.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Emote/emote_video_preview_13.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Emote/emote_bumper_cart.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_candy_corn.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Crimson_Mawashi.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Crystal.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_galaxy_emperor.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Black_Mawashi.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_wendigo.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Effects/Effect_Fireworks.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Geode.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_gold_rain.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_explosion.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Black.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_shark_attack.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Tiger.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_rainbow_trail.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_dragged_under.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Emote/emote_loaf.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Skeleton.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_glitch.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_apothecat.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Abilities/Ability_Nine_Lives.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_crimson_bloom.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_sparkle_steps.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_rainbow_burst.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_hairball.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Grey.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Mummy.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Emotes/Emote_Nine_Lives.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_White.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_petrified.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_porcelain.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Gold.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Emote/emote_salt_throw.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Calico.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Pumpkin.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Ninja.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_roswell_grey.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_skull_mark.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Tuxedo.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_death_moth.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Emotes/Emote_Wave.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Indigo_Mawashi.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_close_encounter.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_galaxy.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Kesho_Mawashi.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Emotes/Emote_Beam_Me_Up.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Abilities/Ability_Stomp.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Effects/Effect_Dizzy_Stars.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_comet_trail.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_thunderbolt.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_wraith.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_toxic_tabby.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_hazmat.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Emote/emote_video_preview_15.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Yokozuna_Rope.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Topknot.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_cosmic_jelly.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Effects/Effect_Fish_Bones.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Effects/Effect_Paw_Prints.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Emotes/Emote_Stretch.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Frankencat.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_raijins_claw.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_catnip.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_graveyard.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Effects/Effect_Confetti.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_tentacat.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Abilities/Ability_Fury.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Hachimaki.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Emote/emote_fish_shred.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Abilities/Ability_Dash.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Russian_Blue.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_fairy_queen.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Snow_Leopard.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Effects/Effect_Dust_Puffs.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_hiss.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Effects/Effect_Poof.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_stone_gaze.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Emote/emote_video_preview_14.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_fluff_up.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_vampire.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Emote/emote_video_preview_11.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_bullseye.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Effects/Effect_Sparks.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Abilities/Ability_Anchor.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_voltage.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/Emotes/Emote_Tea_Ceremony.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Hologram.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_oni_ronin.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_hyper_rainbow.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Ginger.asset",
+        "Assets/_Project/Scripts/Gameplay/Inventory/ItemCatalog.cs",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_meowdusa.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_wind_shurikens.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Emote/emote_video_preview_12.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Ability/ability_void_crush.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_bird_flock.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_shattered.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Siamese.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_plasma.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Effect/effect_sakura_trail.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_hellfire.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatGear/Gear_Gyoji_Fan.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_rainbow.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/VideoPreview/Fur/fur_harlequin.asset"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatSkinLibrary.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Grey.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Mummy.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Black_Widow.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_White.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Hologram.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Gold.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Frankencat.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Ginger.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Calico.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Pumpkin.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Ninja.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Tuxedo.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Crystal.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Geode.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Black.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Siamese.asset",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinLibrary.cs",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Tiger.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Russian_Blue.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Snow_Leopard.asset",
+        "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Skeleton.asset"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/InventoryPanelSettings.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/UI/Inventory/SkinInventoryTheme.tss"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Black.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_black.png",
+        "Assets/_Project/Textures/UI/SkinInventory/Black.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Black_Widow.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Textures/UI/SkinInventory/Black_Widow.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Calico.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Textures/UI/SkinInventory/Calico.png",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_calico.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Crystal.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Textures/UI/SkinInventory/Crystal.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_crystal.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Frankencat.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Textures/UI/SkinInventory/Frankencat.png",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Geode.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Models/Characters/Cat/Skins/Geode/MSH_Geode_Crystals.asset",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_geode.png",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Textures/Characters/Cat/Skins/Geode/Cat_Geode_Thumbnail.png",
+        "Assets/_Project/Materials/Characters/Cat/Skins/M_Cat_Geode_Crystals.mat"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Ginger.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_ginger.png",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Textures/UI/SkinInventory/Ginger.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Gold.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Textures/UI/SkinInventory/Gold.png",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_gold.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Grey.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_grey.png",
+        "Assets/_Project/Textures/UI/SkinInventory/Grey.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Hologram.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Textures/UI/SkinInventory/Hologram.png",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_hologram.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Mummy.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_mummy.png",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Textures/UI/SkinInventory/Mummy.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Ninja.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Textures/UI/SkinInventory/Ninja.png",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_ninja.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Pumpkin.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_pumpkin.png",
+        "Assets/_Project/Textures/UI/SkinInventory/Pumpkin.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Russian_Blue.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Textures/UI/SkinInventory/Russian_Blue.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_russian_blue.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Siamese.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Textures/UI/SkinInventory/Siamese.png",
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_siamese.png",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Skeleton.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_skeleton.png",
+        "Assets/_Project/Textures/UI/SkinInventory/Skeleton.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Snow_Leopard.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Textures/UI/SkinInventory/Snow_Leopard.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_snow_leopard.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Tiger.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_tiger.png",
+        "Assets/_Project/Textures/UI/SkinInventory/Tiger.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_Tuxedo.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_tuxedo.png",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Textures/UI/SkinInventory/Tuxedo.png"
+      ]
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Inventory/CatSkins/Skin_White.asset",
+      "kind": ".asset",
+      "dependencies": [
+        "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+        "Assets/_Project/Textures/UI/SkinInventory/White.png",
+        "Assets/_Project/Sprites/UI/Inventory_Items/Furs/fur_white.png"
+      ]
+    }
+  ],
+  "player_component_types": [
+    "UnityEngine.Transform",
+    "UnityEngine.Rigidbody",
+    "UnityEngine.CapsuleCollider",
+    "PawArena.Gameplay.Characters.CatLocomotion",
+    "PawArena.Gameplay.Characters.CatAnimationController",
+    "PawArena.Gameplay.Player.CatPlayerController",
+    "PawArena.Gameplay.Characters.CatSecondaryMotion",
+    "PawArena.Gameplay.Characters.CatActiveRagdoll",
+    "PawArena.Gameplay.Combat.CatCombatant",
+    "PawArena.Gameplay.Combat.CatCombatEffects",
+    "PawArena.Gameplay.Combat.CatPlayerCombat",
+    "PawArena.Gameplay.Combat.CatCombatPose",
+    "UnityEngine.Animator",
+    "PawArena.Gameplay.Inventory.CatSkinController",
+    "UnityEngine.SkinnedMeshRenderer"
+  ],
+  "legacy_clips": [
+    {
+      "path": "Assets/_Project/Animations/Characters/Cat/Base/AN_Cat_Idle.fbx",
+      "name": "Cat_Idle",
+      "classification": "NOT_VERIFIED_AGAINST_R06_REST",
+      "human": false,
+      "duration": 2.4000000953674316,
+      "curves": 310,
+      "events": 0
+    },
+    {
+      "path": "Assets/_Project/Models/Characters/Cat/R06/PawArena_Cat_Idle_Reference.fbx",
+      "name": "ANIM_Cat_Idle_Relaxed_Baked",
+      "classification": "REFERENCE_ONLY; skeletal parity measured; no runtime corrective evaluator",
+      "human": false,
+      "duration": 4.0,
+      "curves": 207,
+      "events": 0
+    },
+    {
+      "path": "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+      "name": "Cat_Grab",
+      "classification": "NOT_VERIFIED_AGAINST_R06_REST",
+      "human": false,
+      "duration": 0.3333333432674408,
+      "curves": 210,
+      "events": 0
+    },
+    {
+      "path": "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+      "name": "Cat_Idle",
+      "classification": "NOT_VERIFIED_AGAINST_R06_REST",
+      "human": false,
+      "duration": 2.4000000953674316,
+      "curves": 210,
+      "events": 0
+    },
+    {
+      "path": "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+      "name": "Cat_Jump",
+      "classification": "NOT_VERIFIED_AGAINST_R06_REST",
+      "human": false,
+      "duration": 0.4333333671092987,
+      "curves": 210,
+      "events": 0
+    },
+    {
+      "path": "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+      "name": "Cat_Lift",
+      "classification": "NOT_VERIFIED_AGAINST_R06_REST",
+      "human": false,
+      "duration": 0.6666666865348816,
+      "curves": 210,
+      "events": 0
+    },
+    {
+      "path": "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+      "name": "Cat_Punch",
+      "classification": "NOT_VERIFIED_AGAINST_R06_REST",
+      "human": false,
+      "duration": 0.8333333730697632,
+      "curves": 210,
+      "events": 0
+    },
+    {
+      "path": "Assets/_Project/Models/Characters/Cat/V20/SK_Cat_V20_LowPoly_IdleRun.fbx",
+      "name": "Cat_Run",
+      "classification": "NOT_VERIFIED_AGAINST_R06_REST",
+      "human": false,
+      "duration": 0.6666666865348816,
+      "curves": 210,
+      "events": 0
+    }
+  ],
+  "production_mutations": []
+}

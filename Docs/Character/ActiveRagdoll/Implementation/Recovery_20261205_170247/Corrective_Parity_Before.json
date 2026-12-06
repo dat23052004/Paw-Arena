@@ -1,0 +1,121 @@
+{
+    "scope": "18 Blender world-pose/activation golden probes plus return-to-neutral. Skin parity against previous source-driven Unity import samples, not new Blender render acceptance.",
+    "pass": true,
+    "results": [
+        {
+            "pose": "Neutral",
+            "activationError": 4.781175455548237e-13,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Arms_Down",
+            "activationError": 2.2351741790771486e-8,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Arms_Raised",
+            "activationError": 2.2351741790771486e-8,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Elbow_45",
+            "activationError": 2.2351741790771486e-8,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Elbow_90",
+            "activationError": 2.2351741790771486e-8,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "UpperArm_Twist_30",
+            "activationError": 7.294863166862342e-7,
+            "importedSkinError": 2.731428025981586e-7,
+            "pass": true
+        },
+        {
+            "pose": "LowerArm_Twist_30",
+            "activationError": 4.2431054225744449e-7,
+            "importedSkinError": 2.731428025981586e-7,
+            "pass": true
+        },
+        {
+            "pose": "Wrist_Forward",
+            "activationError": 2.2351741790771486e-8,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Hip_Single_Forward",
+            "activationError": 9.062140975402144e-7,
+            "importedSkinError": 1.3348812899494079e-7,
+            "pass": true
+        },
+        {
+            "pose": "Knee_45",
+            "activationError": 3.759562900995661e-7,
+            "importedSkinError": 1.365714012990793e-7,
+            "pass": true
+        },
+        {
+            "pose": "Knee_90",
+            "activationError": 2.2351741790771486e-8,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Ankle_Dorsiflex",
+            "activationError": 4.781175455548237e-13,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Head_Turn_30",
+            "activationError": 4.781175455548237e-13,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Head_Tilt_15",
+            "activationError": 4.781175455548237e-13,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Torso_Combined_Bend",
+            "activationError": 2.550333704220975e-7,
+            "importedSkinError": 3.5762786865234377e-7,
+            "pass": true
+        },
+        {
+            "pose": "Torso_Twist_Left",
+            "activationError": 2.550333704220975e-7,
+            "importedSkinError": 2.6697625798988158e-7,
+            "pass": true
+        },
+        {
+            "pose": "Left_Clavicle_Only",
+            "activationError": 4.781175455548237e-13,
+            "importedSkinError": 0.0,
+            "pass": true
+        },
+        {
+            "pose": "Tail_Combined",
+            "activationError": 5.341321411833633e-7,
+            "importedSkinError": 3.6256091107134127e-7,
+            "pass": true
+        },
+        {
+            "pose": "ReturnToNeutral",
+            "activationError": 4.781175455548237e-13,
+            "importedSkinError": 0.0,
+            "pass": true
+        }
+    ],
+    "sourceHash": "792cd8625293a78e03e2b8dfd4144ecf"
+}

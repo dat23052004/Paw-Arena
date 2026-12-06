@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "classification": "DERIVED",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "method": "32 little-endian uint32 masks decoded from serialized PhysicsManager matrix; not a runtime call after legacy mutation",
+    "source": "ProjectSettings/DynamicsManager.asset:20",
+    "pairs": [
+      {
+        "a": 0,
+        "b": 0,
+        "names": [
+          "Default",
+          "Default"
+        ],
+        "collides": true
+      },
+      {
+        "a": 0,
+        "b": 5,
+        "names": [
+          "Default",
+          "UI"
+        ],
+        "collides": false
+      },
+      {
+        "a": 0,
+        "b": 8,
+        "names": [
+          "Default",
+          "Ground"
+        ],
+        "collides": true
+      },
+      {
+        "a": 0,
+        "b": 9,
+        "names": [
+          "Default",
+          "Player"
+        ],
+        "collides": true
+      },
+      {
+        "a": 0,
+        "b": 10,
+        "names": [
+          "Default",
+          "Bot"
+        ],
+        "collides": true
+      },
+      {
+        "a": 0,
+        "b": 11,
+        "names": [
+          "Default",
+          "Hitbox"
+        ],
+        "collides": true
+      },
+      {
+        "a": 0,
+        "b": 12,
+        "names": [
+          "Default",
+          "GameplayTrigger"
+        ],
+        "collides": true
+      },
+      {
+        "a": 0,
+        "b": 13,
+        "names": [
+          "Default",
+          "ActiveRagdoll"
+        ],
+        "collides": true
+      },
+      {
+        "a": 5,
+        "b": 5,
+        "names": [
+          "UI",
+          "UI"
+        ],
+        "collides": false
+      },
+      {
+        "a": 5,
+        "b": 8,
+        "names": [
+          "UI",
+          "Ground"
+        ],
+        "collides": false
+      },
+      {
+        "a": 5,
+        "b": 9,
+        "names": [
+          "UI",
+          "Player"
+        ],
+        "collides": false
+      },
+      {
+        "a": 5,
+        "b": 10,
+        "names": [
+          "UI",
+          "Bot"
+        ],
+        "collides": false
+      },
+      {
+        "a": 5,
+        "b": 11,
+        "names": [
+          "UI",
+          "Hitbox"
+        ],
+        "collides": false
+      },
+      {
+        "a": 5,
+        "b": 12,
+        "names": [
+          "UI",
+          "GameplayTrigger"
+        ],
+        "collides": false
+      },
+      {
+        "a": 5,
+        "b": 13,
+        "names": [
+          "UI",
+          "ActiveRagdoll"
+        ],
+        "collides": false
+      },
+      {
+        "a": 8,
+        "b": 8,
+        "names": [
+          "Ground",
+          "Ground"
+        ],
+        "collides": false
+      },
+      {
+        "a": 8,
+        "b": 9,
+        "names": [
+          "Ground",
+          "Player"
+        ],
+        "collides": true
+      },
+      {
+        "a": 8,
+        "b": 10,
+        "names": [
+          "Ground",
+          "Bot"
+        ],
+        "collides": true
+      },
+      {
+        "a": 8,
+        "b": 11,
+        "names": [
+          "Ground",
+          "Hitbox"
+        ],
+        "collides": false
+      },
+      {
+        "a": 8,
+        "b": 12,
+        "names": [
+          "Ground",
+          "GameplayTrigger"
+        ],
+        "collides": false
+      },
+      {
+        "a": 8,
+        "b": 13,
+        "names": [
+          "Ground",
+          "ActiveRagdoll"
+        ],
+        "collides": true
+      },
+      {
+        "a": 9,
+        "b": 9,
+        "names": [
+          "Player",
+          "Player"
+        ],
+        "collides": true
+      },
+      {
+        "a": 9,
+        "b": 10,
+        "names": [
+          "Player",
+          "Bot"
+        ],
+        "collides": true
+      },
+      {
+        "a": 9,
+        "b": 11,
+        "names": [
+          "Player",
+          "Hitbox"
+        ],
+        "collides": true
+      },
+      {
+        "a": 9,
+        "b": 12,
+        "names": [
+          "Player",
+          "GameplayTrigger"
+        ],
+        "collides": true
+      },
+      {
+        "a": 9,
+        "b": 13,
+        "names": [
+          "Player",
+          "ActiveRagdoll"
+        ],
+        "collides": true
+      },
+      {
+        "a": 10,
+        "b": 10,
+        "names": [
+          "Bot",
+          "Bot"
+        ],
+        "collides": true
+      },
+      {
+        "a": 10,
+        "b": 11,
+        "names": [
+          "Bot",
+          "Hitbox"
+        ],
+        "collides": true
+      },
+      {
+        "a": 10,
+        "b": 12,
+        "names": [
+          "Bot",
+          "GameplayTrigger"
+        ],
+        "collides": true
+      },
+      {
+        "a": 10,
+        "b": 13,
+        "names": [
+          "Bot",
+          "ActiveRagdoll"
+        ],
+        "collides": true
+      },
+      {
+        "a": 11,
+        "b": 11,
+        "names": [
+          "Hitbox",
+          "Hitbox"
+        ],
+        "collides": false
+      },
+      {
+        "a": 11,
+        "b": 12,
+        "names": [
+          "Hitbox",
+          "GameplayTrigger"
+        ],
+        "collides": true
+      },
+      {
+        "a": 11,
+        "b": 13,
+        "names": [
+          "Hitbox",
+          "ActiveRagdoll"
+        ],
+        "collides": true
+      },
+      {
+        "a": 12,
+        "b": 12,
+        "names": [
+          "GameplayTrigger",
+          "GameplayTrigger"
+        ],
+        "collides": true
+      },
+      {
+        "a": 12,
+        "b": 13,
+        "names": [
+          "GameplayTrigger",
+          "ActiveRagdoll"
+        ],
+        "collides": true
+      },
+      {
+        "a": 13,
+        "b": 13,
+        "names": [
+          "ActiveRagdoll",
+          "ActiveRagdoll"
+        ],
+        "collides": true
+      }
+    ],
+    "runtime_override": "CatActiveRagdoll.ConfigureCollisionLayer changes layer13 at initialization"
+  }
+}

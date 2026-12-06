@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": [
+    {
+      "name": "CharacterIntent",
+      "writer": "Human/BotIntentAdapter",
+      "consumers": "StateCoordinator",
+      "cadence": "Update to fixed mailbox",
+      "lifetime": "latest held values + bounded edge queue",
+      "fields": [
+        {
+          "name": "moveWorld",
+          "type": "Vector3",
+          "unit_frame": "normalized world XZ",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "facingWorld",
+          "type": "Vector3",
+          "unit_frame": "normalized world XZ",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "jumpSequence",
+          "type": "uint",
+          "unit_frame": "monotonic ID",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "leftAction",
+          "type": "enum",
+          "unit_frame": "request",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "rightAction",
+          "type": "enum",
+          "unit_frame": "request",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "issuedTick",
+          "type": "ulong",
+          "unit_frame": "simulation tick",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        }
+      ]
+    },
+    {
+      "name": "PhysicsFeedback",
+      "writer": "Collector",
+      "consumers": "State/Balance/Locomotion",
+      "cadence": "completed tick",
+      "lifetime": "double buffer",
+      "fields": [
+        {
+          "name": "tick",
+          "type": "ulong",
+          "unit_frame": "completed tick",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "bodyPose",
+          "type": "Pose[15]",
+          "unit_frame": "world metres/unit quaternion",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "linearVelocity",
+          "type": "Vector3[15]",
+          "unit_frame": "m/s world",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "angularVelocity",
+          "type": "Vector3[15]",
+          "unit_frame": "rad/s world",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "contacts",
+          "type": "Contact[capacity]",
+          "unit_frame": "world metres/normal/N*s",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "overflow",
+          "type": "uint",
+          "unit_frame": "count",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        }
+      ]
+    },
+    {
+      "name": "DesiredPoseBuffer",
+      "writer": "PoseResolver",
+      "consumers": "MuscleResolver",
+      "cadence": "fixed",
+      "lifetime": "per instance reusable",
+      "fields": [
+        {
+          "name": "bodyRotation",
+          "type": "Quaternion[15]",
+          "unit_frame": "character frame normalized",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "muscleProfile",
+          "type": "enum[14]",
+          "unit_frame": "profile ID",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "activation",
+          "type": "float[14]",
+          "unit_frame": "0..1",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "tick",
+          "type": "ulong",
+          "unit_frame": "current tick",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        }
+      ]
+    },
+    {
+      "name": "PhysicalCommands",
+      "writer": "ControlResolvers",
+      "consumers": "CharacterSimulation",
+      "cadence": "fixed",
+      "lifetime": "clear once per tick",
+      "fields": [
+        {
+          "name": "jointTarget",
+          "type": "Quaternion[14]",
+          "unit_frame": "joint frame",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "force",
+          "type": "Vector3[15]",
+          "unit_frame": "N world",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "torque",
+          "type": "Vector3[15]",
+          "unit_frame": "N*m world",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "impulseRequests",
+          "type": "Impulse[capacity]",
+          "unit_frame": "N*s world point + unique ID",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        }
+      ]
+    },
+    {
+      "name": "GripRuntime",
+      "writer": "GripCoordinator",
+      "consumers": "Simulation/Network",
+      "cadence": "fixed",
+      "lifetime": "until release/actor generation changes",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ulong",
+          "unit_frame": "unique grip ID",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "ownerGeneration",
+          "type": "uint",
+          "unit_frame": "generation",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "handBody",
+          "type": "BodyId",
+          "unit_frame": "registry ID",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "targetBody",
+          "type": "BodyId",
+          "unit_frame": "authority island ID",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "anchors",
+          "type": "Vector3[2]",
+          "unit_frame": "local metres",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "ignoreLease",
+          "type": "uint",
+          "unit_frame": "ref-counted handle",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        }
+      ]
+    },
+    {
+      "name": "ActorPoseSnapshot",
+      "writer": "Simulation",
+      "consumers": "Gameplay/CameraAdapter",
+      "cadence": "completed tick and render adapter",
+      "lifetime": "read only",
+      "fields": [
+        {
+          "name": "position",
+          "type": "Vector3",
+          "unit_frame": "world pelvis metres",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "supportVelocity",
+          "type": "Vector3",
+          "unit_frame": "m/s world",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "facing",
+          "type": "Quaternion",
+          "unit_frame": "world",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "state",
+          "type": "enum",
+          "unit_frame": "global state",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "generation",
+          "type": "uint",
+          "unit_frame": "identity lifetime",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        }
+      ]
+    },
+    {
+      "name": "PresentedPose",
+      "writer": "Presenter",
+      "consumers": "CorrectiveEvaluator/Sockets",
+      "cadence": "render",
+      "lifetime": "same-frame immutable view",
+      "fields": [
+        {
+          "name": "locals",
+          "type": "Pose[22]",
+          "unit_frame": "actual visual parent local",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "frame",
+          "type": "ulong",
+          "unit_frame": "presentation frame",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        },
+        {
+          "name": "sourceTicks",
+          "type": "ulong[2]",
+          "unit_frame": "interpolation samples",
+          "validation": "finite vectors; normalized quaternions; valid IDs/counts; monotonic stamps"
+        }
+      ]
+    }
+  ]
+}

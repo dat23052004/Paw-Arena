@@ -1,0 +1,31 @@
+# Data, lifecycle, gameplay and network boundaries
+
+## Single source of configuration
+
+Immutable ScriptableObject profiles (future implementation): CharacterRigProfile, JointFrameProfile, MuscleProfileSet, MotorBalanceProfile, LocomotionProfile, ArmActionProfile, GripProfile, CollisionPolicy and DeformationMap. Authoring data references the locked R06 asset contract, units, schema version, source hash and tuning status. Generated candidate prefab stores generator version and profile hash; mismatch fails validation, never silently merges inspector overrides. Shared assets are not runtime state. Per-instance state owns timers, phase, buffers, live grips, activation and diagnostics. No duplicate tuning defaults in scripts and prefab fields.
+
+`Configuration_Schema.json` and `Runtime_Data_Contracts.json` define types, units, frames, writer, consumer, cadence and validation. Null tuning entries mean not calibrated, not zero. A construction-only Phase02 profile may contain explicit provisional limits/mass/collider seeds but no active drives. Runtime controllers refuse missing required gains after Phase03. Editor generation is deterministic and idempotent; preview diff before replacing candidate output; never overwrite locked mesh, bindpose or source FBX.
+
+## Lifecycle transaction
+
+Initialize: validate hashes/22 bones/72 shapes/unit scale → cache mappings → acquire disabled simulation lease → construct or bind bodies with colliders disabled → place all bodies at bind/spawn matrix → synchronize transform data once → create anchors/joints → reset velocities, input sequences, contact buffers, gait and muscle activation → neutral visual/corrective initialization → overlap query and controlled enable. Only then release lease to simulation.
+
+Respawn/despawn: stop accepting action edges → close every grip and collision-ignore lease → disable physical contacts/drive commands → reset all bodies, not only pelvis → clear timers/velocities/contact stamps → validate placement → enable with muscle ramp. Pool generation ID changes; old contacts and network packets cannot affect reused actors. Disable/destroy is idempotent. Reset during mid-grip, target destruction and double release are required tests. Never hard-reset a live ragdoll simply because it leaves camera range.
+
+## Existing gameplay integration
+
+`ICharacterIntentSink` accepts movement/facing/jump and left/right actions. `IActorPoseSource` exposes authoritative pelvis/support position, facing, speed and state. `ICharacterLifecycle` handles spawn/ready hold/reset. `ICharacterInteractionRequests` queues hit/launch/grip requests. `ICharacterPresentation` supports visual-only previews/cosmetics. These are contract names, not empty framework code added now.
+
+Human and bot adapters use the same intent sink. Current keyboard/mouse UI gates and control mode remain. Legacy single Attack alternates the available hand; Grab requests two hands initially, with deterministic selection for blocked hands; dedicated independent-hand bindings can be added only after gameplay approval. Camera follows a presentation anchor; ring-out, map hazards, springs, rocket/cannon seats and team indicators use actor adapters. A map seat needs a defined external constraint/lifecycle lease, not two transforms competing. Health, immunity, cooldown, attribution, inventory item IDs and match rules remain authoritative domain logic but lose direct Rigidbody access.
+
+External map constraints (WaterTowerChain, seats) register opaque actor/body handles with an `ExternalConstraintRegistry` owned by the simulation boundary. Maps may own their environmental link bodies, but may not write character bodies or create untracked joints to them. The registry resolves endpoints, validates authority island, reserves constraint budgets and tears down every connection before an actor reset. Actor world-position queries use snapshots; collider-to-actor resolution deduplicates multiple limbs. Water sinking becomes a bounded environment-force request/state, not a direct root-velocity writer.
+
+## Network decision
+
+Current audit finds local `AuthoritativeMatchServer`/`LocalMatchSession` abstractions, not an installed physics transport. Multiplayer Center is tooling, not proof of replicated Rigidbody authority. No Netcode/Mirror/Photon/FishNet implementation was observed in the audited project scripts/manifest; do not introduce or replace a network framework in this phase.
+
+Offline simulation owns all actors and objects. Future host/server owns physical interaction islands: character bodies plus held objects and interacting characters. Clients send sequence-numbered intents; server validates reach, hits, grip lifetime and impulses. Never connect a joint between independently authoritative client and server simulations. Authority transfer requires closed grips or a coordinated whole-island transfer with generation ID and snapshot baseline. Prediction/reconciliation is deferred; remote clients initially interpolate state only. PhysX is not treated as deterministic lockstep. A NetworkTransform must not write a locally dynamic body simultaneously.
+
+Snapshot contract: actor/generation ID, server tick, profile hash, global/locomotion/arm states, active grip IDs and 15 body poses/velocities plus event sequence acknowledgments. Visual22bones/72weights are reconstructed locally when mapping/profile parity is confirmed. Example **derived raw character payload**, not measured bandwidth: 15*(3+4+3+3)*4=780 bytes for raw float body state, plus 64-byte envelope ≈844 bytes/snapshot; at20Hz ≈16.88kB/s/actor before transport overhead. Quantization, delta compression, interest management and reduced remote cadence need error/bandwidth tests. Shared interactors cannot be culled independently during a grip. Network transport selection does not block offline passive Phase02; it blocks shipping multiplayer.
+
+The 844-byte example excludes held-object states, map chain links, reliable events and retransmission; it is a raw character-pose example, not a total-session upper bound. Shared objects/chain bodies need stable IDs and their own island snapshots. On disconnect, close grips and external constraints or transfer the complete island atomically; do not let a stale client keep writing endpoints.

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "classification": "DERIVED",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "checks": {
+      "required_json": true,
+      "body_count_15": true,
+      "joint_count_14": true,
+      "mass_sum_one": true,
+      "visual_bones22": true,
+      "unique_bone_owners": true,
+      "frames_right_handed": true,
+      "all_anchors_coincident_at_bind": true,
+      "collision_pairs_complete": true,
+      "arm_combinations_complete": true,
+      "editable_diagrams15": true,
+      "adrs14": true,
+      "protected_unchanged": true,
+      "spike15pass": true,
+      "unique_body_parent_tree": true,
+      "joint_limits_ordered": true,
+      "no_slerp_locked_axes": true,
+      "all_required_human_docs": true,
+      "all_30_master_answers": true,
+      "collision_pairs_unique_symmetric": true,
+      "candidate_bind_mapping_reconstructs": true,
+      "all_json_parse": true,
+      "review_local_links_exist": true
+    },
+    "passed": true,
+    "json_count": 39,
+    "diagram_count": 15,
+    "source_scope": "See Legacy_Dependency_Map; regex findings are not semantic execution traces"
+  }
+}

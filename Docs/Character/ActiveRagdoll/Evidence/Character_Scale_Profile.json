@@ -1,0 +1,11 @@
+{
+  "source_height": 4.34058769440162,
+  "source_floor": 0.00039188170921988785,
+  "target_height_metres": 2.1212809085845947,
+  "legacy_neutral_height_metres": 2.1212809085845947,
+  "scale": 0.4887082278728485,
+  "conversion_point": "Unity ModelImporter.globalScale only; FBX global_scale=1; visual root scale=1",
+  "legacy_capsule_height": 2.126,
+  "method": "Existing PF_Player body sharedMesh vertices transformed into prefab world; neutral geometry, not dynamic renderer bounds.",
+  "double_scale": false
+}

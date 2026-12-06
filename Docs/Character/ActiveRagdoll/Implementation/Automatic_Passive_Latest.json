@@ -1,0 +1,32 @@
+{
+    "run": "20261204_120651",
+    "profileHash": "cd54cad197143b6e0b2cc343c2d43af2",
+    "runtimeRevision": "P02-runtime03-profile-safety-settings",
+    "scope": "Automatic default PhysicsScene, normal FixedUpdate, 2 x 20 s. Supplemental smoke test, not replacement for full manual suite.",
+    "automaticMode": true,
+    "passed": false,
+    "manualSuitePassed": false,
+    "fixedDeltaTime": 0.019999992102384568,
+    "scenarios": [
+        {
+            "scenario": "AutomaticNeutralRelease",
+            "passed": false,
+            "samples": 1000,
+            "missedTicks": 0,
+            "nonfinite": 0,
+            "maximumAnchor": 0.03315149247646332,
+            "settledAnchor": 0.005085714627057314,
+            "settledPenetration": 0.0015834271907806397
+        },
+        {
+            "scenario": "AutomaticHandImpulse10Ns",
+            "passed": false,
+            "samples": 1000,
+            "missedTicks": 0,
+            "nonfinite": 0,
+            "maximumAnchor": 0.7113330364227295,
+            "settledAnchor": 0.002938646823167801,
+            "settledPenetration": 0.0020973235368728639
+        }
+    ]
+}

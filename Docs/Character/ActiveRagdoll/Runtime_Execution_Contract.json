@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "fixedDelta_s": {
+      "value": 0.02,
+      "classification": "MEASURED"
+    },
+    "global_simulation": "automatic FixedUpdate unchanged",
+    "fixed_sequence": [
+      "seal feedback n-1",
+      "consume intent edges once",
+      "lifecycle/state",
+      "support/balance",
+      "procedural targets",
+      "compose pose",
+      "resolve muscles/assistance/grips",
+      "single writer commits",
+      "Unity physics n",
+      "callbacks collect n"
+    ],
+    "render_sequence": [
+      "physical presented pose (one interpolation)",
+      "world-bind mapping",
+      "clavicle/tail contributions",
+      "final locals",
+      "72 correctives",
+      "sockets/UI/camera"
+    ],
+    "collision_callback": "collect only; no second controller",
+    "remote_policy": "snapshot interpolation replaces Unity Rigidbody interpolation",
+    "instrumented_project_runtime": "NOT VERIFIED"
+  }
+}

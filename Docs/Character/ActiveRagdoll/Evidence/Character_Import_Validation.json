@@ -1,0 +1,191 @@
+{
+  "status": "IMPORTED_CANDIDATE",
+  "vertices_blender": 12269,
+  "vertices_unity": 14698,
+  "vertex_split_explanation": "UV/normal/material splits; compare mapped geometry, not raw vertex count.",
+  "triangles": 24384,
+  "geometry_max_error_metres": 3.118835683538648e-07,
+  "geometry_tolerance_metres": 0.0001,
+  "triangle_connectivity_match": false,
+  "triangle_multiset_difference": 11010,
+  "fbx_triangle_connectivity_match": true,
+  "triangle_note": "Source .blend quads are unchanged; export triangulation may choose different diagonals from Blender loop_triangles. Compare Unity against actual FBX tessellation separately.",
+  "neutral_skin_vs_basis_max_error_metres": 7.279210230805609e-05,
+  "weight_max_error": 1.1920928955078125e-07,
+  "weight_tolerance": 0.0001,
+  "bone_pivot_max_error_metres": 5.9123989630855445e-06,
+  "morph_delta_max_error_metres": 2.8444761110599766e-06,
+  "morph_delta_tolerance_metres": 0.0001,
+  "bones": 22,
+  "morph_count": 72,
+  "material_count": 4,
+  "material_slot_map": [
+    "V9 _ Warm white clay",
+    "Face _ Eye glint.001",
+    "Face _ Rose nose.001",
+    "Face _ Ink charcoal.001"
+  ],
+  "material_shaders": [
+    "Universal Render Pipeline/Lit",
+    "Universal Render Pipeline/Lit",
+    "Universal Render Pipeline/Lit",
+    "Universal Render Pipeline/Lit"
+  ],
+  "generic_avatar_valid": true,
+  "registry_valid": true,
+  "neutral_zero": true,
+  "read_write_enabled": false,
+  "prefab_reopened": true,
+  "mesh_memory_bytes": 44931152,
+  "pose_checks": [
+    {
+      "name": "Neutral",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.777726055135886e-06,
+      "finite": true,
+      "active_correctives": 0,
+      "passed": true
+    },
+    {
+      "name": "Arms_Down",
+      "max_surface_error_metres": 7.188017575814878e-05,
+      "rms_error_metres": 9.776441469555117e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "Arms_Raised",
+      "max_surface_error_metres": 7.256377879362428e-05,
+      "rms_error_metres": 9.851785461376863e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "Elbow_45",
+      "max_surface_error_metres": 7.186499638366285e-05,
+      "rms_error_metres": 9.772750704192652e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "Elbow_90",
+      "max_surface_error_metres": 7.177724895075906e-05,
+      "rms_error_metres": 9.761745114029547e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "UpperArm_Twist_30",
+      "max_surface_error_metres": 7.195344455828437e-05,
+      "rms_error_metres": 9.778983864914308e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "LowerArm_Twist_30",
+      "max_surface_error_metres": 7.20257000129376e-05,
+      "rms_error_metres": 9.778288878527331e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "Wrist_Forward",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.77719866210127e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "Hip_Single_Forward",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.780763120929252e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "Knee_45",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.780782629673697e-06,
+      "finite": true,
+      "active_correctives": 4,
+      "passed": true
+    },
+    {
+      "name": "Knee_90",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.784085728580081e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "Ankle_Dorsiflex",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.775751892185441e-06,
+      "finite": true,
+      "active_correctives": 0,
+      "passed": true
+    },
+    {
+      "name": "Head_Turn_30",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.777990762985649e-06,
+      "finite": true,
+      "active_correctives": 0,
+      "passed": true
+    },
+    {
+      "name": "Head_Tilt_15",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.777966998750996e-06,
+      "finite": true,
+      "active_correctives": 0,
+      "passed": true
+    },
+    {
+      "name": "Torso_Combined_Bend",
+      "max_surface_error_metres": 7.171392700487153e-05,
+      "rms_error_metres": 9.769136289911678e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "Torso_Twist_Left",
+      "max_surface_error_metres": 7.164271678190109e-05,
+      "rms_error_metres": 9.758156236750863e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    },
+    {
+      "name": "Left_Clavicle_Only",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.799106598197805e-06,
+      "finite": true,
+      "active_correctives": 0,
+      "passed": true
+    },
+    {
+      "name": "Tail_Combined",
+      "max_surface_error_metres": 7.192538450391012e-05,
+      "rms_error_metres": 9.777858652446716e-06,
+      "finite": true,
+      "active_correctives": 2,
+      "passed": true
+    }
+  ],
+  "root_bone": "Root",
+  "bind_pose_count": 22,
+  "uv_max_error": 0.0,
+  "normals_finite": true,
+  "passed": true
+}

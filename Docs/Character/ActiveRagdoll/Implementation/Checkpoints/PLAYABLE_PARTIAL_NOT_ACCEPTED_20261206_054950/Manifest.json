@@ -1,0 +1,843 @@
+{
+  "id": "PLAYABLE_PARTIAL_NOT_ACCEPTED_20261206_054950",
+  "status": "PLAYABLE PARTIAL, NOT ACCEPTED. Loaded hold/drag/lift blocked by structural arm instability.",
+  "sourceRevision": "3b20068b9ce03f7425644cb6ef91fd42d2d171e3",
+  "runtimeRevision": "Playable10-grip-loop-preprocessing-off-fault-release",
+  "rigFingerprint": "249520b4bf2a4cd215bb00191c1ce042",
+  "scope": "Experimental code, profiles, saved scene/prefab and selected evidence. Requires existing protected R06 model/material dependencies in this workspace; not a standalone Unity project.",
+  "rollback": "Compare current hashes and restore only intended experimental candidate files. Never reset the entire worktree or overwrite protected R06/V20 source assets.",
+  "files": [
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/R06/PhysicsFirst/PF_R06_PlayableCandidate.prefab",
+      "sha256": "7692929C65DAEFE80102476A51E9B25DA6E7B8C56DDCC16BC962726A204F0FB4"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Characters/Cat/R06/PhysicsFirst/PF_R06_PlayableCandidate.prefab.meta",
+      "sha256": "30D075113D16F195527EF2B1F881E158E2002689A416696CB47B53D90DB956D4"
+    },
+    {
+      "path": "Assets/_Project/Scenes/Tests/PawArena_R06_PlayablePrototype.unity",
+      "sha256": "EE30B4F09EFCD643275A993195589E22F75AE2E2A92EB6D1CED0D36ABA66CDD8"
+    },
+    {
+      "path": "Assets/_Project/Scenes/Tests/PawArena_R06_PlayablePrototype.unity.meta",
+      "sha256": "1BC6EA8B5959223E4BCE2BEA3CAB9398ED92BECD247A9CEEE31E5E06D43AAD92"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst.meta",
+      "sha256": "D3581F276D6FCA5FB5206D33E6934638C31AD0FC00304FDF35279133295348E6"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/ArmActions.asset",
+      "sha256": "FD6E3943B2535B7441E9D8F110F230D8438B723DE84E07863CCDFBFF738B94AC"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/ArmActions.asset.meta",
+      "sha256": "EDB49994FD92111D79795A3E709039CBC71E6C52119AA3977BC6B170EEA44465"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/Balanced15.asset",
+      "sha256": "AD61987E38091FE0D9A453203E67DB7556D76C6E6C202A93BBC8F809D921E63A"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/Balanced15.asset.meta",
+      "sha256": "B2651A95C141555D9456BEE3B992F4094E9581B32C1364D506AB3B1DD58CC203"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/CorrectiveSource.json",
+      "sha256": "B5F710D37E6BFB8C16F9DB8EA50D58DBB104CA5DC35B04C988B38F5935C2F1EA"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/CorrectiveSource.json.meta",
+      "sha256": "5C4445C84EABC6EAD8B7D6DEDDD5481C0486B641725BCF1AAB76F6567E03EE93"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_0.mat",
+      "sha256": "A72EE91208563CACAAA0E9E52232830741D4FED07ED13F40C69DF9DF548EAA3E"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_0.mat.meta",
+      "sha256": "A56749E77FFC6CCF5A6EC8AB3A20D8E930F7A1BD9128E7FCEC563ABD96592FDB"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_1.mat",
+      "sha256": "067D0BAA262B9EB317D1521EF9AF668C864EE831C2E016AAF20DF4A61B96712C"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_1.mat.meta",
+      "sha256": "12DEE68A796D7BDBE33D92565D2B74391ACB630524BBE61260AC8B97EB4513F6"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_10.mat",
+      "sha256": "624874CA92971AF5530DAB15C86AAF525A93C14C49C62F3DC8D38621C161A3BC"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_10.mat.meta",
+      "sha256": "71286DBDB546441C0F7E0525AEDED9FDD353CCFB496D86AEDC5BDDD33A067118"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_11.mat",
+      "sha256": "4631005EE13E6AF11BCAC93F4A70FD8C0E060476CA953DDBFFED9C7F3B08DB67"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_11.mat.meta",
+      "sha256": "28163B242AD27F3F2C71F5C28ACB49EF9DB7D0212D5399E23EBA52FBE1FBA041"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_12.mat",
+      "sha256": "36519F4D0977051966DF940EFACEC2A384232CEC1F0D5ACB71FEFBA331857FF2"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_12.mat.meta",
+      "sha256": "76D76A6843B81E139080243F6E6E59EC9DFB0DE5AC463AE81CADE685A1D474D0"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_13.mat",
+      "sha256": "7A8B9834E24AE932EC5A58A75C55847EC3D653F2080E139377987E79AEC761F2"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_13.mat.meta",
+      "sha256": "55901001132845367133F116F9BC269597CBE28AA1744A5D697830A9A6D82C44"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_14.mat",
+      "sha256": "304407185A2E03A520FB52A950ADE974AB1B261BDCBB7DC5FD05CB1CF844A3F0"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_14.mat.meta",
+      "sha256": "31BCD2A58F6F1FEE343311C3D5CF2CD335F969F7BE5C3D085147EBB95F3A77B0"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_2.mat",
+      "sha256": "5BC072ADA0C78661963950181B169C0529589868CD6C20FB6285915F827F546A"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_2.mat.meta",
+      "sha256": "C655274F92B0839E5BDD153F3D37BB8B754A4FE9BF3A1048DBB89F95DECCA7FE"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_3.mat",
+      "sha256": "B3589222881D01383EE8AA19D3EC55C0B4B3BC6F0ADAE98D703E4A932F2B8533"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_3.mat.meta",
+      "sha256": "61C703485FC0928BA1BD7902CF58E3C541D8EA706F38C800738CFB809C348AD6"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_4.mat",
+      "sha256": "56F3C7F8EF3B8F168D93C5324ED4D64223DE3005938654445523196858B06D89"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_4.mat.meta",
+      "sha256": "1D885FA7A8F4944DC88763E911CC9BAA92F6B1507AB2983B1B13BF89E388D31D"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_5.mat",
+      "sha256": "35590D2DA2D6AF2D781545F0E02C50F9D4F8D559EF53BDD8DCE9D9D0AC98BCFD"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_5.mat.meta",
+      "sha256": "D540F5ECB6D98327581F5C6CB9974EEF797C0BF68542EDBB17F3E543572EDB29"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_6.mat",
+      "sha256": "FAAB5A3EB53B44BF4A504668EE8EA44CF273D94A4E8121E5085749C5EB20A577"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_6.mat.meta",
+      "sha256": "3BDC1AA94854E6887FE891103C16461F7DF5D98B0576AE90C30DCA019E0A5C7D"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_7.mat",
+      "sha256": "A4066425CCFB827EEEE55A87F6EFDCE231E7ABF7E1F2730168B913DAE0C5A32F"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_7.mat.meta",
+      "sha256": "6BE9FFCD73B38BAC4DE22FD7A6F41DAB834537E13049F408D5E07A6CD8A259CB"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_8.mat",
+      "sha256": "3CC47A3DE1E860ECE599349D93C3C68C9F69FB96264EBC21167BB2A75D58B374"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_8.mat.meta",
+      "sha256": "D7B2AE167E05B10271F196743759B255A0F887E0A8BE05A02A0D847856A84F57"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_9.mat",
+      "sha256": "8BA99E5F0169DE680F1ED3B52A71BE9EE3FAB3625062814F7C5FCF59B492E552"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/M_Physics_9.mat.meta",
+      "sha256": "15988C95CDCDDC4165C90CCCD055B6A4DB6E8028BC1C08D1D9F20179A3C9E526"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/MotionExperimental.asset",
+      "sha256": "7AB50F1EB25764202DDAE1B6C579D4C5FA3ABE4E45144BA2AF573084F0CD160E"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/MotionExperimental.asset.meta",
+      "sha256": "940212AB031797917E968BD5FD6CB9D9059D75263F7161C1C20B23B7D0FC42E7"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/PlayableArms.asset",
+      "sha256": "751A914F5AE2FFB770AD380BE2914A31DA6577F94D3144BDDE1AA2AEB72DDCA7"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/PlayableArms.asset.meta",
+      "sha256": "E1ADFE4F842308D7C698FE1B43FF0CB605EFFA7CCEF429C7C982979DECC75E05"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/PlayableMotion.asset",
+      "sha256": "F02624C6DEAB23E40B153998B36408688212B73B1D808EFE265A4C73793A6A71"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/PlayableMotion.asset.meta",
+      "sha256": "1D1EB9C7D49D71F6E7388C0AC84F531FF2F72C8000C9CD73967B9B0583005517"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/PlayableRig.asset",
+      "sha256": "06C123136B4F929F0F56FF59C3D343F9C6F975B06D73199CE2F133C6CADB5351"
+    },
+    {
+      "path": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/PlayableRig.asset.meta",
+      "sha256": "5FE5EF9017A2C97E68AF0D97CFF3BEECF5A4B58C67C7E187BC19DE04AF52331C"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst.meta",
+      "sha256": "BE74A63D3F6904B2A9DD7A9CA21AFDBF753133276D484078F3032471C1BFEFBB"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/PawArena.PhysicsFirst.Editor.asmdef",
+      "sha256": "E7BD205AADBEB93A09790F25012F87EE684BF31C796596D506D148A2EEBBEA1B"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/PawArena.PhysicsFirst.Editor.asmdef.meta",
+      "sha256": "D3264527FC5DED82B9B6C80259894705C471AFBFE254311612F22511A2187EF1"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06ArmInteractionValidation.cs",
+      "sha256": "3700B9D63749150F61E646FAF675FF2E433CBC3572CEAB5D78F6BE9732DC32EB"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06ArmInteractionValidation.cs.meta",
+      "sha256": "A7C991817017A2B024FEC2E3C1B35C7B6EF210CD29FD0E5D50B5772E400F6437"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06AutomaticMotionProbe.cs",
+      "sha256": "367E2B09A13EE4F385F14D44E7FA8BD20F2285ABCD08C69D23D42C8E21FB807A"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06AutomaticMotionProbe.cs.meta",
+      "sha256": "4264E1BD39A29EA25EE668F31B4416D374F72E92D8F92BBB01226E0D1CE32F4C"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06AutomaticPassiveProbe.cs",
+      "sha256": "EC868AB994A0FCB794BDB4A7606B14C3E4CBAB47036A149F58B4986ACB810E92"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06AutomaticPassiveProbe.cs.meta",
+      "sha256": "7AC37A1A5C84ED13B9C47786990DADD39E6679A61A3D1649BF65D4DF9F55D31E"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06CorrectiveValidation.cs",
+      "sha256": "F2418A626790CCD6F3F80E58FFBC8E0EECE00C4A43537FF3F6189853BFB059FE"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06CorrectiveValidation.cs.meta",
+      "sha256": "20ED69C2E3EF346FB12880E8757080FB937FADF7ED4C93131AB6F3C7B0873EF4"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06ExperimentalMotionBuilder.cs",
+      "sha256": "018E49AA9F05728D779B59231F91B700A3381BBA9416BBC4FD6F562F30CAE65E"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06ExperimentalMotionBuilder.cs.meta",
+      "sha256": "C76FEAE801F867B48E36734CC6E93B4465E7B4B073BE983E8EDE2E46FF2D7270"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06ExperimentalMotionCapture.cs",
+      "sha256": "60342A336C6F01C2A7C2F458FE6C63A67E53D7676D9AF4B25249A7E121C8FA19"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06ExperimentalMotionCapture.cs.meta",
+      "sha256": "C53CDC535ED9C71EAAB6ED1B5E273F5E54844E76944FF7BA75DD21DB2453D63F"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06ExperimentalMotionValidation.cs",
+      "sha256": "BCBD29B4DC0B8A9C1CF24DF57299EA96D4168312749F3191BBA9118260BF0E66"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06ExperimentalMotionValidation.cs.meta",
+      "sha256": "7921729CF8426F34CE1E6468FE5B117F3E685BC67610BE647D2989E6BB04378B"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06FoundationRecovery.cs",
+      "sha256": "5E90485B813AE75B155119D54858F3FC770FA110C70CD4F019C766E9DFA4776E"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06FoundationRecovery.cs.meta",
+      "sha256": "CB57E9ED4E3C09C7DD56F2BD8016EFE7EC1A655ABB714AE4B4443E861D9DBEDC"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06GaitDiagnostic.cs",
+      "sha256": "BCE1405A813153F9A9943B5F8E35486BB37EE7FA7B971224C894C0BD67B27682"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06GaitDiagnostic.cs.meta",
+      "sha256": "FEBF7A8561B42FBC89C588EFA0776738EECB8D5682E2B43ADD33C6EFE6EC686A"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06JointFrameProbe.cs",
+      "sha256": "719918C737479AF7DED63C28D2B708F21A959EC40CB96533CF33F7E1A119A966"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06JointFrameProbe.cs.meta",
+      "sha256": "1EACD58B0F749D76E972CA74114BE93C3629C772C848928E102C948A5D686FD8"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06JointTrace.cs",
+      "sha256": "CE02B15327A631326DFE808118999E920BB982E480E22A3D70971DA35457CFA8"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06JointTrace.cs.meta",
+      "sha256": "5A13CB707F103478F8AD52988BF496E45844F092BD71A31375C4C926C929F7DF"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06MuscleDriveProbe.cs",
+      "sha256": "4CEBC785E9B1B33A91DF7389C4130376A7890794E36F99114362044BC2B9FAFA"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06MuscleDriveProbe.cs.meta",
+      "sha256": "C4734059DB36D546910C429579A46E11F8B3549A000ED03863CA4742442A5D23"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PassiveValidation.cs",
+      "sha256": "D83B105710C63706F7111024A0DD0C24105048F62095CF23A1FB5F426DF4B2A7"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PassiveValidation.cs.meta",
+      "sha256": "E2A78BB639A4D5968DD426B84712FE121272483865CCC9DF70E31821EEE3FD07"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PhysicsFitReview.cs",
+      "sha256": "349F3DDFECB84E42B3C444B405A1E54EFA61DC8A1E2D90F5BD9CFB812377830C"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PhysicsFitReview.cs.meta",
+      "sha256": "405626B0CC784B11B9CBC596C40C775F22BC63818AB42BA07A7B67D00C963FDB"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PhysicsRigBuilder.cs",
+      "sha256": "0CA1EA9FF58024069774F98330BAB4C9BB7AA2A66F162FDAA8CF0A82F3D2E79B"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PhysicsRigBuilder.cs.meta",
+      "sha256": "EC5B2060143EB6344E3B8D041BDBBF01F69E1BCC2F3463B1A89290A6EFFEC59A"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PlayableBuilder.cs",
+      "sha256": "C07226EF56F9F005921A0E7C9996EBDDE8C8D0019960F9211EA3AFC18B8E693A"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PlayableBuilder.cs.meta",
+      "sha256": "D03811AEAE497ED92E9C489D5457D3112F26D6B75512981E8386B3F490DA30EC"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PlayableInputProbe.cs",
+      "sha256": "2CDC12EF74EAECF3EE566E728923BFCB202F69BCD1A881ADA5BE4901206E390D"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PlayableInputProbe.cs.meta",
+      "sha256": "B280EB039A6B17516AAF8B16E7807914B687F3C915BAC28549B00B075993993B"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PlayableProbe.cs",
+      "sha256": "9CAB4B39BA38E54876830864289CCCA2D563A6CECE90600B3F7983DBD9CFB2B1"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PlayableProbe.cs.meta",
+      "sha256": "BC699A48189DAE1CEEC67B5573BC4910072B45D7614090F7F8FAAD5058DD11E3"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PlayableRegression.cs",
+      "sha256": "A073AD7870A347DAB9743062B423D8D5B4C6FD2AB8F479FC3D712FF294C0B63B"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PlayableRegression.cs.meta",
+      "sha256": "FD3E436FE0778758923FDF0EBD9F94D95861B01C1A67B86121D40A72BF927AED"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PurePhysicsFixture.cs",
+      "sha256": "C2C62A05214C4AA53653CA328F42BF379B7F20B5AAEEC891382F9B78186C2810"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PurePhysicsFixture.cs.meta",
+      "sha256": "27CB8FC38CD519D3099CB31C2B90F6EB77CA1DDA8A4882F77D66DA7F7E4A9D0F"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06StructuralEventTrace.cs",
+      "sha256": "9AC7B688968ADB24FEDD80114F8B15160024D99697AA55C8272524AC2C394BF8"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06StructuralEventTrace.cs.meta",
+      "sha256": "7E9F83351B16941E06CA1CBCE135E025202C1144E08116C1E9B2899B372F92FB"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06StructuralStabilizationProbe.cs",
+      "sha256": "CB87FDD152FB59F1699E397C7D9B7EEC6B9A6D2DE3A8355D4507F99EE8C8812B"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06StructuralStabilizationProbe.cs.meta",
+      "sha256": "0453B2A4E68B55B361D35669680F2C86A84A5C53A09311A8B1DF081841713AAC"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06WholeChainDriveProbe.cs",
+      "sha256": "6EB21DB2E28286CA057D87E09D9F8EE627739316EEF580832D96656E00E5BE07"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06WholeChainDriveProbe.cs.meta",
+      "sha256": "7FDC013A45B75A56C8EB3A42DB5C2DBF0E270E22F584A37726A74EA38C85A383"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests.meta",
+      "sha256": "25193525555D8F2D4E46E51EAFE572DA15C97F06240D0AD3BE5104F2838B4C0B"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/ArmAndCorrectiveTests.cs",
+      "sha256": "AC9CB42E60F4B73BC5D1B6B75C34A210CABFF7A84EC2D834B08ED468AC873E9C"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/ArmAndCorrectiveTests.cs.meta",
+      "sha256": "B8DB8750A0ADA236B8A4B725E969F9A13EC47B77E2E52E35D1E7E14211AA4A95"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/ExperimentalMotionTests.cs",
+      "sha256": "4C60B8DAAE3B8F5E1E486803EE0803172ABAD8D42CF1A6478A7B73C79078920D"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/ExperimentalMotionTests.cs.meta",
+      "sha256": "E48696E1D9F91F907993CFEE95F730CEFFB4DBDD0C6211201FBFE592977F7DD0"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/PassiveRigTests.cs",
+      "sha256": "27A0B35A7EA4B1FDEAA013EE7070160C39D762578DC962AE72A22512465CE393"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/PassiveRigTests.cs.meta",
+      "sha256": "14A06128CCB15CA1157D1E1522036E1C70F965FB05B3874813F374CCCE26DEA8"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/PawArena.PhysicsFirst.EditModeTests.asmdef",
+      "sha256": "F60C3B9B4DCE852292A2551C93A7A18423A8A9ABF7EA1853E1EEACB27F4CF498"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/PawArena.PhysicsFirst.EditModeTests.asmdef.meta",
+      "sha256": "F4B2E51CB30DD53FC0A718578D2D63AA9A9902D395EB37A9E7432F3B97DCBE70"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/PlayableMotionTests.cs",
+      "sha256": "00D21D43CCDCDF040268C13BDBDDE23CAFC65020150CB618B4450C1868712288"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/PlayableMotionTests.cs.meta",
+      "sha256": "96806209F9EFD968DA46C3304DF5E9D5C5CA9C47E843F0B712654E5624C2D252"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst.meta",
+      "sha256": "DDBB85E214D3C33AB7840EDD4A829CF17FF8EE2A2067E24D41D211C9A3E4FF01"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ArmActionProfile.cs",
+      "sha256": "E3DDA3B3A6C534F65D5C968D7B1883FEA648135B6C9742FF4FE9D374E57B7434"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ArmActionProfile.cs.meta",
+      "sha256": "DE1FA805C837A3DC23F4B1FD13819DA94035733B68922664103ED4BC80DFC5FA"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ArmActionState.cs",
+      "sha256": "FCC8173D891ECE77FB96427BA578A3BC7C11F58AE2BC4AF2DC8145998A6F8727"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ArmActionState.cs.meta",
+      "sha256": "3338BB3FC9804180655A49C8F4389467DBFF1E3EA96FA1701BBE8939281E1E39"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/BodyInterruptionState.cs",
+      "sha256": "21943BCF42AFD1A4A85264C30C0396648FA7F98EAA5E69F4653EAC3D0A5BE251"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/BodyInterruptionState.cs.meta",
+      "sha256": "B396F832C3C94B5937A12123A9F7FC4437FF73965B80615A59DFCE3B3EE33C58"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CharacterRigProfile.cs",
+      "sha256": "6183C112D95C65E726CFBB9305A0031241E44EFADB4872A6401D29640DB71C2E"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CharacterRigProfile.cs.meta",
+      "sha256": "31BE06034A20EF499F7817F5C0688464DE1734213875EB7B20CD62854627A4D8"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CharacterSimulation.Arms.cs",
+      "sha256": "CB8820EE320ED07A1576E28BF7E3EFA4AEC090FB145C85D2195BF50294E2B300"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CharacterSimulation.Arms.cs.meta",
+      "sha256": "3A0DCDA1F47749727842CD5A3FDEEA41AAB29040544F1A88607C403B716F7BEC"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CharacterSimulation.cs",
+      "sha256": "336BEC6DC2D7BC327D27AE2E2C916CD0826D020CEC43A7B87D8B7BED5FEECC0C"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CharacterSimulation.cs.meta",
+      "sha256": "2A92896F27F028CF0D6F7FB5A8FDAB936F343F2989C3B3B8DDE394134324B067"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CharacterSimulation.Motion.cs",
+      "sha256": "7E88253381EA7269526412BA35D1180C0669D6D0218DE206C1A881A902AB644D"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CharacterSimulation.Motion.cs.meta",
+      "sha256": "1EEA0B1FCDD23F611BA2951FACD2ED73FA5F293D216F861A41CD827547D03055"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CorrectiveExpression.cs",
+      "sha256": "0B48257A4573FDA75A61B953297E3626DA1B769EBF3DAF8368F97FD9CE0BC10F"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CorrectiveExpression.cs.meta",
+      "sha256": "FB8C1BEB50991DF8AD22BD8BAF20212AB0D0543F4329636104F6CDEA0C027B4A"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalFootContact.cs",
+      "sha256": "DBD4B9A451DB69EBEEA401238B9FB647BF898BB9E76C51A354344C8853188E8F"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalFootContact.cs.meta",
+      "sha256": "B5478EEA33D7E51621A77DA535C25FE5A7F59E9AEFF95EBE29B767B8C2423241"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalHandContact.cs",
+      "sha256": "80F9378421527A78AA85ED03239806C84085D8FE2AF3518FE95F92849B87818D"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalHandContact.cs.meta",
+      "sha256": "CC8941D588A14C346B2C177329942F3D5392EBB909904AC4F05810278ADCD83D"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalMotionControls.cs",
+      "sha256": "E8F2043AD4AE39DDC94FECF60549AA8124DA78A4A8B05F6DA2E184FFA6E5AA4D"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalMotionControls.cs.meta",
+      "sha256": "5F3A002323F918E522CE0CA992999462AAA7CA2792DE5E0AF0CFE8C4FF497531"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalMotionProfile.cs",
+      "sha256": "363CDC2E137EFB8738FAB46C18CEED790D33ACDA54828148F799241FDC4EB248"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalMotionProfile.cs.meta",
+      "sha256": "73A22512941C3BDEC6F2AFEE44E5EB10BAC7792146667E2ECA57CA47EA31BC97"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalPhysicsPresentation.cs",
+      "sha256": "D0F9714AFF23E0A31559ABADC9168338915A85D2A94389B4171623F47B085B4A"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ExperimentalPhysicsPresentation.cs.meta",
+      "sha256": "A7A528B86E7DCEDAD5A303EC8B26F035454211AC83E597BAC0F832FC3B6B0919"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/JointTargetMath.cs",
+      "sha256": "DAB965E683C1C9269DA7DEB393A48D318009E6E19B31C2DB78CF1822DB12AD12"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/JointTargetMath.cs.meta",
+      "sha256": "F9C5AA6F104CFB6B0C0200210640AA6602CC805759E05DA13BAE76CB65AEE53D"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/MotionAnatomy.cs",
+      "sha256": "B54F99519CDB26100526FA9128FE8604EA07EEE63ADA127980D5A7520F8D4E42"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/MotionAnatomy.cs.meta",
+      "sha256": "BA30EED095F03C642403DF6FFBC56DBE027537EC727328AF571FBB6D2815220E"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/PassivePrototypeControls.cs",
+      "sha256": "2749557C689A56CB40201FB3D664E7AE62DC4DA11CA5CAFA1A65D6DF941352D3"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/PassivePrototypeControls.cs.meta",
+      "sha256": "93D28B0EC39477D0A382974A01C3A78EF05F97CF629B2B8AD5E50582855A682D"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/PawArena.PhysicsFirst.asmdef",
+      "sha256": "C9F9E9C642F3AF218135DDCDB2C56567194353E2570E37354BE2D312E9909410"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/PawArena.PhysicsFirst.asmdef.meta",
+      "sha256": "58B59DD7865AAB359A579ECA97403D965F5B306FCBA8D967863D067D0E0A49CD"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/PhysicalGrabbable.cs",
+      "sha256": "54A9FC3EFAF936C47929D2A76D8E76F9D5410D43E7D891A4BFF44AE255E623FF"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/PhysicalGrabbable.cs.meta",
+      "sha256": "5DD51FC4BE50632A3A688A91F425367A14BFE5F57B34124F17D1656AE5679A44"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/PlayablePrototypeControls.cs",
+      "sha256": "C30A3BBA6C79CA26AE6F3DF8C1F8F6196711C7D3AEFBE25F3FEE6CBBFE77AF88"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/PlayablePrototypeControls.cs.meta",
+      "sha256": "7DC8AB7EA0F6FA70B79B6FF567EBBD16E3579B61CF18D436C66A03E91DCE8C32"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ProceduralMotion.cs",
+      "sha256": "A2DD0E19C2594A224FA8B61C341DD6A79F72708D73107075ECD1EBB2FF4CA7AF"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/ProceduralMotion.cs.meta",
+      "sha256": "28BC81B514C22049D5E96753A8BC884578D0BBDD8462C66B2CEE93BBBC1E0B92"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/R06ContactTrace.cs",
+      "sha256": "F0EC138A135BA6E6F17DA2890DFC2218BE8A738CC2E25A0C0FAE4228D4E7E01A"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/R06ContactTrace.cs.meta",
+      "sha256": "760BE817F10DA44505855A8A5D897AAD0D31E9A25E62F75133759129EAD8595B"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/R06LoadSupportProbe.cs",
+      "sha256": "7EB12342EB9BDC92B29495AF8C440F2EF75CFFBF1060F09DC8F8C2B329E2C5EC"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/R06LoadSupportProbe.cs.meta",
+      "sha256": "B4C76C9271E83359E116A2BE87EC966E4F2F9267159C4AD22AB0F8AA6305F48C"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/RuntimeCorrectives.cs",
+      "sha256": "F2C23AAC957ED434803E6F18D8690486244E509256C7030CABFF09FD69098B26"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/RuntimeCorrectives.cs.meta",
+      "sha256": "91B47B0ADD4019EFC4D6E6AF3CD996C95CD4BD40465B717898F94CBD92F7A3C4"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Master_Implementation_Progress.json",
+      "sha256": "DACDAB26E56D2F1540E766926BC549F072AAAA3B3ECB1339FAB5950FA0A95636"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/EditMode_20261206.xml",
+      "sha256": "88B0A3D067562A7AEF9353E1DEF6ADC9AAA7E16104103F7DDFEA635C07AF7C2A"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Input_Integration.json",
+      "sha256": "BE569FD18ECFA1C45EE0305E1A99E4BCF3A6C898A6A3ED979E645161ACEA518F"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/BackFall_Contacts.csv",
+      "sha256": "6795E51BDDABCDA82087851D0159B527DF4023851EC1D955919FB55DC7AC7D4A"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/BackFall_Structural_Joint_Worst_Events.json",
+      "sha256": "550BF308CA0DB0D2019C54A3CB075CBFBA52D27E8E86135D247813ED05C253C5"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/Drop1m_Contacts.csv",
+      "sha256": "3303F6D4E9B82BC501EE40241F6C130AA1F0E2E8EBBCE43722D2AD67C826312C"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/Drop1m_Structural_Joint_Worst_Events.json",
+      "sha256": "8BC3C6D8CE0C3010FCA428ABE2627F6CC21A16ECF5B19D7B01B2662F06340530"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/FlatFall_Contacts.csv",
+      "sha256": "E021C9E227D298FA7FF2B56F732B2B4CC2C8994876F8CCF38CAFC701B1CAD8C8"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/FlatFall_Structural_Joint_Worst_Events.json",
+      "sha256": "55E1A558C4A767B0509B04A9696F2DCCE2FFE09565000B0D8A7A53CACF01E681"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/ForwardFall_Contacts.csv",
+      "sha256": "E021C9E227D298FA7FF2B56F732B2B4CC2C8994876F8CCF38CAFC701B1CAD8C8"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/ForwardFall_Structural_Joint_Worst_Events.json",
+      "sha256": "F5A1260C0DD454436BE2937881F0EA1B5BCFE6017890F4DE8EF6AA0E883AF42D"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/GroundCompression_Contacts.csv",
+      "sha256": "5A28BC11E82AA137E2BB3D20560EA99DDEC8C79591580CFA1E313357C5DF96F2"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/GroundCompression_Structural_Joint_Worst_Events.json",
+      "sha256": "3C3AABF50D4E64EA12B9DD7B0B6BADCF855312B8A1F592FC5E64BA69E0A0AA34"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/HandImpulse_Contacts.csv",
+      "sha256": "6D51186FB07AFF5F5F16939FC384839073FDD815309041AF8E6C0185836749D5"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/HandImpulse_Structural_Joint_Worst_Events.json",
+      "sha256": "944C529F0F548916CBE8A59523725E3ECD49972EE4000A920669295E3D58B898"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/HeadImpulse_Contacts.csv",
+      "sha256": "FE5797CC13D8004D5C2B1CAFD838779085F779C11447EC7BD8AB213B803F3056"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/HeadImpulse_Structural_Joint_Worst_Events.json",
+      "sha256": "02F96F4ED42F06746A8048BDFB4EEDA66B8864B7AE1D497EEC840C9AC13DF34C"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/Lifecycle.json",
+      "sha256": "701463A9C4D47BCB04D0038B8B63007DF5047F621FABFA4B1FDB52C930709C56"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/LimbContact_Contacts.csv",
+      "sha256": "55C70187E5CBB5B0E1BF5D0424F37F9E3E115F33BB4C578FBBBEE50FC978378A"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/LimbContact_Structural_Joint_Worst_Events.json",
+      "sha256": "A781B05B8E2FCD359D3A4A32E59C9CF7134527172E48055579D51E7D6B25CA90"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/NeutralRelease_Contacts.csv",
+      "sha256": "C5A8D704E5A7FE42EF40D7C2A1A5F4720BA52F9DC3E84DAE78A7757454FFD260"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/NeutralRelease_Structural_Joint_Worst_Events.json",
+      "sha256": "7D1BB952580ED6C6256B8F82C4F61F9704E503094979D1E2B5DEAA07B384D344"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/NoGravityInitialization_Contacts.csv",
+      "sha256": "6133275AAE5AE764612DC09548C9BEDDC4EB9D779A0AA38C4DAE360DB5EEEFDB"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/NoGravityInitialization_Structural_Joint_Worst_Events.json",
+      "sha256": "E555F0F37BB21FBE1137F16C7094BA23F7A5402D7A0EEFB1A270D826673E6303"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/Passive_Regression.json",
+      "sha256": "3940562EA7CB81E95593DBEA0599985989A52F49EE8162CA229B9AD6B01232F4"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/PelvisImpulse_Contacts.csv",
+      "sha256": "87ABC379F95AAC51B0A975533216D4A49F905EF6556DA36AFEF9E7444F2640A4"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/PelvisImpulse_Structural_Joint_Worst_Events.json",
+      "sha256": "5E2C9B6B1DD9BE41B7AF8A67E40DD9AA582C03C1BA3227540BD209FE7CC2985F"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/RelaxedRelease_Contacts.csv",
+      "sha256": "76DB922DD424AC84F8A6F6B000C41B438D06A03F5D78127C9A0F22CAA21C8FBF"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/RelaxedRelease_Structural_Joint_Worst_Events.json",
+      "sha256": "F7253113DBD05C73B633577B7DECF9C6C296AC6491FCD995CDFCEDFB65926F91"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/ResetAfterFall_Contacts.csv",
+      "sha256": "F4D6E572A54E427C6568F488142E2FAA3B506CB1B18AFB8B322C5054A81A1096"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/ResetAfterFall_Structural_Joint_Worst_Events.json",
+      "sha256": "4483CEABBFE8025B79702DA06883E93E3394C4820B5EBE4EF2B420C63766C0AB"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/SequentialImpacts_Contacts.csv",
+      "sha256": "2E8706946493A1D19B129A1F91C23BA0C5A178C0C011CFBD2C66E2AFD0223CB0"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/SequentialImpacts_Structural_Joint_Worst_Events.json",
+      "sha256": "0E7C0F305559B6C721E67C7FFB24D2E01050BFAAAF1B8FE44B459C7421B512CC"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/SideFall_Contacts.csv",
+      "sha256": "B3A1F23B1EECEA1D4FF4CF4DB4B54A3308EBF3C39C12226502C51170D5810DE4"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/SideFall_Structural_Joint_Worst_Events.json",
+      "sha256": "33198AEDAD543944728FF74AD7966C55E65598A53026C5ABDAE9B6AD9E0BA7F6"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/TorsoImpulse_Contacts.csv",
+      "sha256": "A4DDBA33363F16C43C090D223D940ABF81D9D9887FABE5B2D9A655ACDE5F204D"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/TorsoImpulse_Structural_Joint_Worst_Events.json",
+      "sha256": "4591CAD5BD7279F218DE0BD889B8DE523AFCB4A39E46461991DB1638BEE76C8F"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/TwoRagdolls_Contacts.csv",
+      "sha256": "EC66413A102EE4A885074189F875483F1BB08793AEB786160CFA7CBFC30C8183"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/TwoRagdolls_Structural_Joint_Worst_Events.json",
+      "sha256": "B7F077854F34F62A0254D636E62D2A4E45F98BC9AA927BB0843841E4F21736B4"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/WallImpact_Contacts.csv",
+      "sha256": "D807BDB57CD37A20F3F0A4BD7E591DB1C1B8639AF32A05311BDC89EF6D942A51"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_20261206_012202/WallImpact_Structural_Joint_Worst_Events.json",
+      "sha256": "72E8F3D782CAB6E877FCA264A82AA1F6FC48F226752562692003D9F7FE3549B9"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Run_20261206_011326/Continuous_Gameplay.mp4",
+      "sha256": "F7FC59509353C8219A53411CC601FCF7171034E647AF23B059D188B466ABB61B"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Run_20261206_011326/Functional_Observation.json",
+      "sha256": "8907C97428A727289FCD13FB349375CF791152D0C865AFF6B6086A2B87CF9E0F"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Run_20261206_011943/Continuous_Gameplay.mp4",
+      "sha256": "D566C59A91CE815FD1DF211BC9FE1AFE6E1C271B4ED37880DF115B733558D879"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Run_20261206_011943/Functional_Observation.json",
+      "sha256": "743C2434519AA13AC6A39DDE6760F34C9A0E482881F614166995623C0573C802"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Playable/Status.json",
+      "sha256": "D0CF1ABFFA4CBF6E6BE0620A578AA1EAF47EA5C486673CC8B4BAEDFE18B5557D"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Protected_Asset_Hashes.json",
+      "sha256": "9E07B66A2764F764A5C6B48058EA9946DC9D0E8A1A6FB36D3B4D7754AE30C08A"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Protection_Verification.json",
+      "sha256": "30DD30DF739978618378EC894CE324BCBAF626650EB0CC05BA19FDB0216BF132"
+    },
+    {
+      "path": "Docs/Character/ActiveRagdoll/Implementation/Prototype_User_Guide.md",
+      "sha256": "1904A43603C58BA7AD2096E11127A663ECF10C743DDD040BA62DB6BE99EA25E3"
+    },
+    {
+      "path": "Tools/ModelMaintenance/Protect-R06Implementation.ps1",
+      "sha256": "480BC990331FAFCF53D22CABDCC69BD3CEF6F858FB14412F617BD18D6CE9080C"
+    },
+    {
+      "path": "Tools/ModelMaintenance/record_playable_observation.py",
+      "sha256": "D3D4CAC9CA388E152946BE999E7D96CA9F5E361F5BB156F13C81F15A7D16187E"
+    },
+    {
+      "path": "Tools/ModelMaintenance/Save-R06PlayableCheckpoint.ps1",
+      "sha256": "09D6BDB52046D2FE731C075AFFD4F8B77C55CF32A4AE48053C9543829DEA92A8"
+    }
+  ]
+}

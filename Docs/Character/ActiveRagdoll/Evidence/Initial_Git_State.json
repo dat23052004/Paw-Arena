@@ -1,0 +1,4 @@
+{
+  "status": " M .gitignore\n M \"Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset\"\n M \"Assets/_Project/Resources/Fonts/PawArena UI SDF.asset\"\n M Assets/_Project/Scenes/Main.unity\n?? Assets/_Project/Materials/Characters/Cat/R06.meta\n?? Assets/_Project/Materials/Characters/Cat/R06/\n?? Assets/_Project/Models/Characters/Cat/R06.meta\n?? Assets/_Project/Models/Characters/Cat/R06/\n?? Assets/_Project/Prefabs/Characters/Cat/R06.meta\n?? Assets/_Project/Prefabs/Characters/Cat/R06/\n?? Assets/_Project/Scenes/Tests.meta\n?? Assets/_Project/Scenes/Tests/\n?? Assets/_Project/Scripts/Editor/\n?? Assets/_Project/Scripts/Gameplay/Characters/CharacterBoneRegistry.cs\n?? Assets/_Project/Scripts/Gameplay/Characters/CharacterBoneRegistry.cs.meta\n?? CodexUnityShopApply/\n?? Docs/ArtDirection/\n?? Docs/Character/\n?? Tools/ModelMaintenance/\n",
+  "branch": "codex/fix-model-ragdoll"
+}

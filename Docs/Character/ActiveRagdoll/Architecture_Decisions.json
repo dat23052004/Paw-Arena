@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": [
+    {
+      "id": "ADR-001",
+      "title": "PhysicsFirst",
+      "context": "New game requires actual physical reactions",
+      "alternatives": "capsule puppet / fully animated / physical with assistance",
+      "decision": "Physical bodies authoritative; bounded assistance",
+      "rationale": "Eliminates separate collision and visual worlds",
+      "consequences_and_risks": "More balance tuning; must allow falling",
+      "validation": "Passive/impulse/motor tests",
+      "status": "ACCEPTED DESIGN"
+    },
+    {
+      "id": "ADR-002",
+      "title": "ThreeRepresentations",
+      "context": "Target and actual pose must not overwrite one skeleton",
+      "alternatives": "three GameObject rigs / buffers / shared Animator bones",
+      "decision": "Pose buffer + physical sibling tree + unchanged visual22",
+      "rationale": "Explicit ownership without duplicate animated hierarchy",
+      "consequences_and_risks": "Requires bind mapping and instrumented ordering",
+      "validation": "Writer/mapping tests",
+      "status": "ACCEPTED DESIGN"
+    },
+    {
+      "id": "ADR-003",
+      "title": "SingleAuthority",
+      "context": "Several existing components directly write bodies/bones",
+      "alternatives": "distributed MonoBehaviour writers / coordinator",
+      "decision": "One simulation writer and exclusive lifecycle lease",
+      "rationale": "Auditable force and reset ownership",
+      "consequences_and_risks": "Coordinator needs bounded buffers not a monolith of game rules",
+      "validation": "writer count and reset tests",
+      "status": "ACCEPTED DESIGN"
+    },
+    {
+      "id": "ADR-004",
+      "title": "BodyDecomposition",
+      "context": "Short legs and physical grips need deliberate layout",
+      "alternatives": "11 / 15 / 16 / fallback13",
+      "decision": "15 bodies, merged torso, hands and feet separate",
+      "rationale": "Keeps contact affordances without extra spine joint",
+      "consequences_and_risks": "Ankle crowding and reduced torso bend",
+      "validation": "Phase02 fit/drop; Phase04 visual comparison",
+      "status": "PROVISIONAL"
+    },
+    {
+      "id": "ADR-005",
+      "title": "JointTechnology",
+      "context": "Need explicit axes/limits/drives and grip compliance",
+      "alternatives": "CharacterJoint / ConfigurableJoint / ArticulationBody",
+      "decision": "ConfigurableJoint tree",
+      "rationale": "Supports force-limited angular drives and separate anchors",
+      "consequences_and_risks": "Frame and solver tuning are not automatic",
+      "validation": "15-case spike then real chain tests",
+      "status": "ACCEPTED DESIGN"
+    },
+    {
+      "id": "ADR-006",
+      "title": "TargetConvention",
+      "context": "Imported visual rest differs from physical frames",
+      "alternatives": "raw Euler / copied extension / derived local convention",
+      "decision": "Child joint, parent connected, local false-world, swap false, derived T",
+      "rationale": "Neutral/inverse identities and real-engine tests",
+      "consequences_and_risks": "Initialization must precede frame capture",
+      "validation": "failed/fixed spike and per-joint direction tests",
+      "status": "ACCEPTED DESIGN"
+    },
+    {
+      "id": "ADR-007",
+      "title": "MotorAssistance",
+      "context": "Game needs response without removing impacts",
+      "alternatives": "full physical / proxy capsule / bounded force assistance",
+      "decision": "Bounded COM/pelvis force and upright/turn torque",
+      "rationale": "Practical staged locomotion with physical interactions",
+      "consequences_and_risks": "Excess gains can disguise nonphysical behavior",
+      "validation": "impact-yield and no-hover tests",
+      "status": "PROVISIONAL"
+    },
+    {
+      "id": "ADR-008",
+      "title": "ParallelStates",
+      "context": "One exclusive combat phase prevents independent hands",
+      "alternatives": "single FSM / stacked clip layers / parallel state regions",
+      "decision": "Global + locomotion + independent arms + separate grips",
+      "rationale": "Composes Run/Jump with hand actions deterministically",
+      "consequences_and_risks": "Policy for incompatible actions must be explicit",
+      "validation": "compatibility matrix + one-shot tests",
+      "status": "ACCEPTED DESIGN"
+    },
+    {
+      "id": "ADR-009",
+      "title": "Muscles",
+      "context": "Active limbs should give under load",
+      "alternatives": "infinite tracking / force PD / acceleration PD",
+      "decision": "Finite force-mode drives with bounded ramps",
+      "rationale": "Mass/load visibly matter; gains have units",
+      "consequences_and_risks": "Critical damping formula only a heuristic",
+      "validation": "step/impact/load/saturation sweep",
+      "status": "PROVISIONAL"
+    },
+    {
+      "id": "ADR-010",
+      "title": "Clavicle",
+      "context": "22-bone skin includes nonphysical clavicles",
+      "alternatives": "rest / procedural compensation / physical helper",
+      "decision": "Rest initially, exact upper-arm world mapping",
+      "rationale": "No extra tiny physical constraint",
+      "consequences_and_risks": "Possible shoulder seams require visual gate",
+      "validation": "Phase04 parity + actual shoulder movement",
+      "status": "PROVISIONAL"
+    },
+    {
+      "id": "ADR-011",
+      "title": "Correctives",
+      "context": "72 source drivers are not FBX runtime behavior",
+      "alternatives": "ignore / approximate Unity Euler / source-equivalent evaluator",
+      "decision": "Evaluate actual presented pose through measured bases and FCurves",
+      "rationale": "Preserves authored deformation intent",
+      "consequences_and_risks": "Branch/wrap/combined driver correctness",
+      "validation": "early Phase04 dense golden tests",
+      "status": "ACCEPTED DESIGN"
+    },
+    {
+      "id": "ADR-012",
+      "title": "NetworkAuthority",
+      "context": "Shared grips cannot span contradictory physics owners",
+      "alternatives": "client-owned limbs / lockstep / server islands",
+      "decision": "Server/host physical interaction islands; remote snapshots",
+      "rationale": "Consistent shared contacts and hit validation",
+      "consequences_and_risks": "Latency and transport integration remain open",
+      "validation": "Phase15 latency/loss/authority tests",
+      "status": "ACCEPTED CONTRACT; TRANSPORT DEFERRED"
+    },
+    {
+      "id": "ADR-013",
+      "title": "SelectiveLegacy",
+      "context": "Current gameplay domain contains useful work",
+      "alternatives": "blanket rewrite / patch V20 / selective adapters",
+      "decision": "Keep domains; replace physical authority; adapt boundaries",
+      "rationale": "Preserves identity without inheriting puppet limits",
+      "consequences_and_risks": "Regression across maps/cosmetics remains substantial",
+      "validation": "migration matrix and rollback rehearsal",
+      "status": "ACCEPTED DESIGN"
+    },
+    {
+      "id": "ADR-014",
+      "title": "ConfigurationSoT",
+      "context": "Tuning duplicated across scripts/prefabs will drift",
+      "alternatives": "inspector defaults / mutable globals / versioned immutable profiles",
+      "decision": "Profiles generate hash-validated candidate artifacts",
+      "rationale": "Reproducible configuration and per-instance runtime state",
+      "consequences_and_risks": "Requires schema migration and stale-artifact rejection",
+      "validation": "hash/idempotency/units validation",
+      "status": "ACCEPTED DESIGN"
+    }
+  ]
+}

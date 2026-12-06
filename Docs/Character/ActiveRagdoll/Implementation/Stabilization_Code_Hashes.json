@@ -1,0 +1,27 @@
+[
+  {
+    "path": "Assets/_Project/Scripts/Gameplay/Characters/PhysicsFirst/CharacterSimulation.cs",
+    "bytes": 10842,
+    "sha256": "4D62516D1229BC9571D394F450B53ADC4A2CBF297016CAA326F707A0F24A5FCC"
+  },
+  {
+    "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06PassiveValidation.cs",
+    "bytes": 30197,
+    "sha256": "D83B105710C63706F7111024A0DD0C24105048F62095CF23A1FB5F426DF4B2A7"
+  },
+  {
+    "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06StructuralStabilizationProbe.cs",
+    "bytes": 8684,
+    "sha256": "CB87FDD152FB59F1699E397C7D9B7EEC6B9A6D2DE3A8355D4507F99EE8C8812B"
+  },
+  {
+    "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/R06StructuralEventTrace.cs",
+    "bytes": 9967,
+    "sha256": "CCC59692B9E42E47AE05A61876A697AF37FBFF989AC9FAC3763029F2379432D2"
+  },
+  {
+    "path": "Assets/_Project/Scripts/Editor/PhysicsFirst/Tests/PassiveRigTests.cs",
+    "bytes": 7979,
+    "sha256": "27A0B35A7EA4B1FDEAA013EE7070160C39D762578DC962AE72A22512465CE393"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "classification": "MEASURED",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": [
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Physics_Anatomy.json",
+      "sha256": "0e5b5547627c71b82779502fabda8602c9ee4736b2a036112fc5828a1249c5da",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Corrective_BlendShape_Map.json",
+      "sha256": "8de898c11c69d35c129a464a5a99db70ff5997e25c0cf621d8b39288559b6e52",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Bone_Axis_Mapping.json",
+      "sha256": "449c4328a60de1900850e2002345cfe7330720c296d82c468acdf271f1f21652",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Coordinate_Contract.json",
+      "sha256": "3a07c85307b55fe06d860abead2d61b3c8d838e5f5d43343db643dbdae3e4461",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Scale_Profile.json",
+      "sha256": "661b42a33f54930c9db6f8293924f028f2786d449e1f71d31ed42429fb781c20",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Import_Validation.json",
+      "sha256": "a99769e8d443749fd6ca8b10c32acf008167d033bab0472efc649f5e7ee07f7b",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Unity_Inspector_Data.json",
+      "sha256": "49616b95d95d202a0b1ebc5f05c3d45699e85e6e6a83aa9c8faf5ba87b8fbb60",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Dependency_Map.json",
+      "sha256": "a2385cd4fe3621859bf3fab411b06774c3b45c1cffc1e5aeb2fb28811d127ab7",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Integration_Acceptance.json",
+      "sha256": "8a80def59b47300334728a75657874f278e3e545cf107a3c3f0d639ed91c74fe",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    },
+    {
+      "path": "Blender/Characters/Unity_Integration_Review/Character_Export_Lock.json",
+      "sha256": "7d3e8b5891ffb7a1fb6d8dc036863e821b6ff5e0de81d60837cedcfb1d1a7bf1",
+      "classification": "MEASURED",
+      "scope": "Prior import evidence, preserved verbatim; not a new runtime test"
+    }
+  ]
+}

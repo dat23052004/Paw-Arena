@@ -1,0 +1,53 @@
+{
+    "scope": "Whole dynamic character: stand 2s, run 6s. Temporary cloned profiles; no assets changed.",
+    "rows": [
+        {
+            "response": 0.550000011920929,
+            "stride": 0.10000000149011612,
+            "cadence": 2.200000047683716,
+            "ankleLow": -20.0,
+            "meanSpeed": 0.07062595337629318,
+            "forwardTravel": 0.22573447227478028,
+            "maxAnchor": 0.01946101523935795,
+            "maxTilt": 7.897968292236328,
+            "clearance": 0.026170238852500917,
+            "finite": true
+        },
+        {
+            "response": 0.550000011920929,
+            "stride": 0.10000000149011612,
+            "cadence": 2.200000047683716,
+            "ankleLow": -65.0,
+            "meanSpeed": 0.07520613819360733,
+            "forwardTravel": 0.2954545021057129,
+            "maxAnchor": 0.020668793469667436,
+            "maxTilt": 7.429355621337891,
+            "clearance": 0.021570995450019838,
+            "finite": true
+        },
+        {
+            "response": 0.3499999940395355,
+            "stride": 0.10000000149011612,
+            "cadence": 2.200000047683716,
+            "ankleLow": -20.0,
+            "meanSpeed": 0.12284815311431885,
+            "forwardTravel": 0.5198690295219421,
+            "maxAnchor": 0.024201607331633569,
+            "maxTilt": 9.874242782592774,
+            "clearance": 0.06380967795848847,
+            "finite": true
+        },
+        {
+            "response": 0.3499999940395355,
+            "stride": 0.10000000149011612,
+            "cadence": 2.200000047683716,
+            "ankleLow": -65.0,
+            "meanSpeed": 0.15779000520706178,
+            "forwardTravel": 0.5340792536735535,
+            "maxAnchor": 0.03029211238026619,
+            "maxTilt": 16.801015853881837,
+            "clearance": 0.09260819852352143,
+            "finite": true
+        }
+    ]
+}

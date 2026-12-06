@@ -1,0 +1,34 @@
+{
+  "status": "BLOCKERS_REMAIN",
+  "compilation": "PASS",
+  "editMode": {
+    "result": "Passed",
+    "total": "33",
+    "passed": "33",
+    "failed": "0",
+    "file": "EditMode_Recovery.xml"
+  },
+  "correctiveParity": {
+    "passed": true,
+    "cases": 19,
+    "file": "Corrective_Parity_After.json"
+  },
+  "protection": {
+    "passed": true,
+    "changed": [],
+    "count": 1260
+  },
+  "passivePositions": {
+    "passed": 18,
+    "total": 18
+  },
+  "angular": "NOT ACCEPTED",
+  "candidateLifecycle": {
+    "passed": 100,
+    "total": 100
+  },
+  "existingLifecycle": true,
+  "automaticFixedUpdate": "NOT RERUN WITH RECOVERY CONFIGURATION: no upstream promotion. Previous runtime04 1000-sample run is historical, not evidence for this candidate.",
+  "interactiveInput": "NOT VERIFIED for recovery candidate; no gameplay acceptance claim.",
+  "characterInteraction": "BLOCKED by P02; incoming/outgoing character grips and sustained full KO lift remain incomplete."
+}

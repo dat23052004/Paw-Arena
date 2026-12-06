@@ -1,0 +1,242 @@
+using System;
+using System.Linq;
+using PawArena.Gameplay.Characters.PhysicsFirst;
+using UnityEditor;
+using UnityEngine;
+
+namespace PawArena.Editor.PhysicsFirst
+{
+    /// <summary>Isolated-project-only iteration experiment. Never install in the production Assets tree.</summary>
+    public static class R06SolverCandidate
+    {
+        public static void RunCompliantLimits()
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("Isolated project only."); }
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                foreach (var joint in root.GetComponentsInChildren<ConfigurableJoint>())
+                {
+                    Undo.RecordObject(joint, "Passive compliant angular stops, no target drives");
+                    joint.angularXLimitSpring = joint.angularYZLimitSpring = new SoftJointLimitSpring { spring = 100, damper = 5 };
+                }
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+
+        public static void RunVelocity1()
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("Isolated project only."); }
+            var profile = AssetDatabase.LoadAssetAtPath<CharacterRigProfile>(R06PhysicsRigBuilder.ProfilePath);
+            Undo.RecordObject(profile, "Isolate velocity solver iteration count");
+            profile.SetSolverAuthoring(24, 1, "ISOLATED-TGS24-1", true);
+            EditorUtility.SetDirty(profile); AssetDatabase.SaveAssets();
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                root.GetComponent<CharacterSimulation>().SetEditorBindings(profile, root.GetComponentsInChildren<Rigidbody>(),
+                    root.GetComponentsInChildren<Collider>(), root.GetComponentsInChildren<ConfigurableJoint>());
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+
+        /// <summary>Diagnostic only: isolate the broad shoulder swing cone. Not an approved motion envelope.</summary>
+        public static void RunShoulderCone85()
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("Isolated project only."); }
+            var profile = AssetDatabase.LoadAssetAtPath<CharacterRigProfile>(R06PhysicsRigBuilder.ProfilePath);
+            var specifications = profile.Bodies.Select(b => new CharacterRigProfile.Body(b.Id, b.Bone, b.Parent, b.Position, b.Mass,
+                b.Shape, b.Center, b.ColliderRotation, b.Size, b.Axis, b.SecondaryAxis,
+                b.Id.EndsWith("UpperArm", StringComparison.Ordinal) ? new Vector4(b.Limits.x, b.Limits.y, 85, 85) : b.Limits, b.Hinge)).ToArray();
+            Undo.RecordObject(profile, "Isolate shoulder swing cone 85 degrees");
+            profile.SetAuthoringData(specifications, profile.Provenance + " | Diagnostic shoulder swing 85/85; NOT approved gameplay range.");
+            EditorUtility.SetDirty(profile); AssetDatabase.SaveAssets();
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                foreach (var joint in root.GetComponentsInChildren<ConfigurableJoint>())
+                {
+                    if (!joint.name.EndsWith("UpperArm", StringComparison.Ordinal)) { continue; }
+                    Undo.RecordObject(joint, "Isolate shoulder swing cone 85 degrees");
+                    var y = joint.angularYLimit; y.limit = 85; joint.angularYLimit = y;
+                    var z = joint.angularZLimit; z.limit = 85; joint.angularZLimit = z;
+                }
+                root.GetComponent<CharacterSimulation>().SetEditorBindings(profile, root.GetComponentsInChildren<Rigidbody>(),
+                    root.GetComponentsInChildren<Collider>(), root.GetComponentsInChildren<ConfigurableJoint>());
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+
+        /// <summary>Compare sweep CCD without changing shape, mass, joints or acceptance limits.</summary>
+        public static void RunSweepCcd()
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("Isolated project only."); }
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                foreach (var body in root.GetComponentsInChildren<Rigidbody>())
+                {
+                    Undo.RecordObject(body, "Isolated sweep CCD comparison");
+                    body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+                }
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+
+        public static void RunDistalMass()
+        { RunMassLayout(new[] { 2.3f, 2.3f, 1.2f, .7f, .5f, .4f, .7f, .4f, .4f, .7f, .5f, .4f, .7f, .4f, .4f }, "DistalSupport12"); }
+
+        public static void RunUniformMass()
+        { RunMassLayout(Enumerable.Repeat(.8f, 15).ToArray(), "Uniform12"); }
+
+        private static void RunMassLayout(float[] masses, string label)
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("Isolated project only."); }
+            var profile = AssetDatabase.LoadAssetAtPath<CharacterRigProfile>(R06PhysicsRigBuilder.ProfilePath);
+            var specifications = profile.Bodies.Select((b, i) => new CharacterRigProfile.Body(b.Id, b.Bone, b.Parent, b.Position, masses[i],
+                b.Shape, b.Center, b.ColliderRotation, b.Size, b.Axis, b.SecondaryAxis, b.Limits, b.Hinge)).ToArray();
+            Undo.RecordObject(profile, "Isolated 12 kg mass-layout comparison");
+            profile.SetAuthoringData(specifications, profile.Provenance + " | " + label + "; automatic inertia; no joint mass scaling.");
+            EditorUtility.SetDirty(profile); AssetDatabase.SaveAssets();
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                var physical = root.GetComponentsInChildren<Rigidbody>();
+                for (var i = 0; i < physical.Length; i++) { physical[i].mass = masses[i]; physical[i].ResetInertiaTensor(); }
+                root.GetComponent<CharacterSimulation>().SetEditorBindings(profile, physical, root.GetComponentsInChildren<Collider>(), root.GetComponentsInChildren<ConfigurableJoint>());
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+
+        public static void RunRoundedTorso()
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("Isolated project only."); }
+            var profile = AssetDatabase.LoadAssetAtPath<CharacterRigProfile>(R06PhysicsRigBuilder.ProfilePath);
+            var bodies = profile.Bodies.ToArray(); var original = bodies[1];
+            var diameter = Mathf.Min(original.Size.y, original.Size.z);
+            bodies[1] = new CharacterRigProfile.Body(original.Id, original.Bone, original.Parent, original.Position, original.Mass,
+                "Capsule", original.Center, Quaternion.Euler(0, 0, 90), new Vector3(diameter, original.Size.x, diameter),
+                original.Axis, original.SecondaryAxis, original.Limits, original.Hinge);
+            Undo.RecordObject(profile, "Isolated rounded torso collider experiment");
+            profile.SetAuthoringData(bodies, profile.Provenance + " | Isolated torso horizontal capsule; same centre/width/height, reduced depth; requires visual review.");
+            EditorUtility.SetDirty(profile); AssetDatabase.SaveAssets();
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                var physical = root.GetComponentsInChildren<Rigidbody>();
+                var previous = physical[1].GetComponentInChildren<BoxCollider>(); var shape = previous.gameObject;
+                UnityEngine.Object.DestroyImmediate(previous);
+                shape.transform.localRotation = bodies[1].ColliderRotation;
+                var capsule = shape.AddComponent<CapsuleCollider>(); capsule.radius = diameter * .5f; capsule.height = original.Size.x;
+                root.GetComponent<CharacterSimulation>().SetEditorBindings(profile, physical,
+                    root.GetComponentsInChildren<Collider>(), root.GetComponentsInChildren<ConfigurableJoint>());
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+
+        public static void RunPreprocessingOff()
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("Isolated project only."); }
+            var profile = AssetDatabase.LoadAssetAtPath<CharacterRigProfile>(R06PhysicsRigBuilder.ProfilePath);
+            profile.SetSolverAuthoring(24, 8, "ISOLATED-TGS24-8-preprocessing-off", false);
+            EditorUtility.SetDirty(profile); AssetDatabase.SaveAssets();
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                foreach (var joint in root.GetComponentsInChildren<ConfigurableJoint>()) { joint.enablePreprocessing = false; }
+                root.GetComponent<CharacterSimulation>().SetEditorBindings(profile, root.GetComponentsInChildren<Rigidbody>(),
+                    root.GetComponentsInChildren<Collider>(), root.GetComponentsInChildren<ConfigurableJoint>());
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+
+        public static void RunAngular500()
+        { RunSafety(500, 10); }
+
+        public static void RunDepen2()
+        { RunSafety(50, 2); }
+
+        private static void RunSafety(float angular, float depenetration)
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("Isolated project only."); }
+            var profile = AssetDatabase.LoadAssetAtPath<CharacterRigProfile>(R06PhysicsRigBuilder.ProfilePath);
+            Undo.RecordObject(profile, "Isolated pre-step angular clamp diagnostic");
+            profile.SetSafetyAuthoring(angular, depenetration, profile.SleepThreshold);
+            EditorUtility.SetDirty(profile); AssetDatabase.SaveAssets();
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                root.GetComponent<CharacterSimulation>().SetEditorBindings(profile, root.GetComponentsInChildren<Rigidbody>(),
+                    root.GetComponentsInChildren<Collider>(), root.GetComponentsInChildren<ConfigurableJoint>());
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+
+        public static void RunContact5()
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("Isolated project only."); }
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                foreach (var joint in root.GetComponentsInChildren<ConfigurableJoint>())
+                {
+                    var low = joint.lowAngularXLimit; low.contactDistance = 5; joint.lowAngularXLimit = low;
+                    var high = joint.highAngularXLimit; high.contactDistance = 5; joint.highAngularXLimit = high;
+                    var y = joint.angularYLimit; y.contactDistance = 5; joint.angularYLimit = y;
+                    var z = joint.angularZLimit; z.contactDistance = 5; joint.angularZLimit = z;
+                }
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+
+        public static void Run32()
+        {
+            if (!Application.dataPath.Replace('\\', '/').EndsWith("/Builds/R06SolverComparison/Assets", StringComparison.OrdinalIgnoreCase))
+            { throw new InvalidOperationException("This experiment is restricted to the isolated solver comparison project."); }
+            var profile = AssetDatabase.LoadAssetAtPath<CharacterRigProfile>(R06PhysicsRigBuilder.ProfilePath);
+            Undo.RecordObject(profile, "Isolated TGS 32/12 iteration experiment");
+            profile.SetSolverAuthoring(32, 12, "ISOLATED-P02-TGS32-12", true);
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssets();
+            var root = PrefabUtility.LoadPrefabContents(R06PhysicsRigBuilder.PrefabPath);
+            try
+            {
+                var bodies = root.GetComponentsInChildren<Rigidbody>();
+                if (!bodies.Select(b => b.name).SequenceEqual(profile.Bodies.Select(b => b.Id)))
+                { throw new InvalidOperationException("Body order does not match the copied profile."); }
+                var simulation = root.GetComponent<CharacterSimulation>();
+                simulation.SetEditorBindings(profile, bodies, root.GetComponentsInChildren<Collider>(), root.GetComponentsInChildren<ConfigurableJoint>());
+                PrefabUtility.SaveAsPrefabAsset(root, R06PhysicsRigBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            R06PassiveValidation.BuildAndRunBatch();
+        }
+    }
+}

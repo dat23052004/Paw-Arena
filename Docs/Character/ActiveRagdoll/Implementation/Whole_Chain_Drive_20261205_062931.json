@@ -1,0 +1,68 @@
+{
+    "scope": "Dynamic whole chain, actual ground, 500 x .02 seconds; diagnostic overrides only, no acceptance.",
+    "rows": [
+        {
+            "variant": "Baseline",
+            "torsoError": 37.84588623046875,
+            "headError": 39.85218048095703,
+            "pelvisHeight": 0.4146052896976471,
+            "maxAnchor": 0.012233654037117958,
+            "torsoTorque": 4.198505878448486,
+            "headTorque": 0.8413490056991577
+        },
+        {
+            "variant": "ReassertSlerpLast",
+            "torsoError": 37.84588623046875,
+            "headError": 39.85218048095703,
+            "pelvisHeight": 0.4146052896976471,
+            "maxAnchor": 0.012233654037117958,
+            "torsoTorque": 4.198505878448486,
+            "headTorque": 0.8413490056991577
+        },
+        {
+            "variant": "CentralGain4",
+            "torsoError": 1.9094022512435914,
+            "headError": 0.45970040559768679,
+            "pelvisHeight": 0.4388332962989807,
+            "maxAnchor": 0.015462660230696202,
+            "torsoTorque": 0.00034561523352749646,
+            "headTorque": 0.001969799166545272
+        },
+        {
+            "variant": "CentralExplicitPD",
+            "torsoError": 32.23680877685547,
+            "headError": 16.41764259338379,
+            "pelvisHeight": 0.4188627600669861,
+            "maxAnchor": 0.029966942965984346,
+            "torsoTorque": 0.06341253221035004,
+            "headTorque": 0.03151348605751991
+        },
+        {
+            "variant": "Central4OriginalCapsLeg1",
+            "torsoError": 1.9094022512435914,
+            "headError": 0.45970040559768679,
+            "pelvisHeight": 0.4388332962989807,
+            "maxAnchor": 0.015462660230696202,
+            "torsoTorque": 0.00034561523352749646,
+            "headTorque": 0.001969799166545272
+        },
+        {
+            "variant": "Central4OriginalCapsLeg2",
+            "torsoError": 1.4893462657928467,
+            "headError": 0.8270834684371948,
+            "pelvisHeight": 0.4967696964740753,
+            "maxAnchor": 0.013547558337450028,
+            "torsoTorque": 0.00040404286119155586,
+            "headTorque": 0.0016302875010296703
+        },
+        {
+            "variant": "Central4OriginalCapsLeg4",
+            "torsoError": 1.0467866659164429,
+            "headError": 1.2893540859222413,
+            "pelvisHeight": 0.5331313014030457,
+            "maxAnchor": 0.01122215948998928,
+            "torsoTorque": 0.0012619837652891875,
+            "headTorque": 0.0023953195195645096
+        }
+    ]
+}

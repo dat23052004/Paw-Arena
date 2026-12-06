@@ -1,0 +1,9 @@
+{
+  "run": "Recovery_20261205_170247",
+  "status": "PHASE_02_NOT_ACCEPTED",
+  "wholeRigPositional": "18/18",
+  "angular": "FAIL",
+  "incrementalPositionalFailures": 13,
+  "report": "Recovery_20261205_170247/Phase02_Root_Cause_Resolution.md",
+  "acceptance": "Recovery_20261205_170247/Phase02_Final_Acceptance.json"
+}

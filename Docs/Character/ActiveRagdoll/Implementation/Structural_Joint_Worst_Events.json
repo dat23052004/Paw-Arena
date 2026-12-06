@@ -1,0 +1,52 @@
+{
+  "scope": "Index only; each linked raw JSON includes all-joint first/worst windows and a correlated contact CSV.",
+  "events": [
+    {
+      "scenario": "Drop1m",
+      "firstStep": 22,
+      "firstJoints": [
+        "LeftFoot",
+        "RightFoot"
+      ],
+      "worstStep": 24,
+      "worstJoint": "LeftFoot",
+      "maxAnchor": 0.05755740776658058,
+      "evidence": "Stabilization_20261205_114804/Baseline/Drop1m_Structural_Joint_Worst_Events.json"
+    },
+    {
+      "scenario": "HandImpulse",
+      "firstStep": 20,
+      "firstJoints": [
+        "LeftLowerArm",
+        "LeftHand"
+      ],
+      "worstStep": 26,
+      "worstJoint": "LeftHand",
+      "maxAnchor": 0.4195178151130676,
+      "evidence": "Stabilization_20261205_114804/Baseline/HandImpulse_Structural_Joint_Worst_Events.json"
+    },
+    {
+      "scenario": "SideFall",
+      "firstStep": 17,
+      "firstJoints": [
+        "LeftHand"
+      ],
+      "worstStep": 23,
+      "worstJoint": "LeftHand",
+      "maxAnchor": 0.06565918773412704,
+      "evidence": "Stabilization_20261205_114804/Baseline/SideFall_Structural_Joint_Worst_Events.json"
+    },
+    {
+      "scenario": "TwoRagdolls",
+      "firstStep": 28,
+      "firstJoints": [
+        "LeftHand"
+      ],
+      "worstStep": 28,
+      "worstJoint": "LeftHand",
+      "maxAnchor": 0.05767080932855606,
+      "evidence": "Stabilization_20261205_114804/Baseline/TwoRagdolls_Structural_Joint_Worst_Events.json"
+    }
+  ],
+  "causalComparison": "Stabilization_20261205_114631/Structural_Comparison.json"
+}

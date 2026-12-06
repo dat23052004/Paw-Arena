@@ -1,0 +1,683 @@
+{
+    "_version": "P02-fit01-solver24-8",
+    "_provenance": "Actual imported neutral vertices/weights >= .5; central region 5–95% bounds; limb radial p60 x .85, capped .39 bone span. PROVISIONAL fit01; no mesh modification.",
+    "_bodies": [
+        {
+            "<Id>k__BackingField": "Pelvis",
+            "<Bone>k__BackingField": "Hips",
+            "<Parent>k__BackingField": -1,
+            "<Position>k__BackingField": {
+                "x": 7.253585510014204e-10,
+                "y": 0.5943539142608643,
+                "z": 0.004803836345672607
+            },
+            "<Mass>k__BackingField": 2.880000114440918,
+            "<Shape>k__BackingField": "Box",
+            "<Center>k__BackingField": {
+                "x": 0.00034575164318084717,
+                "y": 0.0411224365234375,
+                "z": 0.003519222140312195
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "<Size>k__BackingField": {
+                "x": 0.5589500069618225,
+                "y": 0.21590907871723176,
+                "z": 0.4853759706020355
+            },
+            "<Axis>k__BackingField": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0
+            },
+            "<Limits>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "UpperTorso",
+            "<Bone>k__BackingField": "Spine",
+            "<Parent>k__BackingField": 0,
+            "<Position>k__BackingField": {
+                "x": 1.922530801223843e-9,
+                "y": 0.8252685070037842,
+                "z": 0.012732386589050293
+            },
+            "<Mass>k__BackingField": 2.880000114440918,
+            "<Shape>k__BackingField": "Box",
+            "<Center>k__BackingField": {
+                "x": 0.004149675369262695,
+                "y": 0.24165090918540955,
+                "z": -0.0004916191101074219
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "<Size>k__BackingField": {
+                "x": 0.5824974179267883,
+                "y": 0.4203493893146515,
+                "z": 0.4934769570827484
+            },
+            "<Axis>k__BackingField": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0
+            },
+            "<Limits>k__BackingField": {
+                "x": -25.0,
+                "y": 35.0,
+                "z": 25.0,
+                "w": 20.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "Head",
+            "<Bone>k__BackingField": "Head",
+            "<Parent>k__BackingField": 1,
+            "<Position>k__BackingField": {
+                "x": 2.1505026925883187e-10,
+                "y": 1.4661245346069337,
+                "z": 0.0014241933822631837
+            },
+            "<Mass>k__BackingField": 1.440000057220459,
+            "<Shape>k__BackingField": "Sphere",
+            "<Center>k__BackingField": {
+                "x": -0.002208501100540161,
+                "y": 0.2783483862876892,
+                "z": 0.04250079393386841
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "<Size>k__BackingField": {
+                "x": 0.4969123899936676,
+                "y": 0.4969123899936676,
+                "z": 0.4969123899936676
+            },
+            "<Axis>k__BackingField": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0
+            },
+            "<Limits>k__BackingField": {
+                "x": -30.0,
+                "y": 35.0,
+                "z": 55.0,
+                "w": 25.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "LeftUpperArm",
+            "<Bone>k__BackingField": "LeftUpperArm",
+            "<Parent>k__BackingField": 1,
+            "<Position>k__BackingField": {
+                "x": -0.3640761971473694,
+                "y": 1.3194252252578736,
+                "z": -0.0019701719284057619
+            },
+            "<Mass>k__BackingField": 0.6000000238418579,
+            "<Shape>k__BackingField": "Capsule",
+            "<Center>k__BackingField": {
+                "x": -0.1296471357345581,
+                "y": -0.14018607139587403,
+                "z": 0.0009298391523770988
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.006678252015262842,
+                "y": 0.0,
+                "z": 0.9311462640762329,
+                "w": 0.36458468437194826
+            },
+            "<Size>k__BackingField": {
+                "x": 0.21085810661315919,
+                "y": 0.35898342728614809,
+                "z": 0.21085810661315919
+            },
+            "<Axis>k__BackingField": {
+                "x": -0.6789623498916626,
+                "y": -0.7341569066047669,
+                "z": 0.00486930925399065
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.003306116908788681,
+                "y": 0.0035748796071857216,
+                "z": 0.9999881386756897
+            },
+            "<Limits>k__BackingField": {
+                "x": -65.0,
+                "y": 65.0,
+                "z": 110.0,
+                "w": 110.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "LeftLowerArm",
+            "<Bone>k__BackingField": "LeftLowerArm",
+            "<Parent>k__BackingField": 3,
+            "<Position>k__BackingField": {
+                "x": -0.6233697533607483,
+                "y": 1.03905189037323,
+                "z": -0.00011050701141357422
+            },
+            "<Mass>k__BackingField": 0.36000001430511477,
+            "<Shape>k__BackingField": "Capsule",
+            "<Center>k__BackingField": {
+                "x": -0.13892215490341187,
+                "y": -0.14824974536895753,
+                "z": 0.0031679992098361255
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.021201107650995256,
+                "y": 0.0,
+                "z": 0.9297047257423401,
+                "w": 0.36769500374794009
+            },
+            "<Size>k__BackingField": {
+                "x": 0.2382318675518036,
+                "y": 0.3820028007030487,
+                "z": 0.2382318675518036
+            },
+            "<Axis>k__BackingField": {
+                "x": -0.7296915650367737,
+                "y": 0.6837764382362366,
+                "z": 0.0
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            },
+            "<Limits>k__BackingField": {
+                "x": 0.0,
+                "y": 120.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "<Hinge>k__BackingField": true
+        },
+        {
+            "<Id>k__BackingField": "LeftHand",
+            "<Bone>k__BackingField": "LeftHand",
+            "<Parent>k__BackingField": 4,
+            "<Position>k__BackingField": {
+                "x": -0.9012128710746765,
+                "y": 0.7425508499145508,
+                "z": 0.0062255859375
+            },
+            "<Mass>k__BackingField": 0.23999999463558198,
+            "<Shape>k__BackingField": "Sphere",
+            "<Center>k__BackingField": {
+                "x": -0.041660428047180179,
+                "y": -0.05113530158996582,
+                "z": -0.00015285611152648926
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "<Size>k__BackingField": {
+                "x": 0.1900252401828766,
+                "y": 0.1900252401828766,
+                "z": 0.1900252401828766
+            },
+            "<Axis>k__BackingField": {
+                "x": -0.6417732834815979,
+                "y": -0.7667668461799622,
+                "z": 0.01398947462439537
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.00897894985973835,
+                "y": 0.010727714747190476,
+                "z": 0.9999021291732788
+            },
+            "<Limits>k__BackingField": {
+                "x": -35.0,
+                "y": 35.0,
+                "z": 30.0,
+                "w": 30.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "LeftUpperLeg",
+            "<Bone>k__BackingField": "LeftUpperLeg",
+            "<Parent>k__BackingField": 0,
+            "<Position>k__BackingField": {
+                "x": -0.19845463335514069,
+                "y": 0.5712624192237854,
+                "z": 0.003218412399291992
+            },
+            "<Mass>k__BackingField": 0.7200000286102295,
+            "<Shape>k__BackingField": "Capsule",
+            "<Center>k__BackingField": {
+                "x": -0.021874194964766504,
+                "y": -0.1658976972103119,
+                "z": 0.00388405192643404
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.1744413673877716,
+                "y": 0.0,
+                "z": 0.9824185967445374,
+                "w": 0.06651266664266586
+            },
+            "<Size>k__BackingField": {
+                "x": 0.26111069321632388,
+                "y": 0.3146718740463257,
+                "z": 0.26111069321632388
+            },
+            "<Axis>k__BackingField": {
+                "x": -0.13068687915802003,
+                "y": -0.9911521077156067,
+                "z": 0.023205099627375604
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0030334186740219595,
+                "y": 0.023005977272987367,
+                "z": 0.9997307062149048
+            },
+            "<Limits>k__BackingField": {
+                "x": -25.0,
+                "y": 25.0,
+                "z": 65.0,
+                "w": 65.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "LeftLowerLeg",
+            "<Bone>k__BackingField": "LeftLowerLeg",
+            "<Parent>k__BackingField": 6,
+            "<Position>k__BackingField": {
+                "x": -0.24220281839370728,
+                "y": 0.23946698009967805,
+                "z": 0.010986685752868653
+            },
+            "<Mass>k__BackingField": 0.23999999463558198,
+            "<Shape>k__BackingField": "Box",
+            "<Center>k__BackingField": {
+                "x": -0.010018572211265564,
+                "y": -0.05523088574409485,
+                "z": 0.008264866657555104
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.6321237683296204,
+                "y": 0.0,
+                "z": 0.7662529349327087,
+                "w": 0.11522166430950165
+            },
+            "<Size>k__BackingField": {
+                "x": 0.23999999463558198,
+                "y": 0.07375859469175339,
+                "z": 0.23999999463558198
+            },
+            "<Axis>k__BackingField": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0
+            },
+            "<Limits>k__BackingField": {
+                "x": 0.0,
+                "y": 105.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "<Hinge>k__BackingField": true
+        },
+        {
+            "<Id>k__BackingField": "LeftFoot",
+            "<Bone>k__BackingField": "LeftFoot",
+            "<Parent>k__BackingField": 7,
+            "<Position>k__BackingField": {
+                "x": -0.26223963499069216,
+                "y": 0.12900511920452119,
+                "z": 0.027516677975654603
+            },
+            "<Mass>k__BackingField": 0.23999999463558198,
+            "<Shape>k__BackingField": "Box",
+            "<Center>k__BackingField": {
+                "x": -0.0007246434688568115,
+                "y": -0.03438839316368103,
+                "z": -0.0007141530513763428
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "<Size>k__BackingField": {
+                "x": 0.29723796248435976,
+                "y": 0.13791662454605103,
+                "z": 0.3343401849269867
+            },
+            "<Axis>k__BackingField": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0
+            },
+            "<Limits>k__BackingField": {
+                "x": -20.0,
+                "y": 30.0,
+                "z": 12.0,
+                "w": 15.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "RightUpperArm",
+            "<Bone>k__BackingField": "RightUpperArm",
+            "<Parent>k__BackingField": 1,
+            "<Position>k__BackingField": {
+                "x": 0.36407598853111269,
+                "y": 1.3194241523742676,
+                "z": -0.0019701719284057619
+            },
+            "<Mass>k__BackingField": 0.6000000238418579,
+            "<Shape>k__BackingField": "Capsule",
+            "<Center>k__BackingField": {
+                "x": 0.12964724004268647,
+                "y": -0.14018553495407105,
+                "z": 0.0009298391523770988
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.006678244099020958,
+                "y": 0.0,
+                "z": -0.9311458468437195,
+                "w": 0.3645857572555542
+            },
+            "<Size>k__BackingField": {
+                "x": 0.21205012500286103,
+                "y": 0.3589828312397003,
+                "z": 0.21205012500286103
+            },
+            "<Axis>k__BackingField": {
+                "x": 0.6789623498916626,
+                "y": -0.7341569066047669,
+                "z": 0.00486930925399065
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": -0.003306116908788681,
+                "y": 0.0035748796071857216,
+                "z": 0.9999881386756897
+            },
+            "<Limits>k__BackingField": {
+                "x": -65.0,
+                "y": 65.0,
+                "z": 110.0,
+                "w": 110.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "RightLowerArm",
+            "<Bone>k__BackingField": "RightLowerArm",
+            "<Parent>k__BackingField": 9,
+            "<Position>k__BackingField": {
+                "x": 0.623368501663208,
+                "y": 1.0390498638153077,
+                "z": -0.000110626220703125
+            },
+            "<Mass>k__BackingField": 0.36000001430511477,
+            "<Shape>k__BackingField": "Capsule",
+            "<Center>k__BackingField": {
+                "x": 0.138922780752182,
+                "y": -0.14824873208999635,
+                "z": 0.0031680588144809009
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.02120138891041279,
+                "y": 0.0,
+                "z": -0.9297037124633789,
+                "w": 0.36769765615463259
+            },
+            "<Size>k__BackingField": {
+                "x": 0.2382647544145584,
+                "y": 0.38200220465660097,
+                "z": 0.2382647544145584
+            },
+            "<Axis>k__BackingField": {
+                "x": -0.7296915650367737,
+                "y": -0.6837764382362366,
+                "z": 0.0
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            },
+            "<Limits>k__BackingField": {
+                "x": 0.0,
+                "y": 120.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "<Hinge>k__BackingField": true
+        },
+        {
+            "<Id>k__BackingField": "RightHand",
+            "<Bone>k__BackingField": "RightHand",
+            "<Parent>k__BackingField": 10,
+            "<Position>k__BackingField": {
+                "x": 0.9012105464935303,
+                "y": 0.7425475120544434,
+                "z": 0.006225466728210449
+            },
+            "<Mass>k__BackingField": 0.23999999463558198,
+            "<Shape>k__BackingField": "Sphere",
+            "<Center>k__BackingField": {
+                "x": 0.04146447777748108,
+                "y": -0.04638504981994629,
+                "z": 0.0013045072555541993
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "<Size>k__BackingField": {
+                "x": 0.19246430695056916,
+                "y": 0.19246430695056916,
+                "z": 0.19246430695056916
+            },
+            "<Axis>k__BackingField": {
+                "x": 0.6417732834815979,
+                "y": -0.7667668461799622,
+                "z": 0.01398947462439537
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": -0.00897894985973835,
+                "y": 0.010727714747190476,
+                "z": 0.9999021291732788
+            },
+            "<Limits>k__BackingField": {
+                "x": -35.0,
+                "y": 35.0,
+                "z": 30.0,
+                "w": 30.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "RightUpperLeg",
+            "<Bone>k__BackingField": "RightUpperLeg",
+            "<Parent>k__BackingField": 0,
+            "<Position>k__BackingField": {
+                "x": 0.19845463335514069,
+                "y": 0.5712624192237854,
+                "z": 0.0032182931900024416
+            },
+            "<Mass>k__BackingField": 0.7200000286102295,
+            "<Shape>k__BackingField": "Capsule",
+            "<Center>k__BackingField": {
+                "x": 0.021874194964766504,
+                "y": -0.1658976972103119,
+                "z": 0.0038841115310788156
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.17444397509098054,
+                "y": 0.0,
+                "z": -0.9824181199073792,
+                "w": 0.06651263684034348
+            },
+            "<Size>k__BackingField": {
+                "x": 0.26111069321632388,
+                "y": 0.3146718740463257,
+                "z": 0.26111069321632388
+            },
+            "<Axis>k__BackingField": {
+                "x": 0.13068687915802003,
+                "y": -0.9911521077156067,
+                "z": 0.023205099627375604
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": -0.0030334186740219595,
+                "y": 0.023005977272987367,
+                "z": 0.9997307062149048
+            },
+            "<Limits>k__BackingField": {
+                "x": -25.0,
+                "y": 25.0,
+                "z": 65.0,
+                "w": 65.0
+            },
+            "<Hinge>k__BackingField": false
+        },
+        {
+            "<Id>k__BackingField": "RightLowerLeg",
+            "<Bone>k__BackingField": "RightLowerLeg",
+            "<Parent>k__BackingField": 12,
+            "<Position>k__BackingField": {
+                "x": 0.24220281839370728,
+                "y": 0.23946698009967805,
+                "z": 0.010986685752868653
+            },
+            "<Mass>k__BackingField": 0.23999999463558198,
+            "<Shape>k__BackingField": "Box",
+            "<Center>k__BackingField": {
+                "x": 0.010018572211265564,
+                "y": -0.05523088574409485,
+                "z": 0.008264866657555104
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.6321237683296204,
+                "y": 0.0,
+                "z": -0.7662529349327087,
+                "w": 0.11522166430950165
+            },
+            "<Size>k__BackingField": {
+                "x": 0.23999999463558198,
+                "y": 0.07375859469175339,
+                "z": 0.23999999463558198
+            },
+            "<Axis>k__BackingField": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0
+            },
+            "<Limits>k__BackingField": {
+                "x": 0.0,
+                "y": 105.0,
+                "z": 0.0,
+                "w": 0.0
+            },
+            "<Hinge>k__BackingField": true
+        },
+        {
+            "<Id>k__BackingField": "RightFoot",
+            "<Bone>k__BackingField": "RightFoot",
+            "<Parent>k__BackingField": 13,
+            "<Position>k__BackingField": {
+                "x": 0.26223963499069216,
+                "y": 0.12900516390800477,
+                "z": 0.027516603469848634
+            },
+            "<Mass>k__BackingField": 0.23999999463558198,
+            "<Shape>k__BackingField": "Box",
+            "<Center>k__BackingField": {
+                "x": -0.0004151463508605957,
+                "y": -0.03398190438747406,
+                "z": 0.0004830360412597656
+            },
+            "<ColliderRotation>k__BackingField": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            },
+            "<Size>k__BackingField": {
+                "x": 0.2966175079345703,
+                "y": 0.13850688934326173,
+                "z": 0.33342263102531435
+            },
+            "<Axis>k__BackingField": {
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "<SecondaryAxis>k__BackingField": {
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0
+            },
+            "<Limits>k__BackingField": {
+                "x": -20.0,
+                "y": 30.0,
+                "z": 12.0,
+                "w": 15.0
+            },
+            "<Hinge>k__BackingField": false
+        }
+    ],
+    "_solverIterations": 24,
+    "_solverVelocityIterations": 8
+}

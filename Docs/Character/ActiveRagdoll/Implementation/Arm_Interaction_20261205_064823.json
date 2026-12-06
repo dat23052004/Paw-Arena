@@ -1,0 +1,518 @@
+{
+    "status": "MEASUREMENTS_NOT_PHASE_ACCEPTANCE",
+    "scope": "Actual hand-contact fixtures at A-pose spawn, all bodies dynamic, gravity/ground enabled. Manual local PhysicsScene 50Hz. This is not proof of locomotion stability or ordinary reach acquisition.",
+    "rows": [
+        {
+            "scenario": "LeftRelease",
+            "mass": 0.5,
+            "maxAnchor": 0.01165737770497799,
+            "liftDisplacement": 0.2820199728012085,
+            "maxGripDrift": 0.0251766424626112,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.42589011788368227,
+                "y": 0.3580050766468048,
+                "z": 0.1232653260231018
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.3622862994670868,
+                "y": 0.6452856063842773,
+                "z": 0.5282647013664246
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.19125163555145265,
+                "y": 0.10000001639127732,
+                "z": 0.8057283163070679
+            },
+            "armAtTwoSeconds": "Relaxed"
+        },
+        {
+            "scenario": "RightRelease",
+            "mass": 0.5,
+            "maxAnchor": 0.01259950827807188,
+            "liftDisplacement": 0.27689170837402346,
+            "maxGripDrift": 0.024972429499030114,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": 0.45333045721054079,
+                "y": 0.35654687881469729,
+                "z": 0.07044288516044617
+            },
+            "targetAtTwoSeconds": {
+                "x": 0.3951529860496521,
+                "y": 0.6269398927688599,
+                "z": 0.5085628032684326
+            },
+            "loadAtTwoSeconds": {
+                "x": 0.26509955525398257,
+                "y": 0.10000002384185791,
+                "z": 0.8290592432022095
+            },
+            "armAtTwoSeconds": "Relaxed"
+        },
+        {
+            "scenario": "BothLift",
+            "mass": 3.0,
+            "maxAnchor": 0.031873010098934177,
+            "liftDisplacement": 0.0,
+            "maxGripDrift": 0.05557098612189293,
+            "maxGrips": 2,
+            "maxGameplayConstraints": 2,
+            "hitEvents": 0,
+            "closeEvents": 2,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.7764607667922974,
+                "y": 0.745497465133667,
+                "z": -0.13261358439922334
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.37014251947402956,
+                "y": 1.3840421438217164,
+                "z": 0.2147049754858017
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.0026678803842514755,
+                "y": 0.7742555737495422,
+                "z": 0.08824925124645233
+            },
+            "armAtTwoSeconds": "GrabReach"
+        },
+        {
+            "scenario": "LightLift",
+            "mass": 0.5,
+            "maxAnchor": 0.01165737770497799,
+            "liftDisplacement": 0.5418484807014465,
+            "maxGripDrift": 0.03885950148105621,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.35657620429992678,
+                "y": 0.923884391784668,
+                "z": 0.5019802451133728
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.35115447640419009,
+                "y": 0.9658038020133972,
+                "z": 0.5044558644294739
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.21834516525268556,
+                "y": 1.060030221939087,
+                "z": 0.4383956491947174
+            },
+            "armAtTwoSeconds": "Lift"
+        },
+        {
+            "scenario": "MediumLift",
+            "mass": 3.0,
+            "maxAnchor": 0.01265754271298647,
+            "liftDisplacement": 0.0,
+            "maxGripDrift": 0.05429069697856903,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.3352709412574768,
+                "y": 0.6587820053100586,
+                "z": 0.5037404298782349
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.3361113965511322,
+                "y": 0.6784608364105225,
+                "z": 0.519771158695221
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.6315053105354309,
+                "y": 0.10000008344650269,
+                "z": 0.0987267717719078
+            },
+            "armAtTwoSeconds": "GrabReach"
+        },
+        {
+            "scenario": "HeavyLift",
+            "mass": 18.0,
+            "maxAnchor": 0.014326858334243298,
+            "liftDisplacement": 0.0,
+            "maxGripDrift": 0.048928555101156238,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.28955429792404177,
+                "y": 0.6704137921333313,
+                "z": 0.5184261202812195
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.2912149727344513,
+                "y": 0.6897243857383728,
+                "z": 0.5352324843406677
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.8686570525169373,
+                "y": 0.09999994188547135,
+                "z": 0.1082967072725296
+            },
+            "armAtTwoSeconds": "GrabReach"
+        },
+        {
+            "scenario": "Destroy",
+            "mass": 0.5,
+            "maxAnchor": 0.01165737770497799,
+            "liftDisplacement": 0.2820199728012085,
+            "maxGripDrift": 0.0251766424626112,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.35706108808517458,
+                "y": 0.6498192548751831,
+                "z": 0.49567458033561709
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.3579254448413849,
+                "y": 0.6704240441322327,
+                "z": 0.5114102363586426
+            },
+            "loadAtTwoSeconds": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "armAtTwoSeconds": "GrabReach"
+        },
+        {
+            "scenario": "Reset",
+            "mass": 0.5,
+            "maxAnchor": 0.01165737770497799,
+            "liftDisplacement": 0.2820199728012085,
+            "maxGripDrift": 0.0251766424626112,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.4349108338356018,
+                "y": 0.4659539461135864,
+                "z": -0.12217970192432404
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.9012128710746765,
+                "y": 0.7198924422264099,
+                "z": 0.0062255859375
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.19125163555145265,
+                "y": 0.10000001639127732,
+                "z": 0.8057283163070679
+            },
+            "armAtTwoSeconds": "Relaxed"
+        },
+        {
+            "scenario": "Passive",
+            "mass": 0.5,
+            "maxAnchor": 0.06714870780706406,
+            "liftDisplacement": 0.2820199728012085,
+            "maxGripDrift": 0.0251766424626112,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.4145653545856476,
+                "y": 0.1530248075723648,
+                "z": 0.3086060583591461
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.3873917758464813,
+                "y": 0.6179584264755249,
+                "z": 0.5068623423576355
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.19125163555145265,
+                "y": 0.10000001639127732,
+                "z": 0.8057283163070679
+            },
+            "armAtTwoSeconds": "Disabled"
+        },
+        {
+            "scenario": "Break",
+            "mass": 0.5,
+            "maxAnchor": 0.268611341714859,
+            "liftDisplacement": 0.2820199728012085,
+            "maxGripDrift": 6.453746795654297,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.38438937067985537,
+                "y": 0.6610553860664368,
+                "z": 0.5128787755966187
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.38090378046035769,
+                "y": 0.6816835403442383,
+                "z": 0.5333592295646668
+            },
+            "loadAtTwoSeconds": {
+                "x": -2.8361856937408449,
+                "y": -3.792311668395996,
+                "z": 42.79826354980469
+            },
+            "armAtTwoSeconds": "GrabReach"
+        },
+        {
+            "scenario": "PunchRightGrabLeft",
+            "mass": 0.5,
+            "maxAnchor": 0.023678069934248925,
+            "liftDisplacement": 0.28233903646469118,
+            "maxGripDrift": 0.0251766424626112,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.3599432110786438,
+                "y": 0.5528475046157837,
+                "z": 0.5943054556846619
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.3614072799682617,
+                "y": 0.5882120728492737,
+                "z": 0.6235775351524353
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.2079654335975647,
+                "y": 0.6389667391777039,
+                "z": 0.727223813533783
+            },
+            "armAtTwoSeconds": "GrabHold"
+        },
+        {
+            "scenario": "ReachLightLift",
+            "mass": 0.5,
+            "maxAnchor": 0.011637757532298565,
+            "liftDisplacement": 0.0954207181930542,
+            "maxGripDrift": 0.024870919063687326,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.36352986097335818,
+                "y": 0.9211892485618591,
+                "z": 0.49754399061203005
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.3579702377319336,
+                "y": 0.9681587219238281,
+                "z": 0.5002810955047607
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.09561377018690109,
+                "y": 0.9602051377296448,
+                "z": 0.46876391768455508
+            },
+            "armAtTwoSeconds": "Lift"
+        },
+        {
+            "scenario": "ReachBothLift",
+            "mass": 3.0,
+            "maxAnchor": 0.011626687832176686,
+            "liftDisplacement": 0.0,
+            "maxGripDrift": 0.02456493489444256,
+            "maxGrips": 2,
+            "maxGameplayConstraints": 2,
+            "hitEvents": 0,
+            "closeEvents": 2,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.4165865480899811,
+                "y": 0.6901375651359558,
+                "z": 0.3391445577144623
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.3347858786582947,
+                "y": 0.7841426134109497,
+                "z": 0.38648539781570437
+            },
+            "loadAtTwoSeconds": {
+                "x": 0.0002443089906591922,
+                "y": 0.8950247764587402,
+                "z": 0.49025312066078188
+            },
+            "armAtTwoSeconds": "Lift"
+        },
+        {
+            "scenario": "PunchContact",
+            "mass": 0.5,
+            "maxAnchor": 0.014293891377747059,
+            "liftDisplacement": 0.0,
+            "maxGripDrift": 0.0,
+            "maxGrips": 0,
+            "maxGameplayConstraints": 0,
+            "hitEvents": 0,
+            "closeEvents": 0,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": false,
+            "handAtTwoSeconds": {
+                "x": -0.37740081548690798,
+                "y": 1.1153420209884644,
+                "z": 0.47222891449928286
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.40365657210350039,
+                "y": 1.107349157333374,
+                "z": 0.4620949923992157
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.36291754245758059,
+                "y": 0.20626825094223023,
+                "z": 0.3765236735343933
+            },
+            "armAtTwoSeconds": "PunchRecovery"
+        },
+        {
+            "scenario": "Stunned",
+            "mass": 0.5,
+            "maxAnchor": 0.013515162281692028,
+            "liftDisplacement": 0.2820199728012085,
+            "maxGripDrift": 0.0251766424626112,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.34672021865844729,
+                "y": 0.37328627705574038,
+                "z": 0.5928460359573364
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.3543738126754761,
+                "y": 0.35713306069374087,
+                "z": 0.575945258140564
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.19113633036613465,
+                "y": 0.10000026971101761,
+                "z": 0.8056550025939941
+            },
+            "armAtTwoSeconds": "GrabReach"
+        },
+        {
+            "scenario": "Knockout",
+            "mass": 0.5,
+            "maxAnchor": 0.06714870780706406,
+            "liftDisplacement": 0.2820199728012085,
+            "maxGripDrift": 0.0251766424626112,
+            "maxGrips": 1,
+            "maxGameplayConstraints": 1,
+            "hitEvents": 0,
+            "closeEvents": 1,
+            "finite": true,
+            "allDynamic": true,
+            "unchangedParent": true,
+            "cleanup": true,
+            "acquired": true,
+            "handAtTwoSeconds": {
+                "x": -0.4145653545856476,
+                "y": 0.1530248075723648,
+                "z": 0.3086060583591461
+            },
+            "targetAtTwoSeconds": {
+                "x": -0.3873917758464813,
+                "y": 0.6179584264755249,
+                "z": 0.5068623423576355
+            },
+            "loadAtTwoSeconds": {
+                "x": -0.19125163555145265,
+                "y": 0.10000001639127732,
+                "z": 0.8057283163070679
+            },
+            "armAtTwoSeconds": "Disabled"
+        }
+    ]
+}

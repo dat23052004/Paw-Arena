@@ -1,0 +1,454 @@
+{
+  "status": "NO_PRODUCTION_ADOPTION",
+  "retainedCandidate": {
+    "variant": "HeavyExtremities",
+    "sourceProfile": "a6bb9d4ef10b5bcbc13560a3f0afa9b3",
+    "prefab": "Assets/_Project/Prefabs/Characters/Cat/R06/PhysicsFirst/Recovery/PF_R06_HeavyExtremities.prefab",
+    "status": "RETAINED_EXPERIMENTAL_NOT_PROMOTED",
+    "timestep": 0.019999999552965164,
+    "solverType": 0,
+    "bodies": [
+      {
+        "id": "Pelvis",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": 0.00034575164318084717,
+          "y": 0.0411224365234375,
+          "z": 0.003519222140312195
+        },
+        "inertiaTensor": {
+          "x": 0.015991704538464546,
+          "y": 0.0310541819781065,
+          "z": 0.02034570463001728
+        },
+        "inertiaRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      {
+        "id": "UpperTorso",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": 0.004149675369262695,
+          "y": 0.24165095388889313,
+          "z": -0.0004916191101074219
+        },
+        "inertiaTensor": {
+          "x": 0.023812072351574898,
+          "y": 0.03302662447094917,
+          "z": 0.029239820316433907
+        },
+        "inertiaRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      {
+        "id": "Head",
+        "mass": 1.440000057220459,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": -0.0022085008677095175,
+          "y": 0.2783484160900116,
+          "z": 0.04250079393386841
+        },
+        "inertiaTensor": {
+          "x": 0.03555677458643913,
+          "y": 0.03555675595998764,
+          "z": 0.03555677458643913
+        },
+        "inertiaRotation": {
+          "x": 0.024312157183885574,
+          "y": 0.8309311866760254,
+          "z": 0.028978601098060608,
+          "w": 0.5550878047943115
+        }
+      },
+      {
+        "id": "LeftUpperArm",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": -0.1296471506357193,
+          "y": -0.14018607139587402,
+          "z": 0.0009298392687924206
+        },
+        "inertiaTensor": {
+          "x": 0.006834817118942738,
+          "y": 0.0034111659042537212,
+          "z": 0.006834810599684715
+        },
+        "inertiaRotation": {
+          "x": -0.002267216332256794,
+          "y": 0.0008876745705492795,
+          "z": -0.36457744240760803,
+          "w": 0.9311699867248535
+        }
+      },
+      {
+        "id": "LeftLowerArm",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": -0.13892215490341187,
+          "y": -0.14824974536895752,
+          "z": 0.0031679989770054817
+        },
+        "inertiaTensor": {
+          "x": 0.007864638231694698,
+          "y": 0.004317718558013439,
+          "z": 0.007864635437726974
+        },
+        "inertiaRotation": {
+          "x": -0.00509754428640008,
+          "y": 0.008310096338391304,
+          "z": -0.36765962839126587,
+          "w": 0.9299092888832092
+        }
+      },
+      {
+        "id": "LeftHand",
+        "mass": 1.2000000476837158,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": -0.041660428047180176,
+          "y": -0.05113530531525612,
+          "z": -0.00015285612607840449
+        },
+        "inertiaTensor": {
+          "x": 0.00433315197005868,
+          "y": 0.004333151504397392,
+          "z": 0.004333151038736105
+        },
+        "inertiaRotation": {
+          "x": 0.0016864512581378222,
+          "y": -0.0002441551478113979,
+          "z": 5.526707809622167E-06,
+          "w": 0.9999985694885254
+        }
+      },
+      {
+        "id": "LeftUpperLeg",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": -0.021874187514185905,
+          "y": -0.1658976972103119,
+          "z": 0.00388405192643404
+        },
+        "inertiaTensor": {
+          "x": 0.006001858040690422,
+          "y": 0.004908874165266752,
+          "z": 0.006001858040690422
+        },
+        "inertiaRotation": {
+          "x": -0.008142688311636448,
+          "y": 0.05285748466849327,
+          "z": -0.0660124197602272,
+          "w": 0.9963846206665039
+        }
+      },
+      {
+        "id": "LeftLowerLeg",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": -0.010018586181104183,
+          "y": -0.05523088574409485,
+          "z": 0.008264865726232529
+        },
+        "inertiaTensor": {
+          "x": 0.00357228796929121,
+          "y": 0.006528003141283989,
+          "z": 0.0035722858738154173
+        },
+        "inertiaRotation": {
+          "x": -0.033001504838466644,
+          "y": 0.3861718773841858,
+          "z": -0.1103944331407547,
+          "w": 0.9152023792266846
+        }
+      },
+      {
+        "id": "LeftFoot",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": -0.0007246435270644724,
+          "y": -0.03438839688897133,
+          "z": -0.0007141531095840037
+        },
+        "inertiaTensor": {
+          "x": 0.00741224642843008,
+          "y": 0.01134091429412365,
+          "z": 0.006084379740059376
+        },
+        "inertiaRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      {
+        "id": "RightUpperArm",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": 0.12964722514152527,
+          "y": -0.14018559455871582,
+          "z": 0.0009298391523770988
+        },
+        "inertiaTensor": {
+          "x": 0.006844349205493927,
+          "y": 0.0034472274128347635,
+          "z": 0.006844343617558479
+        },
+        "inertiaRotation": {
+          "x": -0.0022672233171761036,
+          "y": -0.0008876812062226236,
+          "z": 0.36457881331443787,
+          "w": 0.9311694502830505
+        }
+      },
+      {
+        "id": "RightLowerArm",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": 0.1389228105545044,
+          "y": -0.14824873208999634,
+          "z": 0.0031680588144809008
+        },
+        "inertiaTensor": {
+          "x": 0.007864926010370255,
+          "y": 0.004318822640925646,
+          "z": 0.007864927873015404
+        },
+        "inertiaRotation": {
+          "x": -0.007249981164932251,
+          "y": -0.0028660756070166826,
+          "z": 0.36762598156929016,
+          "w": 0.9299410581588745
+        }
+      },
+      {
+        "id": "RightHand",
+        "mass": 1.2000000476837158,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": 0.04146444797515869,
+          "y": -0.04638504981994629,
+          "z": 0.0013045072555541992
+        },
+        "inertiaTensor": {
+          "x": 0.004445101134479046,
+          "y": 0.004445101134479046,
+          "z": 0.0044451006688177586
+        },
+        "inertiaRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      {
+        "id": "RightUpperLeg",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": 0.021874187514185905,
+          "y": -0.1658976823091507,
+          "z": 0.0038841115310788155
+        },
+        "inertiaTensor": {
+          "x": 0.006001864559948444,
+          "y": 0.0049088760279119015,
+          "z": 0.006001868285238743
+        },
+        "inertiaRotation": {
+          "x": -0.011578586883842945,
+          "y": -0.0007600508397445083,
+          "z": 0.06549699604511261,
+          "w": 0.9977853298187256
+        }
+      },
+      {
+        "id": "RightLowerLeg",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": 0.010018586181104183,
+          "y": -0.05523088574409485,
+          "z": 0.008264865726232529
+        },
+        "inertiaTensor": {
+          "x": 0.0035722858738154173,
+          "y": 0.006528003141283989,
+          "z": 0.00357228796929121
+        },
+        "inertiaRotation": {
+          "x": -0.10139624029397964,
+          "y": 0.374081015586853,
+          "z": 0.05472506582736969,
+          "w": 0.920210599899292
+        }
+      },
+      {
+        "id": "RightFoot",
+        "mass": 0.6800000071525574,
+        "solverIterations": 24,
+        "velocityIterations": 8,
+        "centerOfMass": {
+          "x": -0.0004151463508605957,
+          "y": -0.03398190066218376,
+          "z": 0.00048303601215593517
+        },
+        "inertiaTensor": {
+          "x": 0.0073867724277079105,
+          "y": 0.011285314336419106,
+          "z": 0.006072746589779854
+        },
+        "inertiaRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      }
+    ],
+    "lifecycleCycles": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "unchanged": "Original Balanced15 profile, CharacterSimulation, motion prefab, production scene and project physics settings remain unchanged.",
+  "builder": "R06PurePhysicsFixture plus R06FoundationRecovery.Configure(rig, HeavyExtremities); all 15 anatomical bodies and 14 joints, same 15 primitives, unchanged anchors and angular freedom. Only masses changed; inertia recalculated automatically from each collider.",
+  "rationale": "Original distribution fails 8 positional scenarios. Equal masses resolve 6; increasing hand/head masses while retaining 12kg resolves all 8 in the reference. Angular failures prevent adoption.",
+  "risks": [
+    "Hands now 1.2kg each; head 1.44kg; remaining 12 bodies .68kg each. Changed whole-body COM and actuator loads require fresh balance/locomotion/grip validation.",
+    "Peak positional margin is less than 1mm in this fixture.",
+    "No new character-to-character grip loops certified.",
+    "Pure reference must be integrated into existing single coordinator only after full foundation acceptance."
+  ]
+}

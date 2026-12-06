@@ -1,0 +1,11 @@
+{
+  "status": "PHASE 02–10 IMPLEMENTATION CANDIDATE — BLOCKERS REMAIN",
+  "phase02": "POSITIONAL 18/18; ANGULAR NOT ACCEPTED; no foundation promotion",
+  "phases03to10": "Downstream promotion stopped at P02, as requested. Existing implementations preserved.",
+  "previousRunSpeed": 0.1105753,
+  "previousRunSource": "../Automatic_Motion_20261205_114915.json",
+  "nominalRunSpeed": 0.8,
+  "runCandidateStatus": "NOT TESTED; historical motor/visual peak 41.287mm is a different fixture and is not compared with passive 419.518mm.",
+  "phase10": "INCOMPLETE: ordinary reach/two-hand acquisition/full KO body clearance/hold/release and incoming/outgoing lifecycle still required.",
+  "videos": "Not produced: no phase newly accepted."
+}

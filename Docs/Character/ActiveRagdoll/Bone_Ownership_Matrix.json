@@ -1,0 +1,674 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": [
+    {
+      "bone": "Root",
+      "parent": "",
+      "physical_owner": "Pelvis",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -1.0,
+          -1.2789297954549951e-14,
+          -1.5099578831723193e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999998807907104,
+          -1.1920928244535389e-07,
+          -0.5943540104488712
+        ],
+        [
+          1.5099580252808664e-07,
+          -5.960464477539063e-08,
+          -0.9999998807907104,
+          -0.004803884393446367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "Hips",
+      "parent": "Root",
+      "physical_owner": "Pelvis",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -1.0,
+          5.1814201817990124e-09,
+          -5.7774613537731057e-08,
+          7.253587175348741e-10
+        ],
+        [
+          3.1958284907318557e-09,
+          0.9994109272956848,
+          0.03431496024131775,
+          -3.658336211742608e-08
+        ],
+        [
+          5.79184273874489e-08,
+          0.034315019845962524,
+          -0.9994109272956848,
+          -3.594058028966174e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "Spine",
+      "parent": "Hips",
+      "physical_owner": "UpperTorso",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -1.0,
+          -5.727094909424579e-10,
+          -4.8782027306515374e-08,
+          1.9225292469116084e-09
+        ],
+        [
+          -3.8768468990646454e-10,
+          0.9999926090240479,
+          -0.003792922478169203,
+          -1.2480261091241118e-07
+        ],
+        [
+          4.878389603391042e-08,
+          -0.0037928628735244274,
+          -0.9999926090240479,
+          -5.16416562845734e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "Chest",
+      "parent": "Spine",
+      "physical_owner": "UpperTorso",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -1.0,
+          -4.256038632632908e-09,
+          -7.964245440916784e-08,
+          1.763831414258732e-09
+        ],
+        [
+          -2.0095092256866565e-09,
+          0.9996024370193481,
+          -0.028186514973640442,
+          0.2770974580144667
+        ],
+        [
+          7.973081039835961e-08,
+          -0.028186455368995667,
+          -0.9996024370193481,
+          -0.0010510528924001505
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "Head",
+      "parent": "Chest",
+      "physical_owner": "Head",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -1.0,
+          3.0879649948190036e-09,
+          -5.5969259449284436e-08,
+          2.150455369331894e-10
+        ],
+        [
+          1.9427055519827263e-09,
+          0.9997906684875488,
+          0.020450638607144356,
+          -2.9802322387695312e-08
+        ],
+        [
+          5.602075248134497e-08,
+          0.020450694486498833,
+          -0.999790608882904,
+          -8.629695003037341e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "LeftClavicle",
+      "parent": "Chest",
+      "physical_owner": null,
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": null,
+      "method": "imported local rest",
+      "target_owner": "none",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "LeftUpperArm",
+      "parent": "LeftClavicle",
+      "physical_owner": "LeftUpperArm",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          0.7341669797897339,
+          -0.678960919380188,
+          -0.0033063883893191814,
+          1.0365820024560435e-07
+        ],
+        [
+          -0.6789687871932983,
+          -0.7341581583023071,
+          -0.0035750078968703747,
+          -5.549060801968153e-07
+        ],
+        [
+          -1.845913004672184e-07,
+          0.004869517404586077,
+          -0.9999879002571106,
+          -1.1034757108063786e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "LeftLowerArm",
+      "parent": "LeftUpperArm",
+      "physical_owner": "LeftLowerArm",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          0.7296929359436035,
+          -0.6836918592453003,
+          -0.010661041364073753,
+          6.905773304310969e-07
+        ],
+        [
+          -0.6837748289108276,
+          -0.729604184627533,
+          -0.01137679722160101,
+          -1.0711858067224966e-06
+        ],
+        [
+          -1.8404570312213764e-07,
+          0.015591248869895935,
+          -0.9998782873153687,
+          7.09789286265465e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "LeftHand",
+      "parent": "LeftLowerArm",
+      "physical_owner": "LeftHand",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          0.7668429613113403,
+          -0.641771674156189,
+          -0.00897934939712286,
+          1.2125751531755213e-06
+        ],
+        [
+          -0.6418343186378479,
+          -0.7667679190635681,
+          -0.010727747343480587,
+          -1.3995751828588254e-06
+        ],
+        [
+          -3.73099084072237e-07,
+          0.01398968230932951,
+          -0.9999018907546997,
+          1.5582034929018107e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "RightClavicle",
+      "parent": "Chest",
+      "physical_owner": null,
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": null,
+      "method": "imported local rest",
+      "target_owner": "none",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "RightUpperArm",
+      "parent": "RightClavicle",
+      "physical_owner": "RightUpperArm",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          0.7341695427894592,
+          0.6789582967758179,
+          0.003306186990812421,
+          -3.1227445695947154e-07
+        ],
+        [
+          0.6789661645889282,
+          -0.7341607213020325,
+          -0.003574992995709181,
+          -1.6277896861538466e-06
+        ],
+        [
+          -7.554090331041152e-08,
+          0.004869405645877123,
+          -0.9999879598617554,
+          -1.1068627259191999e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "RightLowerArm",
+      "parent": "RightUpperArm",
+      "physical_owner": "RightLowerArm",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          0.7296953797340393,
+          0.6836892366409302,
+          0.010660805739462376,
+          -1.9422748707143e-06
+        ],
+        [
+          0.683772087097168,
+          -0.7296067476272583,
+          -0.01137679722160101,
+          -3.097743729085778e-06
+        ],
+        [
+          -6.811763597625031e-08,
+          0.015591120347380638,
+          -0.9998783469200134,
+          -7.443836025052344e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "RightHand",
+      "parent": "RightLowerArm",
+      "physical_owner": "RightHand",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          0.7668453454971313,
+          0.6417689323425293,
+          0.008979118429124355,
+          -3.5371562994157557e-06
+        ],
+        [
+          0.6418315768241882,
+          -0.7667703032493591,
+          -0.010727728717029095,
+          -4.7374352902807004e-06
+        ],
+        [
+          1.1476974748347857e-07,
+          0.013989563100039959,
+          -0.9999019503593445,
+          -4.1154375240992636e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "parent": "Hips",
+      "physical_owner": "LeftUpperLeg",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -0.9914141297340393,
+          -0.13068616390228271,
+          4.412368070916273e-06,
+          -7.053912121079975e-09
+        ],
+        [
+          0.13064920902252197,
+          -0.9911516904830933,
+          0.023405903950333595,
+          -1.1026568103034151e-07
+        ],
+        [
+          -0.0030544246546924114,
+          0.023205729201436043,
+          0.9997239112854004,
+          -7.92518051184743e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "LeftLowerLeg",
+      "parent": "LeftUpperLeg",
+      "physical_owner": "LeftLowerLeg",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -0.9842774868011475,
+          -0.1765746772289276,
+          4.574667855195003e-06,
+          2.2960928092174981e-07
+        ],
+        [
+          0.17463010549545288,
+          -0.9734475016593933,
+          0.14799551665782928,
+          -4.131754138825272e-08
+        ],
+        [
+          -0.02612796612083912,
+          0.14567062258720398,
+          0.9889858961105347,
+          2.0619139462496605e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "LeftFoot",
+      "parent": "LeftLowerLeg",
+      "physical_owner": "LeftFoot",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -0.9999903440475464,
+          4.277424068277469e-06,
+          2.9070722575852415e-06,
+          3.231314167351229e-07
+        ],
+        [
+          -1.1832436257463996e-06,
+          -0.35762545466423035,
+          0.9338641166687012,
+          -2.9065211570866722e-08
+        ],
+        [
+          5.083765245217364e-06,
+          0.9338631629943848,
+          0.35762494802474976,
+          2.5300923034432543e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "RightUpperLeg",
+      "parent": "Hips",
+      "physical_owner": "RightUpperLeg",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -0.9914138913154602,
+          0.13068616390228271,
+          -4.177203663857654e-06,
+          7.053912121079975e-09
+        ],
+        [
+          -0.1306491643190384,
+          -0.991151750087738,
+          0.023405922576785088,
+          -1.1026568103034151e-07
+        ],
+        [
+          0.003054658882319927,
+          0.02320571057498455,
+          0.9997239112854004,
+          -6.729699464358418e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "RightLowerLeg",
+      "parent": "RightUpperLeg",
+      "physical_owner": "RightLowerLeg",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -0.9842771887779236,
+          0.1765747368335724,
+          -4.362303570815129e-06,
+          -2.1470811972790216e-07
+        ],
+        [
+          -0.1746300905942917,
+          -0.9734476804733276,
+          0.14799551665782928,
+          -4.131754138825272e-08
+        ],
+        [
+          0.026128185912966728,
+          0.1456705927848816,
+          0.9889860153198242,
+          1.4099881440188256e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "RightFoot",
+      "parent": "RightLowerLeg",
+      "physical_owner": "RightFoot",
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": [
+        [
+          -0.9999901056289673,
+          -4.097028522664914e-06,
+          -1.496220875196741e-06,
+          -3.231314167351229e-07
+        ],
+        [
+          2.5573372113285586e-06,
+          -0.35762548446655273,
+          0.9338644742965698,
+          -2.9065211570866722e-08
+        ],
+        [
+          -4.4168268686917145e-06,
+          0.9338632225990295,
+          0.357624888420105,
+          1.896792952704729e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "Wphysical*K then inverse(actual visual parent)",
+      "target_owner": "PoseResolver",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "Tail_01",
+      "parent": "Hips",
+      "physical_owner": null,
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": null,
+      "method": "visual spring under mapped parent",
+      "target_owner": "none",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "Tail_02",
+      "parent": "Tail_01",
+      "physical_owner": null,
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": null,
+      "method": "visual spring under mapped parent",
+      "target_owner": "none",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    },
+    {
+      "bone": "Tail_03",
+      "parent": "Tail_02",
+      "physical_owner": null,
+      "writer": "DeformationPresenter",
+      "derived_bind_offset_K": null,
+      "method": "visual spring under mapped parent",
+      "target_owner": "none",
+      "corrective_writer": "CorrectiveEvaluator",
+      "runtime_verified": false
+    }
+  ]
+}

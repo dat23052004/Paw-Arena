@@ -1,0 +1,13 @@
+# Skin and cosmetic migration
+
+CONFIRMED `Assets/_Project/Scripts/Gameplay/Inventory/CatSkinController.cs:238` requires sharedMesh == CompatibleMesh. R06 will therefore reject a V20-only definition even if material slots look similar. Detail geometry checks bone count and maps names at190–205; names do not validate rest bindposes. CatGearController creates a renderer with the definition mesh/bindposes, resolves names and applies definition local transform. It does not retarget old bindposes automatically.
+
+Preserve inventory identity, item IDs, equipment slots, ownership/progression, currency and saved selections. Add an appearance binding catalog keyed by character contract/version and item ID; separate the compatible visual resource from economy identity. Do not simply relax CompatibleMesh equality to accept everything. Unknown/incompatible item uses approved R06 fallback and preserves saved ownership, with an explicit unavailable-visual status.
+
+Migration classes: material-only coat (verify four slots/shader and tint assumptions); static socket gear (verify socket matrix, scale and bounds); skinned detail/gear (requires R06 rest/bindpose compatibility and deformation tests); old mesh replacement skins (need separately approved R06 assets). Preserve original definitions/assets for V20 rollback. No wardrobe creation is performed in this task, consistent with user's previous no-clothing requirement for base model.
+
+InventoryBootstrap and LocalSkinInventoryBootstrap keep service wiring but inject the candidate appearance adapter, not a scene search that might bind a preview or wrong actor. Preserve CatSkinController load-version cancellation and Addressables release semantics. Do not change Addressables groups/packages merely for the architecture task.
+
+Preview is visual-only: no Rigidbody, active-ragdoll coordinator, gameplay input, damage, collision layer mutation or live actor registration. Can display locked neutral or isolated reference animation with its own correctives. UI inventory views remain item-driven; inspect prefab/runtime preview composition at Phase14 rather than inventing a preview service absent from current source.
+
+Acceptance per item: equip/unequip, fallback, rapid selection cancellation, load failure, save/reload, pooling/disable cleanup; valid22bone binding where applicable; material order, bounds/offscreen behavior; neutral plus shoulder/elbow/hip/knee/KO poses; no clipping or stale shapes. A name-match pass alone is insufficient. Rollback switches appearance catalog together with actor implementation while preserving item IDs and player inventory.

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "fields": [
+      {
+        "name": "kp",
+        "type": "float",
+        "unit": "N*m/rad",
+        "validation": ">=0"
+      },
+      {
+        "name": "kd",
+        "type": "float",
+        "unit": "N*m*s/rad",
+        "validation": ">=0"
+      },
+      {
+        "name": "torqueCap",
+        "type": "float",
+        "unit": "N*m",
+        "validation": "finite >0 when active"
+      },
+      {
+        "name": "targetSlew",
+        "type": "float",
+        "unit": "rad/s",
+        "validation": "finite >0"
+      },
+      {
+        "name": "rampSeconds",
+        "type": "float",
+        "unit": "s",
+        "validation": ">= fixedDelta"
+      },
+      {
+        "name": "angularSpeedGuard",
+        "type": "float",
+        "unit": "rad/s",
+        "validation": "finite >0"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "Relaxed",
+        "values": null,
+        "classification": "REQUIRES_PROTOTYPE_TUNING"
+      },
+      {
+        "id": "Locomotion",
+        "values": null,
+        "classification": "REQUIRES_PROTOTYPE_TUNING"
+      },
+      {
+        "id": "Jump",
+        "values": null,
+        "classification": "REQUIRES_PROTOTYPE_TUNING"
+      },
+      {
+        "id": "Punch",
+        "values": null,
+        "classification": "REQUIRES_PROTOTYPE_TUNING"
+      },
+      {
+        "id": "Grab",
+        "values": null,
+        "classification": "REQUIRES_PROTOTYPE_TUNING"
+      },
+      {
+        "id": "Lift",
+        "values": null,
+        "classification": "REQUIRES_PROTOTYPE_TUNING"
+      },
+      {
+        "id": "Stunned",
+        "values": null,
+        "classification": "REQUIRES_PROTOTYPE_TUNING"
+      },
+      {
+        "id": "KO",
+        "values": null,
+        "classification": "REQUIRES_PROTOTYPE_TUNING"
+      },
+      {
+        "id": "Recovery",
+        "values": null,
+        "classification": "REQUIRES_PROTOTYPE_TUNING"
+      }
+    ],
+    "force_mode": true,
+    "single_axis_initial_damping": "2*zeta*sqrt(kp*Ieff), heuristic only",
+    "spike_gains_are_not_production": true
+  }
+}

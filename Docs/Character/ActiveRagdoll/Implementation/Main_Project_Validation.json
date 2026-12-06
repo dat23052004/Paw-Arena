@@ -1,0 +1,32 @@
+{
+  "status": "PARTIAL_NOT_ACCEPTED",
+  "project": "E:/Unity_/Paw Arena",
+  "unity": "6000.4.2f1",
+  "baselineRun": "20261205_114915",
+  "compilation": "PASS: main-project batch compile and PlayMode entry completed; no C# compiler error in this run",
+  "automaticPhysics": "PASS: 1000 samples, zero missed ticks, dynamic finite bodies, zero passive drive budgets, one jump launch and reset clearing jump counters",
+  "inputAndInteractivePlayMode": "PARTIAL: actual main-project scene opened and rendered in interactive Play Mode. Automated keyboard attempts did not establish a visible state transition; keyboard/action combinations remain unverified.",
+  "functionalAcceptance": "FAIL: run speed and structural anchor gate",
+  "warnings": "GetInstanceID deprecation warnings; optional package/assembly messages; unavailable analytics/licensing token messages; interactive D3D12 upload-buffer warning. Logs are retained and are not warning-free.",
+  "evidence": [
+    "Automatic_Motion_20261205_114915.json",
+    "Experimental_Motion_20261205_114912.json",
+    "EditMode_Stabilization_20261205.xml",
+    "Stabilization_20261205_114804/Structural_Comparison.json",
+    "../../../../Logs/R06_Stabilization_Regression_Main.log",
+    "../../../../Logs/R06_EditMode_Stabilization_Main.log",
+    "../../../../Logs/R06_Interactive_Stabilization_Main.log"
+  ],
+  "earlierAttempts": "Two earlier main-project batch launches exited before measurement while the existing Editor owned the project. Logs remain preserved.",
+  "productionCutover": false,
+  "interactiveSmoke": {
+    "scene": "Assets/_Project/Scenes/Tests/PawArena_R06_MotionExperimental.unity",
+    "sceneReopen": true,
+    "enteredPlayMode": true,
+    "renderedMeshAndHUD": true,
+    "keyboardActionsVerified": false,
+    "continuousVideoRecorded": false,
+    "screenshot": "Interactive_Captures_20261205/Main_PlayMode.png",
+    "limitation": "No claim of full input, character interaction or visual acceptance."
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "phases": [
+      {
+        "phase": 2,
+        "name": "Passive physics rig",
+        "inputs": "construction profiles, frame contract, anatomy",
+        "deliverable": "candidate 15 bodies / 14 joints, no drives, primitive colliders, local collision pairs, lifecycle reset",
+        "gate": "15/14 tree; anchor and collider fit; stable passive drop/impulse; no source change",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 3,
+        "name": "Joint targets and muscles",
+        "inputs": "Phase02 + conversion spike",
+        "deliverable": "finite drives, gains, ramps and diagnostics",
+        "gate": "direction/neutral/mirror/parent rotation pass; bounded energy/saturation",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 4,
+        "name": "Mapping and corrective parity",
+        "inputs": "Phase03 + source driver/basis evidence",
+        "deliverable": "22-bone actual pose mapper + 72 evaluator + clavicle decision",
+        "gate": "golden activation/geometry parity; visual seam and compression review",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 5,
+        "name": "Standing and balance",
+        "inputs": "Phase04 + contact feedback",
+        "deliverable": "support detector, bounded upright and velocity assistance",
+        "gate": "support/COM/slip/fall/impact tests",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 6,
+        "name": "Soft arms",
+        "inputs": "Phase05",
+        "deliverable": "passive/soft/medium/strong comparison",
+        "gate": "natural lag and damping without kinematic tracking",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 7,
+        "name": "Procedural Run",
+        "inputs": "Phase05/06",
+        "deliverable": "one continuous gait, start/stop/turn/strafe",
+        "gate": "speed/foot slip/support consistency",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 8,
+        "name": "Procedural Jump",
+        "inputs": "Phase07",
+        "deliverable": "one-shot launch, flight, compliant landing",
+        "gate": "no duplicated impulse; support and moving platform tests",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 9,
+        "name": "Independent arm actions",
+        "inputs": "Phase06/08",
+        "deliverable": "per-arm punch/reach/recovery + contact hits",
+        "gate": "run-left-grab-right-punch and hit dedup",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 10,
+        "name": "Character-to-Character Assisted Physical Grab and Lift",
+        "inputs": "Phase09",
+        "deliverable": "contact-body character grips, active resistance, KO drag/lift, incoming/outgoing lifecycle and shared actor load",
+        "gate": "ordinary two-hand acquisition; full same-mass KO actor clearance >=0.02m and continuously unsupported >=2s; lower/release; active resistance; drag; mutual grab; cleanup; all prior structural gates",
+        "scope_amendment": "User-approved gameplay scope change 2026-12-05; Character_Grab_Lift_Architecture.md. Lift numbers are initial provisional targets frozen before testing, not historical acceptance. Generic-object tests remain engineering evidence; structural thresholds unchanged.",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 11,
+        "name": "Combined actions",
+        "inputs": "Phase10",
+        "deliverable": "parallel state arbitration stress suite",
+        "gate": "all compatibility combinations and global overrides",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 12,
+        "name": "Motion/visual polish",
+        "inputs": "Phase11",
+        "deliverable": "tuning only within approved envelopes",
+        "gate": "human front/side/back/3quarter video review + quantitative budgets",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 13,
+        "name": "Gameplay migration",
+        "inputs": "Phase12",
+        "deliverable": "player/bot/camera/map/combat adapters",
+        "gate": "full lobby/match/ring-out/respawn regression; old factory fallback",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 14,
+        "name": "Skin/cosmetic migration",
+        "inputs": "Phase13",
+        "deliverable": "versioned R06 materials/gear/detail catalog",
+        "gate": "equip/save/load/preview and bindpose/clipping validation",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 15,
+        "name": "Network authority",
+        "inputs": "Phase10 contracts; Phase14 integration",
+        "deliverable": "selected transport adapter and authoritative islands",
+        "gate": "latency/loss/reconnect/grip ownership tests",
+        "runtime_status": "NOT VERIFIED"
+      },
+      {
+        "phase": 16,
+        "name": "Production cutover",
+        "inputs": "Phase13/14/15 or explicit offline release scope",
+        "deliverable": "staged factory switch and rollback rehearsal",
+        "gate": "approved gameplay/visual/performance/network gates; no legacy deletion",
+        "runtime_status": "NOT VERIFIED"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "AnchorDrift",
+        "definition": "max norm(Wc*a-Wp*b)",
+        "unit": "m",
+        "scenario": "15 bodies drop from 1 m and 10 N*s impulse",
+        "sample_frequency": "50Hz",
+        "duration": "10 s each",
+        "threshold": "<=0.01 steady; <=0.03 transient",
+        "rationale": "limits visible dislocation; provisional until first controlled baseline",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "Nonfinite",
+        "definition": "count NaN/Inf transforms or velocities",
+        "unit": "count",
+        "scenario": "all tests",
+        "sample_frequency": "each fixed tick",
+        "duration": "60 s",
+        "threshold": "0",
+        "rationale": "hard safety invariant",
+        "status": "DESIGN_INVARIANT"
+      },
+      {
+        "id": "CollisionPenetration",
+        "definition": "ComputePenetration depth for enabled pairs",
+        "unit": "m",
+        "scenario": "neutral and folded/passive resting poses",
+        "sample_frequency": "50Hz",
+        "duration": "10 s",
+        "threshold": "<=0.01 after settling; no persistent >0.02",
+        "rationale": "visual/contact risk, provisional",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "PassiveSettling",
+        "definition": "total kinetic energy trend after last contact impulse",
+        "unit": "J",
+        "scenario": "drop on level plane, drives off",
+        "sample_frequency": "50Hz",
+        "duration": "20 s",
+        "threshold": "no sustained energy growth over last 5 s",
+        "rationale": "detect explosions; no exact final energy fabricated",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "PoseError",
+        "definition": "quaternion angle of actual relative vs desired",
+        "unit": "degrees",
+        "scenario": "single joint neutral +/-axes and compound",
+        "sample_frequency": "50Hz",
+        "duration": "6 s",
+        "threshold": "<0.25 at final in isolated spike",
+        "rationale": "fixed before test; not full-ragdoll tracking target",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "FootSlip",
+        "definition": "stance point tangential displacement relative platform",
+        "unit": "m",
+        "scenario": "run/stop/turn",
+        "sample_frequency": "50Hz",
+        "duration": "30 s",
+        "threshold": "<=0.05 per stance",
+        "rationale": "provisional readability target",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "SupportError",
+        "definition": "false grounded/airborne classifications against known contact fixture",
+        "unit": "count",
+        "scenario": "walls/edges/jump/platform",
+        "sample_frequency": "50Hz",
+        "duration": "30 s",
+        "threshold": "0 known-wall false positives",
+        "rationale": "support correctness",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "CorrectiveActivation",
+        "definition": "max abs(runtime-source activation)",
+        "unit": "unitless",
+        "scenario": "source golden poses + ramp knots/wrap",
+        "sample_frequency": "every pose",
+        "duration": "full golden set",
+        "threshold": "<=0.001",
+        "rationale": "provisional parity gate",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "SkinParity",
+        "definition": "max corresponding skinned vertex distance",
+        "unit": "m",
+        "scenario": "covered Blender golden poses",
+        "sample_frequency": "every pose",
+        "duration": "full golden set",
+        "threshold": "<=0.0001",
+        "rationale": "preserves previous import tolerance; visual gate separate",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "GripDrift",
+        "definition": "distance between hand/object anchor worlds",
+        "unit": "m",
+        "scenario": "one/two hands and heavy load",
+        "sample_frequency": "50Hz",
+        "duration": "30 s",
+        "threshold": "<=0.03 supported load or explicit break",
+        "rationale": "provisional; never infinite grip",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "InputDedup",
+        "definition": "accepted launch/hit event count per sequence/target",
+        "unit": "count",
+        "scenario": "0/1/many fixed ticks per render",
+        "sample_frequency": "each tick",
+        "duration": "1000 inputs",
+        "threshold": "exactly one eligible event",
+        "rationale": "hard determinism of command consumption, not PhysX lockstep",
+        "status": "DESIGN_INVARIANT"
+      },
+      {
+        "id": "WriterConflict",
+        "definition": "distinct writers per protected resource/tick",
+        "unit": "count",
+        "scenario": "all candidate scenarios",
+        "sample_frequency": "each tick/frame",
+        "duration": "60 s",
+        "threshold": "<=1 normal writer",
+        "rationale": "hard ownership invariant",
+        "status": "DESIGN_INVARIANT"
+      },
+      {
+        "id": "GC",
+        "definition": "managed allocation per steady coordinator/presentation tick",
+        "unit": "bytes",
+        "scenario": "1/2/4/8 actors, warmed caches",
+        "sample_frequency": "ProfilerRecorder",
+        "duration": "60 s after 10 s warmup",
+        "threshold": "0 within own steady hot paths",
+        "rationale": "gate excludes spawn/load and engine/editor allocations",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "CPU",
+        "definition": "p50/p95/p99 main-thread physics/controller/deformation milliseconds",
+        "unit": "ms",
+        "scenario": "1/2/4/8 characters with 0/2/8 grips",
+        "sample_frequency": "ProfilerRecorder",
+        "duration": "60 s x3",
+        "threshold": "freeze target-hardware budget before tuning; not yet measured",
+        "rationale": "requires declared hardware/build/render budget",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "Memory",
+        "definition": "shared mesh/texture versus per-instance rig/shape buffers",
+        "unit": "bytes",
+        "scenario": "1/2/4/8 actors",
+        "sample_frequency": "memory snapshot",
+        "duration": "after warmup",
+        "threshold": "no growth after 100 spawn/despawn cycles; absolute budget pending hardware",
+        "rationale": "44,931,152 bytes prior Editor mesh figure is not per-actor VRAM",
+        "status": "PROVISIONAL"
+      },
+      {
+        "id": "Network",
+        "definition": "payload bytes/s, correction error and grip discontinuities",
+        "unit": "bytes/s,m",
+        "scenario": "latency 0/50/100/200ms, loss 0/1/5%",
+        "sample_frequency": "transport counters",
+        "duration": "60 s x3",
+        "threshold": "no cross-authority joint; quantitative budget set before transport spike",
+        "rationale": "future transport unselected",
+        "status": "PROVISIONAL"
+      }
+    ],
+    "threshold_policy": "Freeze thresholds before each test run; failed run is retained. Any tuning threshold revision needs rationale and rerun, not retrospective pass.",
+    "human_gate": "side-by-side rest and motion from Front/Side/Back/3quarter; user-approved silhouette and natural feel required"
+  }
+}

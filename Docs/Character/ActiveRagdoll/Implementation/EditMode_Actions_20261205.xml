@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="28" result="Passed" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:49Z" duration="0.2647775">
+  <test-suite type="TestSuite" id="1000" name="Paw Arena" fullname="Paw Arena" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:49Z" duration="0.264778" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1034" name="PawArena.PhysicsFirst.EditModeTests.dll" fullname="E:/Unity_/Paw Arena/Builds/R06MotionProbe/Library/ScriptAssemblies/PawArena.PhysicsFirst.EditModeTests.dll" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:49Z" duration="0.255312" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14424" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1035" name="PawArena" fullname="PawArena" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:49Z" duration="0.254222" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1036" name="Editor" fullname="PawArena.Editor" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:49Z" duration="0.253532" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1037" name="PhysicsFirst" fullname="PawArena.Editor.PhysicsFirst" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:49Z" duration="0.252857" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1038" name="Tests" fullname="PawArena.Editor.PhysicsFirst.Tests" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:49Z" duration="0.252085" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="ArmAndCorrectiveTests" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.076165" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1003" name="Contact_DeduplicatesActorPerStrikeAndRejectsOldSequence" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.Contact_DeduplicatesActorPerStrikeAndRejectsOldSequence" methodname="Contact_DeduplicatesActorPerStrikeAndRejectsOldSequence" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="73834042" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.020884" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1004" name="GrabHolding_RejectsPunchAndRequiresGripForLift" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.GrabHolding_RejectsPunchAndRequiresGripForLift" methodname="GrabHolding_RejectsPunchAndRequiresGripForLift" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="343494525" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.008615" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1002" name="Punch_OneArmDoesNotResetOppositeGrip" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.Punch_OneArmDoesNotResetOppositeGrip" methodname="Punch_OneArmDoesNotResetOppositeGrip" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="679319315" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.000923" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1010" name="SourceExpression_CosineRampMatchesRecordedDefinition" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.SourceExpression_CosineRampMatchesRecordedDefinition" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.011420" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1005" name="SourceExpression_CosineRampMatchesRecordedDefinition(0,0)" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.SourceExpression_CosineRampMatchesRecordedDefinition(0,0)" methodname="SourceExpression_CosineRampMatchesRecordedDefinition" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="1151581851" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.004503" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1006" name="SourceExpression_CosineRampMatchesRecordedDefinition(0.5f,0.5f)" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.SourceExpression_CosineRampMatchesRecordedDefinition(0.5f,0.5f)" methodname="SourceExpression_CosineRampMatchesRecordedDefinition" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="1505036395" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.000705" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1007" name="SourceExpression_CosineRampMatchesRecordedDefinition(1,1)" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.SourceExpression_CosineRampMatchesRecordedDefinition(1,1)" methodname="SourceExpression_CosineRampMatchesRecordedDefinition" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="2115178257" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.000414" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1008" name="SourceExpression_CosineRampMatchesRecordedDefinition(2,1)" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.SourceExpression_CosineRampMatchesRecordedDefinition(2,1)" methodname="SourceExpression_CosineRampMatchesRecordedDefinition" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="1450246072" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.000297" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1009" name="SourceExpression_CosineRampMatchesRecordedDefinition(-1,0)" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.SourceExpression_CosineRampMatchesRecordedDefinition(-1,0)" methodname="SourceExpression_CosineRampMatchesRecordedDefinition" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="1535389305" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.000272" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1011" name="SourceExpression_RejectsUnlistedFunctions" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.SourceExpression_RejectsUnlistedFunctions" methodname="SourceExpression_RejectsUnlistedFunctions" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="1351017237" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.005161" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="SourceXyz_CompoundAndQuaternionSignPreserveMatrix" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.SourceXyz_CompoundAndQuaternionSignPreserveMatrix" methodname="SourceXyz_CompoundAndQuaternionSignPreserveMatrix" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="340692563" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.005097" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="Stun_UsesSimulationClockAndKnockoutRequiresReset" fullname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests.Stun_UsesSimulationClockAndKnockoutRequiresReset" methodname="Stun_UsesSimulationClockAndKnockoutRequiresReset" classname="PawArena.Editor.PhysicsFirst.Tests.ArmAndCorrectiveTests" runstate="Runnable" seed="1610244531" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:48Z" duration="0.001589" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1014" name="ExperimentalMotionTests" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:49Z" duration="0.097977" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1015" name="ExperimentalPrefab_CollectsGroundOnlyFromActualFeet" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.ExperimentalPrefab_CollectsGroundOnlyFromActualFeet" methodname="ExperimentalPrefab_CollectsGroundOnlyFromActualFeet" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="244254569" result="Passed" start-time="2026-12-05 06:55:48Z" end-time="2026-12-05 06:55:49Z" duration="0.074607" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1019" name="HingeClamp_RemovesSwingAndKeepsNeutral" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.HingeClamp_RemovesSwingAndKeepsNeutral" methodname="HingeClamp_RemovesSwingAndKeepsNeutral" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="1318176943" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.002467" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1025" name="IdleFeedback_DoesNotStartGaitAndNeverAddsVerticalSupportForce" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.IdleFeedback_DoesNotStartGaitAndNeverAddsVerticalSupportForce" methodname="IdleFeedback_DoesNotStartGaitAndNeverAddsVerticalSupportForce" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="1406662673" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.010136" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1017" name="JointFrame_IsRightHandedAndRejectsCollinearAxes" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.JointFrame_IsRightHandedAndRejectsCollinearAxes" methodname="JointFrame_IsRightHandedAndRejectsCollinearAxes" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="554982361" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.000794" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1024" name="JumpPlanner_UsesSingleFiniteBudgetAndRejectsAirborneEdge" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.JumpPlanner_UsesSingleFiniteBudgetAndRejectsAirborneEdge" methodname="JumpPlanner_UsesSingleFiniteBudgetAndRejectsAirborneEdge" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="1396510642" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.001889" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1016" name="SemanticAnatomy_ResolvesInterleavedSidesAndCorrectMuscles" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.SemanticAnatomy_ResolvesInterleavedSidesAndCorrectMuscles" methodname="SemanticAnatomy_ResolvesInterleavedSidesAndCorrectMuscles" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="811302216" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.001271" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="TargetConversion_RoundTripsNonIdentityRestAndFrame" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.TargetConversion_RoundTripsNonIdentityRestAndFrame" methodname="TargetConversion_RoundTripsNonIdentityRestAndFrame" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="1975250915" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.000442" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1023" name="UnequalLegIk_PreservesBothLengthsAndFiniteReach" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.UnequalLegIk_PreservesBothLengthsAndFiniteReach" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.002275" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1020" name="UnequalLegIk_PreservesBothLengthsAndFiniteReach(0.0f)" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.UnequalLegIk_PreservesBothLengthsAndFiniteReach(0.0f)" methodname="UnequalLegIk_PreservesBothLengthsAndFiniteReach" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="1832452652" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.000500" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1021" name="UnequalLegIk_PreservesBothLengthsAndFiniteReach(0.3f)" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.UnequalLegIk_PreservesBothLengthsAndFiniteReach(0.3f)" methodname="UnequalLegIk_PreservesBothLengthsAndFiniteReach" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="1850120545" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.000110" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1022" name="UnequalLegIk_PreservesBothLengthsAndFiniteReach(2.0f)" fullname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests.UnequalLegIk_PreservesBothLengthsAndFiniteReach(2.0f)" methodname="UnequalLegIk_PreservesBothLengthsAndFiniteReach" classname="PawArena.Editor.PhysicsFirst.Tests.ExperimentalMotionTests" runstate="Runnable" seed="425618228" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.000091" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+              <test-suite type="TestFixture" id="1026" name="PassiveRigTests" fullname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests" classname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.075797" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1033" name="AngularTelemetryFixture_HasIdentityRelativeRestAndUnitScale" fullname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests.AngularTelemetryFixture_HasIdentityRelativeRestAndUnitScale" methodname="AngularTelemetryFixture_HasIdentityRelativeRestAndUnitScale" classname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests" runstate="Runnable" seed="1377183588" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.017959" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1031" name="ColliderGeometry_UsesPositivePrimitivesAndValidCapsules" fullname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests.ColliderGeometry_UsesPositivePrimitivesAndValidCapsules" methodname="ColliderGeometry_UsesPositivePrimitivesAndValidCapsules" classname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests" runstate="Runnable" seed="1322215215" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.006604" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1027" name="GeneratedRig_UsesDynamicBalanced15Tree" fullname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests.GeneratedRig_UsesDynamicBalanced15Tree" methodname="GeneratedRig_UsesDynamicBalanced15Tree" classname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests" runstate="Runnable" seed="1442098594" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.011489" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1029" name="Profile_RequiresRebuildWhenAuthoringDataChanges" fullname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests.Profile_RequiresRebuildWhenAuthoringDataChanges" methodname="Profile_RequiresRebuildWhenAuthoringDataChanges" classname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests" runstate="Runnable" seed="1711828233" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.012137" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1032" name="SerializedTwistLimits_ConvertPhysicalBoundsWithOppositeSign" fullname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests.SerializedTwistLimits_ConvertPhysicalBoundsWithOppositeSign" methodname="SerializedTwistLimits_ConvertPhysicalBoundsWithOppositeSign" classname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests" runstate="Runnable" seed="1434181770" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.006068" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1030" name="StructuralJoints_ArePassiveWithMatchedAnchorsAndRightHandedFrames" fullname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests.StructuralJoints_ArePassiveWithMatchedAnchorsAndRightHandedFrames" methodname="StructuralJoints_ArePassiveWithMatchedAnchorsAndRightHandedFrames" classname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests" runstate="Runnable" seed="695798508" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.009682" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1028" name="TemporaryContactDiagnostic_CanAttachOutsideEditorAssembly" fullname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests.TemporaryContactDiagnostic_CanAttachOutsideEditorAssembly" methodname="TemporaryContactDiagnostic_CanAttachOutsideEditorAssembly" classname="PawArena.Editor.PhysicsFirst.Tests.PassiveRigTests" runstate="Runnable" seed="1439419103" result="Passed" start-time="2026-12-05 06:55:49Z" end-time="2026-12-05 06:55:49Z" duration="0.007864" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/MY PC/AppData/LocalLow/DefaultCompany/Paw Arena\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

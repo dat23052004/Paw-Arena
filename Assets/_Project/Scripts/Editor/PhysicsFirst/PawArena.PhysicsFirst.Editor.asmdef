@@ -1,0 +1,7 @@
+{
+  "name": "PawArena.PhysicsFirst.Editor",
+  "rootNamespace": "PawArena.Editor.PhysicsFirst",
+  "references": ["PawArena.PhysicsFirst", "PawArena.Gameplay", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.InputSystem"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

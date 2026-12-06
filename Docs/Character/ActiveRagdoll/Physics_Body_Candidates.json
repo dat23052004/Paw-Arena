@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "selected": "Balanced15",
+    "total_mass_kg": 12,
+    "bodies": [
+      {
+        "id": "Pelvis",
+        "parent": null,
+        "origin_world_bind_m": [
+          0.0,
+          0.5943540104488712,
+          0.004803884393446367
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "Hips",
+        "mass_share": 0.24,
+        "prototype_mass_kg": 2.88,
+        "collider_seed": {
+          "primitive": "Capsule",
+          "center_local_m": [
+            -2.3332553537258605e-05,
+            -0.0045226411919454534,
+            0.008554089894475148
+          ],
+          "axis_direction_local": [
+            0.0,
+            0.9994110640802519,
+            0.03431508405903236
+          ],
+          "region_box_size_m": [
+            0.7450613332177305,
+            0.6209524223786183,
+            0.6198542776397904
+          ],
+          "radius_p90_m": 0.3584084481141147,
+          "capsule_height_seed_m": 0.7168168962282294,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "UpperTorso",
+        "parent": "Pelvis",
+        "origin_world_bind_m": [
+          0.0,
+          0.8252686318063951,
+          0.01273240842838419
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "Spine",
+        "mass_share": 0.24,
+        "prototype_mass_kg": 2.88,
+        "collider_seed": {
+          "primitive": "Capsule",
+          "center_local_m": [
+            0.0007059772378639195,
+            0.23808525977706552,
+            0.0006255658595373248
+          ],
+          "axis_direction_local": [
+            0.0,
+            0.9998443578772184,
+            -0.01764256276998898
+          ],
+          "region_box_size_m": [
+            0.8980505272898291,
+            0.7697966946366961,
+            0.6198542776397904
+          ],
+          "radius_p90_m": 0.38492089985542066,
+          "capsule_height_seed_m": 0.7698417997108413,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "Head",
+        "parent": "UpperTorso",
+        "origin_world_bind_m": [
+          0.0,
+          1.4661246836185455,
+          0.001424305290584016
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "Head",
+        "mass_share": 0.12,
+        "prototype_mass_kg": 1.44,
+        "collider_seed": {
+          "primitive": "Sphere",
+          "center_local_m": [
+            -5.2389010657627466e-05,
+            0.2462089499901552,
+            0.019407834517825684
+          ],
+          "axis_direction_local": [
+            0.0,
+            0.9997908618615658,
+            0.020450734414868263
+          ],
+          "region_box_size_m": [
+            0.7542546797334939,
+            0.8182776045293139,
+            0.6278695486715247
+          ],
+          "radius_p90_m": 0.3283303628453368,
+          "capsule_height_seed_m": null,
+          "sphere_radius_seed_m": 0.40913880226465693,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "LeftUpperArm",
+        "parent": "UpperTorso",
+        "origin_world_bind_m": [
+          -0.36407630080556963,
+          1.3194258993732433,
+          -0.0019700714866814906
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "LeftUpperArm",
+        "mass_share": 0.05,
+        "prototype_mass_kg": 0.6000000000000001,
+        "collider_seed": {
+          "primitive": "Capsule",
+          "center_local_m": [
+            -0.13871367658334055,
+            -0.15873229385094056,
+            0.009906664332268278
+          ],
+          "axis_direction_local": [
+            -0.6789623647856644,
+            -0.7341569294310444,
+            0.004869309297929075
+          ],
+          "region_box_size_m": [
+            0.5046130188331706,
+            0.46566807405145383,
+            0.4197026814195315
+          ],
+          "radius_p90_m": 0.18566850689781275,
+          "capsule_height_seed_m": 0.38189766705900313,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "LeftLowerArm",
+        "parent": "LeftUpperArm",
+        "origin_world_bind_m": [
+          -0.6233704439380787,
+          1.0390530807683263,
+          -0.00011049362561366431
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "LeftLowerArm",
+        "mass_share": 0.03,
+        "prototype_mass_kg": 0.36,
+        "collider_seed": {
+          "primitive": "Capsule",
+          "center_local_m": [
+            -0.14987952688069228,
+            -0.1646329539070397,
+            0.006012668404289493
+          ],
+          "axis_direction_local": [
+            -0.6836933280592952,
+            -0.7296028732765739,
+            0.015591038251912472
+          ],
+          "region_box_size_m": [
+            0.5459909576244328,
+            0.5471690039791817,
+            0.32393000624484714
+          ],
+          "radius_p90_m": 0.15646245238563342,
+          "capsule_height_seed_m": 0.40638635526900185,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "LeftHand",
+        "parent": "LeftLowerArm",
+        "origin_world_bind_m": [
+          -0.9012140836498297,
+          0.742552428303668,
+          0.0062254915844406344
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "LeftHand",
+        "mass_share": 0.02,
+        "prototype_mass_kg": 0.24,
+        "collider_seed": {
+          "primitive": "Sphere",
+          "center_local_m": [
+            0.003923510154299592,
+            -0.002399320561494278,
+            -0.00032331680576480615
+          ],
+          "axis_direction_local": [
+            -0.6417732807243935,
+            -0.7667668164152224,
+            0.01398947435443043
+          ],
+          "region_box_size_m": [
+            0.3152367803429179,
+            0.32422333809768134,
+            0.32393000624484714
+          ],
+          "radius_p90_m": 0.15850813164386005,
+          "capsule_height_seed_m": null,
+          "sphere_radius_seed_m": 0.16211166904884067,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "LeftUpperLeg",
+        "parent": "Pelvis",
+        "origin_world_bind_m": [
+          -0.19845462630122856,
+          0.5712625890941112,
+          0.003218435924125629
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "LeftUpperLeg",
+        "mass_share": 0.06,
+        "prototype_mass_kg": 0.72,
+        "collider_seed": {
+          "primitive": "Capsule",
+          "center_local_m": [
+            0.012707881574353763,
+            -0.1240233435781688,
+            0.0025752031560735134
+          ],
+          "axis_direction_local": [
+            -0.13068687758267378,
+            -0.9911520889369698,
+            0.02320509908559833
+          ],
+          "region_box_size_m": [
+            0.444165217999009,
+            0.4059146861308687,
+            0.5303613509753049
+          ],
+          "radius_p90_m": 0.24823595672354304,
+          "capsule_height_seed_m": 0.4964719134470861,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "LeftLowerLeg",
+        "parent": "LeftUpperLeg",
+        "origin_world_bind_m": [
+          -0.242203033101827,
+          0.23946703631838062,
+          0.010986515883054437
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "LeftLowerLeg",
+        "mass_share": 0.02,
+        "prototype_mass_kg": 0.24,
+        "collider_seed": {
+          "primitive": "Box",
+          "center_local_m": [
+            0.014032056784413771,
+            0.028654749780099742,
+            0.00587163272825908
+          ],
+          "axis_direction_local": [
+            -0.17657597938078218,
+            -0.9734480476394677,
+            0.14567025109000878
+          ],
+          "region_box_size_m": [
+            0.4040500080215492,
+            0.2659001978408657,
+            0.40177963914287673
+          ],
+          "radius_p90_m": 0.19674729792848505,
+          "capsule_height_seed_m": null,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "LeftFoot",
+        "parent": "LeftLowerLeg",
+        "origin_world_bind_m": [
+          -0.2622399581221089,
+          0.12900520787437753,
+          0.02751641937848881
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "LeftFoot",
+        "mass_share": 0.02,
+        "prototype_mass_kg": 0.24,
+        "collider_seed": {
+          "primitive": "Box",
+          "center_local_m": [
+            0.005101203316524527,
+            0.017221312707996733,
+            0.0015368262387246423
+          ],
+          "axis_direction_local": [
+            0.0,
+            -0.35762566625506775,
+            0.9338650238849396
+          ],
+          "region_box_size_m": [
+            0.37457515612444725,
+            0.2917065367915615,
+            0.41673238326982176
+          ],
+          "radius_p90_m": 0.18679329180793525,
+          "capsule_height_seed_m": null,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "RightUpperArm",
+        "parent": "UpperTorso",
+        "origin_world_bind_m": [
+          0.36407630080556963,
+          1.3194258993732433,
+          -0.0019700714866814906
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "RightUpperArm",
+        "mass_share": 0.05,
+        "prototype_mass_kg": 0.6000000000000001,
+        "collider_seed": {
+          "primitive": "Capsule",
+          "center_local_m": [
+            0.1409909891542096,
+            -0.1592308123543571,
+            0.004750912797182316
+          ],
+          "axis_direction_local": [
+            0.6789623647856644,
+            -0.7341569294310444,
+            0.004869309297929075
+          ],
+          "region_box_size_m": [
+            0.5006550778695313,
+            0.46464680148339355,
+            0.41885965091775645
+          ],
+          "radius_p90_m": 0.18438013217930949,
+          "capsule_height_seed_m": 0.38189766705900313,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "RightLowerArm",
+        "parent": "RightUpperArm",
+        "origin_world_bind_m": [
+          0.6233704439380787,
+          1.0390530807683263,
+          -0.00011049362561366431
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "RightLowerArm",
+        "mass_share": 0.03,
+        "prototype_mass_kg": 0.36,
+        "collider_seed": {
+          "primitive": "Capsule",
+          "center_local_m": [
+            0.14866393288360946,
+            -0.16525696135007983,
+            0.0061005805722987895
+          ],
+          "axis_direction_local": [
+            0.6836933280592952,
+            -0.7296028732765739,
+            0.015591038251912472
+          ],
+          "region_box_size_m": [
+            0.5482711394294135,
+            0.5473865414446202,
+            0.3246027178445843
+          ],
+          "radius_p90_m": 0.15625133071229838,
+          "capsule_height_seed_m": 0.40638635526900185,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "RightHand",
+        "parent": "RightLowerArm",
+        "origin_world_bind_m": [
+          0.9012140836498297,
+          0.742552428303668,
+          0.0062254915844406344
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "RightHand",
+        "mass_share": 0.02,
+        "prototype_mass_kg": 0.24,
+        "collider_seed": {
+          "primitive": "Sphere",
+          "center_local_m": [
+            -0.00395129948772599,
+            -0.0026695237657534676,
+            -0.00023540463775550968
+          ],
+          "axis_direction_local": [
+            0.6417732807243935,
+            -0.7667668164152224,
+            0.01398947435443043
+          ],
+          "region_box_size_m": [
+            0.31523643079155406,
+            0.3245128831440738,
+            0.3246027178445843
+          ],
+          "radius_p90_m": 0.1585361906846941,
+          "capsule_height_seed_m": null,
+          "sphere_radius_seed_m": 0.16230135892229214,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "RightUpperLeg",
+        "parent": "Pelvis",
+        "origin_world_bind_m": [
+          0.19845462630122856,
+          0.5712625890941112,
+          0.003218435924125629
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "RightUpperLeg",
+        "mass_share": 0.06,
+        "prototype_mass_kg": 0.72,
+        "collider_seed": {
+          "primitive": "Capsule",
+          "center_local_m": [
+            -0.002324348165977652,
+            -0.12447879444063048,
+            0.003846069962565757
+          ],
+          "axis_direction_local": [
+            0.13068687758267378,
+            -0.9911520889369698,
+            0.02320509908559833
+          ],
+          "region_box_size_m": [
+            0.4233652933540545,
+            0.40639016337355116,
+            0.5382578036726091
+          ],
+          "radius_p90_m": 0.2477459749824094,
+          "capsule_height_seed_m": 0.4954919499648188,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "RightLowerLeg",
+        "parent": "RightUpperLeg",
+        "origin_world_bind_m": [
+          0.242203033101827,
+          0.23946703631838062,
+          0.010986515883054437
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "RightLowerLeg",
+        "mass_share": 0.02,
+        "prototype_mass_kg": 0.24,
+        "collider_seed": {
+          "primitive": "Box",
+          "center_local_m": [
+            -0.020178928441267563,
+            0.012887128600810094,
+            0.005545676081465167
+          ],
+          "axis_direction_local": [
+            0.17657597938078218,
+            -0.9734480476394677,
+            0.14567025109000878
+          ],
+          "region_box_size_m": [
+            0.40981949164604203,
+            0.2345351287379227,
+            0.40453853154065555
+          ],
+          "radius_p90_m": 0.196781357352795,
+          "capsule_height_seed_m": null,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      },
+      {
+        "id": "RightFoot",
+        "parent": "RightLowerLeg",
+        "origin_world_bind_m": [
+          0.2622399581221089,
+          0.12900520787437753,
+          0.02751641937848881
+        ],
+        "rotation_world_bind_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "visual_seed": "RightFoot",
+        "mass_share": 0.02,
+        "prototype_mass_kg": 0.24,
+        "collider_seed": {
+          "primitive": "Box",
+          "center_local_m": [
+            -0.004979836170066365,
+            0.013255405490679134,
+            0.0026332305030533076
+          ],
+          "axis_direction_local": [
+            0.0,
+            -0.35762566625506775,
+            0.9338650238849396
+          ],
+          "region_box_size_m": [
+            0.37443414127841246,
+            0.28413819509881605,
+            0.4148731632594025
+          ],
+          "radius_p90_m": 0.1863249639478565,
+          "capsule_height_seed_m": null,
+          "sphere_radius_seed_m": null,
+          "fit_status": "PROVISIONAL_SEED_REQUIRES_SILHOUETTE_AND_COLLISION_TEST",
+          "approved_dimensions": null
+        },
+        "constraints": "None on Rigidbody; structural joint translations locked",
+        "mass_scale": 1,
+        "connected_mass_scale": 1
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "Minimal11",
+        "bodies": 11,
+        "joints": 10,
+        "merge": [
+          "Hand+LowerArm",
+          "Foot+LowerLeg"
+        ],
+        "tradeoff": "No independent wrists or ankles"
+      },
+      {
+        "id": "Balanced15",
+        "bodies": 15,
+        "joints": 14,
+        "merge": [
+          "Spine+Chest"
+        ],
+        "tradeoff": "Preserves hands/feet; less torso articulation"
+      },
+      {
+        "id": "Full16",
+        "bodies": 16,
+        "joints": 15,
+        "merge": [],
+        "tradeoff": "Extra torso articulation/constraint"
+      },
+      {
+        "id": "ShortLeg13",
+        "bodies": 13,
+        "joints": 12,
+        "merge": [
+          "Spine+Chest",
+          "Foot+LowerLeg"
+        ],
+        "tradeoff": "Fallback loses ankle DOF"
+      }
+    ]
+  }
+}

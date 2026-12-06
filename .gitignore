@@ -178,3 +178,18 @@ Desktop.ini
 # Python and Blender transient files (also covered when Blender/ is local).
 __pycache__/
 *.pyc
+
+# R06 import preservation is required for a faithful fresh import, not just authoring.
+# Keep all other legacy Editor automation excluded by the runtime-only policy.
+!/Assets/_Project/Scripts/Editor/
+/Assets/_Project/Scripts/Editor/*
+!/Assets/_Project/Scripts/Editor/Characters/
+/Assets/_Project/Scripts/Editor/Characters/*
+!/Assets/_Project/Scripts/Editor/Characters/R06SourceWeightsImporter.cs
+!/Assets/_Project/Scripts/Editor/Characters/R06SourceWeightsImporter.cs.meta
+!/Assets/_Project/Scripts/Editor/Characters/CharacterBoneRegistryEditor.cs
+!/Assets/_Project/Scripts/Editor/Characters/CharacterBoneRegistryEditor.cs.meta
+
+# Reproducible isolated R06 physics builder and gate tests.
+!/Assets/_Project/Scripts/Editor/PhysicsFirst/
+!/Assets/_Project/Scripts/Editor/PhysicsFirst.meta

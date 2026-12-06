@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": [
+    {
+      "id": "HumanIntentAdapter",
+      "layer": "Intent",
+      "inputs": "devices/UI gate",
+      "outputs": "CharacterIntent",
+      "authority": "no physics",
+      "cadence": "Update",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "BotIntentAdapter",
+      "layer": "Intent",
+      "inputs": "bot decision/actor snapshot",
+      "outputs": "CharacterIntent",
+      "authority": "no physics",
+      "cadence": "decision cadence",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "GameplayRequestAdapter",
+      "layer": "Intent",
+      "inputs": "damage/map/ability rules",
+      "outputs": "ExternalRequest",
+      "authority": "no physics",
+      "cadence": "queue",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "ActionStateCoordinator",
+      "layer": "ActionState",
+      "inputs": "intent/feedback",
+      "outputs": "parallel states",
+      "authority": "state only",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "LocomotionPlanner",
+      "layer": "ProceduralMotion",
+      "inputs": "speed/support/gait phase",
+      "outputs": "leg targets",
+      "authority": "target only",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "JumpPlanner",
+      "layer": "ProceduralMotion",
+      "inputs": "jump edge/support",
+      "outputs": "one takeoff request",
+      "authority": "target only",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "LeftArmController",
+      "layer": "ProceduralMotion",
+      "inputs": "left intent/grip",
+      "outputs": "left targets",
+      "authority": "target only",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "RightArmController",
+      "layer": "ProceduralMotion",
+      "inputs": "right intent/grip",
+      "outputs": "right targets",
+      "authority": "target only",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "PoseResolver",
+      "layer": "ProceduralMotion",
+      "inputs": "all target contributions",
+      "outputs": "DesiredPoseBuffer",
+      "authority": "single target composer",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "BalanceController",
+      "layer": "ActivePhysicalControl",
+      "inputs": "contacts/COM/tilt",
+      "outputs": "bounded balance commands",
+      "authority": "command only",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "MotorAssistance",
+      "layer": "ActivePhysicalControl",
+      "inputs": "desired velocity/feedback",
+      "outputs": "bounded force/torque",
+      "authority": "command only",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "MuscleResolver",
+      "layer": "ActivePhysicalControl",
+      "inputs": "state/pose/profiles",
+      "outputs": "joint targets/gains",
+      "authority": "command only",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "GripCoordinator",
+      "layer": "ActivePhysicalControl",
+      "inputs": "grip requests/contacts",
+      "outputs": "constraint commands",
+      "authority": "no direct external writes",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "ExternalConstraintRegistry",
+      "layer": "Physics",
+      "inputs": "map seat/chain requests",
+      "outputs": "validated opaque body endpoint leases",
+      "authority": "through simulation boundary",
+      "cadence": "lifecycle/fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "CharacterSimulation",
+      "layer": "Physics",
+      "inputs": "resolved commands",
+      "outputs": "body/constraint writes",
+      "authority": "sole physical writer",
+      "cadence": "fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "PhysicsFeedbackCollector",
+      "layer": "Physics",
+      "inputs": "collision callbacks/body samples",
+      "outputs": "completed tick feedback",
+      "authority": "buffer only",
+      "cadence": "post physics/next fixed",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "CharacterLifecycle",
+      "layer": "Physics",
+      "inputs": "spawn/reset/disable",
+      "outputs": "exclusive reset transaction",
+      "authority": "mutually exclusive lease",
+      "cadence": "lifecycle",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "DeformationPresenter",
+      "layer": "Deformation",
+      "inputs": "presented physical poses/K",
+      "outputs": "22 bone locals",
+      "authority": "sole bone writer",
+      "cadence": "LateUpdate",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "CorrectiveEvaluator",
+      "layer": "Deformation",
+      "inputs": "final displayed local pose/source drivers",
+      "outputs": "72 weights",
+      "authority": "sole shape writer",
+      "cadence": "after mapping",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "TailPresentation",
+      "layer": "Presentation",
+      "inputs": "actual pelvis dynamics",
+      "outputs": "tail local contribution",
+      "authority": "through presenter",
+      "cadence": "render",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "CameraAndSockets",
+      "layer": "Presentation",
+      "inputs": "presented actor pose",
+      "outputs": "camera/VFX/UI anchors",
+      "authority": "visual only",
+      "cadence": "after mapping",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "CharacterProfileValidator",
+      "layer": "Authoring",
+      "inputs": "profiles/source hashes",
+      "outputs": "rig artifact validation",
+      "authority": "editor only",
+      "cadence": "generation",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "CharacterDiagnostics",
+      "layer": "Diagnostics",
+      "inputs": "read-only samples",
+      "outputs": "counters/reports",
+      "authority": "no control writes",
+      "cadence": "sampled",
+      "implementation": "NOT IMPLEMENTED"
+    },
+    {
+      "id": "NetworkAuthorityAdapter",
+      "layer": "Network",
+      "inputs": "intent/snapshots/island IDs",
+      "outputs": "authoritative requests/snapshots",
+      "authority": "not a second writer",
+      "cadence": "future network tick",
+      "implementation": "NOT IMPLEMENTED"
+    }
+  ]
+}

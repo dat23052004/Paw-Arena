@@ -1,0 +1,43 @@
+{
+  "locked_fields": [
+    "geometry",
+    "topology",
+    "uv",
+    "materials",
+    "vertex_groups",
+    "weights",
+    "skeleton",
+    "shape_keys",
+    "modifiers"
+  ],
+  "before": {
+    "geometry": "a6d38c20f5a8f250fd9119e141a4818382a28548f0f59d6b04f9e07360f09e4f",
+    "topology": "af15740ecfc0f46a496e1b6f1c8b41125dd61647363d30a7e7f422b813664960",
+    "uv": "88c257ab243091a1d2344d248b6f2d73f50f516f04f015084821496601a1453f",
+    "materials": "36fb1afc7a2997cac9c04e6fb7fe6ad641ba7d23f935ee42ce26266a2fee1d49",
+    "vertex_groups": "449e944be852b1cc8e6b373b0c1f85452899dd224c3f8a3cedc732603229a928",
+    "weights": "45257b4f3243a5f188b95e396b6e167d279fc886a0d106e17edd444df48fb1e8",
+    "skeleton": "9394fcc6353e386e1069e9b3c001c714582285c08d8589d58ac1b234bb0373ab",
+    "shape_keys": "564d64ccded4023e95e0a126e7bcb53f63fd545f0bfb7ac1c717169702429a7b",
+    "corrective_drivers": "81b93ddcb14df36e788b4de839de7e70cddb92839d1c9d80cf6c1e904588ec35",
+    "source_actions": "f6860788557c2d2fffdf14357e5572649cad91443372f99461d51fc3fe55a344",
+    "modifiers": "149cdbf549194f5bf189882111e554e35f7c7ebe75f0400ae3653a302556eb70"
+  },
+  "after": {
+    "geometry": "a6d38c20f5a8f250fd9119e141a4818382a28548f0f59d6b04f9e07360f09e4f",
+    "topology": "af15740ecfc0f46a496e1b6f1c8b41125dd61647363d30a7e7f422b813664960",
+    "uv": "88c257ab243091a1d2344d248b6f2d73f50f516f04f015084821496601a1453f",
+    "materials": "36fb1afc7a2997cac9c04e6fb7fe6ad641ba7d23f935ee42ce26266a2fee1d49",
+    "vertex_groups": "449e944be852b1cc8e6b373b0c1f85452899dd224c3f8a3cedc732603229a928",
+    "weights": "45257b4f3243a5f188b95e396b6e167d279fc886a0d106e17edd444df48fb1e8",
+    "skeleton": "9394fcc6353e386e1069e9b3c001c714582285c08d8589d58ac1b234bb0373ab",
+    "shape_keys": "564d64ccded4023e95e0a126e7bcb53f63fd545f0bfb7ac1c717169702429a7b",
+    "corrective_drivers": "81b93ddcb14df36e788b4de839de7e70cddb92839d1c9d80cf6c1e904588ec35",
+    "source_actions": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "modifiers": "149cdbf549194f5bf189882111e554e35f7c7ebe75f0400ae3653a302556eb70"
+  },
+  "source_sha256": "5acf058a512d258fe2951c7c6253506d58caf1d3ac93271f7501bfdcc31c96ec",
+  "passed": true,
+  "actions_removed": true,
+  "corrective_drivers_muted_for_neutral": true
+}

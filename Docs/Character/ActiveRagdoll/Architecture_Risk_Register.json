@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": [
+    {
+      "id": "R01",
+      "risk": "Short shin/ankle constraint crowding",
+      "severity": "high",
+      "gate": "Phase02",
+      "evidence": "0.113475 m shin; collider fit not proven",
+      "mitigation": "fit primitives/neutral-folded tests; fallback13 only by versioned decision",
+      "status": "OPEN"
+    },
+    {
+      "id": "R02",
+      "risk": "Shoulder/clavicle deformation under actual physics",
+      "severity": "high",
+      "gate": "Phase04",
+      "evidence": "source offset + prior conditional acceptance",
+      "mitigation": "exact world mapping and golden parity; visual sign-off",
+      "status": "OPEN"
+    },
+    {
+      "id": "R03",
+      "risk": "Rest-frame joint sign or initialization mismatch",
+      "severity": "high",
+      "gate": "Phase03",
+      "evidence": "failed first spike; corrected initialization",
+      "mitigation": "freeze convention; rerun 15 cases + limits/contact/gravity tests",
+      "status": "OPEN"
+    },
+    {
+      "id": "R04",
+      "risk": "Legacy duplicate authority at migration",
+      "severity": "critical",
+      "gate": "Phase13",
+      "evidence": "motor/puppet/combat bone and velocity writes",
+      "mitigation": "factory exclusion, writer assertions, feature rollback",
+      "status": "OPEN"
+    },
+    {
+      "id": "R05",
+      "risk": "Incorrect 72-driver evaluation",
+      "severity": "high",
+      "gate": "Phase04",
+      "evidence": "not implemented, source drivers require basis/FCurve",
+      "mitigation": "source-equivalent evaluator and dense parity before Run",
+      "status": "OPEN"
+    },
+    {
+      "id": "R06",
+      "risk": "Two-hand grip loop instability",
+      "severity": "high",
+      "gate": "Phase10",
+      "evidence": "no production prototype",
+      "mitigation": "compliance/shared budgets/break tests; no infinite constraint",
+      "status": "OPEN"
+    },
+    {
+      "id": "R07",
+      "risk": "Cosmetic old bindpose/mesh identity mismatch",
+      "severity": "high",
+      "gate": "Phase14",
+      "evidence": "CompatibleMesh equality and bone-name rebinding",
+      "mitigation": "versioned R06 catalog; keep old inventory IDs and old assets",
+      "status": "OPEN"
+    },
+    {
+      "id": "R08",
+      "risk": "Gameplay root-position assumptions",
+      "severity": "high",
+      "gate": "Phase13",
+      "evidence": "LocalMatchActor.Transform and map motor access",
+      "mitigation": "actor pose/lifecycle adapters and all map scenarios",
+      "status": "OPEN"
+    },
+    {
+      "id": "R09",
+      "risk": "Network interaction islands and latency",
+      "severity": "high",
+      "gate": "Phase15",
+      "evidence": "transport not observed",
+      "mitigation": "single authority island; server hit/grip validation; snapshot tests",
+      "status": "OPEN"
+    },
+    {
+      "id": "R10",
+      "risk": "CPU/shape memory cost at 8 actors",
+      "severity": "medium",
+      "gate": "Phase12",
+      "evidence": "prior Editor mesh loaded memory only",
+      "mitigation": "standalone build profiler; separate shared/per-instance costs",
+      "status": "OPEN"
+    },
+    {
+      "id": "R11",
+      "risk": "Merged torso loses desired bend",
+      "severity": "medium",
+      "gate": "Phase04/12",
+      "evidence": "15-body design tradeoff",
+      "mitigation": "human review; compare Full16 without changing visual skeleton",
+      "status": "OPEN"
+    },
+    {
+      "id": "R12",
+      "risk": "Unapproved gameplay combinations",
+      "severity": "medium",
+      "gate": "Phase09/11",
+      "evidence": "proposed independent-arm policy",
+      "mitigation": "playtest holding/punch/stun/jump policy; does not block passive construction",
+      "status": "OPEN"
+    }
+  ]
+}

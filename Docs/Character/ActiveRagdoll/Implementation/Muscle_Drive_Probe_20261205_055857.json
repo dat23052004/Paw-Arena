@@ -1,0 +1,37 @@
+{
+    "scope": "Two-body copied-joint drive diagnostic; one kinematic support, gravity/contacts disabled. NOT production configuration.",
+    "rows": [
+        {
+            "body": "UpperTorso",
+            "angularAcceleration": false,
+            "initial": 19.999937057495118,
+            "final": 0.7454570531845093,
+            "spring": 100.0,
+            "cap": 35.0
+        },
+        {
+            "body": "Head",
+            "angularAcceleration": false,
+            "initial": 19.999937057495118,
+            "final": 0.0,
+            "spring": 100.0,
+            "cap": 35.0
+        },
+        {
+            "body": "UpperTorso",
+            "angularAcceleration": true,
+            "initial": 19.999937057495118,
+            "final": 0.0,
+            "spring": 100.0,
+            "cap": 35.0
+        },
+        {
+            "body": "Head",
+            "angularAcceleration": true,
+            "initial": 19.999937057495118,
+            "final": 0.0,
+            "spring": 100.0,
+            "cap": 35.0
+        }
+    ]
+}

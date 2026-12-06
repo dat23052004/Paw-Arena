@@ -1,0 +1,1030 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6562309683873887110
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2658008433888119028, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_Quality
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -2658008433888119028, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5366e2007745b5548aa63c1051eb8991, type: 2}
+    - target: {fileID: -2658008433888119028, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b3348f9b02664ca48aaa2b4f325315b2, type: 2}
+    - target: {fileID: -2658008433888119028, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 225d6c13de7f0af40bd8d7fb15c65fa4, type: 2}
+    - target: {fileID: -2658008433888119028, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ee94ea9559fd5014a833d88f1ab53d8a, type: 2}
+    - target: {fileID: 919132149155446097, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      propertyPath: m_Name
+      value: PF_Cat_R06_Visual
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be19069c7c662184a88c0de528b02337, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1697528492366399247}
+  m_SourcePrefab: {fileID: 100100000, guid: be19069c7c662184a88c0de528b02337, type: 3}
+--- !u!137 &4180936139965578 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2658008433888119028, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &966559277711574311 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6231831147906856609, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1212528890226989373 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5458861353148639931, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1221601165643610063 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5467930879517738057, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1379082546858100741 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5202077198722513795, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1734472657154519536 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4395490891088133514, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1802189150938033394 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4760490178845466484, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1818549590770075978 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4768969869114800844, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2422753371430899714 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8830811997813367684, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3590592950033452992 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -1529437578511729594, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4089659295183409154 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7193201424222692228, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4203163091059960656 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2213902481165788970, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4209840329027166152 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7025152090270837838, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5103634567502910941 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2144207631059969627, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5712231874785439038 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1465901078273285816, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6055944149523286381 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1087910671172532971, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6328516467111595735 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1697528492366399247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6328516467111595735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05084cf71a48b68498ed9bb69a85b896, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Characters.CharacterBoneRegistry
+  _renderer: {fileID: 4180936139965578}
+  _bindings:
+  - _name: Root
+    _parentName: 
+    _bone: {fileID: 4209840329027166152}
+    _bindLocal:
+      e00: 1
+      e01: 0
+      e02: -0
+      e03: 0
+      e10: 0
+      e11: 0.00000017881392
+      e12: 0.9999999
+      e13: 0
+      e20: 0
+      e21: -0.9999999
+      e22: 0.00000017881392
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -1
+      e01: -1.2789298e-14
+      e02: -0.00000015099579
+      e03: 0
+      e10: 0
+      e11: 0.9999999
+      e12: -0.00000011920928
+      e13: 0
+      e20: 0.0000001509958
+      e21: -0.000000059604645
+      e22: -0.9999999
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: Hips
+    _parentName: Root
+    _bone: {fileID: 8458776878490696609}
+    _bindLocal:
+      e00: 1
+      e01: 1.110223e-16
+      e02: -0.00000009313224
+      e03: 0
+      e10: 0.00000000319584
+      e11: 0.99941105
+      e12: 0.034315083
+      e13: 0.59435403
+      e20: 0.00000009307739
+      e21: -0.034315083
+      e22: 0.99941105
+      e23: -0.0048038843
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -1
+      e01: 0.00000000518142
+      e02: -0.000000057774614
+      e03: 7.253587e-10
+      e10: 0.0000000031958285
+      e11: 0.9994109
+      e12: 0.03431496
+      e13: 0.594354
+      e20: 0.000000057918427
+      e21: 0.03431502
+      e22: -0.9994109
+      e23: 0.0048038485
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: Spine
+    _parentName: Hips
+    _bone: {fileID: 1379082546858100741}
+    _bindLocal:
+      e00: 1
+      e01: 0.000000003548841
+      e02: -0.000000009148055
+      e03: 1.5981859e-16
+      e10: -0.000000003894854
+      e11: 0.99927366
+      e12: -0.038105402
+      e13: 0.23105069
+      e20: 0.000000009006182
+      e21: 0.038105402
+      e22: 0.99927366
+      e23: 9.1029e-10
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -1
+      e01: -5.727095e-10
+      e02: -0.000000048782027
+      e03: 0.0000000019225292
+      e10: -3.876847e-10
+      e11: 0.9999926
+      e12: -0.0037929225
+      e13: 0.8252685
+      e20: 0.000000048783896
+      e21: -0.0037928629
+      e22: -0.9999926
+      e23: 0.012732357
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: Chest
+    _parentName: Spine
+    _bone: {fileID: 6850793473750494963}
+    _bindLocal:
+      e00: 1
+      e01: 0.0000000024934668
+      e02: 0.000000030888916
+      e03: 1.2010297e-16
+      e10: -0.0000000017391928
+      e11: 0.9997024
+      e12: -0.024394901
+      e13: 0.27709958
+      e20: -0.00000003094055
+      e21: 0.024394901
+      e22: 0.9997024
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -1
+      e01: -0.0000000042560386
+      e02: -0.000000079642454
+      e03: 0.0000000017638314
+      e10: -0.0000000020095092
+      e11: 0.99960244
+      e12: -0.028186515
+      e13: 1.1023661
+      e20: 0.00000007973081
+      e21: -0.028186455
+      e22: -0.99960244
+      e23: 0.011681356
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: Head
+    _parentName: Chest
+    _bone: {fileID: 3590592950033452992}
+    _bindLocal:
+      e00: 1
+      e01: -0.0000000034665033
+      e02: -0.000000023785935
+      e03: 1.8172621e-16
+      e10: 0.0000000046189497
+      e11: 0.9988172
+      e12: 0.048623133
+      e13: 0.3639032
+      e20: 0.000000023589251
+      e21: -0.048623137
+      e22: 0.99881715
+      e23: -0.0000000030722287
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -1
+      e01: 0.000000003087965
+      e02: -0.00000005596926
+      e03: 2.1504554e-10
+      e10: 0.0000000019427056
+      e11: 0.99979067
+      e12: 0.020450639
+      e13: 1.4661247
+      e20: 0.000000056020752
+      e21: 0.020450694
+      e22: -0.9997906
+      e23: 0.001424219
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: LeftClavicle
+    _parentName: Chest
+    _bone: {fileID: 1802189150938033394}
+    _bindLocal:
+      e00: 0.00010895729
+      e01: 0.9793112
+      e02: -0.20235996
+      e03: 0.08009679
+      e10: -0.02818653
+      e11: -0.20227659
+      e12: -0.9789228
+      e13: 0.2760138
+      e20: -0.99960274
+      e21: 0.005810529
+      e22: 0.027581332
+      e23: 0.0058429823
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -0.00010887755
+      e01: -0.9793112
+      e02: 0.20235996
+      e03: -0.08009679
+      e10: -0.000000011175523
+      e11: -0.20235993
+      e12: -0.979311
+      e13: 1.3781055
+      e20: 0.9999999
+      e21: -0.00010668173
+      e22: 0.000021977434
+      e23: -0.0019391472
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: LeftUpperArm
+    _parentName: LeftClavicle
+    _bone: {fileID: 8984573383494547925}
+    _bindLocal:
+      e00: -0.00008010864
+      e01: 0.00494352
+      e02: -0.9999877
+      e03: -1.472679e-10
+      e10: -0.58158183
+      e11: 0.81347775
+      e12: 0.004068047
+      e13: 0.2899787
+      e20: 0.8134879
+      e21: 0.58157504
+      e22: 0.0028099418
+      e23: 0.000000058364915
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: 0.734167
+      e01: -0.6789609
+      e02: -0.0033063884
+      e03: -0.3640762
+      e10: -0.6789688
+      e11: -0.73415816
+      e12: -0.003575008
+      e13: 1.3194253
+      e20: -0.0000001845913
+      e21: 0.0048695174
+      e22: -0.9999879
+      e23: -0.0019700825
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: LeftLowerArm
+    _parentName: LeftUpperArm
+    _bone: {fileID: 4203163091059960656}
+    _bindLocal:
+      e00: 0.99997836
+      e01: -0.006565318
+      e02: -0.00010236936
+      e03: -5.1436123e-14
+      e10: 0.0065660374
+      e11: 0.99992096
+      e12: 0.010721806
+      e13: 0.3818977
+      e20: 0.000031969204
+      e21: -0.010722248
+      e22: 0.99994254
+      e23: -1.564561e-10
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: 0.72969294
+      e01: -0.68369186
+      e02: -0.010661041
+      e03: -0.62336975
+      e10: -0.6837748
+      e11: -0.7296042
+      e12: -0.011376797
+      e13: 1.039052
+      e20: -0.0000001840457
+      e21: 0.015591249
+      e22: -0.9998783
+      e23: -0.00011042265
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: LeftHand
+    _parentName: LeftLowerArm
+    _bone: {fileID: 9144090080803944875}
+    _bindLocal:
+      e00: 0.99843025
+      e01: 0.05600051
+      e02: 0.0007833158
+      e03: -0.00000011649393
+      e10: -0.055999182
+      e11: 0.9984293
+      e12: -0.0016236781
+      e13: 0.4063863
+      e20: -0.0008730123
+      e21: 0.0015772644
+      e22: 0.99999833
+      e23: -0.00000000182058
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: 0.76684296
+      e01: -0.6417717
+      e02: -0.008979349
+      e03: -0.9012129
+      e10: -0.6418343
+      e11: -0.7667679
+      e12: -0.010727747
+      e13: 0.742551
+      e20: -0.00000037309908
+      e21: 0.013989682
+      e22: -0.9999019
+      e23: 0.0062256474
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: RightClavicle
+    _parentName: Chest
+    _bone: {fileID: 6055944149523286381}
+    _bindLocal:
+      e00: 0.00010901688
+      e01: -0.9793106
+      e02: 0.20236357
+      e03: -0.08009679
+      e10: 0.028186258
+      e11: -0.20228028
+      e12: -0.97892207
+      e13: 0.2760138
+      e20: 0.9996027
+      e21: 0.0058107376
+      e22: 0.027580915
+      e23: 0.0058429944
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -0.00010909662
+      e01: 0.9793106
+      e02: -0.20236357
+      e03: 0.08009679
+      e10: -0.00000026076992
+      e11: -0.20236364
+      e12: -0.9793103
+      e13: 1.3781055
+      e20: -0.9999998
+      e21: -0.000106942316
+      e22: 0.000022410655
+      e23: -0.0019391752
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: RightUpperArm
+    _parentName: RightClavicle
+    _bone: {fileID: 2422753371430899714}
+    _bindLocal:
+      e00: -0.00008034706
+      e01: -0.004943371
+      e02: 0.99998784
+      e03: -2.2084978e-11
+      e10: 0.5815818
+      e11: 0.81347775
+      e12: 0.004068017
+      e13: 0.2899787
+      e20: -0.813488
+      e21: 0.581575
+      e22: 0.0028096437
+      e23: 0.00000005103953
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: 0.73416954
+      e01: 0.6789583
+      e02: 0.003306187
+      e03: 0.364076
+      e10: 0.67896616
+      e11: -0.7341607
+      e12: -0.003574993
+      e13: 1.3194243
+      e20: -0.0000000755409
+      e21: 0.0048694056
+      e22: -0.99998796
+      e23: -0.0019701822
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: RightLowerArm
+    _parentName: RightUpperArm
+    _bone: {fileID: 7633752471451435621}
+    _bindLocal:
+      e00: 0.99997824
+      e01: 0.0065653617
+      e02: 0.00010237644
+      e03: -0.000000029128431
+      e10: -0.0065660803
+      e11: 0.99992096
+      e12: 0.010721787
+      e13: 0.38189766
+      e20: -0.000031975942
+      e21: -0.010722228
+      e22: 0.99994254
+      e23: 3.129122e-10
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: 0.7296954
+      e01: 0.68368924
+      e02: 0.010660806
+      e03: 0.6233685
+      e10: 0.6837721
+      e11: -0.72960675
+      e12: -0.011376797
+      e13: 1.03905
+      e20: -0.000000068117636
+      e21: 0.01559112
+      e22: -0.99987835
+      e23: -0.000110568064
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: RightHand
+    _parentName: RightLowerArm
+    _bone: {fileID: 5712231874785439038}
+    _bindLocal:
+      e00: 0.9984303
+      e01: -0.056000523
+      e02: -0.00078331045
+      e03: -0.000000116543205
+      e10: 0.0559992
+      e11: 0.9984293
+      e12: -0.0016236805
+      e13: 0.4063864
+      e20: 0.00087300723
+      e21: 0.0015772672
+      e22: 0.99999833
+      e23: -4.55145e-10
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: 0.76684535
+      e01: 0.64176893
+      e02: 0.008979118
+      e03: 0.90121055
+      e10: 0.6418316
+      e11: -0.7667703
+      e12: -0.010727729
+      e13: 0.7425477
+      e20: 0.00000011476975
+      e21: 0.013989563
+      e22: -0.99990195
+      e23: 0.0062254504
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: LeftUpperLeg
+    _parentName: Hips
+    _bone: {fileID: 1734472657154519536}
+    _bindLocal:
+      e00: 0.9914141
+      e01: 0.13068616
+      e02: -0.0000043543905
+      e03: 0.19845463
+      e10: 0.13046747
+      e11: -0.9897718
+      e12: 0.05769762
+      e13: -0.02313228
+      e20: 0.0075359154
+      e21: -0.057203457
+      e22: -0.99833214
+      e23: 0.0007921136
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -0.9914141
+      e01: -0.13068616
+      e02: 0.000004412368
+      e03: -0.19845463
+      e10: 0.13064921
+      e11: -0.9911517
+      e12: 0.023405904
+      e13: 0.5712625
+      e20: -0.0030544247
+      e21: 0.02320573
+      e22: 0.9997239
+      e23: 0.003218428
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: LeftLowerLeg
+    _parentName: LeftUpperLeg
+    _bone: {fileID: 1221601165643610063}
+    _bindLocal:
+      e00: 0.99874115
+      e01: 0.04743443
+      e02: 0.01631049
+      e03: -0.0000000028553238
+      e10: -0.04505988
+      e11: 0.99129134
+      e12: -0.1237365
+      e13: 0.33475754
+      e20: -0.022037825
+      e21: 0.12284577
+      e22: 0.992181
+      e23: -7.796136e-10
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -0.9842775
+      e01: -0.17657468
+      e02: 0.000004574668
+      e03: -0.2422028
+      e10: 0.1746301
+      e11: -0.9734475
+      e12: 0.14799552
+      e13: 0.239467
+      e20: -0.026127966
+      e21: 0.14567062
+      e22: 0.9889859
+      e23: 0.010986722
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: LeftFoot
+    _parentName: LeftLowerLeg
+    _bone: {fileID: 8867795970846373038}
+    _bindLocal:
+      e00: 0.984287
+      e01: -0.086857416
+      e02: 0.15373632
+      e03: 0.000000034306556
+      e10: 0.17657596
+      e11: 0.48416626
+      e12: -0.8569737
+      e13: 0.11347487
+      e20: 0.0000005811453
+      e21: 0.8706544
+      e22: 0.49189544
+      e23: -0.0000000028293219
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -0.99999034
+      e01: 0.000004277424
+      e02: 0.0000029070723
+      e03: -0.26223963
+      e10: -0.0000011832436
+      e11: -0.35762545
+      e12: 0.9338641
+      e13: 0.12900518
+      e20: 0.0000050837652
+      e21: 0.93386316
+      e22: 0.35762495
+      e23: 0.027516672
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: RightUpperLeg
+    _parentName: Hips
+    _bone: {fileID: 8189256178509992257}
+    _bindLocal:
+      e00: 0.9914139
+      e01: -0.13068616
+      e02: 0.000004235181
+      e03: -0.19845463
+      e10: -0.13046743
+      e11: -0.98977184
+      e12: 0.05769764
+      e13: -0.02313228
+      e20: -0.007536033
+      e21: -0.057203457
+      e22: -0.99833214
+      e23: 0.0007921499
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -0.9914139
+      e01: 0.13068616
+      e02: -0.0000041772037
+      e03: 0.19845463
+      e10: -0.13064916
+      e11: -0.99115175
+      e12: 0.023405923
+      e13: 0.5712625
+      e20: 0.0030546589
+      e21: 0.02320571
+      e22: 0.9997239
+      e23: 0.0032183686
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: RightLowerLeg
+    _parentName: RightUpperLeg
+    _bone: {fileID: 5103634567502910941}
+    _bindLocal:
+      e00: 0.99874115
+      e01: -0.04743446
+      e02: -0.016310472
+      e03: -0.000000015073123
+      e10: 0.045059904
+      e11: 0.99129146
+      e12: -0.12373649
+      e13: 0.3347575
+      e20: 0.022037808
+      e21: 0.12284577
+      e22: 0.99218106
+      e23: 1.6845698e-10
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -0.9842772
+      e01: 0.17657474
+      e02: -0.0000043623036
+      e03: 0.24220282
+      e10: -0.17463009
+      e11: -0.9734477
+      e12: 0.14799552
+      e13: 0.239467
+      e20: 0.026128186
+      e21: 0.1456706
+      e22: 0.988986
+      e23: 0.010986657
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: RightFoot
+    _parentName: RightLowerLeg
+    _bone: {fileID: 1818549590770075978}
+    _bindLocal:
+      e00: 0.9842868
+      e01: 0.08685746
+      e02: -0.15373772
+      e03: -0.000000006656496
+      e10: -0.1765772
+      e11: 0.4841662
+      e12: -0.8569735
+      e13: 0.11347485
+      e20: 0.000000059604645
+      e21: 0.87065446
+      e22: 0.49189538
+      e23: 0.0000000029857778
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -0.9999901
+      e01: -0.0000040970285
+      e02: -0.0000014962209
+      e03: 0.26223963
+      e10: 0.0000025573372
+      e11: -0.35762548
+      e12: 0.9338645
+      e13: 0.12900518
+      e20: -0.000004416827
+      e21: 0.9338632
+      e22: 0.3576249
+      e23: 0.027516609
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: Tail_01
+    _parentName: Hips
+    _bone: {fileID: 4089659295183409154}
+    _bindLocal:
+      e00: 1
+      e01: 0.000000090459906
+      e02: 0.000000022149987
+      e03: 0.000000023852028
+      e10: 3.5527137e-15
+      e11: 0.23783368
+      e12: -0.97130585
+      e13: -0.08665999
+      e20: -0.00000009313224
+      e21: 0.97130585
+      e22: 0.23783368
+      e23: 0.25610927
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -1
+      e01: -0.00000014534442
+      e02: -0.00000004092348
+      e03: -0.000000038372303
+      e10: 2.8865794e-15
+      e11: 0.2710239
+      e12: -0.96257246
+      e13: 0.5165334
+      e20: 0.0000001509958
+      e21: -0.9625724
+      e22: -0.27102396
+      e23: -0.25412828
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: Tail_02
+    _parentName: Tail_01
+    _bone: {fileID: 1212528890226989373}
+    _bindLocal:
+      e00: 1
+      e01: -3.5527137e-15
+      e02: -0.00000011920933
+      e03: 4.1395197e-22
+      e10: 0.0000000875329
+      e11: 0.67884797
+      e12: 0.73427886
+      e13: 0.2539523
+      e20: 0.00000008092502
+      e21: -0.73427886
+      e22: 0.67884797
+      e23: 0.00000004369392
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -1
+      e01: -0.00000006861751
+      e02: -0.000000015294802
+      e03: -0.000000075282856
+      e10: -0.00000005417268
+      e11: 0.8907805
+      e12: -0.4544332
+      e13: 0.5853605
+      e20: 0.000000044806434
+      e21: -0.45443314
+      e22: -0.89078057
+      e23: -0.49857575
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  - _name: Tail_03
+    _parentName: Tail_02
+    _bone: {fileID: 966559277711574311}
+    _bindLocal:
+      e00: 1
+      e01: -0.00000008264443
+      e02: 0.000000026306713
+      e03: -6.6700355e-15
+      e10: 0.000000041322195
+      e11: 0.7206764
+      e12: 0.6932716
+      e13: 0.2681428
+      e20: -0.00000007625366
+      e21: -0.6932716
+      e22: 0.7206764
+      e23: -0.00000001456464
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    _bindCharacter:
+      e00: -1
+      e01: 0.00000004379687
+      e02: -0.00000008489991
+      e03: -0.00000009368213
+      e10: 0.000000017288524
+      e11: 0.95701027
+      e12: 0.29005355
+      e13: 0.8242169
+      e20: 0.000000093953545
+      e21: 0.2900536
+      e22: -0.9570102
+      e23: -0.6204287
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+--- !u!4 &6850793473750494963 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8934884660511580811, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7633752471451435621 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5556728842972352029, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8189256178509992257 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3077107503396971207, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8458776878490696609 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5876743266538289113, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8867795970846373038 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -6916758750429149400, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8984573383494547925 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -6359755573470721453, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9144090080803944875 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -6488468148485535187, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_PrefabInstance: {fileID: 6562309683873887110}
+  m_PrefabAsset: {fileID: 0}

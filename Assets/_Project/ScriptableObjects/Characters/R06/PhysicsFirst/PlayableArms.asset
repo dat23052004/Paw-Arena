@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3032dd21fc8934b49bb3edcc8edfb2bc, type: 3}
+  m_Name: PlayableArms
+  m_EditorClassIdentifier: PawArena.PhysicsFirst::PawArena.Gameplay.Characters.PhysicsFirst.ArmActionProfile
+  <Version>k__BackingField: PLAYABLE-character-actions-01-ENGINEERING-PENDING
+  <WindupSeconds>k__BackingField: 0.32
+  <StrikeSeconds>k__BackingField: 0.5
+  <RecoverySeconds>k__BackingField: 0.25
+  <StrengthRampSeconds>k__BackingField: 0.12
+  <ReachMetres>k__BackingField: 0.72
+  <LiftHeightMetres>k__BackingField: 0.9
+  <HandTargetSpeed>k__BackingField: 3.5
+  <LiftTargetSpeed>k__BackingField: 0.4
+  <Shoulder>k__BackingField:
+    <Stiffness>k__BackingField: 420
+    <Damping>k__BackingField: 14
+    <TorqueCap>k__BackingField: 65
+  <Elbow>k__BackingField:
+    <Stiffness>k__BackingField: 300
+    <Damping>k__BackingField: 10
+    <TorqueCap>k__BackingField: 35
+  <Wrist>k__BackingField:
+    <Stiffness>k__BackingField: 32
+    <Damping>k__BackingField: 2
+    <TorqueCap>k__BackingField: 4
+  <GripSpring>k__BackingField: 4000
+  <GripDamping>k__BackingField: 100
+  <GripForceCap>k__BackingField: 240
+  <GripBreakForce>k__BackingField: 300
+  <GripBreakTorque>k__BackingField: 15
+  <GripSeparation>k__BackingField: 0.06
+  <GripBreakSeconds>k__BackingField: 0.12
+  <MinimumHitSpeed>k__BackingField: 0.35
+  <CharacterReachAssist>k__BackingField: 1
+  <HandMuscleStiffness>k__BackingField: 900
+  <HandMuscleDamping>k__BackingField: 30
+  <HandMuscleForceCap>k__BackingField: 130

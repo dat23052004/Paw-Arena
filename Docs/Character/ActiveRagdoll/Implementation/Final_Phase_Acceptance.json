@@ -1,0 +1,65 @@
+{
+  "status": "PHASE 02–10 IMPLEMENTATION CANDIDATE — BLOCKERS REMAIN.",
+  "generatedUtc": "2026-12-05T11:55:52.2101115Z",
+  "structuralThresholdsChanged": false,
+  "productionMigrationPerformed": false,
+  "phase11_12Ready": false,
+  "phases": [
+    {
+      "phase": 2,
+      "accepted": false,
+      "status": "FAIL",
+      "reason": "Original passive baseline fails 8 of 18 fixtures; 419.518 mm peak vs 30 mm gate. Lifecycle 100/100 passes."
+    },
+    {
+      "phase": 3,
+      "accepted": false,
+      "status": "BLOCKED",
+      "reason": "P02 fails; finite muscle implementation and selected tests do not close full dynamic joint/muscle acceptance."
+    },
+    {
+      "phase": 4,
+      "accepted": false,
+      "status": "BLOCKED",
+      "reason": "Prior gates fail; 19/19 golden parity passes, dense driver/branch/visual/clavicle/tail acceptance remains open."
+    },
+    {
+      "phase": 5,
+      "accepted": false,
+      "status": "BLOCKED",
+      "reason": "Prior gates fail; whole-body support/slip/posture/impact recovery is not certified."
+    },
+    {
+      "phase": 6,
+      "accepted": false,
+      "status": "BLOCKED",
+      "reason": "Prior gates fail; required soft-arm comparative envelope remains incomplete."
+    },
+    {
+      "phase": 7,
+      "accepted": false,
+      "status": "FAIL",
+      "reason": "Run mean speed 0.110575 m/s at command 0.8 m/s; automatic sequence anchor 41.287 mm."
+    },
+    {
+      "phase": 8,
+      "accepted": false,
+      "status": "BLOCKED",
+      "reason": "Prior gates fail; one launch and reset dedup pass but complete landing/platform/combined-action coverage is missing."
+    },
+    {
+      "phase": 9,
+      "accepted": false,
+      "status": "BLOCKED",
+      "reason": "Prior gates fail; actual contact/punch regressions do not certify all independent moving action combinations."
+    },
+    {
+      "phase": 10,
+      "accepted": false,
+      "status": "NOT_COMPLETE_BLOCKED",
+      "reason": "Full-character interaction scope is not completed: no representative KO sustained lift, active resistance, drag or mutual-grab acceptance."
+    }
+  ],
+  "phase10ScopeAmendment": "../Character_Grab_Lift_Architecture.md",
+  "evidence": "Full_Regression_Results.json"
+}

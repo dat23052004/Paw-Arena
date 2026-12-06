@@ -1,0 +1,103 @@
+{
+    "revision": "Playable10-grip-loop-preprocessing-off-fault-release",
+    "error": "",
+    "scope": "Queued synthetic Input System keyboard/mouse events through enabled PlayablePrototypeControls.Update in saved-scene automatic Play Mode. Not physical keyboard verification, contact-hit proof, or loaded lift acceptance.",
+    "passed": true,
+    "checks": [
+        {
+            "name": "Saved controls enabled",
+            "detail": "No direct simulation requests in this check.",
+            "passed": true
+        },
+        {
+            "name": "W moves the dynamic character",
+            "detail": "Forward travel 1.544m",
+            "passed": true
+        },
+        {
+            "name": "Key release stops running",
+            "detail": "Idle",
+            "passed": true
+        },
+        {
+            "name": "Space produces one physical jump",
+            "detail": "Count 1; rise 0.308m",
+            "passed": true
+        },
+        {
+            "name": "Left mouse starts only left punch",
+            "detail": "PunchWindup/Relaxed",
+            "passed": true
+        },
+        {
+            "name": "Right mouse starts only right punch",
+            "detail": "Relaxed/PunchWindup",
+            "passed": true
+        },
+        {
+            "name": "Q reaches with left hand only",
+            "detail": "GrabReach/Relaxed",
+            "passed": true
+        },
+        {
+            "name": "Q and E reach independently together",
+            "detail": "Reach is not proof of contact or grip.",
+            "passed": true
+        },
+        {
+            "name": "Q and E release returns both hands",
+            "detail": "Relaxed/Relaxed",
+            "passed": true
+        },
+        {
+            "name": "F5 knocks target out",
+            "detail": "Knockout",
+            "passed": true
+        },
+        {
+            "name": "F3 restores target active",
+            "detail": "Active",
+            "passed": true
+        },
+        {
+            "name": "F4 stuns target",
+            "detail": "Stunned",
+            "passed": true
+        },
+        {
+            "name": "R restores both actors and spawn",
+            "detail": "Player reset distance 0.024m",
+            "passed": true
+        },
+        {
+            "name": "F2 shows physics primitives",
+            "detail": "Mesh visibility and primitive renderers checked.",
+            "passed": true
+        },
+        {
+            "name": "F2 restores character mesh",
+            "detail": "Character mesh restored.",
+            "passed": true
+        },
+        {
+            "name": "P removes active control",
+            "detail": "Passive",
+            "passed": true
+        },
+        {
+            "name": "P restores active control",
+            "detail": "Idle",
+            "passed": true
+        },
+        {
+            "name": "F6 makes target resist by moving",
+            "detail": "Target travel 0.556m",
+            "passed": true
+        },
+        {
+            "name": "Reset leaves no latched physics fault",
+            "detail": "Loaded drag/lift is outside this check.",
+            "passed": true
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "PawArena.PhysicsFirst",
+  "rootNamespace": "PawArena.Gameplay.Characters.PhysicsFirst",
+  "references": ["Unity.InputSystem"],
+  "autoReferenced": true
+}

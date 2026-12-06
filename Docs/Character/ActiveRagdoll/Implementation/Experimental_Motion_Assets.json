@@ -1,0 +1,8 @@
+{
+    "status": "EXPERIMENTAL_NOT_ACCEPTED",
+    "prefab": "Assets/_Project/Prefabs/Characters/Cat/R06/PhysicsFirst/PF_Cat_R06_MotionExperimental.prefab",
+    "scene": "Assets/_Project/Scenes/Tests/PawArena_R06_MotionExperimental.unity",
+    "profile": "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/MotionExperimental.asset",
+    "bodies": 15,
+    "bindings": 22
+}

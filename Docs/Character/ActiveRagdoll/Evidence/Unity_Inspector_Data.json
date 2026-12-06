@@ -1,0 +1,604 @@
+{
+  "kind": "SERIALIZED_DATA_SNAPSHOT_NOT_EDITOR_UI_SCREENSHOT",
+  "mesh": "Assets/_Project/Models/Characters/Cat/R06/PawArena_Cat_Base.fbx",
+  "prefab": "Assets/_Project/Prefabs/Characters/Cat/R06/PF_Cat_R06_Visual.prefab",
+  "root_bone": "Root",
+  "vertex_count": 14698,
+  "triangles": 24384,
+  "skin_bones": [
+    "Root",
+    "Hips",
+    "Spine",
+    "Chest",
+    "Head",
+    "LeftClavicle",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "RightClavicle",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03"
+  ],
+  "bounds": {
+    "m_Center": {
+      "x": 0.00014969355834182352,
+      "y": 1.01256263256073,
+      "z": -0.22063851356506348
+    },
+    "m_Extent": {
+      "x": 1.1275441646575928,
+      "y": 1.1146233081817627,
+      "z": 0.6151944994926453
+    }
+  },
+  "read_write": false,
+  "max_influences": 4,
+  "material_names": [
+    "M_Cat_R06_0",
+    "M_Cat_R06_2",
+    "M_Cat_R06_3",
+    "M_Cat_R06_1"
+  ],
+  "shaders": [
+    "Universal Render Pipeline/Lit",
+    "Universal Render Pipeline/Lit",
+    "Universal Render Pipeline/Lit",
+    "Universal Render Pipeline/Lit"
+  ],
+  "hierarchy": [
+    {
+      "name": "Root",
+      "parent": "",
+      "path": "CatArmature/Root"
+    },
+    {
+      "name": "Hips",
+      "parent": "Root",
+      "path": "CatArmature/Root/Hips"
+    },
+    {
+      "name": "Spine",
+      "parent": "Hips",
+      "path": "CatArmature/Root/Hips/Spine"
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine",
+      "path": "CatArmature/Root/Hips/Spine/Chest"
+    },
+    {
+      "name": "Head",
+      "parent": "Chest",
+      "path": "CatArmature/Root/Hips/Spine/Chest/Head"
+    },
+    {
+      "name": "LeftClavicle",
+      "parent": "Chest",
+      "path": "CatArmature/Root/Hips/Spine/Chest/LeftClavicle"
+    },
+    {
+      "name": "LeftUpperArm",
+      "parent": "LeftClavicle",
+      "path": "CatArmature/Root/Hips/Spine/Chest/LeftClavicle/LeftUpperArm"
+    },
+    {
+      "name": "LeftLowerArm",
+      "parent": "LeftUpperArm",
+      "path": "CatArmature/Root/Hips/Spine/Chest/LeftClavicle/LeftUpperArm/LeftLowerArm"
+    },
+    {
+      "name": "LeftHand",
+      "parent": "LeftLowerArm",
+      "path": "CatArmature/Root/Hips/Spine/Chest/LeftClavicle/LeftUpperArm/LeftLowerArm/LeftHand"
+    },
+    {
+      "name": "RightClavicle",
+      "parent": "Chest",
+      "path": "CatArmature/Root/Hips/Spine/Chest/RightClavicle"
+    },
+    {
+      "name": "RightUpperArm",
+      "parent": "RightClavicle",
+      "path": "CatArmature/Root/Hips/Spine/Chest/RightClavicle/RightUpperArm"
+    },
+    {
+      "name": "RightLowerArm",
+      "parent": "RightUpperArm",
+      "path": "CatArmature/Root/Hips/Spine/Chest/RightClavicle/RightUpperArm/RightLowerArm"
+    },
+    {
+      "name": "RightHand",
+      "parent": "RightLowerArm",
+      "path": "CatArmature/Root/Hips/Spine/Chest/RightClavicle/RightUpperArm/RightLowerArm/RightHand"
+    },
+    {
+      "name": "LeftUpperLeg",
+      "parent": "Hips",
+      "path": "CatArmature/Root/Hips/LeftUpperLeg"
+    },
+    {
+      "name": "LeftLowerLeg",
+      "parent": "LeftUpperLeg",
+      "path": "CatArmature/Root/Hips/LeftUpperLeg/LeftLowerLeg"
+    },
+    {
+      "name": "LeftFoot",
+      "parent": "LeftLowerLeg",
+      "path": "CatArmature/Root/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot"
+    },
+    {
+      "name": "RightUpperLeg",
+      "parent": "Hips",
+      "path": "CatArmature/Root/Hips/RightUpperLeg"
+    },
+    {
+      "name": "RightLowerLeg",
+      "parent": "RightUpperLeg",
+      "path": "CatArmature/Root/Hips/RightUpperLeg/RightLowerLeg"
+    },
+    {
+      "name": "RightFoot",
+      "parent": "RightLowerLeg",
+      "path": "CatArmature/Root/Hips/RightUpperLeg/RightLowerLeg/RightFoot"
+    },
+    {
+      "name": "Tail_01",
+      "parent": "Hips",
+      "path": "CatArmature/Root/Hips/Tail_01"
+    },
+    {
+      "name": "Tail_02",
+      "parent": "Tail_01",
+      "path": "CatArmature/Root/Hips/Tail_01/Tail_02"
+    },
+    {
+      "name": "Tail_03",
+      "parent": "Tail_02",
+      "path": "CatArmature/Root/Hips/Tail_01/Tail_02/Tail_03"
+    }
+  ],
+  "blend_shapes": [
+    {
+      "name": "COR_LeftLowerLeg_X_P30",
+      "index": 0,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftLowerLeg_X_P60",
+      "index": 1,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftLowerLeg_X_P90",
+      "index": 2,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftLowerLeg_X_P110",
+      "index": 3,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperLeg_X_N30",
+      "index": 4,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperLeg_X_N60",
+      "index": 5,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperLeg_X_N90",
+      "index": 6,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperLeg_X_P30",
+      "index": 7,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperLeg_Z_N30",
+      "index": 8,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperLeg_Z_N45",
+      "index": 9,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperLeg_Z_P12",
+      "index": 10,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftLowerArm_X_P45",
+      "index": 11,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftLowerArm_X_P90",
+      "index": 12,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftLowerArm_X_P120",
+      "index": 13,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperArm_Z_N35",
+      "index": 14,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperArm_Z_P47",
+      "index": 15,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperArm_Z_P85",
+      "index": 16,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperArm_X_N30",
+      "index": 17,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperArm_X_P50",
+      "index": 18,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperArm_X_P75",
+      "index": 19,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperArm_Y_N45",
+      "index": 20,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftUpperArm_Y_P45",
+      "index": 21,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftLowerArm_Y_N45",
+      "index": 22,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftLowerArm_Y_P45",
+      "index": 23,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftHand_X_N30",
+      "index": 24,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_LeftHand_X_P35",
+      "index": 25,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightLowerLeg_X_P30",
+      "index": 26,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightLowerLeg_X_P60",
+      "index": 27,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightLowerLeg_X_P90",
+      "index": 28,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightLowerLeg_X_P110",
+      "index": 29,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperLeg_X_N30",
+      "index": 30,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperLeg_X_N60",
+      "index": 31,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperLeg_X_N90",
+      "index": 32,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperLeg_X_P30",
+      "index": 33,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperLeg_Z_P30",
+      "index": 34,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperLeg_Z_P45",
+      "index": 35,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperLeg_Z_N12",
+      "index": 36,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightLowerArm_X_P45",
+      "index": 37,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightLowerArm_X_P90",
+      "index": 38,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightLowerArm_X_P120",
+      "index": 39,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperArm_Z_P35",
+      "index": 40,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperArm_Z_N47",
+      "index": 41,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperArm_Z_N85",
+      "index": 42,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperArm_X_N30",
+      "index": 43,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperArm_X_P50",
+      "index": 44,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperArm_X_P75",
+      "index": 45,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperArm_Y_N45",
+      "index": 46,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightUpperArm_Y_P45",
+      "index": 47,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightLowerArm_Y_N45",
+      "index": 48,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightLowerArm_Y_P45",
+      "index": 49,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightHand_X_N30",
+      "index": 50,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_RightHand_X_P35",
+      "index": 51,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Spine_X_N20",
+      "index": 52,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Spine_X_P30",
+      "index": 53,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Spine_Y_N30",
+      "index": 54,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Spine_Y_P30",
+      "index": 55,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Spine_Z_N20",
+      "index": 56,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Spine_Z_P20",
+      "index": 57,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Chest_X_N20",
+      "index": 58,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Chest_X_P30",
+      "index": 59,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Chest_Y_N30",
+      "index": 60,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Chest_Y_P30",
+      "index": 61,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Chest_Z_N20",
+      "index": 62,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Chest_Z_P20",
+      "index": 63,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Tail_02_X_N30",
+      "index": 64,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Tail_02_X_P30",
+      "index": 65,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Tail_02_Z_N30",
+      "index": 66,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Tail_02_Z_P30",
+      "index": 67,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Tail_03_X_N30",
+      "index": 68,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Tail_03_X_P30",
+      "index": 69,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Tail_03_Z_N30",
+      "index": 70,
+      "frames": 1,
+      "neutral_weight": 0.0
+    },
+    {
+      "name": "COR_Tail_03_Z_P30",
+      "index": 71,
+      "frames": 1,
+      "neutral_weight": 0.0
+    }
+  ]
+}

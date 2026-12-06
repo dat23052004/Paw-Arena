@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0106004aa074ec1b01a000000000001, type: 3}
+  m_Name: PlayableRig
+  m_EditorClassIdentifier: PawArena.PhysicsFirst::PawArena.Gameplay.Characters.PhysicsFirst.CharacterRigProfile
+  _version: PLAYABLE-HeavyExtremities-04-ANKLE-REACH-ENGINEERING-PENDING
+  _provenance: Playable HeavyExtremities masses; ankle pitch -75/+45 permits a flat
+    foot with the short-shin knee bend. Immutable recovery reference unchanged.
+  _bodies:
+  - <Id>k__BackingField: Pelvis
+    <Bone>k__BackingField: Hips
+    <Parent>k__BackingField: -1
+    <Position>k__BackingField: {x: 7.2535855e-10, y: 0.5943539, z: 0.0048038363}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Box
+    <Center>k__BackingField: {x: 0.00034575164, y: 0.041122437, z: 0.0035192221}
+    <ColliderRotation>k__BackingField: {x: 0, y: 0, z: 0, w: 1}
+    <Size>k__BackingField: {x: 0.55895, y: 0.21590908, z: 0.48537597}
+    <Axis>k__BackingField: {x: 1, y: 0, z: 0}
+    <SecondaryAxis>k__BackingField: {x: 0, y: 1, z: 0}
+    <Limits>k__BackingField: {x: 0, y: 0, z: 0, w: 0}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: UpperTorso
+    <Bone>k__BackingField: Spine
+    <Parent>k__BackingField: 0
+    <Position>k__BackingField: {x: 0.0000000019225308, y: 0.8252685, z: 0.012732387}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Box
+    <Center>k__BackingField: {x: 0.0041496754, y: 0.24165091, z: -0.0004916191}
+    <ColliderRotation>k__BackingField: {x: 0, y: 0, z: 0, w: 1}
+    <Size>k__BackingField: {x: 0.5824974, y: 0.4203494, z: 0.49347696}
+    <Axis>k__BackingField: {x: 1, y: 0, z: 0}
+    <SecondaryAxis>k__BackingField: {x: 0, y: 1, z: 0}
+    <Limits>k__BackingField: {x: -25, y: 35, z: 25, w: 20}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: Head
+    <Bone>k__BackingField: Head
+    <Parent>k__BackingField: 1
+    <Position>k__BackingField: {x: 2.1505027e-10, y: 1.4661245, z: 0.0014241934}
+    <Mass>k__BackingField: 1.44
+    <Shape>k__BackingField: Sphere
+    <Center>k__BackingField: {x: -0.002208501, y: 0.2783484, z: 0.042500794}
+    <ColliderRotation>k__BackingField: {x: 0, y: 0, z: 0, w: 1}
+    <Size>k__BackingField: {x: 0.4969124, y: 0.4969124, z: 0.4969124}
+    <Axis>k__BackingField: {x: 1, y: 0, z: 0}
+    <SecondaryAxis>k__BackingField: {x: 0, y: 1, z: 0}
+    <Limits>k__BackingField: {x: -30, y: 35, z: 55, w: 25}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: LeftUpperArm
+    <Bone>k__BackingField: LeftUpperArm
+    <Parent>k__BackingField: 1
+    <Position>k__BackingField: {x: -0.3640762, y: 1.3194252, z: -0.001970172}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Capsule
+    <Center>k__BackingField: {x: -0.12964714, y: -0.14018607, z: 0.00092983915}
+    <ColliderRotation>k__BackingField: {x: 0.006678252, y: -0, z: 0.93114626, w: 0.36458468}
+    <Size>k__BackingField: {x: 0.2108581, y: 0.35898343, z: 0.2108581}
+    <Axis>k__BackingField: {x: -0.67896235, y: -0.7341569, z: 0.0048693093}
+    <SecondaryAxis>k__BackingField: {x: 0.003306117, y: 0.0035748796, z: 0.99998814}
+    <Limits>k__BackingField: {x: -65, y: 65, z: 110, w: 110}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: LeftLowerArm
+    <Bone>k__BackingField: LeftLowerArm
+    <Parent>k__BackingField: 3
+    <Position>k__BackingField: {x: -0.62336975, y: 1.0390519, z: -0.00011050701}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Capsule
+    <Center>k__BackingField: {x: -0.13892215, y: -0.14824975, z: 0.0031679992}
+    <ColliderRotation>k__BackingField: {x: 0.021201108, y: -0, z: 0.9297047, w: 0.367695}
+    <Size>k__BackingField: {x: 0.23823187, y: 0.3820028, z: 0.23823187}
+    <Axis>k__BackingField: {x: -0.72969157, y: 0.68377644, z: 0}
+    <SecondaryAxis>k__BackingField: {x: 0, y: 0, z: 1}
+    <Limits>k__BackingField: {x: 0, y: 120, z: 0, w: 0}
+    <Hinge>k__BackingField: 1
+  - <Id>k__BackingField: LeftHand
+    <Bone>k__BackingField: LeftHand
+    <Parent>k__BackingField: 4
+    <Position>k__BackingField: {x: -0.9012129, y: 0.74255085, z: 0.006225586}
+    <Mass>k__BackingField: 1.2
+    <Shape>k__BackingField: Sphere
+    <Center>k__BackingField: {x: -0.041660428, y: -0.0511353, z: -0.00015285611}
+    <ColliderRotation>k__BackingField: {x: 0, y: 0, z: 0, w: 1}
+    <Size>k__BackingField: {x: 0.19002524, y: 0.19002524, z: 0.19002524}
+    <Axis>k__BackingField: {x: -0.6417733, y: -0.76676685, z: 0.013989475}
+    <SecondaryAxis>k__BackingField: {x: 0.00897895, y: 0.010727715, z: 0.9999021}
+    <Limits>k__BackingField: {x: -35, y: 35, z: 30, w: 30}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: LeftUpperLeg
+    <Bone>k__BackingField: LeftUpperLeg
+    <Parent>k__BackingField: 0
+    <Position>k__BackingField: {x: -0.19845463, y: 0.5712624, z: 0.0032184124}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Capsule
+    <Center>k__BackingField: {x: -0.021874195, y: -0.1658977, z: 0.003884052}
+    <ColliderRotation>k__BackingField: {x: 0.17444137, y: -0, z: 0.9824186, w: 0.06651267}
+    <Size>k__BackingField: {x: 0.2611107, y: 0.31467187, z: 0.2611107}
+    <Axis>k__BackingField: {x: -0.13068688, y: -0.9911521, z: 0.0232051}
+    <SecondaryAxis>k__BackingField: {x: 0.0030334187, y: 0.023005977, z: 0.9997307}
+    <Limits>k__BackingField: {x: -25, y: 25, z: 65, w: 65}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: LeftLowerLeg
+    <Bone>k__BackingField: LeftLowerLeg
+    <Parent>k__BackingField: 6
+    <Position>k__BackingField: {x: -0.24220282, y: 0.23946698, z: 0.010986686}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Box
+    <Center>k__BackingField: {x: -0.010018572, y: -0.055230886, z: 0.008264867}
+    <ColliderRotation>k__BackingField: {x: 0.63212377, y: -0, z: 0.76625293, w: 0.115221664}
+    <Size>k__BackingField: {x: 0.24, y: 0.073758595, z: 0.24}
+    <Axis>k__BackingField: {x: 1, y: 0, z: 0}
+    <SecondaryAxis>k__BackingField: {x: 0, y: 1, z: 0}
+    <Limits>k__BackingField: {x: 0, y: 105, z: 0, w: 0}
+    <Hinge>k__BackingField: 1
+  - <Id>k__BackingField: LeftFoot
+    <Bone>k__BackingField: LeftFoot
+    <Parent>k__BackingField: 7
+    <Position>k__BackingField: {x: -0.26223963, y: 0.12900512, z: 0.027516678}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Box
+    <Center>k__BackingField: {x: -0.00072464347, y: -0.034388393, z: -0.00071415305}
+    <ColliderRotation>k__BackingField: {x: 0, y: 0, z: 0, w: 1}
+    <Size>k__BackingField: {x: 0.29723796, y: 0.13791662, z: 0.33434018}
+    <Axis>k__BackingField: {x: 1, y: 0, z: 0}
+    <SecondaryAxis>k__BackingField: {x: 0, y: 1, z: 0}
+    <Limits>k__BackingField: {x: -75, y: 45, z: 12, w: 15}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: RightUpperArm
+    <Bone>k__BackingField: RightUpperArm
+    <Parent>k__BackingField: 1
+    <Position>k__BackingField: {x: 0.364076, y: 1.3194242, z: -0.001970172}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Capsule
+    <Center>k__BackingField: {x: 0.12964724, y: -0.14018553, z: 0.00092983915}
+    <ColliderRotation>k__BackingField: {x: 0.006678244, y: 0, z: -0.93114585, w: 0.36458576}
+    <Size>k__BackingField: {x: 0.21205013, y: 0.35898283, z: 0.21205013}
+    <Axis>k__BackingField: {x: 0.67896235, y: -0.7341569, z: 0.0048693093}
+    <SecondaryAxis>k__BackingField: {x: -0.003306117, y: 0.0035748796, z: 0.99998814}
+    <Limits>k__BackingField: {x: -65, y: 65, z: 110, w: 110}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: RightLowerArm
+    <Bone>k__BackingField: RightLowerArm
+    <Parent>k__BackingField: 9
+    <Position>k__BackingField: {x: 0.6233685, y: 1.0390499, z: -0.00011062622}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Capsule
+    <Center>k__BackingField: {x: 0.13892278, y: -0.14824873, z: 0.0031680588}
+    <ColliderRotation>k__BackingField: {x: 0.021201389, y: 0, z: -0.9297037, w: 0.36769766}
+    <Size>k__BackingField: {x: 0.23826475, y: 0.3820022, z: 0.23826475}
+    <Axis>k__BackingField: {x: -0.72969157, y: -0.68377644, z: 0}
+    <SecondaryAxis>k__BackingField: {x: 0, y: 0, z: 1}
+    <Limits>k__BackingField: {x: 0, y: 120, z: 0, w: 0}
+    <Hinge>k__BackingField: 1
+  - <Id>k__BackingField: RightHand
+    <Bone>k__BackingField: RightHand
+    <Parent>k__BackingField: 10
+    <Position>k__BackingField: {x: 0.90121055, y: 0.7425475, z: 0.0062254667}
+    <Mass>k__BackingField: 1.2
+    <Shape>k__BackingField: Sphere
+    <Center>k__BackingField: {x: 0.041464478, y: -0.04638505, z: 0.0013045073}
+    <ColliderRotation>k__BackingField: {x: 0, y: 0, z: 0, w: 1}
+    <Size>k__BackingField: {x: 0.1924643, y: 0.1924643, z: 0.1924643}
+    <Axis>k__BackingField: {x: 0.6417733, y: -0.76676685, z: 0.013989475}
+    <SecondaryAxis>k__BackingField: {x: -0.00897895, y: 0.010727715, z: 0.9999021}
+    <Limits>k__BackingField: {x: -35, y: 35, z: 30, w: 30}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: RightUpperLeg
+    <Bone>k__BackingField: RightUpperLeg
+    <Parent>k__BackingField: 0
+    <Position>k__BackingField: {x: 0.19845463, y: 0.5712624, z: 0.0032182932}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Capsule
+    <Center>k__BackingField: {x: 0.021874195, y: -0.1658977, z: 0.0038841115}
+    <ColliderRotation>k__BackingField: {x: 0.17444398, y: 0, z: -0.9824181, w: 0.06651264}
+    <Size>k__BackingField: {x: 0.2611107, y: 0.31467187, z: 0.2611107}
+    <Axis>k__BackingField: {x: 0.13068688, y: -0.9911521, z: 0.0232051}
+    <SecondaryAxis>k__BackingField: {x: -0.0030334187, y: 0.023005977, z: 0.9997307}
+    <Limits>k__BackingField: {x: -25, y: 25, z: 65, w: 65}
+    <Hinge>k__BackingField: 0
+  - <Id>k__BackingField: RightLowerLeg
+    <Bone>k__BackingField: RightLowerLeg
+    <Parent>k__BackingField: 12
+    <Position>k__BackingField: {x: 0.24220282, y: 0.23946698, z: 0.010986686}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Box
+    <Center>k__BackingField: {x: 0.010018572, y: -0.055230886, z: 0.008264867}
+    <ColliderRotation>k__BackingField: {x: 0.63212377, y: 0, z: -0.76625293, w: 0.115221664}
+    <Size>k__BackingField: {x: 0.24, y: 0.073758595, z: 0.24}
+    <Axis>k__BackingField: {x: 1, y: 0, z: 0}
+    <SecondaryAxis>k__BackingField: {x: 0, y: 1, z: 0}
+    <Limits>k__BackingField: {x: 0, y: 105, z: 0, w: 0}
+    <Hinge>k__BackingField: 1
+  - <Id>k__BackingField: RightFoot
+    <Bone>k__BackingField: RightFoot
+    <Parent>k__BackingField: 13
+    <Position>k__BackingField: {x: 0.26223963, y: 0.12900516, z: 0.027516603}
+    <Mass>k__BackingField: 0.68
+    <Shape>k__BackingField: Box
+    <Center>k__BackingField: {x: -0.00041514635, y: -0.033981904, z: 0.00048303604}
+    <ColliderRotation>k__BackingField: {x: 0, y: 0, z: 0, w: 1}
+    <Size>k__BackingField: {x: 0.2966175, y: 0.13850689, z: 0.33342263}
+    <Axis>k__BackingField: {x: 1, y: 0, z: 0}
+    <SecondaryAxis>k__BackingField: {x: 0, y: 1, z: 0}
+    <Limits>k__BackingField: {x: -75, y: 45, z: 12, w: 15}
+    <Hinge>k__BackingField: 0
+  _solverIterations: 24
+  _solverVelocityIterations: 8
+  _jointPreprocessing: 1
+  _maxAngularVelocity: 50
+  _maxDepenetrationVelocity: 10
+  _sleepThreshold: 0.005

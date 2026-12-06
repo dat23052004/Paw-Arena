@@ -1,0 +1,473 @@
+{
+  "generatedUtc": "2026-12-05T06:56:43.4803445Z",
+  "status": "IN_PROGRESS_NOT_ACCEPTED",
+  "currentPhase": "P02",
+  "phases": [
+    {
+      "phase": "P02",
+      "status": "IMPLEMENTED_NOT_ACCEPTED",
+      "checkpoint": "MOTION_EXPERIMENTAL_NOT_ACCEPTED_20261205_075326",
+      "tests": [
+        {
+          "name": "PGS24_8",
+          "executed": 18,
+          "passed": 10,
+          "failed": 8,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": false,
+          "evidence": "Solver_Comparison/PGS24_8/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "PGS24_8_UniformMass",
+          "executed": 18,
+          "passed": 16,
+          "failed": 2,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": false,
+          "evidence": "Solver_Comparison/PGS24_8_UniformMass/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_1_Original",
+          "executed": 18,
+          "passed": 16,
+          "failed": 2,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": false,
+          "evidence": "Solver_Comparison/TGS24_1_Original/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8",
+          "executed": 18,
+          "passed": 17,
+          "failed": 1,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_50Hz_AllJointReview",
+          "executed": 18,
+          "passed": 17,
+          "failed": 1,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_50Hz_AllJointReview/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_Angular500",
+          "executed": 18,
+          "passed": 16,
+          "failed": 2,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_Angular500/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_CompliantStops",
+          "executed": 18,
+          "passed": 17,
+          "failed": 1,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_CompliantStops/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_Contact5",
+          "executed": 18,
+          "passed": 15,
+          "failed": 3,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_Contact5/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_Depen2",
+          "executed": 18,
+          "passed": 16,
+          "failed": 2,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": false,
+          "evidence": "Solver_Comparison/TGS24_8_Depen2/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_DistalMass",
+          "executed": 18,
+          "passed": 15,
+          "failed": 3,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_DistalMass/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_Original_100Hz",
+          "executed": 18,
+          "passed": 16,
+          "failed": 2,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_Original_100Hz/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_PreprocessingOff",
+          "executed": 18,
+          "passed": 16,
+          "failed": 2,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_PreprocessingOff/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_RoundedTorso",
+          "executed": 18,
+          "passed": 13,
+          "failed": 5,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_RoundedTorso/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_ShoulderCone85",
+          "executed": 18,
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_ShoulderCone85/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_SweepCcd",
+          "executed": 18,
+          "passed": 11,
+          "failed": 7,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": false,
+          "evidence": "Solver_Comparison/TGS24_8_SweepCcd/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_UniformMass",
+          "executed": 18,
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_UniformMass/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS24_8_UniformMass_Repeat",
+          "executed": 18,
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS24_8_UniformMass_Repeat/Evidence/Passive_Ragdoll_Test_Results.json"
+        },
+        {
+          "name": "TGS32_12",
+          "executed": 18,
+          "passed": 14,
+          "failed": 4,
+          "skipped": 0,
+          "lifecycleCycles": 100,
+          "lifecyclePassed": true,
+          "automaticSmokePassed": true,
+          "evidence": "Solver_Comparison/TGS32_12/Evidence/Passive_Ragdoll_Test_Results.json"
+        }
+      ],
+      "blockers": [
+        "Main project PGS candidate fails stability gates.",
+        "Isolated TGS is not deployed; angular and visual acceptance remain incomplete."
+      ],
+      "knownLimitations": [
+        "Numeric pass count includes no-gravity initialization diagnostic.",
+        "Automatic tests are two smoke scenarios, not complete gameplay acceptance.",
+        "No runtime visual/corrective acceptance; angular overshoot remains unresolved."
+      ],
+      "nextDependency": "P03 requires accepted P02"
+    },
+    {
+      "phase": "P03",
+      "status": "EXPERIMENTAL_PARTIAL_NOT_ACCEPTED",
+      "checkpoint": null,
+      "tests": [
+        {
+          "executed": 5,
+          "scope": "PlayMode local PhysicsScene, manually stepped at 50Hz; actual contacts and dynamic 15-body feedback. Not automatic input/render-rate or full phase acceptance.",
+          "name": "Shared whole-character smoke, not complete phase validation",
+          "accepted": false,
+          "evidence": "Experimental_Motion_20261205_065424.json"
+        }
+      ],
+      "testsExecuted": 5,
+      "blockedBy": "Acceptance still requires prior gates; user authorized parallel experimental development only.",
+      "nextDependency": "P02"
+    },
+    {
+      "phase": "P04",
+      "status": "EXPERIMENTAL_PARTIAL_NOT_ACCEPTED",
+      "checkpoint": null,
+      "tests": [
+        {
+          "executed": 19,
+          "accepted": false,
+          "name": "18 recorded source poses plus return-to-neutral",
+          "passed": true,
+          "evidence": "Runtime_Corrective_Parity.json"
+        }
+      ],
+      "testsExecuted": 19,
+      "blockedBy": "Acceptance still requires prior gates; user authorized parallel experimental development only.",
+      "nextDependency": "P03"
+    },
+    {
+      "phase": "P05",
+      "status": "EXPERIMENTAL_PARTIAL_NOT_ACCEPTED",
+      "checkpoint": null,
+      "tests": [
+        {
+          "executed": 5,
+          "scope": "PlayMode local PhysicsScene, manually stepped at 50Hz; actual contacts and dynamic 15-body feedback. Not automatic input/render-rate or full phase acceptance.",
+          "name": "Shared whole-character smoke, not complete phase validation",
+          "accepted": false,
+          "evidence": "Experimental_Motion_20261205_065424.json"
+        }
+      ],
+      "testsExecuted": 5,
+      "blockedBy": "Acceptance still requires prior gates; user authorized parallel experimental development only.",
+      "nextDependency": "P04"
+    },
+    {
+      "phase": "P06",
+      "status": "EXPERIMENTAL_PARTIAL_NOT_ACCEPTED",
+      "checkpoint": null,
+      "tests": [
+        {
+          "executed": 5,
+          "scope": "PlayMode local PhysicsScene, manually stepped at 50Hz; actual contacts and dynamic 15-body feedback. Not automatic input/render-rate or full phase acceptance.",
+          "name": "Shared whole-character smoke, not complete phase validation",
+          "accepted": false,
+          "evidence": "Experimental_Motion_20261205_065424.json"
+        }
+      ],
+      "testsExecuted": 5,
+      "blockedBy": "Acceptance still requires prior gates; user authorized parallel experimental development only.",
+      "nextDependency": "P05"
+    },
+    {
+      "phase": "P07",
+      "status": "EXPERIMENTAL_PARTIAL_NOT_ACCEPTED",
+      "checkpoint": null,
+      "tests": [
+        {
+          "executed": 5,
+          "scope": "PlayMode local PhysicsScene, manually stepped at 50Hz; actual contacts and dynamic 15-body feedback. Not automatic input/render-rate or full phase acceptance.",
+          "name": "Shared whole-character smoke, not complete phase validation",
+          "accepted": false,
+          "evidence": "Experimental_Motion_20261205_065424.json"
+        }
+      ],
+      "testsExecuted": 5,
+      "blockedBy": "Acceptance still requires prior gates; user authorized parallel experimental development only.",
+      "nextDependency": "P06"
+    },
+    {
+      "phase": "P08",
+      "status": "EXPERIMENTAL_PARTIAL_NOT_ACCEPTED",
+      "checkpoint": null,
+      "tests": [
+        {
+          "executed": 5,
+          "scope": "PlayMode local PhysicsScene, manually stepped at 50Hz; actual contacts and dynamic 15-body feedback. Not automatic input/render-rate or full phase acceptance.",
+          "name": "Shared whole-character smoke, not complete phase validation",
+          "accepted": false,
+          "evidence": "Experimental_Motion_20261205_065424.json"
+        }
+      ],
+      "testsExecuted": 5,
+      "blockedBy": "Acceptance still requires prior gates; user authorized parallel experimental development only.",
+      "nextDependency": "P07"
+    },
+    {
+      "phase": "P09",
+      "status": "EXPERIMENTAL_PARTIAL_NOT_ACCEPTED",
+      "checkpoint": null,
+      "tests": [
+        {
+          "executed": 17,
+          "scope": "Actual spawn-contact and Reach-prefixed approach fixtures; gravity/ground enabled, all bodies dynamic, local PhysicsScene 50Hz. Unsupported lift requires real support-contact absence, retained grip and load rise >3cm. Break is 10 Ns; Break30Stress is an extra 30 Ns negative stress case. Not full phase acceptance.",
+          "name": "Actual contact, load and lifecycle fixtures",
+          "accepted": false,
+          "evidence": "Arm_Interaction_20261205_065421.json"
+        }
+      ],
+      "testsExecuted": 17,
+      "blockedBy": "Acceptance still requires prior gates; user authorized parallel experimental development only.",
+      "nextDependency": "P08"
+    },
+    {
+      "phase": "P10",
+      "status": "EXPERIMENTAL_PARTIAL_NOT_ACCEPTED",
+      "checkpoint": null,
+      "tests": [
+        {
+          "executed": 17,
+          "scope": "Actual spawn-contact and Reach-prefixed approach fixtures; gravity/ground enabled, all bodies dynamic, local PhysicsScene 50Hz. Unsupported lift requires real support-contact absence, retained grip and load rise >3cm. Break is 10 Ns; Break30Stress is an extra 30 Ns negative stress case. Not full phase acceptance.",
+          "name": "Actual contact, load and lifecycle fixtures",
+          "accepted": false,
+          "evidence": "Arm_Interaction_20261205_065421.json"
+        }
+      ],
+      "testsExecuted": 17,
+      "blockedBy": "Acceptance still requires prior gates; user authorized parallel experimental development only.",
+      "nextDependency": "P09"
+    }
+  ],
+  "sourceRevision": "3b20068b9ce03f7425644cb6ef91fd42d2d171e3",
+  "sourceRevisionScope": "HEAD only; candidate changes are uncommitted and require diagnostic checkpoint manifest.",
+  "editModeTests": {
+    "limitation": "EditMode results certify the selected static regression tests only. Source timestamps are a staleness hint, not proof of runtime scenario execution; use each archived scenario report.",
+    "total": "28",
+    "failed": "0",
+    "runUtc": "2026-12-05 06:55:49Z",
+    "passed": "28",
+    "mainSourceFilesModifiedAfterTest": []
+  },
+  "solverComparison": "Solver_Comparison/Summary.json",
+  "productionMigrationPerformed": false,
+  "globalPhysicsSettingsChanged": false,
+  "diagnosticScene": "Assets/_Project/Scenes/Tests/PawArena_R06_PassiveFoundation.unity",
+  "experimentalScene": "Assets/_Project/Scenes/Tests/PawArena_R06_MotionExperimental.unity",
+  "experimentalScope": "User-authorized parallel prototype, NOT acceptance. Finite muscles, 22-bone physical presentation, 72 source-expression correctives, standing/run/jump, independent punch/reach/grip/lift, stun/knockout cleanup. P02 and downstream acceptance remain unresolved.",
+  "playablePrototypeAccepted": false,
+  "experimentalMotionEvidence": "Experimental_Motion_20261205_065424.json",
+  "experimentalMotionMeasurements": [
+    {
+      "scenario": "Standing",
+      "finalState": "Idle",
+      "finite": true,
+      "allDynamic": true,
+      "maxAnchor": 0.01122215948998928,
+      "maxTilt": 4.7555108070373535,
+      "finalPelvisY": 0.53260737657547,
+      "planarTravel": 0.12109275907278061,
+      "jumpRise": 0.0,
+      "acceptedJumps": 0,
+      "passiveDrivesZero": true
+    },
+    {
+      "scenario": "RunStopTurn",
+      "finalState": "Idle",
+      "finite": true,
+      "allDynamic": true,
+      "maxAnchor": 0.08144105225801468,
+      "maxTilt": 17.153331756591797,
+      "finalPelvisY": 0.4137188196182251,
+      "planarTravel": 0.9117432236671448,
+      "jumpRise": 0.0,
+      "acceptedJumps": 0,
+      "passiveDrivesZero": true
+    },
+    {
+      "scenario": "Jump",
+      "finalState": "Idle",
+      "finite": true,
+      "allDynamic": true,
+      "maxAnchor": 0.038062553852796555,
+      "maxTilt": 7.550786018371582,
+      "finalPelvisY": 0.43667882680892944,
+      "planarTravel": 0.3484058678150177,
+      "jumpRise": 0.3161476254463196,
+      "acceptedJumps": 1,
+      "passiveDrivesZero": true
+    },
+    {
+      "scenario": "PassiveToggle",
+      "finalState": "Passive",
+      "finite": true,
+      "allDynamic": true,
+      "maxAnchor": 0.012933813035488129,
+      "maxTilt": 90.96754455566406,
+      "finalPelvisY": 0.23928426206111908,
+      "planarTravel": 0.6417751312255859,
+      "jumpRise": 0.0,
+      "acceptedJumps": 0,
+      "passiveDrivesZero": true
+    },
+    {
+      "scenario": "Impact",
+      "finalState": "Idle",
+      "finite": true,
+      "allDynamic": true,
+      "maxAnchor": 0.011347443796694279,
+      "maxTilt": 4.7555108070373535,
+      "finalPelvisY": 0.5377512574195862,
+      "planarTravel": 0.08753138035535812,
+      "jumpRise": 0.0,
+      "acceptedJumps": 0,
+      "passiveDrivesZero": true
+    }
+  ],
+  "automaticMotionEvidence": "Automatic_Motion_20261205_064828.json",
+  "automaticMotionMeasurements": {
+    "status": "EXPERIMENTAL_NOT_ACCEPTED",
+    "run": "20261205_064828",
+    "profileHash": "a6bb9d4ef10b5bcbc13560a3f0afa9b3",
+    "scope": "Default PhysicsScene, actual automatic FixedUpdate. Stand 2s, move forward 2s, stop 2s, jump once, passive at 10s, manual reset at 12s; observe to 20s.",
+    "automaticMode": true,
+    "finite": true,
+    "allDynamic": true,
+    "passiveDrivesZero": true,
+    "resetClearedJump": true,
+    "samples": 1000,
+    "missedTicks": 0,
+    "consumedBeforeReset": 1,
+    "launchesBeforeReset": 1,
+    "maxAnchor": 0.041287150233983994,
+    "maxTiltActive": 12.541115760803223,
+    "jumpRise": 0.3144124150276184,
+    "runMeanPlanarSpeed": 0.11057533323764801,
+    "finalPelvisY": 0.5337429046630859
+  },
+  "armInteractionEvidence": "Arm_Interaction_20261205_065421.json",
+  "correctiveEvidence": "Runtime_Corrective_Parity.json",
+  "remainingAcceptanceGaps": [
+    "P02 angular and positional stability is not accepted.",
+    "Run speed, step mechanics and automatic anchor separation fail the intended envelope.",
+    "Load lift observations do not establish all required hold/movement/combination scenarios.",
+    "Dense corrective continuity, clavicle/tail behavior and visual acceptance remain incomplete.",
+    "Main-project production compilation, slopes/platforms, multi-actor lifecycle and performance envelope are not certified by isolated tests."
+  ]
+}

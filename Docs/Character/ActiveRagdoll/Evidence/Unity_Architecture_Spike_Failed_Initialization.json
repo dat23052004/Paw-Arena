@@ -1,0 +1,533 @@
+{
+    "unityVersion": "6000.4.2f1",
+    "scope": "Real PhysX in temporary isolated local PhysicsScene, no PlayMode gameplay or loaded production scene simulation.",
+    "simulationMode": "FixedUpdate",
+    "fixedDeltaTime": 0.019999992102384568,
+    "gravity": {
+        "x": 0.0,
+        "y": -9.8100004196167,
+        "z": 0.0
+    },
+    "geometrySize": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "rootScale": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "vertices": 0,
+    "triangles": 0,
+    "bones": 0,
+    "morphs": 0,
+    "materials": 0,
+    "skinInfluences": 0,
+    "registryValid": false,
+    "generic": false,
+    "neutralKeys": false,
+    "skeleton": [],
+    "collisionPairs": [
+        {
+            "a": 0,
+            "b": 0,
+            "aName": "Default",
+            "bName": "Default",
+            "collides": true
+        },
+        {
+            "a": 0,
+            "b": 5,
+            "aName": "Default",
+            "bName": "UI",
+            "collides": true
+        },
+        {
+            "a": 0,
+            "b": 8,
+            "aName": "Default",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 0,
+            "b": 9,
+            "aName": "Default",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 0,
+            "b": 10,
+            "aName": "Default",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 0,
+            "b": 11,
+            "aName": "Default",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 0,
+            "b": 12,
+            "aName": "Default",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 0,
+            "b": 13,
+            "aName": "Default",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 5,
+            "b": 5,
+            "aName": "UI",
+            "bName": "UI",
+            "collides": true
+        },
+        {
+            "a": 5,
+            "b": 8,
+            "aName": "UI",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 5,
+            "b": 9,
+            "aName": "UI",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 5,
+            "b": 10,
+            "aName": "UI",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 5,
+            "b": 11,
+            "aName": "UI",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 5,
+            "b": 12,
+            "aName": "UI",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 5,
+            "b": 13,
+            "aName": "UI",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 8,
+            "b": 8,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 8,
+            "b": 9,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 8,
+            "b": 10,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 8,
+            "b": 11,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 8,
+            "b": 12,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 8,
+            "b": 13,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 9,
+            "b": 9,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 9,
+            "b": 10,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 9,
+            "b": 11,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 9,
+            "b": 12,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 9,
+            "b": 13,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 10,
+            "b": 10,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 10,
+            "b": 11,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 10,
+            "b": 12,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 10,
+            "b": 13,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 11,
+            "b": 11,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 11,
+            "b": 12,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 11,
+            "b": 13,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 12,
+            "b": 12,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 12,
+            "b": 13,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        },
+        {
+            "a": 13,
+            "b": 13,
+            "aName": "",
+            "bName": "",
+            "collides": true
+        }
+    ],
+    "tests": [
+        {
+            "name": "Neutral",
+            "finalAngleDegrees": 22.495115280151368,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "PositiveX",
+            "finalAngleDegrees": 22.49175262451172,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "NegativeX",
+            "finalAngleDegrees": 22.4986515045166,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "PositiveY",
+            "finalAngleDegrees": 22.49199867248535,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "NegativeY",
+            "finalAngleDegrees": 22.498302459716798,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "PositiveZ",
+            "finalAngleDegrees": 22.49627113342285,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "NegativeZ",
+            "finalAngleDegrees": 22.494098663330079,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "Compound",
+            "finalAngleDegrees": 22.496585845947267,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "MirroredFrame",
+            "finalAngleDegrees": 22.4885311126709,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "ParentRotated",
+            "finalAngleDegrees": 22.49494171142578,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "WholeCharacterRotated",
+            "finalAngleDegrees": 87.23033905029297,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "DifferentVisualBind",
+            "finalAngleDegrees": 22.491369247436525,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "QuaternionNegativeSign",
+            "finalAngleDegrees": 22.496585845947267,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "Near180",
+            "finalAngleDegrees": 22.499107360839845,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        },
+        {
+            "name": "HingeXYAndZ",
+            "finalAngleDegrees": 22.495676040649415,
+            "anchorErrorMetres": 0.0,
+            "mathIdentityErrorDegrees": 0.0,
+            "passed": false
+        }
+    ],
+    "playerLoop": [
+        "UnityEngine.PlayerLoop.TimeUpdate",
+        "UnityEngine.PlayerLoop.TimeUpdate+WaitForLastPresentationAndUpdateTime",
+        "UnityEngine.PlayerLoop.Initialization",
+        "UnityEngine.PlayerLoop.Initialization+ProfilerStartFrame",
+        "UnityEngine.PlayerLoop.Initialization+UpdateCameraMotionVectors",
+        "UnityEngine.PlayerLoop.Initialization+DirectorSampleTime",
+        "UnityEngine.PlayerLoop.Initialization+AsyncUploadTimeSlicedUpdate",
+        "UnityEngine.PlayerLoop.Initialization+SynchronizeInputs",
+        "UnityEngine.PlayerLoop.Initialization+SynchronizeState",
+        "UnityEngine.PlayerLoop.Initialization+XREarlyUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+PollPlayerConnection",
+        "UnityEngine.PlayerLoop.EarlyUpdate+GpuTimestamp",
+        "UnityEngine.PlayerLoop.EarlyUpdate+AnalyticsCoreStatsUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+InsightsUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UnityWebRequestUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+ExecuteMainThreadJobs",
+        "UnityEngine.PlayerLoop.EarlyUpdate+ProcessMouseInWindow",
+        "UnityEngine.PlayerLoop.EarlyUpdate+ClearIntermediateRenderers",
+        "UnityEngine.PlayerLoop.EarlyUpdate+ClearLines",
+        "UnityEngine.PlayerLoop.EarlyUpdate+PresentBeforeUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+ResetFrameStatsAfterPresent",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdateAsyncInstantiate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdateAsyncReadbackManager",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdateStreamingManager",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdateTextureStreamingManager",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdatePreloading",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdateContentLoading",
+        "UnityEngine.PlayerLoop.EarlyUpdate+RendererNotifyInvisible",
+        "UnityEngine.PlayerLoop.EarlyUpdate+PlayerCleanupCachedData",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdateMainGameViewRect",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdateCanvasRectTransform",
+        "UnityEngine.PlayerLoop.EarlyUpdate+XRUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdateInputManager",
+        "UnityEngine.PlayerLoop.EarlyUpdate+ProcessRemoteInput",
+        "UnityEngine.PlayerLoop.EarlyUpdate+ScriptRunDelayedStartupFrame",
+        "UnityEngine.PlayerLoop.EarlyUpdate+UpdateKinect",
+        "UnityEngine.PlayerLoop.EarlyUpdate+DeliverIosPlatformEvents",
+        "UnityEngine.PlayerLoop.EarlyUpdate+ARCoreUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+DispatchEventQueueEvents",
+        "UnityEngine.PlayerLoop.EarlyUpdate+Physics2DEarlyUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+PhysicsResetInterpolatedTransformPosition",
+        "UnityEngine.PlayerLoop.EarlyUpdate+SpriteAtlasManagerUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+PerformanceAnalyticsUpdate",
+        "UnityEngine.PlayerLoop.EarlyUpdate+TilemapRendererEarlyUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+ClearLines",
+        "UnityEngine.PlayerLoop.FixedUpdate+NewInputFixedUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+DirectorFixedSampleTime",
+        "UnityEngine.PlayerLoop.FixedUpdate+AudioFixedUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+ScriptRunBehaviourFixedUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+DirectorFixedUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+LegacyFixedAnimationUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+XRFixedUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+PhysicsFixedUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+Physics2DFixedUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+PhysicsClothFixedUpdate",
+        "UnityEngine.PlayerLoop.FixedUpdate+DirectorFixedUpdatePostPhysics",
+        "UnityEngine.PlayerLoop.FixedUpdate+ScriptRunDelayedFixedFrameRate",
+        "UnityEngine.PlayerLoop.PreUpdate",
+        "UnityEngine.PlayerLoop.PreUpdate+PhysicsUpdate",
+        "UnityEngine.PlayerLoop.PreUpdate+Physics2DUpdate",
+        "UnityEngine.PlayerLoop.PreUpdate+PhysicsClothUpdate",
+        "UnityEngine.PlayerLoop.PreUpdate+CheckTexFieldInput",
+        "UnityEngine.PlayerLoop.PreUpdate+IMGUISendQueuedEvents",
+        "UnityEngine.PlayerLoop.PreUpdate+NewInputUpdate",
+        "UnityEngine.PlayerLoop.PreUpdate+InputForUIUpdate",
+        "UnityEngine.PlayerLoop.PreUpdate+SendMouseEvents",
+        "UnityEngine.PlayerLoop.PreUpdate+AIUpdate",
+        "UnityEngine.PlayerLoop.PreUpdate+WindUpdate",
+        "UnityEngine.PlayerLoop.PreUpdate+UpdateVideo",
+        "UnityEngine.PlayerLoop.Update",
+        "UnityEngine.PlayerLoop.Update+ScriptRunBehaviourUpdate",
+        "UnityEngine.PlayerLoop.Update+ScriptRunDelayedDynamicFrameRate",
+        "UnityEngine.PlayerLoop.Update+ScriptRunDelayedTasks",
+        "UnityEngine.PlayerLoop.Update+DirectorUpdate",
+        "UnityEngine.PlayerLoop.PreLateUpdate",
+        "UnityEngine.PlayerLoop.PreLateUpdate+AIUpdatePostScript",
+        "UnityEngine.PlayerLoop.PreLateUpdate+DirectorUpdateAnimationBegin",
+        "UnityEngine.PlayerLoop.PreLateUpdate+LegacyAnimationUpdate",
+        "UnityEngine.PlayerLoop.PreLateUpdate+DirectorUpdateAnimationEnd",
+        "UnityEngine.PlayerLoop.PreLateUpdate+DirectorDeferredEvaluate",
+        "UnityEngine.PlayerLoop.PreLateUpdate+AccessibilityUpdate",
+        "UnityEngine.PlayerLoop.PreLateUpdate+UIElementsUpdatePanels",
+        "UnityEngine.PlayerLoop.PreLateUpdate+EndGraphicsJobsAfterScriptUpdate",
+        "UnityEngine.PlayerLoop.PreLateUpdate+ConstraintManagerUpdate",
+        "UnityEngine.PlayerLoop.PreLateUpdate+ParticleSystemBeginUpdateAll",
+        "UnityEngine.PlayerLoop.PreLateUpdate+Physics2DLateUpdate",
+        "UnityEngine.PlayerLoop.PreLateUpdate+PhysicsLateUpdate",
+        "UnityEngine.PlayerLoop.PreLateUpdate+ScriptRunBehaviourLateUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+PlayerSendFrameStarted",
+        "UnityEngine.PlayerLoop.PostLateUpdate+DirectorLateUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ScriptRunDelayedDynamicFrameRate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+PhysicsSkinnedClothBeginUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateRectTransform",
+        "UnityEngine.PlayerLoop.PostLateUpdate+PlayerUpdateCanvases",
+        "UnityEngine.PlayerLoop.PostLateUpdate+AccessibilityLateUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UIElementsRepaintPanels",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateAudio",
+        "UnityEngine.PlayerLoop.PostLateUpdate+VFXUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ParticleSystemEndUpdateAll",
+        "UnityEngine.PlayerLoop.PostLateUpdate+EndGraphicsJobsAfterScriptLateUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateCustomRenderTextures",
+        "UnityEngine.PlayerLoop.PostLateUpdate+XRPostLateUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateAllRenderers",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateLightProbeProxyVolumes",
+        "UnityEngine.PlayerLoop.PostLateUpdate+EnlightenRuntimeUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateAllSkinnedMeshes",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ProcessWebSendMessages",
+        "UnityEngine.PlayerLoop.PostLateUpdate+SortingGroupsUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+RenderAs2DUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateVideoTextures",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateVideo",
+        "UnityEngine.PlayerLoop.PostLateUpdate+DirectorRenderImage",
+        "UnityEngine.PlayerLoop.PostLateUpdate+PlayerEmitCanvasGeometry",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UIElementsRenderBatchModeOffscreen",
+        "UnityEngine.PlayerLoop.PostLateUpdate+PhysicsSkinnedClothFinishUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+FinishFrameRendering",
+        "UnityEngine.PlayerLoop.PostLateUpdate+BatchModeUpdate",
+        "UnityEngine.PlayerLoop.PostLateUpdate+PlayerSendFrameComplete",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateCaptureScreenshot",
+        "UnityEngine.PlayerLoop.PostLateUpdate+PresentAfterDraw",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ClearImmediateRenderers",
+        "UnityEngine.PlayerLoop.PostLateUpdate+PlayerSendFramePostPresent",
+        "UnityEngine.PlayerLoop.PostLateUpdate+UpdateResolution",
+        "UnityEngine.PlayerLoop.PostLateUpdate+InputEndFrame",
+        "UnityEngine.PlayerLoop.PostLateUpdate+TriggerEndOfFrameCallbacks",
+        "UnityEngine.PlayerLoop.PostLateUpdate+GUIClearEvents",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ShaderHandleErrors",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ResetInputAxis",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ThreadedLoadingDebug",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ProfilerSynchronizeStats",
+        "UnityEngine.PlayerLoop.PostLateUpdate+MemoryFrameMaintenance",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ExecuteGameCenterCallbacks",
+        "UnityEngine.PlayerLoop.PostLateUpdate+XRPreEndFrame",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ProfilerEndFrame",
+        "UnityEngine.PlayerLoop.PostLateUpdate+GraphicsWarmupPreloadedShaders",
+        "UnityEngine.PlayerLoop.PostLateUpdate+ObjectDispatcherPostLateUpdate"
+    ]
+}

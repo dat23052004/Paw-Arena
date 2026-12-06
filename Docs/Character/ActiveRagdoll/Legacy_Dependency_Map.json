@@ -1,0 +1,5082 @@
+{
+  "schema_version": 1,
+  "classification": "MEASURED",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "inventory": [
+      {
+        "class": "CatLocomotion",
+        "path": "Assets/_Project/Scripts/Gameplay/Characters/CatLocomotion.cs",
+        "sha256": "78fd4f35a0043f0b38e05cd0156306ea6e1dfc79ec3be1b786cc35f2dfe63c3f",
+        "line_count": 263,
+        "serialized": [
+          {
+            "line": 14,
+            "text": "[SerializeField] private CatLocomotionSettings _settings;"
+          },
+          {
+            "line": 15,
+            "text": "[SerializeField] private LayerMask _groundMask = ~0;"
+          },
+          {
+            "line": 17,
+            "text": "private Rigidbody _body;"
+          },
+          {
+            "line": 18,
+            "text": "private CapsuleCollider _capsule;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 10,
+            "text": "public sealed class CatLocomotion : MonoBehaviour"
+          },
+          {
+            "line": 29,
+            "text": "public CatLocomotionSettings Settings => _settings;"
+          },
+          {
+            "line": 30,
+            "text": "public Rigidbody Body => _body;"
+          },
+          {
+            "line": 31,
+            "text": "public bool Grounded { get; private set; }"
+          },
+          {
+            "line": 32,
+            "text": "public bool Suspended { get; private set; }"
+          },
+          {
+            "line": 33,
+            "text": "public bool MovementControlEnabled { get; private set; } = true;"
+          },
+          {
+            "line": 34,
+            "text": "public float PlanarSpeed => _body == null ? 0 : new Vector2(_body.linearVelocity.x, _body.linearVelocity.z).magnitude;"
+          },
+          {
+            "line": 35,
+            "text": "public float SpeedMultiplier => _speedMultiplier;"
+          },
+          {
+            "line": 36,
+            "text": "public event Action Jumped;"
+          },
+          {
+            "line": 37,
+            "text": "public event Action Warped;"
+          },
+          {
+            "line": 48,
+            "text": "public void Initialize()"
+          },
+          {
+            "line": 71,
+            "text": "public void Submit(Vector3 direction, bool jump)"
+          },
+          {
+            "line": 78,
+            "text": "public void SubmitFacing(Vector3 direction)"
+          },
+          {
+            "line": 83,
+            "text": "public void SubmitFacing(Vector3 direction, float turnSpeed)"
+          },
+          {
+            "line": 97,
+            "text": "public void ClearInput()"
+          },
+          {
+            "line": 104,
+            "text": "public void ClearMovementInput()"
+          },
+          {
+            "line": 111,
+            "text": "public void SetSpeedMultiplier(float multiplier)"
+          },
+          {
+            "line": 117,
+            "text": "public void RefreshSurfaceTraction(UnityEngine.Object source, float acceleration, float braking)"
+          },
+          {
+            "line": 127,
+            "text": "public void ClearSurfaceTraction(UnityEngine.Object source)"
+          },
+          {
+            "line": 136,
+            "text": "public void SetMovementControl(bool enabled)"
+          },
+          {
+            "line": 143,
+            "text": "public bool TryBounce(float height)"
+          },
+          {
+            "line": 158,
+            "text": "public void SetSuspended(bool suspended)"
+          },
+          {
+            "line": 168,
+            "text": "public void Warp(Vector3 position, Quaternion rotation)"
+          },
+          {
+            "line": 180,
+            "text": "public void Step(float delta)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 39,
+            "text": "private void Awake() => Initialize();"
+          },
+          {
+            "line": 40,
+            "text": "private void FixedUpdate() => Step(Time.fixedDeltaTime);"
+          },
+          {
+            "line": 41,
+            "text": "private void OnDisable()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 149,
+            "text": "_body.linearVelocity = velocity;"
+          },
+          {
+            "line": 162,
+            "text": "if (!_body.isKinematic) { _body.linearVelocity = _body.angularVelocity = Vector3.zero; }"
+          },
+          {
+            "line": 163,
+            "text": "_body.isKinematic = suspended; Suspended = suspended;"
+          },
+          {
+            "line": 173,
+            "text": "_body.position = position; _body.rotation = rotation;"
+          },
+          {
+            "line": 174,
+            "text": "transform.SetPositionAndRotation(position, rotation);"
+          },
+          {
+            "line": 175,
+            "text": "if (!_body.isKinematic) { _body.linearVelocity = _body.angularVelocity = Vector3.zero; }"
+          },
+          {
+            "line": 208,
+            "text": "_body.linearVelocity = new Vector3(planar.x, velocity.y, planar.z);"
+          },
+          {
+            "line": 217,
+            "text": "_body.MoveRotation(Quaternion.Euler(0, yaw, 0));"
+          },
+          {
+            "line": 223,
+            "text": "_body.linearVelocity = new Vector3(planar.x, Mathf.Sqrt(2 * Mathf.Abs(Physics.gravity.y) * _settings.JumpHeight), planar.z);"
+          }
+        ],
+        "textual_dependencies": [
+          "CatLocomotionSettings"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/CharacterReviewSession.cs",
+            "lines": [
+              16,
+              24
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/BlenderImport/CatFatV4Cutover.cs",
+            "lines": [
+              46
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              63,
+              64,
+              123,
+              180,
+              240,
+              267,
+              268
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationPlayCheck.cs",
+            "lines": [
+              32,
+              78
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Bots/CatBotController.cs",
+            "lines": [
+              13,
+              29,
+              83
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdoll.cs",
+            "lines": [
+              40,
+              280
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatAnimationController.cs",
+            "lines": [
+              16
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatSecondaryMotion.cs",
+            "lines": [
+              9
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatant.cs",
+            "lines": [
+              10,
+              16,
+              37
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronWaterInteractor.cs",
+            "lines": [
+              10,
+              16,
+              36
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalMatchActor.cs",
+            "lines": [
+              16,
+              43
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalParticipantSpawner.cs",
+            "lines": [
+              219,
+              235
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Player/CatPlayerController.cs",
+            "lines": [
+              15
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/CharacterIntegration/CharacterFoundationTests.cs",
+            "lines": [
+              23,
+              34,
+              452,
+              459
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+            "lines": [
+              404
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+            "lines": [
+              962
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatLocomotionSettings",
+        "path": "Assets/_Project/Scripts/Gameplay/Characters/CatLocomotionSettings.cs",
+        "sha256": "abe0e197a42ca5de92e76aa4d94fab53baf9ad3c66a3df0644f8507007edbb32",
+        "line_count": 66,
+        "serialized": [
+          {
+            "line": 10,
+            "text": "[SerializeField, Min(.1f), Tooltip(\"Maximum planar movement speed. Every non-zero movement input uses this speed.\")]"
+          },
+          {
+            "line": 12,
+            "text": "[SerializeField, Min(.1f), Tooltip(\"Planar speed gained per second while movement input is held.\")]"
+          },
+          {
+            "line": 14,
+            "text": "[SerializeField, Min(.1f), Tooltip(\"Planar speed removed per second after movement input is released.\")]"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField, Min(1), Tooltip(\"Maximum normal body turn speed in degrees per second.\")]"
+          },
+          {
+            "line": 20,
+            "text": "[SerializeField, Min(1), Tooltip(\"Maximum player turn speed while catching up after a fast target change, in degrees per second.\")]"
+          },
+          {
+            "line": 22,
+            "text": "[SerializeField, Min(1), Tooltip(\"Angular speed gained per second. Lower values make the body feel heavier when starting a turn.\")]"
+          },
+          {
+            "line": 24,
+            "text": "[SerializeField, Min(1), Tooltip(\"Angular speed removed per second when slowing down or reversing. Lower values preserve more rotational inertia.\")]"
+          },
+          {
+            "line": 26,
+            "text": "[SerializeField, Min(.01f), Tooltip(\"Time used to convert the remaining angle into correction speed. Higher values allow more visible lag behind the target.\")]"
+          },
+          {
+            "line": 30,
+            "text": "[SerializeField, Min(.1f), Tooltip(\"Target jump apex height in world units.\")]"
+          },
+          {
+            "line": 32,
+            "text": "[SerializeField, Range(0, 1), Tooltip(\"Multiplier applied to planar acceleration while airborne.\")]"
+          },
+          {
+            "line": 34,
+            "text": "[SerializeField, Min(0), Tooltip(\"Seconds a jump press remains queued before landing.\")]"
+          },
+          {
+            "line": 36,
+            "text": "[SerializeField, Min(0), Tooltip(\"Seconds after leaving the ground during which jumping is still allowed.\")]"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 7,
+            "text": "public sealed class CatLocomotionSettings : ScriptableObject"
+          },
+          {
+            "line": 38,
+            "text": "public float RunSpeed => _runSpeed;"
+          },
+          {
+            "line": 39,
+            "text": "public float Acceleration => _acceleration;"
+          },
+          {
+            "line": 40,
+            "text": "public float Braking => _braking;"
+          },
+          {
+            "line": 41,
+            "text": "public float TurnSpeed => _turnSpeed;"
+          },
+          {
+            "line": 42,
+            "text": "public float CatchUpTurnSpeed => _catchUpTurnSpeed;"
+          },
+          {
+            "line": 43,
+            "text": "public float TurnAcceleration => _turnAcceleration;"
+          },
+          {
+            "line": 44,
+            "text": "public float TurnBraking => _turnBraking;"
+          },
+          {
+            "line": 45,
+            "text": "public float TurnSmoothTime => _turnSmoothTime;"
+          },
+          {
+            "line": 46,
+            "text": "public float JumpHeight => _jumpHeight;"
+          },
+          {
+            "line": 47,
+            "text": "public float AirControl => _airControl;"
+          },
+          {
+            "line": 48,
+            "text": "public float JumpBuffer => _jumpBuffer;"
+          },
+          {
+            "line": 49,
+            "text": "public float CoyoteTime => _coyoteTime;"
+          }
+        ],
+        "update_and_lifecycle": [],
+        "write_candidates": [],
+        "textual_dependencies": [],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              62
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatLocomotion.cs",
+            "lines": [
+              14,
+              29
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatAnimationController",
+        "path": "Assets/_Project/Scripts/Gameplay/Characters/CatAnimationController.cs",
+        "sha256": "5e183e321e1547a581eca276d81db05ec77c704b221c7351269e37d3610fa46e",
+        "line_count": 247,
+        "serialized": [
+          {
+            "line": 16,
+            "text": "[SerializeField] private CatLocomotion _motor;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField] private Animator _animator;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 8,
+            "text": "public sealed class CatAnimationController : MonoBehaviour"
+          },
+          {
+            "line": 11,
+            "text": "public const string PunchLayerName = \"Combat Upper Body\";"
+          },
+          {
+            "line": 12,
+            "text": "public const string RunSpeedParameter = \"LocomotionSpeed\";"
+          },
+          {
+            "line": 15,
+            "text": "public static int PreviewClipCount => Clips.Length;"
+          },
+          {
+            "line": 34,
+            "text": "public string CurrentClip { get; private set; } = \"Cat_Idle\";"
+          },
+          {
+            "line": 35,
+            "text": "public bool IsPreviewing => _preview >= 0;"
+          },
+          {
+            "line": 36,
+            "text": "public bool IsPlayingAction => _actionRemaining > 0;"
+          },
+          {
+            "line": 38,
+            "text": "public string StanceClip => _stanceClip;"
+          },
+          {
+            "line": 39,
+            "text": "public bool IsPaused { get; private set; }"
+          },
+          {
+            "line": 40,
+            "text": "public float PlaybackSpeed { get; set; } = 1;"
+          },
+          {
+            "line": 41,
+            "text": "public float NormalizedTime => _previewTime;"
+          },
+          {
+            "line": 42,
+            "text": "public Animator Animator => _animator;"
+          },
+          {
+            "line": 48,
+            "text": "public void Initialize()"
+          },
+          {
+            "line": 87,
+            "text": "public void Preview(int index)"
+          },
+          {
+            "line": 96,
+            "text": "public void ResumeMovement()"
+          },
+          {
+            "line": 98,
+            "text": "public void TogglePause() { if (IsPreviewing) { IsPaused = !IsPaused; } }"
+          },
+          {
+            "line": 99,
+            "text": "public void RestartClip() { if (IsPreviewing) { _previewTime = 0; IsPaused = false; Sample(); } }"
+          },
+          {
+            "line": 100,
+            "text": "public void Seek(float time) { if (IsPreviewing) { _previewTime = Mathf.Clamp01(time); IsPaused = true; Sample(); } }"
+          },
+          {
+            "line": 103,
+            "text": "public bool PlayAction(string clip, float duration, bool loop)"
+          },
+          {
+            "line": 131,
+            "text": "public void ClearAction()"
+          },
+          {
+            "line": 138,
+            "text": "public bool SetStance(string clip)"
+          },
+          {
+            "line": 149,
+            "text": "public void ClearStance()"
+          },
+          {
+            "line": 157,
+            "text": "public void Present(float delta)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 43,
+            "text": "private void Awake() => Initialize();"
+          },
+          {
+            "line": 44,
+            "text": "private void OnEnable() { if (_motor != null) { _motor.Warped += ResetPresentation; _motor.Jumped += PresentJump; } }"
+          },
+          {
+            "line": 45,
+            "text": "private void OnDisable() { if (_motor != null) { _motor.Warped -= ResetPresentation; _motor.Jumped -= PresentJump; } }"
+          },
+          {
+            "line": 46,
+            "text": "private void Update() => Present(Time.deltaTime);"
+          },
+          {
+            "line": 245,
+            "text": "{ _animator.speed = 0; _animator.Play(_stateHashes[CurrentClip], 0, Mathf.Min(_previewTime, .99999f)); _animator.Update(0); }"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "CatLocomotion"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              135,
+              241
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationPlayCheck.cs",
+            "lines": [
+              33,
+              87,
+              148
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/R06CharacterIntegration.cs",
+            "lines": [
+              147
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatPlayerCombat.cs",
+            "lines": [
+              18
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Player/CatPlayerController.cs",
+            "lines": [
+              16,
+              147
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/CharacterIntegration/CharacterFoundationTests.cs",
+            "lines": [
+              25,
+              36,
+              224,
+              290
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+            "lines": [
+              420
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+            "lines": [
+              978
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatRigBones",
+        "path": "Assets/_Project/Scripts/Gameplay/Characters/CatRigBones.cs",
+        "sha256": "c01d10783f69ef82d42ae70cc466de343eee847e94b8748be567503c67d1fbd0",
+        "line_count": 34,
+        "serialized": [],
+        "api_and_events": [
+          {
+            "line": 6,
+            "text": "public static class CatRigBones"
+          },
+          {
+            "line": 9,
+            "text": "public static Transform Find(Animator animator, HumanBodyBones bone)"
+          }
+        ],
+        "update_and_lifecycle": [],
+        "write_candidates": [],
+        "textual_dependencies": [],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdoll.cs",
+            "lines": [
+              347,
+              395,
+              467
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatSecondaryMotion.cs",
+            "lines": [
+              57,
+              58,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatPose.cs",
+            "lines": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/RocketSeatPose.cs",
+            "lines": [
+              20,
+              21,
+              22,
+              23,
+              24
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatActiveRagdoll",
+        "path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdoll.cs",
+        "sha256": "8a648dcec8145ae7656f8c84fe070e49f2be69e011944e58adffd544f0d3d8df",
+        "line_count": 1042,
+        "serialized": [
+          {
+            "line": 39,
+            "text": "[SerializeField] private CatActiveRagdollSettings _settings;"
+          },
+          {
+            "line": 40,
+            "text": "[SerializeField] private CatLocomotion _motor;"
+          },
+          {
+            "line": 41,
+            "text": "[SerializeField] private Animator _animator;"
+          },
+          {
+            "line": 42,
+            "text": "[SerializeField] private CatCombatant _combatant;"
+          },
+          {
+            "line": 43,
+            "text": "[SerializeField] private CapsuleCollider _rootCollider;"
+          },
+          {
+            "line": 49,
+            "text": "private Rigidbody _anchor;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 12,
+            "text": "public sealed class CatActiveRagdoll : MonoBehaviour"
+          },
+          {
+            "line": 62,
+            "text": "public bool IsReady => _ready;"
+          },
+          {
+            "line": 65,
+            "text": "public bool IsSimulating => _dynamicsEnabled;"
+          },
+          {
+            "line": 193,
+            "text": "public void Initialize()"
+          },
+          {
+            "line": 245,
+            "text": "public void ApplyImpulse(Vector3 impulse, Vector3 worldPoint)"
+          },
+          {
+            "line": 258,
+            "text": "public void ResetPose()"
+          },
+          {
+            "line": 978,
+            "text": "public BodyBinding("
+          },
+          {
+            "line": 1000,
+            "text": "public Transform Visual { get; }"
+          },
+          {
+            "line": 1001,
+            "text": "public Rigidbody Body { get; }"
+          },
+          {
+            "line": 1002,
+            "text": "public Collider Collider { get; }"
+          },
+          {
+            "line": 1003,
+            "text": "public int ParentIndex { get; }"
+          },
+          {
+            "line": 1004,
+            "text": "public float MuscleMultiplier { get; }"
+          },
+          {
+            "line": 1005,
+            "text": "public Quaternion VisualRotationOffset { get; }"
+          },
+          {
+            "line": 1006,
+            "text": "public ConfigurableJoint Joint { get; set; }"
+          },
+          {
+            "line": 1007,
+            "text": "public Vector3 TargetPosition { get; set; }"
+          },
+          {
+            "line": 1008,
+            "text": "public Quaternion TargetRotation { get; set; }"
+          },
+          {
+            "line": 1009,
+            "text": "public Vector3 TargetRootLocalPosition { get; set; }"
+          },
+          {
+            "line": 1010,
+            "text": "public Quaternion TargetRootLocalRotation { get; set; }"
+          },
+          {
+            "line": 1011,
+            "text": "public Vector3 AnimationLocalPosition { get; set; }"
+          },
+          {
+            "line": 1012,
+            "text": "public Quaternion AnimationLocalRotation { get; set; }"
+          },
+          {
+            "line": 1017,
+            "text": "public BoneDefinition("
+          },
+          {
+            "line": 1033,
+            "text": "public HumanBodyBones Bone { get; }"
+          },
+          {
+            "line": 1034,
+            "text": "public int ParentIndex { get; }"
+          },
+          {
+            "line": 1035,
+            "text": "public HumanBodyBones ChildBone { get; }"
+          },
+          {
+            "line": 1036,
+            "text": "public float MuscleMultiplier { get; }"
+          },
+          {
+            "line": 1037,
+            "text": "public float MassMultiplier => Bone is HumanBodyBones.Hips or HumanBodyBones.Chest ? 1.5f : 1;"
+          },
+          {
+            "line": 1038,
+            "text": "public float AngularLimit { get; }"
+          },
+          {
+            "line": 1039,
+            "text": "public bool IsSphere { get; }"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 67,
+            "text": "private void Awake() => Initialize();"
+          },
+          {
+            "line": 69,
+            "text": "private void OnEnable()"
+          },
+          {
+            "line": 87,
+            "text": "private void Start()"
+          },
+          {
+            "line": 93,
+            "text": "private void FixedUpdate()"
+          },
+          {
+            "line": 135,
+            "text": "private void LateUpdate()"
+          },
+          {
+            "line": 168,
+            "text": "private void OnDisable()"
+          },
+          {
+            "line": 187,
+            "text": "private void OnDestroy()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 153,
+            "text": "binding.Visual.SetPositionAndRotation("
+          },
+          {
+            "line": 163,
+            "text": "hand.Visual.localRotation = hand.AnimationLocalRotation *"
+          },
+          {
+            "line": 316,
+            "text": "Physics.IgnoreLayerCollision(ragdollLayer, layer, !collidesWithPresentation);"
+          },
+          {
+            "line": 334,
+            "text": "anchorObject.transform.SetPositionAndRotation(_motor.Body.position, _motor.Body.rotation);"
+          },
+          {
+            "line": 336,
+            "text": "_anchor.isKinematic = true;"
+          },
+          {
+            "line": 356,
+            "text": "bodyObject.transform.SetPositionAndRotation(visual.position, _motor.Body.rotation);"
+          },
+          {
+            "line": 368,
+            "text": "Physics.IgnoreCollision(_rootCollider, collider, true);"
+          },
+          {
+            "line": 402,
+            "text": "colliderObject.transform.localRotation = Quaternion.FromToRotation(Vector3.up, localSegment.normalized);"
+          },
+          {
+            "line": 476,
+            "text": "anchorObject.transform.SetPositionAndRotation(visual.position, visual.rotation);"
+          },
+          {
+            "line": 478,
+            "text": "anchor.isKinematic = true;"
+          },
+          {
+            "line": 486,
+            "text": "handObject.transform.SetPositionAndRotation(visual.position, visual.rotation);"
+          },
+          {
+            "line": 542,
+            "text": "Physics.IgnoreCollision(_bindings[first].Collider, _bindings[second].Collider, true);"
+          },
+          {
+            "line": 548,
+            "text": "Physics.IgnoreCollision(_rootCollider, hand.Collider, true);"
+          },
+          {
+            "line": 551,
+            "text": "Physics.IgnoreCollision(hand.Collider, binding.Collider, true);"
+          },
+          {
+            "line": 554,
+            "text": "Physics.IgnoreCollision(_hands[0].Collider, _hands[1].Collider, true);"
+          },
+          {
+            "line": 564,
+            "text": "_anchor.MovePosition(_motor.Body.position);"
+          },
+          {
+            "line": 565,
+            "text": "_anchor.MoveRotation(_motor.Body.rotation);"
+          },
+          {
+            "line": 663,
+            "text": "arm.Body.MovePosition(position);"
+          },
+          {
+            "line": 664,
+            "text": "arm.Body.MoveRotation(rotation);"
+          },
+          {
+            "line": 673,
+            "text": "_handAnchors[index].MovePosition(position);"
+          },
+          {
+            "line": 674,
+            "text": "_handAnchors[index].MoveRotation(rotation);"
+          },
+          {
+            "line": 694,
+            "text": "pelvis.Body.AddForce(acceleration, ForceMode.Acceleration);"
+          },
+          {
+            "line": 726,
+            "text": "binding.Body.AddTorque(acceleration, ForceMode.Acceleration);"
+          },
+          {
+            "line": 742,
+            "text": "binding.Body.AddForce(acceleration, ForceMode.Acceleration);"
+          },
+          {
+            "line": 787,
+            "text": "closest.Body.AddForceAtPosition(_pendingImpulse, _pendingImpulsePoint, ForceMode.Impulse);"
+          },
+          {
+            "line": 790,
+            "text": "_bindings[closest.ParentIndex].Body.AddForceAtPosition("
+          },
+          {
+            "line": 861,
+            "text": "binding.Visual.localRotation = binding.AnimationLocalRotation;"
+          },
+          {
+            "line": 866,
+            "text": "hand.Visual.localRotation = hand.AnimationLocalRotation;"
+          },
+          {
+            "line": 897,
+            "text": "body.position = binding.Visual.position;"
+          },
+          {
+            "line": 898,
+            "text": "body.rotation = binding.Visual.rotation * Quaternion.Inverse(binding.VisualRotationOffset);"
+          },
+          {
+            "line": 911,
+            "text": "_handAnchors[index].position = hand.Body.position = position;"
+          },
+          {
+            "line": 912,
+            "text": "_handAnchors[index].rotation = hand.Body.rotation = rotation;"
+          },
+          {
+            "line": 923,
+            "text": "if (body.isKinematic == !dynamicBody) { return; }"
+          },
+          {
+            "line": 926,
+            "text": "body.isKinematic = false;"
+          },
+          {
+            "line": 927,
+            "text": "body.linearVelocity = ResolveTargetFrameVelocity(targetPosition);"
+          },
+          {
+            "line": 932,
+            "text": "body.linearVelocity = Vector3.zero;"
+          },
+          {
+            "line": 934,
+            "text": "body.isKinematic = true;"
+          },
+          {
+            "line": 943,
+            "text": "binding.Body.position = binding.TargetPosition;"
+          },
+          {
+            "line": 944,
+            "text": "binding.Body.rotation = binding.TargetRotation;"
+          },
+          {
+            "line": 949,
+            "text": "hand.Body.position = _handAnchors[index].position = hand.TargetPosition;"
+          },
+          {
+            "line": 950,
+            "text": "hand.Body.rotation = _handAnchors[index].rotation = hand.TargetRotation;"
+          }
+        ],
+        "textual_dependencies": [
+          "CatActiveRagdollPoseRestorer",
+          "CatActiveRagdollSettings",
+          "CatCombatant",
+          "CatLocomotion",
+          "CatRigBones"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdollPoseRestorer.cs",
+            "lines": [
+              10,
+              12,
+              22
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatant.cs",
+            "lines": [
+              21,
+              111
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+            "lines": [
+              485
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+            "lines": [
+              1027
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatActiveRagdollSettings",
+        "path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdollSettings.cs",
+        "sha256": "9888e3673a303206b87b320c8062dce4ac6912bcd4384640cea716110e22e25a",
+        "line_count": 124,
+        "serialized": [
+          {
+            "line": 12,
+            "text": "[SerializeField, Min(0), Tooltip(\"How strongly every body rotates back toward the Animator pose. Raise this if the cat cannot stand; lower it for looser motion.\")]"
+          },
+          {
+            "line": 14,
+            "text": "[SerializeField, Min(0), Tooltip(\"Brakes angular oscillation. Raise this when limbs shake; too much makes motion sluggish.\")]"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField, Min(0), Tooltip(\"Safety cap for muscle acceleration. Raise only when strong springs still recover too slowly.\")]"
+          },
+          {
+            "line": 20,
+            "text": "[SerializeField, Range(1, 30), Tooltip(\"Maximum visual fist deflection from its animated wrist. Upper/lower arms follow animation, except during knockout.\")]"
+          },
+          {
+            "line": 22,
+            "text": "[SerializeField, Min(0), Tooltip(\"Acceleration drive returning each physical fist to its animated orientation.\")]"
+          },
+          {
+            "line": 24,
+            "text": "[SerializeField, Min(0), Tooltip(\"Damping of the fist drive. Does not change torso/leg muscles.\")]"
+          },
+          {
+            "line": 26,
+            "text": "[SerializeField, Min(.01f), Tooltip(\"Mass of each presentation-only fist. Wrist anchors cannot pull the animated arms down.\")]"
+          },
+          {
+            "line": 30,
+            "text": "[SerializeField, Range(0, 1), Tooltip(\"Muscle strength while reacting to a hit. Lower values produce a heavier flop.\")]"
+          },
+          {
+            "line": 32,
+            "text": "[SerializeField, Range(0, 1), Tooltip(\"Muscle strength while held or carried. Keep above zero so the body remains controllable.\")]"
+          },
+          {
+            "line": 34,
+            "text": "[SerializeField, Range(0, 1), Tooltip(\"Muscle strength while knocked out. Near zero gives a limp ragdoll.\")]"
+          },
+          {
+            "line": 36,
+            "text": "[SerializeField, Range(0, 1), Tooltip(\"Multiplier applied while airborne. Higher values keep jumps readable and upright.\")]"
+          },
+          {
+            "line": 40,
+            "text": "[SerializeField, Min(0), Tooltip(\"Pulls spine and limbs toward their animated positions using physics forces. Raise this if the upper body still collapses; set to zero for angular-only muscles.\")]"
+          },
+          {
+            "line": 42,
+            "text": "[SerializeField, Min(0), Tooltip(\"Brakes position overshoot on spine and limbs. Raise this when the body vibrates around the animation pose.\")]"
+          },
+          {
+            "line": 44,
+            "text": "[SerializeField, Min(0), Tooltip(\"Safety cap for spine and limb recovery acceleration. Raise only if fast movement leaves the puppet behind.\")]"
+          },
+          {
+            "line": 48,
+            "text": "[SerializeField, Min(0), Tooltip(\"Pulls the hips toward the gameplay capsule. This is the main standing and root-follow force.\")]"
+          },
+          {
+            "line": 50,
+            "text": "[SerializeField, Min(0), Tooltip(\"Brakes hip bouncing. Increase together with Pelvis Position Spring when the body oscillates.\")]"
+          },
+          {
+            "line": 52,
+            "text": "[SerializeField, Min(0), Tooltip(\"Maximum hip recovery acceleration. Raise if the body cannot catch a fast-moving root.\")]"
+          },
+          {
+            "line": 54,
+            "text": "[SerializeField, Min(0), Tooltip(\"Maximum distance the hips may drift from the gameplay anchor. Smaller is more stable; larger is floppier.\")]"
+          },
+          {
+            "line": 58,
+            "text": "[SerializeField, Min(.01f), Tooltip(\"Base mass before per-bone multipliers. It mostly affects impacts because muscle forces use acceleration mode.\")]"
+          },
+          {
+            "line": 60,
+            "text": "[SerializeField, Min(0), Tooltip(\"Linear drag on each body. Raise slightly if impacts slide for too long.\")]"
+          },
+          {
+            "line": 62,
+            "text": "[SerializeField, Min(0), Tooltip(\"Built-in angular drag in addition to muscle damping. Raise only for residual spinning.\")]"
+          },
+          {
+            "line": 64,
+            "text": "[SerializeField, Range(10, 120), Tooltip(\"Global joint freedom in degrees. Lower values stabilize legs; higher values make the character curl and flop more.\")]"
+          },
+          {
+            "line": 66,
+            "text": "[SerializeField, Range(.05f, .4f), Tooltip(\"Capsule thickness relative to each bone length. Change carefully to avoid floor penetration or oversized limbs.\")]"
+          },
+          {
+            "line": 68,
+            "text": "[SerializeField, Min(0), Tooltip(\"Fraction of gameplay knockback copied to the visual ragdoll. It does not alter authoritative movement.\")]"
+          },
+          {
+            "line": 72,
+            "text": "[SerializeField, Min(1), Tooltip(\"Distance from the main camera beyond which the puppet snaps to animation instead of simulating.\")]"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 9,
+            "text": "public sealed class CatActiveRagdollSettings : ScriptableObject"
+          },
+          {
+            "line": 75,
+            "text": "public float AngularSpring => _angularSpring;"
+          },
+          {
+            "line": 76,
+            "text": "public float AngularDamping => _angularDamping;"
+          },
+          {
+            "line": 77,
+            "text": "public float MaximumAngularAcceleration => _maximumAngularAcceleration;"
+          },
+          {
+            "line": 78,
+            "text": "public float HandAngularLimit => _handAngularLimit;"
+          },
+          {
+            "line": 79,
+            "text": "public float HandSpring => _handSpring;"
+          },
+          {
+            "line": 80,
+            "text": "public float HandDamping => _handDamping;"
+          },
+          {
+            "line": 81,
+            "text": "public float HandMass => _handMass;"
+          },
+          {
+            "line": 82,
+            "text": "public float HitStrength => _hitStrength;"
+          },
+          {
+            "line": 83,
+            "text": "public float HeldStrength => _heldStrength;"
+          },
+          {
+            "line": 84,
+            "text": "public float KnockedOutStrength => _knockedOutStrength;"
+          },
+          {
+            "line": 85,
+            "text": "public float AirborneStrength => _airborneStrength;"
+          },
+          {
+            "line": 86,
+            "text": "public float BodyPositionSpring => _bodyPositionSpring;"
+          },
+          {
+            "line": 87,
+            "text": "public float BodyPositionDamping => _bodyPositionDamping;"
+          },
+          {
+            "line": 88,
+            "text": "public float MaximumBodyAcceleration => _maximumBodyAcceleration;"
+          },
+          {
+            "line": 89,
+            "text": "public float PelvisPositionSpring => _pelvisPositionSpring;"
+          },
+          {
+            "line": 90,
+            "text": "public float PelvisPositionDamping => _pelvisPositionDamping;"
+          },
+          {
+            "line": 91,
+            "text": "public float MaximumPelvisAcceleration => _maximumPelvisAcceleration;"
+          },
+          {
+            "line": 92,
+            "text": "public float PelvisLinearLimit => _pelvisLinearLimit;"
+          },
+          {
+            "line": 93,
+            "text": "public float BodyMass => _bodyMass;"
+          },
+          {
+            "line": 94,
+            "text": "public float LinearDamping => _linearDamping;"
+          },
+          {
+            "line": 95,
+            "text": "public float BodyAngularDamping => _bodyAngularDamping;"
+          },
+          {
+            "line": 96,
+            "text": "public float DefaultJointLimit => _defaultJointLimit;"
+          },
+          {
+            "line": 97,
+            "text": "public float ColliderRadiusScale => _colliderRadiusScale;"
+          },
+          {
+            "line": 98,
+            "text": "public float ImpulseMultiplier => _impulseMultiplier;"
+          },
+          {
+            "line": 99,
+            "text": "public float MaximumSimulationDistance => _maximumSimulationDistance;"
+          }
+        ],
+        "update_and_lifecycle": [],
+        "write_candidates": [],
+        "textual_dependencies": [],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdoll.cs",
+            "lines": [
+              39
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatActiveRagdollPoseRestorer",
+        "path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdollPoseRestorer.cs",
+        "sha256": "a7f9a2c6a7831fbebba274ee9f21d6dd5e1023905e332cf054c883d7df6862a3",
+        "line_count": 24,
+        "serialized": [
+          {
+            "line": 10,
+            "text": "private CatActiveRagdoll _owner;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 8,
+            "text": "public sealed class CatActiveRagdollPoseRestorer : MonoBehaviour"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 12,
+            "text": "private void Awake() => _owner = GetComponent<CatActiveRagdoll>();"
+          },
+          {
+            "line": 14,
+            "text": "private void Update()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "CatActiveRagdoll"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdoll.cs",
+            "lines": [
+              218,
+              221
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatSecondaryMotion",
+        "path": "Assets/_Project/Scripts/Gameplay/Characters/CatSecondaryMotion.cs",
+        "sha256": "6f16be95ff59314353858a85dc0e7fecb294b2a2b8fd41fe3424b1dd467f4d57",
+        "line_count": 185,
+        "serialized": [
+          {
+            "line": 9,
+            "text": "[SerializeField] private CatLocomotion _motor;"
+          },
+          {
+            "line": 10,
+            "text": "[SerializeField] private Animator _animator;"
+          },
+          {
+            "line": 11,
+            "text": "[SerializeField, Range(0, 1)] private float _strength = 1;"
+          },
+          {
+            "line": 12,
+            "text": "[SerializeField, Range(0, 1)] private float _armHang = .92f;"
+          },
+          {
+            "line": 13,
+            "text": "[SerializeField, Range(0, 20)] private float _runLean = 12;"
+          },
+          {
+            "line": 14,
+            "text": "[SerializeField, Min(1), Tooltip(\"Secondary motion is disabled beyond this visual LOD distance.\")]"
+          },
+          {
+            "line": 22,
+            "text": "private CatMotionSpring _lean, _arms, _look, _tail;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 7,
+            "text": "public sealed class CatSecondaryMotion : MonoBehaviour"
+          },
+          {
+            "line": 27,
+            "text": "public Vector3 LeanDegrees => _lean.Value;"
+          },
+          {
+            "line": 28,
+            "text": "public Vector3 ArmDeflection => _arms.Value;"
+          },
+          {
+            "line": 29,
+            "text": "public bool IsReady => _ready;"
+          },
+          {
+            "line": 54,
+            "text": "public void Initialize()"
+          },
+          {
+            "line": 93,
+            "text": "public void SetLookPitch(float degrees) => _lookPitch = float.IsFinite(degrees) ? Mathf.Clamp(degrees, -30, 30) : 0;"
+          },
+          {
+            "line": 94,
+            "text": "public void ResetMotion()"
+          },
+          {
+            "line": 97,
+            "text": "public void SamplePhysics(float delta)"
+          },
+          {
+            "line": 110,
+            "text": "public void RestorePose()"
+          },
+          {
+            "line": 116,
+            "text": "public void Present(float delta)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 30,
+            "text": "private void Awake() => Initialize();"
+          },
+          {
+            "line": 31,
+            "text": "private void OnEnable()"
+          },
+          {
+            "line": 36,
+            "text": "private void Update() => RestorePose();"
+          },
+          {
+            "line": 37,
+            "text": "private void FixedUpdate()"
+          },
+          {
+            "line": 41,
+            "text": "private void LateUpdate()"
+          },
+          {
+            "line": 53,
+            "text": "private void OnDisable() { if (_motor != null) { _motor.Warped -= ResetMotion; } RestorePose(); ResetMotion(); }"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 113,
+            "text": "for (var i = 0; i < _bones.Length; i++) { if (_bones[i] != null) { _bones[i].localRotation = _basePose[i]; } }"
+          },
+          {
+            "line": 174,
+            "text": "bone.rotation = Quaternion.Slerp(bone.rotation, upright, weight);"
+          },
+          {
+            "line": 180,
+            "text": "bone.rotation = Quaternion.Slerp(Quaternion.identity, offset, weight) * bone.rotation;"
+          },
+          {
+            "line": 183,
+            "text": "{ var basis = transform.rotation; bone.rotation = basis * Quaternion.Euler(angles) * Quaternion.Inverse(basis) * bone.rotation; }"
+          }
+        ],
+        "textual_dependencies": [
+          "CatLocomotion",
+          "CatRigBones"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              136,
+              178,
+              179
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationPlayCheck.cs",
+            "lines": [
+              154,
+              193,
+              195,
+              197
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Player/CatPlayerController.cs",
+            "lines": [
+              22,
+              46
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/CharacterIntegration/CharacterFoundationTests.cs",
+            "lines": [
+              144,
+              154,
+              238,
+              252,
+              263
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+            "lines": [
+              467
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+            "lines": [
+              1009
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatCombatPose",
+        "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatPose.cs",
+        "sha256": "5f761631f3631560255288b321e012ebfc716f2d3b9d6199c7a807c0f8b0780d",
+        "line_count": 148,
+        "serialized": [
+          {
+            "line": 14,
+            "text": "[SerializeField] private CatCombatant _actor;"
+          },
+          {
+            "line": 15,
+            "text": "[SerializeField] private CatPlayerCombat _playerCombat;"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField] private Animator _animator;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField, Range(0, 1)] private float _strength = .9f;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 8,
+            "text": "public sealed class CatCombatPose : MonoBehaviour"
+          },
+          {
+            "line": 33,
+            "text": "public void Initialize()"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 29,
+            "text": "private void Awake() => Initialize();"
+          },
+          {
+            "line": 30,
+            "text": "private void LateUpdate() => Present();"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 125,
+            "text": "bone.rotation = Quaternion.Slerp(Quaternion.identity, offset, weight) * bone.rotation;"
+          },
+          {
+            "line": 145,
+            "text": "bone.rotation = basis * Quaternion.Euler(angles) * Quaternion.Inverse(basis) * bone.rotation;"
+          }
+        ],
+        "textual_dependencies": [
+          "CatCombatant",
+          "CatPlayerCombat",
+          "CatRigBones"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              257
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/CharacterIntegration/CharacterFoundationTests.cs",
+            "lines": [
+              411
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+            "lines": [
+              548
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+            "lines": [
+              1090
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatPlayerController",
+        "path": "Assets/_Project/Scripts/Gameplay/Player/CatPlayerController.cs",
+        "sha256": "88a59aa8c3037f11f44356fe04e5a9d7db974a63bca1985ad0fca819339d648c",
+        "line_count": 182,
+        "serialized": [
+          {
+            "line": 15,
+            "text": "[SerializeField] private CatLocomotion _motor;"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField] private CatAnimationController _animation;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField] private CatPlayerCombat _combat;"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField, Tooltip(\"Camera pitch at which the cat stands upright.\")] private float _neutralCameraPitch = 16;"
+          },
+          {
+            "line": 19,
+            "text": "[SerializeField] private CatPlayerControlMode _controlMode = CatPlayerControlMode.Lobby;"
+          },
+          {
+            "line": 22,
+            "text": "private CatSecondaryMotion _motion;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 13,
+            "text": "public sealed class CatPlayerController : MonoBehaviour"
+          },
+          {
+            "line": 27,
+            "text": "public string CurrentClip => _animation.CurrentClip;"
+          },
+          {
+            "line": 28,
+            "text": "public bool IsPreviewing => _animation.IsPreviewing;"
+          },
+          {
+            "line": 29,
+            "text": "public bool IsPaused => _animation.IsPaused;"
+          },
+          {
+            "line": 30,
+            "text": "public float PlaybackSpeed { get => _animation.PlaybackSpeed; set => _animation.PlaybackSpeed = Mathf.Clamp(value, .1f, 2); }"
+          },
+          {
+            "line": 31,
+            "text": "public float NormalizedTime => _animation.NormalizedTime;"
+          },
+          {
+            "line": 32,
+            "text": "public CatPlayerControlMode ControlMode => _controlMode;"
+          },
+          {
+            "line": 34,
+            "text": "public bool InputEnabled => _inputEnabled;"
+          },
+          {
+            "line": 35,
+            "text": "public event Action TestControlModeToggleRequested;"
+          },
+          {
+            "line": 109,
+            "text": "public void BindCamera(Camera camera, ICameraHeadingProvider cameraHeading = null)"
+          },
+          {
+            "line": 115,
+            "text": "public void SetControlMode(CatPlayerControlMode mode)"
+          },
+          {
+            "line": 123,
+            "text": "public void SetInputEnabled(bool enabled)"
+          },
+          {
+            "line": 145,
+            "text": "public void SetHome(Vector3 position, Quaternion rotation) { _home = position; _homeRotation = rotation; }"
+          },
+          {
+            "line": 146,
+            "text": "public void PreviewClip(int index)"
+          },
+          {
+            "line": 148,
+            "text": "public void ResumeMovement() { _animation.ResumeMovement(); _motor.SetSuspended(false); }"
+          },
+          {
+            "line": 149,
+            "text": "public void TogglePause() => _animation.TogglePause();"
+          },
+          {
+            "line": 150,
+            "text": "public void RestartClip() => _animation.RestartClip();"
+          },
+          {
+            "line": 151,
+            "text": "public void Seek(float normalizedTime) => _animation.Seek(normalizedTime);"
+          },
+          {
+            "line": 152,
+            "text": "public void ResetPlayer()"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 36,
+            "text": "private void Awake()"
+          },
+          {
+            "line": 45,
+            "text": "private void Start()"
+          },
+          {
+            "line": 47,
+            "text": "private void OnDisable() { _motor?.ClearInput(); _combat?.ClearInput(); _motion?.SetLookPitch(0); }"
+          },
+          {
+            "line": 49,
+            "text": "private void Update()"
+          },
+          {
+            "line": 97,
+            "text": "private void LateUpdate()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "CatAnimationController",
+          "CatCombatant",
+          "CatLocomotion",
+          "CatPlayerCombat",
+          "CatSecondaryMotion"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/CharacterReviewSession.cs",
+            "lines": [
+              13
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/InventoryBootstrap.cs",
+            "lines": [
+              168
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              118,
+              138,
+              253
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationPlayCheck.cs",
+            "lines": [
+              31,
+              77,
+              103
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/PlayerCombatPlayCheck.cs",
+            "lines": [
+              156
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Maps/TestArenaMatchInstaller.cs",
+            "lines": [
+              338
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronWaterInteractor.cs",
+            "lines": [
+              17,
+              39
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronWaterPreviewRecovery.cs",
+            "lines": [
+              7,
+              11,
+              16
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/PirateCannonController.cs",
+            "lines": [
+              38,
+              102
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/RocketRoundController.cs",
+            "lines": [
+              43,
+              90
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalParticipantSpawner.cs",
+            "lines": [
+              17
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalSpectatorController.cs",
+            "lines": [
+              16
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/CharacterIntegration/CharacterFoundationTests.cs",
+            "lines": [
+              24,
+              35,
+              50,
+              51
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/PlayMode/MainInventoryPlayModeTests.cs",
+            "lines": [
+              39
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+            "lines": [
+              992
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scenes/Main.unity",
+            "lines": [
+              726
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatPlayerCombat",
+        "path": "Assets/_Project/Scripts/Gameplay/Combat/CatPlayerCombat.cs",
+        "sha256": "c1ed5021d68c6b40afdf92cc6efca604f9fce020ab5815500e4854fbee6bfe9a",
+        "line_count": 632,
+        "serialized": [
+          {
+            "line": 16,
+            "text": "[SerializeField] private CatCombatSettings _settings;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField] private CatCombatant _actor;"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField] private CatAnimationController _animation;"
+          },
+          {
+            "line": 19,
+            "text": "[SerializeField] private CatCombatEffects _effects;"
+          },
+          {
+            "line": 20,
+            "text": "[SerializeField] private CatCombatAbility _selectedAbility = CatCombatAbility.Dash;"
+          },
+          {
+            "line": 21,
+            "text": "[SerializeField] private bool _abilitiesEnabled;"
+          },
+          {
+            "line": 43,
+            "text": "private CatCombatAbility _castingAbility;"
+          },
+          {
+            "line": 44,
+            "text": "private CatCombatant _abilityTarget;"
+          },
+          {
+            "line": 535,
+            "text": "private CatCombatant FindTarget(float range, float angle)"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 10,
+            "text": "public sealed class CatPlayerCombat : MonoBehaviour"
+          },
+          {
+            "line": 46,
+            "text": "public CatCombatAbility SelectedAbility => _selectedAbility;"
+          },
+          {
+            "line": 48,
+            "text": "public bool AbilitiesEnabled => _abilitiesEnabled;"
+          },
+          {
+            "line": 50,
+            "text": "public bool PunchUsesLeftArm => _punchUsesLeftArm;"
+          },
+          {
+            "line": 52,
+            "text": "public Vector3 PunchAimPoint => _punchAimPoint;"
+          },
+          {
+            "line": 54,
+            "text": "public float PunchContactNormalized => _settings == null"
+          },
+          {
+            "line": 57,
+            "text": "public float SelectedCooldown => _cooldowns[(int)_selectedAbility];"
+          },
+          {
+            "line": 59,
+            "text": "public float SelectedCooldownDuration => _settings == null"
+          },
+          {
+            "line": 64,
+            "text": "public float SelectedCooldownNormalized => SelectedCooldownDuration <= 0f"
+          },
+          {
+            "line": 68,
+            "text": "public bool CanMove => _actor != null && _actor.CanMove;"
+          },
+          {
+            "line": 69,
+            "text": "public bool CanTurn => _actor != null && _actor.CanTurn;"
+          },
+          {
+            "line": 70,
+            "text": "public float ActionNormalizedTime"
+          },
+          {
+            "line": 87,
+            "text": "public event Action<CatCombatAbility> AbilityChanged;"
+          },
+          {
+            "line": 88,
+            "text": "public event Action<CatCombatAbility> AbilityUsed;"
+          },
+          {
+            "line": 100,
+            "text": "public void Initialize()"
+          },
+          {
+            "line": 115,
+            "text": "public void RequestAttack()"
+          },
+          {
+            "line": 122,
+            "text": "public void SetAttackHeld(bool held) => _attackHeld = held;"
+          },
+          {
+            "line": 125,
+            "text": "public Func<CatPlayerCombat, bool> PrimaryInteraction { get; set; }"
+          },
+          {
+            "line": 128,
+            "text": "public void SetGrabHeld(bool held) => _grabHeld = held;"
+          },
+          {
+            "line": 131,
+            "text": "public void RequestLift() => _liftRequested = true;"
+          },
+          {
+            "line": 134,
+            "text": "public void RequestAbility() => _abilityRequested = _abilitiesEnabled;"
+          },
+          {
+            "line": 137,
+            "text": "public void SetAbilitiesEnabled(bool enabled)"
+          },
+          {
+            "line": 147,
+            "text": "public void ResetForRespawn()"
+          },
+          {
+            "line": 160,
+            "text": "public bool TryRequestAbility(CatCombatAbility ability)"
+          },
+          {
+            "line": 175,
+            "text": "public bool SetSelectedAbility(CatCombatAbility ability)"
+          },
+          {
+            "line": 194,
+            "text": "public void CycleAbility(int direction)"
+          },
+          {
+            "line": 203,
+            "text": "public void ClearInput()"
+          },
+          {
+            "line": 209,
+            "text": "public void Step(float delta)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 90,
+            "text": "private void Awake() => Initialize();"
+          },
+          {
+            "line": 91,
+            "text": "private void Update() => Step(Time.deltaTime);"
+          },
+          {
+            "line": 92,
+            "text": "private void OnDisable()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 406,
+            "text": "_actor.Body.linearVelocity = transform.forward * tuning.Power + Vector3.up * _actor.Body.linearVelocity.y;"
+          },
+          {
+            "line": 428,
+            "text": "_actor.Body.rotation = Quaternion.LookRotation(direction);"
+          },
+          {
+            "line": 429,
+            "text": "_actor.Body.linearVelocity = direction * tuning.Power + Vector3.up * 6;"
+          }
+        ],
+        "textual_dependencies": [
+          "CatAnimationController",
+          "CatCombatant"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/LocalMatchSession.cs",
+            "lines": [
+              53,
+              88
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              245,
+              250
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/PlayerCombatPlayCheck.cs",
+            "lines": [
+              19,
+              154
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Maps/TestArenaMatchInstaller.cs",
+            "lines": [
+              340
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Bots/CatBotController.cs",
+            "lines": [
+              13,
+              31,
+              85
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatHud.cs",
+            "lines": [
+              10
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatPose.cs",
+            "lines": [
+              15
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronWaterInteractor.cs",
+            "lines": [
+              18,
+              40
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/RocketRoundController.cs",
+            "lines": [
+              42,
+              45,
+              86,
+              126
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalParticipantSpawner.cs",
+            "lines": [
+              37,
+              51,
+              271
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Player/CatPlayerController.cs",
+            "lines": [
+              17,
+              46
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/CharacterIntegration/CharacterFoundationTests.cs",
+            "lines": [
+              27,
+              38,
+              409
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+            "lines": [
+              530
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+            "lines": [
+              1072
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scenes/Main.unity",
+            "lines": [
+              737
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatCombatant",
+        "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatant.cs",
+        "sha256": "106d42eafb0e14f0cb3a19ffd280f631adfb98a780e2a419baff6cd1e6f0ed4e",
+        "line_count": 309,
+        "serialized": [
+          {
+            "line": 15,
+            "text": "[SerializeField] private CatCombatSettings _settings;"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField] private CatLocomotion _motor;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField] private bool _isPlayer;"
+          },
+          {
+            "line": 19,
+            "text": "private Rigidbody _body;"
+          },
+          {
+            "line": 20,
+            "text": "private CapsuleCollider _capsule;"
+          },
+          {
+            "line": 21,
+            "text": "private CatActiveRagdoll _activeRagdoll;"
+          },
+          {
+            "line": 33,
+            "text": "private CatCombatant _lastAttacker;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 11,
+            "text": "public sealed class CatCombatant : MonoBehaviour"
+          },
+          {
+            "line": 35,
+            "text": "public static IReadOnlyList<CatCombatant> Active => ActiveCombatants;"
+          },
+          {
+            "line": 36,
+            "text": "public CatCombatSettings Settings => _settings;"
+          },
+          {
+            "line": 37,
+            "text": "public CatLocomotion Motor => _motor;"
+          },
+          {
+            "line": 38,
+            "text": "public Rigidbody Body => _body;"
+          },
+          {
+            "line": 39,
+            "text": "public CapsuleCollider Capsule => _capsule;"
+          },
+          {
+            "line": 40,
+            "text": "public bool IsPlayer => _isPlayer;"
+          },
+          {
+            "line": 41,
+            "text": "public float Health { get; private set; }"
+          },
+          {
+            "line": 42,
+            "text": "public float HealthNormalized => _settings == null ? 0 : Health / _settings.MaxHealth;"
+          },
+          {
+            "line": 43,
+            "text": "public CatCombatPhase Phase { get; private set; } = CatCombatPhase.Free;"
+          },
+          {
+            "line": 44,
+            "text": "public float PhaseRemaining => _phaseRemaining;"
+          },
+          {
+            "line": 45,
+            "text": "public CatCombatant Held { get; private set; }"
+          },
+          {
+            "line": 46,
+            "text": "public CatCombatant Holder { get; private set; }"
+          },
+          {
+            "line": 47,
+            "text": "public bool IsKnockedOut => Phase == CatCombatPhase.KnockedOut;"
+          },
+          {
+            "line": 48,
+            "text": "public bool CanAct => Phase == CatCombatPhase.Free;"
+          },
+          {
+            "line": 49,
+            "text": "public bool CanMove => Phase is CatCombatPhase.Free or CatCombatPhase.Punch or CatCombatPhase.Grab or"
+          },
+          {
+            "line": 51,
+            "text": "public bool CanTurn => Phase is CatCombatPhase.Free or CatCombatPhase.Punch or CatCombatPhase.Grab or"
+          },
+          {
+            "line": 53,
+            "text": "public float DamageMultiplier => _fluffRemaining > 0 ? 1.6f : 1;"
+          },
+          {
+            "line": 54,
+            "text": "public float KnockbackMultiplier => _anchorRemaining > 0 ? .2f : 1;"
+          },
+          {
+            "line": 55,
+            "text": "public float MovementMultiplier => _anchorRemaining > 0 ? .4f : _catnipRemaining > 0 ? 1.45f : _slipRemaining > 0 ? .55f : 1;"
+          },
+          {
+            "line": 57,
+            "text": "public CatCombatant LastAttacker => _lastAttacker;"
+          },
+          {
+            "line": 59,
+            "text": "public float LastAttackedAt => _lastAttackedAt;"
+          },
+          {
+            "line": 60,
+            "text": "public event Action<CatCombatant> Changed;"
+          },
+          {
+            "line": 61,
+            "text": "public event Action<CatCombatant, CatCombatant> HitReceived;"
+          },
+          {
+            "line": 62,
+            "text": "public event Action<CatCombatant> KnockedOut;"
+          },
+          {
+            "line": 99,
+            "text": "public void Initialize()"
+          },
+          {
+            "line": 120,
+            "text": "public void Step(float delta)"
+          },
+          {
+            "line": 152,
+            "text": "public void SetSpawn(Vector3 position, Quaternion rotation)"
+          },
+          {
+            "line": 162,
+            "text": "public void SetAutomaticRingOutRecovery(bool enabled)"
+          },
+          {
+            "line": 168,
+            "text": "public bool ReceiveHit(CatCombatant attacker, float damage, Vector3 impulse)"
+          },
+          {
+            "line": 194,
+            "text": "public bool TryHold(CatCombatant target)"
+          },
+          {
+            "line": 214,
+            "text": "public void SetPhase(CatCombatPhase phase, float duration = 0)"
+          },
+          {
+            "line": 222,
+            "text": "public void ReleaseHeld(Vector3 impulse)"
+          },
+          {
+            "line": 249,
+            "text": "public void ApplyBuff(CatCombatAbility ability, float duration)"
+          },
+          {
+            "line": 261,
+            "text": "public void ApplySlip(float duration) => ApplySlip(null, duration);"
+          },
+          {
+            "line": 264,
+            "text": "public void ApplySlip(CatCombatant attacker, float duration)"
+          },
+          {
+            "line": 271,
+            "text": "public bool ReviveFromNineLives()"
+          },
+          {
+            "line": 281,
+            "text": "public void Respawn()"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 64,
+            "text": "private void Awake() => Initialize();"
+          },
+          {
+            "line": 66,
+            "text": "private void OnEnable()"
+          },
+          {
+            "line": 71,
+            "text": "private void Start() => SetSpawn(transform.position, transform.rotation);"
+          },
+          {
+            "line": 73,
+            "text": "private void Update() => Step(Time.deltaTime);"
+          },
+          {
+            "line": 77,
+            "text": "private void FixedUpdate()"
+          },
+          {
+            "line": 89,
+            "text": "private void OnDisable()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 85,
+            "text": "Held._body.MovePosition(target);"
+          },
+          {
+            "line": 86,
+            "text": "Held._body.MoveRotation(_body.rotation);"
+          },
+          {
+            "line": 179,
+            "text": "if (!_body.isKinematic) { _body.AddForce(appliedImpulse, ForceMode.Impulse); }"
+          },
+          {
+            "line": 207,
+            "text": "Physics.IgnoreCollision(_capsule, target._capsule, true);"
+          },
+          {
+            "line": 228,
+            "text": "Physics.IgnoreCollision(_capsule, target._capsule, false);"
+          },
+          {
+            "line": 240,
+            "text": "if (!target._body.isKinematic) { target._body.AddForce(impulse, ForceMode.Impulse); }"
+          }
+        ],
+        "textual_dependencies": [
+          "CatActiveRagdoll",
+          "CatLocomotion"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              243
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationPlayCheck.cs",
+            "lines": [
+              79,
+              261,
+              289,
+              297
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/PlayerCombatPlayCheck.cs",
+            "lines": [
+              17,
+              18,
+              148
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Bots/CatBotController.cs",
+            "lines": [
+              13,
+              30,
+              84
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Characters/CatActiveRagdoll.cs",
+            "lines": [
+              42,
+              285
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatEffects.cs",
+            "lines": [
+              70,
+              76,
+              92,
+              133,
+              198
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatHud.cs",
+            "lines": [
+              9
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatCombatPose.cs",
+            "lines": [
+              14
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Combat/CatPlayerCombat.cs",
+            "lines": [
+              9,
+              17,
+              44,
+              365,
+              483,
+              497,
+              535,
+              537,
+              538,
+              552,
+              602,
+              609
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronWaterInteractor.cs",
+            "lines": [
+              19,
+              41
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/PirateCannonball.cs",
+            "lines": [
+              11,
+              15,
+              55
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/PirateCannonController.cs",
+            "lines": [
+              204
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/RocketRoundController.cs",
+            "lines": [
+              156
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalMatchActor.cs",
+            "lines": [
+              17,
+              46
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalParticipantSpawner.cs",
+            "lines": [
+              225,
+              241
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Player/CatPlayerController.cs",
+            "lines": [
+              155
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/CharacterIntegration/CharacterFoundationTests.cs",
+            "lines": [
+              26,
+              37,
+              56,
+              408,
+              455,
+              460
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+            "lines": [
+              502
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+            "lines": [
+              1044
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatSkinController",
+        "path": "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinController.cs",
+        "sha256": "367c1ab962bf8dc66f4f77dc181b7c49a891c6ba288e7ca9040c6d67648d64bc",
+        "line_count": 293,
+        "serialized": [
+          {
+            "line": 14,
+            "text": "[SerializeField] private SkinnedMeshRenderer _bodyRenderer = null;"
+          },
+          {
+            "line": 15,
+            "text": "[SerializeField] private GameObject _defaultOutfitRoot = null;"
+          },
+          {
+            "line": 17,
+            "text": "private CatSkinLibrary _library;"
+          },
+          {
+            "line": 27,
+            "text": "[SerializeField, HideInInspector] private SkinnedMeshRenderer _skinDetailRenderer;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 12,
+            "text": "public sealed class CatSkinController : MonoBehaviour"
+          },
+          {
+            "line": 30,
+            "text": "public string CurrentSkinId { get; private set; }"
+          },
+          {
+            "line": 50,
+            "text": "public void Initialize(CatSkinLibrary library, IInventoryService inventory)"
+          },
+          {
+            "line": 65,
+            "text": "public bool TryApply(CatSkinDefinition skin)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 32,
+            "text": "private void Awake()"
+          },
+          {
+            "line": 37,
+            "text": "private void OnEnable() { Subscribe(); Refresh(); }"
+          },
+          {
+            "line": 38,
+            "text": "private void OnDisable()"
+          },
+          {
+            "line": 43,
+            "text": "private void OnDestroy()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "CatSkinDefinition"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/InventoryBootstrap.cs",
+            "lines": [
+              170,
+              171
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/LocalSkinInventoryBootstrap.cs",
+            "lines": [
+              17
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/BlenderImport/CatFatV4Cutover.cs",
+            "lines": [
+              647,
+              650
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              132
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/CatGearInventoryBuilder.cs",
+            "lines": [
+              129
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/CatGearPreviewCapture.cs",
+            "lines": [
+              45
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/LocalSkinInventoryBuilder.cs",
+            "lines": [
+              162
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/InventoryIntegration/CatGearIntegrationTests.cs",
+            "lines": [
+              101,
+              163
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/InventoryIntegration/CatSkinIntegrationTests.cs",
+            "lines": [
+              51,
+              90,
+              107,
+              129,
+              141
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/PlayMode/MainInventoryPlayModeTests.cs",
+            "lines": [
+              42
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+            "lines": [
+              134
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Player/PF_Player.prefab",
+            "lines": [
+              70
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/UI/PF_LocalSkinInventoryRoom.prefab",
+            "lines": [
+              538
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Characters/Cat/PF_Cat_Base.prefab",
+            "lines": [
+              887
+            ]
+          },
+          {
+            "path": "Assets/_Project/Prefabs/Characters/Cat/Skins/PF_Cat_Geode.prefab",
+            "lines": [
+              1161
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatSkinDefinition",
+        "path": "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinDefinition.cs",
+        "sha256": "f69aac749f3865e87812e467a5911f554693822ec092e9edb441957cfdb9f9f8",
+        "line_count": 83,
+        "serialized": [
+          {
+            "line": 14,
+            "text": "[SerializeField] private bool _unlockForTesting = true;"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField] private Mesh _compatibleMesh = null;"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField] private AssetReference _coatReference = null;"
+          },
+          {
+            "line": 20,
+            "text": "[SerializeField] private AssetReference _eyesReference = null;"
+          },
+          {
+            "line": 21,
+            "text": "[SerializeField] private Texture2D _thumbnail = null;"
+          },
+          {
+            "line": 23,
+            "text": "[SerializeField] private bool _wearDefaultOutfit = true;"
+          },
+          {
+            "line": 25,
+            "text": "[SerializeField] private Mesh _detailMesh = null;"
+          },
+          {
+            "line": 26,
+            "text": "[SerializeField] private Material _detailMaterial = null;"
+          },
+          {
+            "line": 27,
+            "text": "[SerializeField] private string[] _detailBoneNames = System.Array.Empty<string>();"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 10,
+            "text": "public sealed class CatSkinDefinition : ItemDefinition"
+          },
+          {
+            "line": 37,
+            "text": "public Mesh CompatibleMesh => _compatibleMesh;"
+          },
+          {
+            "line": 39,
+            "text": "public AssetReference CoatReference => _coatReference;"
+          },
+          {
+            "line": 41,
+            "text": "public AssetReference EyesReference => _eyesReference;"
+          },
+          {
+            "line": 43,
+            "text": "public Texture2D Thumbnail => _thumbnail;"
+          },
+          {
+            "line": 45,
+            "text": "public Mesh DetailMesh => _detailMesh;"
+          },
+          {
+            "line": 47,
+            "text": "public Material DetailMaterial => _detailMaterial;"
+          },
+          {
+            "line": 49,
+            "text": "public System.Collections.Generic.IReadOnlyList<string> DetailBoneNames => _detailBoneNames;"
+          },
+          {
+            "line": 51,
+            "text": "public bool WearDefaultOutfit => Rarity != ItemRarity.Mythic && _wearDefaultOutfit;"
+          },
+          {
+            "line": 53,
+            "text": "public bool IsValid => _compatibleMesh != null && HasAddressableCoat;"
+          },
+          {
+            "line": 72,
+            "text": "public Material Coat => _coatReference?.editorAsset as Material ?? _legacyCoat;"
+          },
+          {
+            "line": 74,
+            "text": "public Material Eyes => _eyesReference?.editorAsset as Material ?? _legacyEyes;"
+          }
+        ],
+        "update_and_lifecycle": [],
+        "write_candidates": [],
+        "textual_dependencies": [],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/InventoryBootstrap.cs",
+            "lines": [
+              212
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              133
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/LocalSkinInventoryBuilder.cs",
+            "lines": [
+              68,
+              83
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Performance/PawArenaPerformanceInstaller.cs",
+            "lines": [
+              167,
+              172
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinController.cs",
+            "lines": [
+              65,
+              112,
+              131,
+              162,
+              183,
+              230
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Inventory/CatSkinLibrary.cs",
+            "lines": [
+              11,
+              12,
+              15,
+              17,
+              20
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/InventoryIntegration/CatSkinIntegrationTests.cs",
+            "lines": [
+              87
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatGearController",
+        "path": "Assets/_Project/Scripts/Gameplay/Inventory/CatGearController.cs",
+        "sha256": "a7fbc110d6798e9add87c92dc56b3bd5138318d6db0582d047b94fcb98bb9dae",
+        "line_count": 115,
+        "serialized": [
+          {
+            "line": 14,
+            "text": "private CatGearLibrary _library;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 9,
+            "text": "public sealed class CatGearController : MonoBehaviour"
+          },
+          {
+            "line": 19,
+            "text": "public string GetDisplayedItem(int slot) => slot >= 0 && slot < _ids.Length ? _ids[slot] : null;"
+          },
+          {
+            "line": 22,
+            "text": "public void Initialize(CatGearLibrary library, IInventoryService inventory)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 37,
+            "text": "private void OnEnable() { if (_inventory != null) { Listen(); RefreshAll(); } }"
+          },
+          {
+            "line": 38,
+            "text": "private void OnDisable() => StopListening();"
+          },
+          {
+            "line": 39,
+            "text": "private void OnDestroy()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 90,
+            "text": "instance.transform.localRotation = definition.LocalRotation;"
+          }
+        ],
+        "textual_dependencies": [],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/InventoryBootstrap.cs",
+            "lines": [
+              183,
+              186
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/LocalSkinInventoryBootstrap.cs",
+            "lines": [
+              20
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/BlenderImport/CatCompletionImporter.cs",
+            "lines": [
+              152
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/CatGearInventoryBuilder.cs",
+            "lines": [
+              130
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/CatGearPreviewCapture.cs",
+            "lines": [
+              46
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/InventoryIntegration/CatGearIntegrationTests.cs",
+            "lines": [
+              29,
+              43,
+              159,
+              174
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/PlayMode/MainInventoryPlayModeTests.cs",
+            "lines": [
+              55
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/UI/PF_LocalSkinInventoryRoom.prefab",
+            "lines": [
+              551
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatGearDefinition",
+        "path": "Assets/_Project/Scripts/Gameplay/Inventory/CatGearDefinition.cs",
+        "sha256": "16bb295fe7d24ad2441e995fb332a5325ef9a92d2fdb96fc61c013de31024cc3",
+        "line_count": 36,
+        "serialized": [
+          {
+            "line": 11,
+            "text": "[SerializeField] private Mesh _mesh;"
+          },
+          {
+            "line": 12,
+            "text": "[SerializeField] private Material _material;"
+          },
+          {
+            "line": 13,
+            "text": "[SerializeField] private string[] _boneNames = Array.Empty<string>();"
+          },
+          {
+            "line": 14,
+            "text": "[SerializeField] private string _rootBoneName = \"Root\";"
+          },
+          {
+            "line": 15,
+            "text": "[SerializeField] private Vector3 _localPosition;"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField] private Quaternion _localRotation = Quaternion.identity;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField] private Vector3 _localScale = Vector3.one;"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField] private Texture2D _thumbnail;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 9,
+            "text": "public sealed class CatGearDefinition : ItemDefinition"
+          },
+          {
+            "line": 20,
+            "text": "public Mesh Mesh => _mesh;"
+          },
+          {
+            "line": 21,
+            "text": "public Material Material => _material;"
+          },
+          {
+            "line": 22,
+            "text": "public string[] BoneNames => _boneNames;"
+          },
+          {
+            "line": 23,
+            "text": "public string RootBoneName => _rootBoneName;"
+          },
+          {
+            "line": 24,
+            "text": "public Vector3 LocalPosition => _localPosition;"
+          },
+          {
+            "line": 25,
+            "text": "public Quaternion LocalRotation => _localRotation;"
+          },
+          {
+            "line": 26,
+            "text": "public Vector3 LocalScale => _localScale;"
+          },
+          {
+            "line": 27,
+            "text": "public Texture2D Thumbnail => _thumbnail;"
+          },
+          {
+            "line": 30,
+            "text": "public bool IsValid => _mesh != null && _material != null && _boneNames.Length > 0 &&"
+          }
+        ],
+        "update_and_lifecycle": [],
+        "write_candidates": [],
+        "textual_dependencies": [],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/InventoryBootstrap.cs",
+            "lines": [
+              213
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/BlenderImport/CatRigV2Cutover.cs",
+            "lines": [
+              562
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/CatGearInventoryBuilder.cs",
+            "lines": [
+              47,
+              79
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Inventory/CatGearLibrary.cs",
+            "lines": [
+              10,
+              11,
+              14
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "LocalParticipantSpawner",
+        "path": "Assets/_Project/Scripts/Gameplay/Match/LocalParticipantSpawner.cs",
+        "sha256": "02998f05ba59d8328c519e9f966746518b57ff99cbbb8c0aef41bacc7dd7e78d",
+        "line_count": 443,
+        "serialized": [
+          {
+            "line": 17,
+            "text": "[SerializeField] private CatPlayerController _player = null;"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField] private GameObject _botPrefab = null;"
+          },
+          {
+            "line": 19,
+            "text": "[SerializeField] private Transform _actorsRoot = null;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 15,
+            "text": "public sealed class LocalParticipantSpawner : MonoBehaviour"
+          },
+          {
+            "line": 27,
+            "text": "public IReadOnlyList<LocalMatchActor> Actors => _actors;"
+          },
+          {
+            "line": 30,
+            "text": "public void SetAbilitiesEnabled(bool enabled)"
+          },
+          {
+            "line": 43,
+            "text": "public void SetReadyHold(bool held)"
+          },
+          {
+            "line": 61,
+            "text": "public bool TrySpawnLobby(IReadOnlyList<LobbyMember> members, MapSpawnPoints spawnPoints)"
+          },
+          {
+            "line": 82,
+            "text": "public bool TrySpawnLobby(MatchAssignment assignment, MapSpawnPoints spawnPoints)"
+          },
+          {
+            "line": 92,
+            "text": "public bool TrySpawnMatch(MatchAssignment assignment, MapSpawnPoints spawnPoints)"
+          },
+          {
+            "line": 123,
+            "text": "public bool TryRespawnMatchActor("
+          },
+          {
+            "line": 163,
+            "text": "public bool TryReturnToLobby("
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 258,
+            "text": "private void OnDestroy()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 383,
+            "text": "bot.transform.SetPositionAndRotation(point.position, point.rotation);"
+          }
+        ],
+        "textual_dependencies": [
+          "CatBotController",
+          "CatCombatant",
+          "CatLocomotion",
+          "CatPlayerCombat",
+          "CatPlayerController",
+          "LocalMatchActor"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/LocalMatchSession.cs",
+            "lines": [
+              45
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Maps/TestArenaMatchInstaller.cs",
+            "lines": [
+              366
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Scenes/Main.unity",
+            "lines": [
+              3118
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "LocalMatchActor",
+        "path": "Assets/_Project/Scripts/Gameplay/Match/LocalMatchActor.cs",
+        "sha256": "78cdb7f741d3a5c9951876e6496582f6f8782846d03b30b55cc9c808d8fb6b00",
+        "line_count": 57,
+        "serialized": [],
+        "api_and_events": [
+          {
+            "line": 9,
+            "text": "public sealed class LocalMatchActor"
+          },
+          {
+            "line": 12,
+            "text": "public LocalMatchActor("
+          },
+          {
+            "line": 31,
+            "text": "public string PlayerId { get; }"
+          },
+          {
+            "line": 34,
+            "text": "public bool IsBot { get; }"
+          },
+          {
+            "line": 37,
+            "text": "public GameObject Instance { get; }"
+          },
+          {
+            "line": 40,
+            "text": "public Transform Transform => Instance == null ? null : Instance.transform;"
+          },
+          {
+            "line": 43,
+            "text": "public CatLocomotion Motor { get; }"
+          },
+          {
+            "line": 46,
+            "text": "public CatCombatant Combatant { get; }"
+          },
+          {
+            "line": 49,
+            "text": "public int TeamIndex { get; }"
+          },
+          {
+            "line": 52,
+            "text": "public bool IsLocalTeammate { get; }"
+          },
+          {
+            "line": 55,
+            "text": "public bool IsEliminated { get; internal set; }"
+          }
+        ],
+        "update_and_lifecycle": [],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "CatCombatant",
+          "CatLocomotion"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/LocalMatchSession.cs",
+            "lines": [
+              952,
+              971
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Bots/CatBotController.cs",
+            "lines": [
+              51,
+              52,
+              53,
+              155,
+              358
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/ArenaMapRuntime.cs",
+            "lines": [
+              84,
+              98,
+              130
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/GrinderMechanism.cs",
+            "lines": [
+              57
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/IArenaEliminationRule.cs",
+            "lines": [
+              9
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/PirateCannonController.cs",
+            "lines": [
+              37
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/RocketJumpPad.cs",
+            "lines": [
+              42
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/RocketRoundController.cs",
+            "lines": [
+              41
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/WaterTowerChain.cs",
+            "lines": [
+              9,
+              17
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/WaterTowerPairs.cs",
+            "lines": [
+              54
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalParticipantSpawner.cs",
+            "lines": [
+              22,
+              27,
+              220,
+              236,
+              264,
+              322,
+              351
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalSpectatorController.cs",
+            "lines": [
+              18,
+              56
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CatBotController",
+        "path": "Assets/_Project/Scripts/Gameplay/Bots/CatBotController.cs",
+        "sha256": "1f8e91a36320341269a9aa5381da5cc6007135f57188093bd2d1f7ef72879abb",
+        "line_count": 511,
+        "serialized": [
+          {
+            "line": 29,
+            "text": "[SerializeField] private CatLocomotion _motor;"
+          },
+          {
+            "line": 30,
+            "text": "[SerializeField] private CatCombatant _combatant;"
+          },
+          {
+            "line": 31,
+            "text": "[SerializeField] private CatPlayerCombat _combat;"
+          },
+          {
+            "line": 33,
+            "text": "[SerializeField, Min(.05f)] private float _decisionInterval = .12f;"
+          },
+          {
+            "line": 34,
+            "text": "[SerializeField, Min(.1f)] private float _targetRefreshInterval = .4f;"
+          },
+          {
+            "line": 35,
+            "text": "[SerializeField, Min(.5f)] private float _engageDistance = 1.55f;"
+          },
+          {
+            "line": 36,
+            "text": "[SerializeField, Min(1f)] private float _targetDropDistance = 30f;"
+          },
+          {
+            "line": 38,
+            "text": "[SerializeField] private LayerMask _navigationMask = ~0;"
+          },
+          {
+            "line": 39,
+            "text": "[SerializeField, Min(.1f)] private float _edgeLookAhead = .75f;"
+          },
+          {
+            "line": 40,
+            "text": "[SerializeField, Min(.1f)] private float _groundProbeHeight = .65f;"
+          },
+          {
+            "line": 41,
+            "text": "[SerializeField, Min(.5f)] private float _groundProbeDepth = 2.5f;"
+          },
+          {
+            "line": 42,
+            "text": "[SerializeField, Min(.1f)] private float _obstacleDistance = .8f;"
+          },
+          {
+            "line": 43,
+            "text": "[SerializeField, Min(.1f)] private float _jumpCooldown = 1.1f;"
+          },
+          {
+            "line": 45,
+            "text": "[SerializeField, Min(.1f)] private float _minimumActionInterval = .38f;"
+          },
+          {
+            "line": 46,
+            "text": "[SerializeField, Min(.1f)] private float _maximumActionInterval = .62f;"
+          },
+          {
+            "line": 47,
+            "text": "[SerializeField, Min(.1f)] private float _minimumPunchBurstSeconds = .8f;"
+          },
+          {
+            "line": 48,
+            "text": "[SerializeField, Min(.1f)] private float _maximumPunchBurstSeconds = 1.6f;"
+          },
+          {
+            "line": 49,
+            "text": "[SerializeField, Min(.5f)] private float _grabHoldSeconds = 3f;"
+          },
+          {
+            "line": 50,
+            "text": "[SerializeField, Range(0f, 1f)] private float _abilityChance = .12f;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 14,
+            "text": "public sealed class CatBotController : MonoBehaviour"
+          },
+          {
+            "line": 67,
+            "text": "public enum BotState"
+          },
+          {
+            "line": 76,
+            "text": "public BotState CurrentState => _state;"
+          },
+          {
+            "line": 79,
+            "text": "public bool DecisionEnabled => _decisionEnabled;"
+          },
+          {
+            "line": 155,
+            "text": "public void Configure(LocalMatchActor owner, IReadOnlyList<LocalMatchActor> roster)"
+          },
+          {
+            "line": 167,
+            "text": "public void SetDecisionEnabled(bool decisionEnabled)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 81,
+            "text": "private void Awake()"
+          },
+          {
+            "line": 102,
+            "text": "private void OnEnable()"
+          },
+          {
+            "line": 108,
+            "text": "private void Update()"
+          },
+          {
+            "line": 126,
+            "text": "private void OnDisable()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "CatCombatant",
+          "CatLocomotion",
+          "CatPlayerCombat",
+          "LocalMatchActor"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationBuilder.cs",
+            "lines": [
+              137
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterFoundationPlayCheck.cs",
+            "lines": [
+              79,
+              104,
+              261,
+              289,
+              297
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/PlayerCombatPlayCheck.cs",
+            "lines": [
+              157
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalParticipantSpawner.cs",
+            "lines": [
+              55,
+              156,
+              183,
+              303,
+              306
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/CharacterIntegration/CharacterFoundationTests.cs",
+            "lines": [
+              50,
+              51
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Bots/PF_Bot.prefab",
+            "lines": [
+              434
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CinemachineCameraDirector",
+        "path": "Assets/_Project/Scripts/Gameplay/Cameras/CinemachineCameraDirector.cs",
+        "sha256": "945ad910c93c1e90e8874f7c50165fed21db8b56d861b01e55be670364e1fc54",
+        "line_count": 288,
+        "serialized": [
+          {
+            "line": 13,
+            "text": "[SerializeField] private CameraSystemConfig _config;"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField] private Camera _outputCamera;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField] private CameraAimController _aim;"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField] private GameFlowController _gameFlow;"
+          },
+          {
+            "line": 21,
+            "text": "[SerializeField] private CinemachineCamera _lobbyCamera;"
+          },
+          {
+            "line": 22,
+            "text": "[SerializeField] private CinemachineCamera _matchCamera;"
+          },
+          {
+            "line": 23,
+            "text": "[SerializeField] private CinemachineCamera _spectatorCamera;"
+          },
+          {
+            "line": 24,
+            "text": "[SerializeField] private CinemachineCamera _resultsCamera;"
+          },
+          {
+            "line": 27,
+            "text": "[SerializeField] private CinemachineThirdPersonFollow _lobbyFollow;"
+          },
+          {
+            "line": 28,
+            "text": "[SerializeField] private CinemachineThirdPersonFollow _matchFollow;"
+          },
+          {
+            "line": 29,
+            "text": "[SerializeField] private CinemachineThirdPersonFollow _spectatorFollow;"
+          },
+          {
+            "line": 30,
+            "text": "[SerializeField] private CinemachineOrbitalFollow _resultsOrbit;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 10,
+            "text": "public sealed class CinemachineCameraDirector : MonoBehaviour"
+          },
+          {
+            "line": 42,
+            "text": "public Camera OutputCamera => _outputCamera;"
+          },
+          {
+            "line": 43,
+            "text": "public ICameraHeadingProvider HeadingProvider => _aim;"
+          },
+          {
+            "line": 45,
+            "text": "public Vector3 EquipmentAimDirection => _aim.LookForward;"
+          },
+          {
+            "line": 48,
+            "text": "public bool BeginEquipmentView(Transform mount, Vector3 direction, float yawLimit, Vector2 elevation,"
+          },
+          {
+            "line": 65,
+            "text": "public void EndEquipmentView()"
+          },
+          {
+            "line": 138,
+            "text": "public void SetDefaultTarget(Transform target)"
+          },
+          {
+            "line": 153,
+            "text": "public void SetSpectatorTarget(Transform target)"
+          },
+          {
+            "line": 170,
+            "text": "public void RestoreDefaultTarget()"
+          },
+          {
+            "line": 178,
+            "text": "public void AlignBehindTarget() => _aim?.AlignBehindTarget();"
+          },
+          {
+            "line": 181,
+            "text": "public bool PrepareMatchView(Transform player)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 76,
+            "text": "private void Awake()"
+          },
+          {
+            "line": 91,
+            "text": "private void OnEnable()"
+          },
+          {
+            "line": 99,
+            "text": "private void Start()"
+          },
+          {
+            "line": 104,
+            "text": "private void Update()"
+          },
+          {
+            "line": 128,
+            "text": "private void OnDisable()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/CharacterReviewSession.cs",
+            "lines": [
+              14
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/LocalMatchSession.cs",
+            "lines": [
+              76,
+              87
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Maps/TestArenaMatchInstaller.cs",
+            "lines": [
+              352
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/PirateCannonController.cs",
+            "lines": [
+              39,
+              97
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Match/LocalSpectatorController.cs",
+            "lines": [
+              15
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Scenes/Main.unity",
+            "lines": [
+              2347
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "InventoryBootstrap",
+        "path": "Assets/_Project/Scripts/Bootstrap/InventoryBootstrap.cs",
+        "sha256": "9becdc84fc27b0266fce51e75a5866da1ceb6b2f74b1eae79e269552cfa06191",
+        "line_count": 314,
+        "serialized": [
+          {
+            "line": 21,
+            "text": "[SerializeField] private InventoryView _view = null;"
+          },
+          {
+            "line": 22,
+            "text": "[SerializeField] private EmoteWheelView _emoteView = null;"
+          },
+          {
+            "line": 23,
+            "text": "[SerializeField] private LobbyHudView _hudView = null;"
+          },
+          {
+            "line": 25,
+            "text": "[SerializeField] private ItemCatalog _fallbackCatalog = null;"
+          },
+          {
+            "line": 26,
+            "text": "[SerializeField] private CatSkinLibrary _skinLibrary = null;"
+          },
+          {
+            "line": 27,
+            "text": "[SerializeField] private CatGearLibrary _gearLibrary = null;"
+          },
+          {
+            "line": 28,
+            "text": "[SerializeField] private string _standaloneProfileId = \"paw-arena-ui-preview\";"
+          },
+          {
+            "line": 29,
+            "text": "[SerializeField, Min(0)] private long _standaloneStartingCoins = 10000L;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 19,
+            "text": "public sealed class InventoryBootstrap : MonoBehaviour"
+          },
+          {
+            "line": 36,
+            "text": "public InventorySession Session => _session;"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 38,
+            "text": "private void Start()"
+          },
+          {
+            "line": 106,
+            "text": "private void OnDestroy()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "CatGearController",
+          "CatGearDefinition",
+          "CatPlayerController",
+          "CatSkinController",
+          "CatSkinDefinition"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/InventoryInstaller.cs",
+            "lines": [
+              234,
+              256,
+              293
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/UI/UILayoutInstaller.cs",
+            "lines": [
+              399,
+              2929
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/InventoryIntegration/InventoryViewTests.cs",
+            "lines": [
+              295
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/PlayMode/MainInventoryPlayModeTests.cs",
+            "lines": [
+              35
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/UI/PawArenaUI/PawArenaCanvas.prefab",
+            "lines": [
+              49277
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "LocalSkinInventoryBootstrap",
+        "path": "Assets/_Project/Scripts/Bootstrap/LocalSkinInventoryBootstrap.cs",
+        "sha256": "4ab5852ed3e8af8ffe503315db284e53481d55fd684d13f73dc5dd8126e05568",
+        "line_count": 89,
+        "serialized": [
+          {
+            "line": 15,
+            "text": "[SerializeField] private ItemCatalog _catalog = null;"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField] private CatSkinLibrary _skins = null;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField] private CatSkinController _character = null;"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField] private SkinInventoryView _view = null;"
+          },
+          {
+            "line": 19,
+            "text": "[SerializeField] private CatGearLibrary _gear = null;"
+          },
+          {
+            "line": 20,
+            "text": "[SerializeField] private CatGearController _gearController = null;"
+          },
+          {
+            "line": 22,
+            "text": "[SerializeField] private bool _grantAllGearForTesting = false;"
+          },
+          {
+            "line": 23,
+            "text": "[SerializeField] private string _profileId = \"local-skins-preview\";"
+          },
+          {
+            "line": 25,
+            "text": "[SerializeField] private bool _grantAllSkinsForTesting = false;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 13,
+            "text": "public sealed class LocalSkinInventoryBootstrap : MonoBehaviour"
+          },
+          {
+            "line": 29,
+            "text": "public SkinInventorySession Session => _session;"
+          },
+          {
+            "line": 52,
+            "text": "public void BindProfile(IProfileService profile)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 31,
+            "text": "private void Start()"
+          },
+          {
+            "line": 82,
+            "text": "private void OnDestroy()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "CatGearController",
+          "CatSkinController"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/CatGearInventoryBuilder.cs",
+            "lines": [
+              131
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Inventory/LocalSkinInventoryBuilder.cs",
+            "lines": [
+              199,
+              203,
+              237
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/InventoryIntegration/CatGearIntegrationTests.cs",
+            "lines": [
+              145,
+              178
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/UI/PF_LocalSkinInventoryRoom.prefab",
+            "lines": [
+              436
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "LocalMatchSession",
+        "path": "Assets/_Project/Scripts/Bootstrap/LocalMatchSession.cs",
+        "sha256": "b7a09c5fe69e856b5e30f3396ceb396274d90f40bb543b887ba81eebafede734",
+        "line_count": 1061,
+        "serialized": [
+          {
+            "line": 31,
+            "text": "[SerializeField] private ArenaMapCatalog _mapCatalog = null;"
+          },
+          {
+            "line": 32,
+            "text": "[SerializeField, Min(0f), Tooltip(\"Seconds the server keeps the winner visible before returning everyone to MainLobby.\")]"
+          },
+          {
+            "line": 34,
+            "text": "[SerializeField, Min(0f), Tooltip(\"Seconds spent in MainLobby before the server selects the next map.\")]"
+          },
+          {
+            "line": 37,
+            "text": "[SerializeField, Min(1f), Tooltip(\"Legacy fallback only. Authored maps use their own Timing > Round Duration Seconds.\")]"
+          },
+          {
+            "line": 39,
+            "text": "[SerializeField, Min(0f), Tooltip(\"Seconds after a hit or grab that the server may award ring-out credit.\")]"
+          },
+          {
+            "line": 43,
+            "text": "[SerializeField] private MatchManager _matchManager = null;"
+          },
+          {
+            "line": 44,
+            "text": "[SerializeField] private ArenaMapLoader _mapLoader = null;"
+          },
+          {
+            "line": 45,
+            "text": "[SerializeField] private LocalParticipantSpawner _participantSpawner = null;"
+          },
+          {
+            "line": 46,
+            "text": "[SerializeField] private LocalSpectatorController _spectatorController = null;"
+          },
+          {
+            "line": 47,
+            "text": "[SerializeField] private LobbyHudView _lobbyHud = null;"
+          },
+          {
+            "line": 48,
+            "text": "[SerializeField] private MatchCountdownView _countdownView = null;"
+          },
+          {
+            "line": 49,
+            "text": "[SerializeField] private SpectatorHudView _spectatorHud = null;"
+          },
+          {
+            "line": 50,
+            "text": "[SerializeField] private LobbyDailyQuestHudView _dailyQuestHud = null;"
+          },
+          {
+            "line": 51,
+            "text": "[SerializeField] private GameplayAbilityHudView _abilityHud = null;"
+          },
+          {
+            "line": 52,
+            "text": "[SerializeField] private KillFeedHudView _killFeedHud = null;"
+          },
+          {
+            "line": 53,
+            "text": "[SerializeField] private CatPlayerCombat _playerCombat = null;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 25,
+            "text": "public sealed class LocalMatchSession : MonoBehaviour"
+          },
+          {
+            "line": 79,
+            "text": "public event Action InviteFriendsRequested;"
+          },
+          {
+            "line": 82,
+            "text": "public AuthoritativeMatchServer Server => _server;"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 84,
+            "text": "private void Start()"
+          },
+          {
+            "line": 205,
+            "text": "private void Update()"
+          },
+          {
+            "line": 232,
+            "text": "private void LateUpdate()"
+          },
+          {
+            "line": 255,
+            "text": "private void OnDestroy()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "CatPlayerCombat",
+          "CinemachineCameraDirector",
+          "LocalMatchActor",
+          "LocalParticipantSpawner",
+          "RocketRoundController"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Maps/TestArenaMatchInstaller.cs",
+            "lines": [
+              172,
+              182,
+              368
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Tests/InventoryIntegration/MainSceneMapTests.cs",
+            "lines": [
+              83
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Scenes/Main.unity",
+            "lines": [
+              3090
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CharacterBoneRegistry",
+        "path": "Assets/_Project/Scripts/Gameplay/Characters/CharacterBoneRegistry.cs",
+        "sha256": "26f4618429534de1b9a55944e1340aaaa84a6971b24886790c4281c5c4b9ae29",
+        "line_count": 84,
+        "serialized": [
+          {
+            "line": 14,
+            "text": "[SerializeField] private string _name;"
+          },
+          {
+            "line": 15,
+            "text": "[SerializeField] private string _parentName;"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField] private Transform _bone;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField] private Matrix4x4 _bindLocal;"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField] private Matrix4x4 _bindCharacter;"
+          },
+          {
+            "line": 34,
+            "text": "[SerializeField] private SkinnedMeshRenderer _renderer;"
+          },
+          {
+            "line": 35,
+            "text": "[SerializeField] private Binding[] _bindings = Array.Empty<Binding>();"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 9,
+            "text": "public sealed class CharacterBoneRegistry : MonoBehaviour"
+          },
+          {
+            "line": 12,
+            "text": "public sealed class Binding"
+          },
+          {
+            "line": 19,
+            "text": "public string Name => _name;"
+          },
+          {
+            "line": 20,
+            "text": "public string ParentName => _parentName;"
+          },
+          {
+            "line": 21,
+            "text": "public Transform Bone => _bone;"
+          },
+          {
+            "line": 22,
+            "text": "public Matrix4x4 BindLocal => _bindLocal;"
+          },
+          {
+            "line": 23,
+            "text": "public Matrix4x4 BindCharacter => _bindCharacter;"
+          },
+          {
+            "line": 25,
+            "text": "public Binding(string name, string parentName, Transform bone, Transform root)"
+          },
+          {
+            "line": 37,
+            "text": "public SkinnedMeshRenderer Renderer => _renderer;"
+          },
+          {
+            "line": 38,
+            "text": "public IReadOnlyList<Binding> Bindings => _bindings;"
+          },
+          {
+            "line": 40,
+            "text": "public void SetEditorBindings(SkinnedMeshRenderer renderer, Binding[] bindings)"
+          },
+          {
+            "line": 52,
+            "text": "public bool TryGetBone(string boneName, out Transform bone)"
+          },
+          {
+            "line": 58,
+            "text": "public bool TryValidate(out string issue)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 44,
+            "text": "private void Awake()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/CharacterBoneRegistryEditor.cs",
+            "lines": [
+              7,
+              13,
+              43
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/R06CharacterIntegration.cs",
+            "lines": [
+              131,
+              132,
+              155,
+              167,
+              188,
+              276,
+              375
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/R06IdleImportChecks.cs",
+            "lines": [
+              27
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Editor/Characters/R06IntegrationPoseChecks.cs",
+            "lines": [
+              30,
+              120
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Characters/Cat/R06/PF_Cat_R06_Visual.prefab",
+            "lines": [
+              177
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "WaterTowerChain",
+        "path": "Assets/_Project/Scripts/Gameplay/Maps/WaterTowerChain.cs",
+        "sha256": "9a78427aa4f1fc3ccb8b513bbc04579c6435c95e549885ae62b7339f3de68004",
+        "line_count": 145,
+        "serialized": [
+          {
+            "line": 10,
+            "text": "private Rigidbody[] _links;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 7,
+            "text": "public sealed class WaterTowerChain : MonoBehaviour"
+          },
+          {
+            "line": 17,
+            "text": "public void Initialize(LocalMatchActor first, LocalMatchActor second, float length, int count, float mass, float height, Material material)"
+          },
+          {
+            "line": 69,
+            "text": "public bool Contains(string playerId) => _first?.PlayerId == playerId || _second?.PlayerId == playerId;"
+          },
+          {
+            "line": 71,
+            "text": "public void Release()"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 85,
+            "text": "private void OnDisable() => Release();"
+          },
+          {
+            "line": 86,
+            "text": "private void OnDestroy() { Release(); if (_mesh != null) { Destroy(_mesh); } }"
+          },
+          {
+            "line": 87,
+            "text": "private void LateUpdate()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 36,
+            "text": "link.transform.position = Vector3.Lerp(a, b, (i + 1f) / (count + 1));"
+          },
+          {
+            "line": 64,
+            "text": "for (var j = 0; j < i; j++) { Physics.IgnoreCollision(colliders[i], colliders[j]); }"
+          },
+          {
+            "line": 65,
+            "text": "for (var j = 0; j < actorColliders.Count; j++) { Physics.IgnoreCollision(colliders[i], actorColliders[j]); }"
+          },
+          {
+            "line": 96,
+            "text": "_visuals[i].rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(0, 0, i % 2 * 90);"
+          }
+        ],
+        "textual_dependencies": [
+          "LocalMatchActor"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/WaterTowerPairs.cs",
+            "lines": [
+              18,
+              46
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "RocketJumpPad",
+        "path": "Assets/_Project/Scripts/Gameplay/Maps/RocketJumpPad.cs",
+        "sha256": "71491530965eec594bf3d07c73807ed7462d041d358c3188e3aa0879e5aedf3e",
+        "line_count": 57,
+        "serialized": [
+          {
+            "line": 10,
+            "text": "[SerializeField, Min(1)] private float _bounceHeight = 18;"
+          },
+          {
+            "line": 11,
+            "text": "[SerializeField, Min(.1f)] private float _surfaceRadius = 1.55f;"
+          },
+          {
+            "line": 12,
+            "text": "[SerializeField, Min(.1f)] private float _bounceCooldown = .5f;"
+          },
+          {
+            "line": 13,
+            "text": "[SerializeField] private Transform _surface;"
+          },
+          {
+            "line": 15,
+            "text": "private CapsuleCollider[] _capsules;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 8,
+            "text": "public sealed class RocketJumpPad : MonoBehaviour"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 18,
+            "text": "private void Awake()"
+          },
+          {
+            "line": 27,
+            "text": "private void OnEnable() => _map.RoundStarted += BindActors;"
+          },
+          {
+            "line": 28,
+            "text": "private void OnDisable() => _map.RoundStarted -= BindActors;"
+          },
+          {
+            "line": 36,
+            "text": "private void FixedUpdate()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [
+          "LocalMatchActor"
+        ],
+        "textual_callers": [],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Maps/Rocket/PF_Arena_Rocket.prefab",
+            "lines": [
+              100
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "RocketRoundController",
+        "path": "Assets/_Project/Scripts/Gameplay/Maps/RocketRoundController.cs",
+        "sha256": "13023b4a8863fbee6ae125fdbf2dfcd22c36d747c3c6ea4e647c7d82257ebf94",
+        "line_count": 252,
+        "serialized": [
+          {
+            "line": 15,
+            "text": "[SerializeField, Min(.1f)] private float _seatRange = 1.25f;"
+          },
+          {
+            "line": 16,
+            "text": "[SerializeField, Min(1)] private int _hitsToEject = 3;"
+          },
+          {
+            "line": 17,
+            "text": "[SerializeField, Min(.1f)] private float _hitRecoverySeconds = 4;"
+          },
+          {
+            "line": 18,
+            "text": "[SerializeField, Min(.1f)] private float _reseatCooldown = 1.25f;"
+          },
+          {
+            "line": 19,
+            "text": "[SerializeField, Min(0)] private float _ejectSpeed = 5;"
+          },
+          {
+            "line": 21,
+            "text": "[SerializeField, Min(1)] private float _launchHeight = 45;"
+          },
+          {
+            "line": 22,
+            "text": "[SerializeField, Min(.1f)] private float _launchDuration = 4;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 12,
+            "text": "public sealed class RocketRoundController : MonoBehaviour"
+          },
+          {
+            "line": 36,
+            "text": "public bool CanSit => !_launched && FindLocalRider(out var i) && FindSeat(i) >= 0;"
+          },
+          {
+            "line": 38,
+            "text": "public bool IsLocalSeated => FindLocalRider(out var i) && _riders[i].Seat >= 0;"
+          },
+          {
+            "line": 41,
+            "text": "public LocalMatchActor Actor;"
+          },
+          {
+            "line": 42,
+            "text": "public CatPlayerCombat Combat;"
+          },
+          {
+            "line": 43,
+            "text": "public CatPlayerController Input;"
+          },
+          {
+            "line": 44,
+            "text": "public RocketSeatPose Pose;"
+          },
+          {
+            "line": 45,
+            "text": "public Func<CatPlayerCombat, bool> PreviousInteraction;"
+          },
+          {
+            "line": 46,
+            "text": "public int Seat = -1, Hits;"
+          },
+          {
+            "line": 47,
+            "text": "public float NextSeat, LastHit;"
+          },
+          {
+            "line": 48,
+            "text": "public bool InputWasEnabled;"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 50,
+            "text": "private void Awake()"
+          },
+          {
+            "line": 64,
+            "text": "private void OnEnable()"
+          },
+          {
+            "line": 71,
+            "text": "private void OnDisable()"
+          },
+          {
+            "line": 174,
+            "text": "private void FixedUpdate()"
+          },
+          {
+            "line": 201,
+            "text": "private void Update()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 153,
+            "text": "if (interpolate) { body.MovePosition(position); body.MoveRotation(rotation); }"
+          },
+          {
+            "line": 154,
+            "text": "else { body.position = position; body.rotation = rotation; rider.Actor.Transform.SetPositionAndRotation(position, rotation); }"
+          },
+          {
+            "line": 209,
+            "text": "_hinges[i].localRotation = _hingeRest[i] * Quaternion.AngleAxis(sign * 80 * release, Vector3.forward);"
+          },
+          {
+            "line": 231,
+            "text": "rider.Actor.Motor.Body.linearVelocity = forward * _ejectSpeed + Vector3.up * 2;"
+          }
+        ],
+        "textual_dependencies": [
+          "CatCombatant",
+          "CatPlayerCombat",
+          "CatPlayerController",
+          "LocalMatchActor"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Bootstrap/LocalMatchSession.cs",
+            "lines": [
+              68,
+              520
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Maps/Rocket/PF_Arena_Rocket.prefab",
+            "lines": [
+              81
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CauldronWaterInteractor",
+        "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronWaterInteractor.cs",
+        "sha256": "94eddc22d74fe662a1e15314c8f3bd56ca6ad061c480b4afd8eb59f9b59ba9ed",
+        "line_count": 131,
+        "serialized": [
+          {
+            "line": 13,
+            "text": "[SerializeField, Min(.1f)] private float _sinkSpeed = 1.35f;"
+          },
+          {
+            "line": 14,
+            "text": "[SerializeField, Min(.1f)] private float _waterDrag = 7;"
+          },
+          {
+            "line": 15,
+            "text": "[SerializeField, Min(.5f)] private float _sinkDuration = 3.2f;"
+          },
+          {
+            "line": 16,
+            "text": "private CatLocomotion _motor;"
+          },
+          {
+            "line": 17,
+            "text": "private CatPlayerController _input;"
+          },
+          {
+            "line": 18,
+            "text": "private CatPlayerCombat _combatInput;"
+          },
+          {
+            "line": 19,
+            "text": "private CatCombatant _combatant;"
+          },
+          {
+            "line": 20,
+            "text": "private Rigidbody _body;"
+          },
+          {
+            "line": 21,
+            "text": "private CapsuleCollider _capsule;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 11,
+            "text": "public sealed class CauldronWaterInteractor : MonoBehaviour"
+          },
+          {
+            "line": 32,
+            "text": "public event Action<CauldronWaterInteractor> SinkCompleted;"
+          },
+          {
+            "line": 87,
+            "text": "public void EnterWater(CauldronWaterSurface water)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 34,
+            "text": "private void Awake()"
+          },
+          {
+            "line": 44,
+            "text": "private void OnEnable() => _motor.Warped += LeaveWater;"
+          },
+          {
+            "line": 46,
+            "text": "private void OnDisable()"
+          },
+          {
+            "line": 52,
+            "text": "private void FixedUpdate()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 71,
+            "text": "_body.linearVelocity = next;"
+          },
+          {
+            "line": 111,
+            "text": "_body.linearVelocity = velocity;"
+          }
+        ],
+        "textual_dependencies": [
+          "CatCombatant",
+          "CatLocomotion",
+          "CatPlayerCombat",
+          "CatPlayerController"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronWaterPreviewRecovery.cs",
+            "lines": [
+              7,
+              10,
+              15,
+              21
+            ]
+          },
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronWaterSurface.cs",
+            "lines": [
+              73
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "PirateCannonball",
+        "path": "Assets/_Project/Scripts/Gameplay/Maps/PirateCannonball.cs",
+        "sha256": "dab9c170b931092795e07df3b75f07b2f92a7380a8e5e265fb58f8e27aa9b186",
+        "line_count": 73,
+        "serialized": [
+          {
+            "line": 11,
+            "text": "private CatCombatant _owner;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 7,
+            "text": "public sealed class PirateCannonball : MonoBehaviour"
+          },
+          {
+            "line": 15,
+            "text": "public void Launch(Vector3 origin, Vector3 velocity, CatCombatant owner, Transform cannon, float damage, float knockback, float radius)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 27,
+            "text": "private void FixedUpdate()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 17,
+            "text": "transform.position = origin;"
+          },
+          {
+            "line": 61,
+            "text": "combatant.Body.AddForce(impulse, ForceMode.Impulse);"
+          },
+          {
+            "line": 69,
+            "text": "hit.rigidbody.AddForceAtPosition(impulse, hit.point, ForceMode.Impulse);"
+          }
+        ],
+        "textual_dependencies": [
+          "CatCombatant"
+        ],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/PirateCannonController.cs",
+            "lines": [
+              33,
+              70
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "GrinderMechanism",
+        "path": "Assets/_Project/Scripts/Gameplay/Maps/GrinderMechanism.cs",
+        "sha256": "3285418b09f5641c5bc75fed8642b6148d6d7e95232593c46f7b1d9498e52996",
+        "line_count": 67,
+        "serialized": [
+          {
+            "line": 11,
+            "text": "[SerializeField, Min(.01f)] private float _contactSeconds = 2f;"
+          },
+          {
+            "line": 12,
+            "text": "[SerializeField] private float _rotationSpeed = 90f;"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 9,
+            "text": "public sealed class GrinderMechanism : MonoBehaviour, IArenaEliminationRule"
+          },
+          {
+            "line": 57,
+            "text": "public bool ShouldEliminate(LocalMatchActor actor, bool outsideBounds)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 17,
+            "text": "private void Awake()"
+          },
+          {
+            "line": 33,
+            "text": "private void OnEnable() => _map.RoundStarted += Begin;"
+          },
+          {
+            "line": 34,
+            "text": "private void OnDisable() => _map.RoundStarted -= Begin;"
+          },
+          {
+            "line": 37,
+            "text": "private void FixedUpdate()"
+          }
+        ],
+        "write_candidates": [
+          {
+            "line": 24,
+            "text": "body.isKinematic = true;"
+          }
+        ],
+        "textual_dependencies": [
+          "LocalMatchActor"
+        ],
+        "textual_callers": [],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Maps/TheGrinder/PF_Arena_TheGrinder.prefab",
+            "lines": [
+              500
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      },
+      {
+        "class": "CauldronTiles",
+        "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronTiles.cs",
+        "sha256": "f04cfc8ec5af294acc0b3c2c73c3ff0de5172fac5bcf7e43c57f6447a0675c29",
+        "line_count": 57,
+        "serialized": [
+          {
+            "line": 10,
+            "text": "[SerializeField, Min(0)] private float _warningDelay = 1f;"
+          },
+          {
+            "line": 11,
+            "text": "[SerializeField, Min(.01f)] private float _fallDuration = .2f;"
+          },
+          {
+            "line": 12,
+            "text": "[SerializeField, Min(.01f)] private float _fallDistance = 1.5f;"
+          },
+          {
+            "line": 13,
+            "text": "[SerializeField, Min(1)] private float _flashFrequency = 18f;"
+          },
+          {
+            "line": 14,
+            "text": "[SerializeField] private Color _litColor = new Color(1, .94f, .48f, 1);"
+          },
+          {
+            "line": 15,
+            "text": "[SerializeField, Min(0), Tooltip(\"HDR emission; Bloom spreads the light beyond the tile edges.\")]"
+          }
+        ],
+        "api_and_events": [
+          {
+            "line": 8,
+            "text": "public sealed class CauldronTiles : MonoBehaviour"
+          },
+          {
+            "line": 32,
+            "text": "public void Touch(CauldronFallingTile tile, Rigidbody body)"
+          }
+        ],
+        "update_and_lifecycle": [
+          {
+            "line": 20,
+            "text": "private void Awake()"
+          },
+          {
+            "line": 45,
+            "text": "private void Update()"
+          }
+        ],
+        "write_candidates": [],
+        "textual_dependencies": [],
+        "textual_callers": [
+          {
+            "path": "Assets/_Project/Scripts/Gameplay/Maps/CauldronFallingTile.cs",
+            "lines": [
+              5,
+              11,
+              23
+            ]
+          }
+        ],
+        "direct_serialized_asset_references": [
+          {
+            "path": "Assets/_Project/Prefabs/Maps/Cauldron/PF_Arena_Cauldron.prefab",
+            "lines": [
+              453
+            ]
+          }
+        ],
+        "classification": "CONFIRMED_TEXTUAL_EVIDENCE",
+        "limitation": "Regex line evidence, not exhaustive polymorphic call graph or runtime execution proof"
+      }
+    ],
+    "existing_asset_database_map": "Evidence/Character_Dependency_Map.json",
+    "network_search": {
+      "scope": "Assets/_Project/Scripts and Packages/manifest.json",
+      "tokens": [
+        "Netcode",
+        "NetworkBehaviour",
+        "Mirror",
+        "Photon",
+        "FishNet",
+        "UnityTransport"
+      ],
+      "finding": "NOT_OBSERVED"
+    },
+    "assembly_definitions": [
+      {
+        "path": "Assets/_Project/Scripts/Bootstrap/PawArena.Bootstrap.asmdef",
+        "content": {
+          "name": "PawArena.Bootstrap",
+          "rootNamespace": "PawArena.Bootstrap",
+          "references": [
+            "PawArena.Core",
+            "PawArena.Gameplay",
+            "PawArena.Infrastructure",
+            "PawArena.LiveEvents",
+            "PawArena.UI"
+          ],
+          "includePlatforms": [],
+          "excludePlatforms": [],
+          "allowUnsafeCode": false,
+          "overrideReferences": false,
+          "precompiledReferences": [],
+          "autoReferenced": true,
+          "defineConstraints": [],
+          "versionDefines": [],
+          "noEngineReferences": false
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/Core/PawArena.Core.asmdef",
+        "content": {
+          "name": "PawArena.Core",
+          "rootNamespace": "PawArena.Core",
+          "references": [],
+          "includePlatforms": [],
+          "excludePlatforms": [],
+          "allowUnsafeCode": false,
+          "overrideReferences": false,
+          "precompiledReferences": [],
+          "autoReferenced": true,
+          "defineConstraints": [],
+          "versionDefines": [],
+          "noEngineReferences": true
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/Gameplay/PawArena.Gameplay.asmdef",
+        "content": {
+          "name": "PawArena.Gameplay",
+          "rootNamespace": "PawArena.Gameplay",
+          "references": [
+            "PawArena.Core",
+            "Unity.Cinemachine",
+            "Unity.InputSystem",
+            "Unity.Addressables",
+            "Unity.ResourceManager",
+            "Unity.RenderPipelines.Core.Runtime",
+            "Unity.RenderPipelines.Universal.Runtime"
+          ],
+          "includePlatforms": [],
+          "excludePlatforms": [],
+          "allowUnsafeCode": false,
+          "overrideReferences": false,
+          "precompiledReferences": [],
+          "autoReferenced": true,
+          "defineConstraints": [],
+          "versionDefines": [],
+          "noEngineReferences": false
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/Infrastructure/PawArena.Infrastructure.asmdef",
+        "content": {
+          "name": "PawArena.Infrastructure",
+          "rootNamespace": "PawArena.Infrastructure",
+          "references": [
+            "PawArena.Core"
+          ],
+          "includePlatforms": [],
+          "excludePlatforms": [],
+          "allowUnsafeCode": false,
+          "overrideReferences": false,
+          "precompiledReferences": [],
+          "autoReferenced": true,
+          "defineConstraints": [],
+          "versionDefines": [],
+          "noEngineReferences": false
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/LiveEvents/PawArena.LiveEvents.asmdef",
+        "content": {
+          "name": "PawArena.LiveEvents",
+          "rootNamespace": "PawArena.LiveEvents",
+          "references": [
+            "PawArena.Core"
+          ],
+          "includePlatforms": [],
+          "excludePlatforms": [],
+          "allowUnsafeCode": false,
+          "overrideReferences": false,
+          "precompiledReferences": [],
+          "autoReferenced": true,
+          "defineConstraints": [],
+          "versionDefines": [],
+          "noEngineReferences": false
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/UI/PawArena.UI.asmdef",
+        "content": {
+          "name": "PawArena.UI",
+          "rootNamespace": "PawArena.UI",
+          "references": [
+            "PawArena.Core",
+            "PawArena.LiveEvents",
+            "Unity.TextMeshPro",
+            "Unity.InputSystem"
+          ],
+          "includePlatforms": [],
+          "excludePlatforms": [],
+          "allowUnsafeCode": false,
+          "overrideReferences": false,
+          "precompiledReferences": [],
+          "autoReferenced": true,
+          "defineConstraints": [],
+          "versionDefines": [],
+          "noEngineReferences": false
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/Tests/CharacterIntegration/PawArena.Characters.Tests.asmdef",
+        "content": {
+          "name": "PawArena.Characters.Tests",
+          "rootNamespace": "PawArena.Tests.Characters",
+          "references": [
+            "PawArena.Core",
+            "PawArena.Gameplay"
+          ],
+          "includePlatforms": [
+            "Editor"
+          ],
+          "autoReferenced": false,
+          "optionalUnityReferences": [
+            "TestAssemblies"
+          ]
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/Tests/EditMode/PawArena.Core.Tests.asmdef",
+        "content": {
+          "name": "PawArena.Core.Tests",
+          "rootNamespace": "PawArena.Tests.EditMode",
+          "references": [
+            "PawArena.Core"
+          ],
+          "includePlatforms": [
+            "Editor"
+          ],
+          "excludePlatforms": [],
+          "allowUnsafeCode": false,
+          "overrideReferences": false,
+          "precompiledReferences": [],
+          "autoReferenced": false,
+          "defineConstraints": [],
+          "versionDefines": [],
+          "noEngineReferences": true,
+          "optionalUnityReferences": [
+            "TestAssemblies"
+          ]
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/Tests/InventoryIntegration/PawArena.Inventory.Tests.asmdef",
+        "content": {
+          "name": "PawArena.Inventory.Tests",
+          "rootNamespace": "PawArena.Tests.Inventory",
+          "references": [
+            "PawArena.Core",
+            "PawArena.Gameplay",
+            "PawArena.Infrastructure",
+            "PawArena.UI",
+            "PawArena.Bootstrap",
+            "Unity.TextMeshPro",
+            "Unity.Addressables"
+          ],
+          "includePlatforms": [
+            "Editor"
+          ],
+          "autoReferenced": false,
+          "optionalUnityReferences": [
+            "TestAssemblies"
+          ]
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/Tests/LiveEvents/PawArena.LiveEvents.Tests.asmdef",
+        "content": {
+          "name": "PawArena.LiveEvents.Tests",
+          "rootNamespace": "PawArena.Tests.LiveEvents",
+          "references": [
+            "PawArena.Core",
+            "PawArena.Gameplay",
+            "PawArena.LiveEvents",
+            "PawArena.UI",
+            "PawArena.Bootstrap"
+          ],
+          "includePlatforms": [
+            "Editor"
+          ],
+          "excludePlatforms": [],
+          "allowUnsafeCode": false,
+          "overrideReferences": false,
+          "precompiledReferences": [],
+          "autoReferenced": false,
+          "defineConstraints": [],
+          "versionDefines": [],
+          "noEngineReferences": false,
+          "optionalUnityReferences": [
+            "TestAssemblies"
+          ]
+        }
+      },
+      {
+        "path": "Assets/_Project/Scripts/Tests/PlayMode/PawArena.PlayMode.Tests.asmdef",
+        "content": {
+          "name": "PawArena.PlayMode.Tests",
+          "rootNamespace": "PawArena.Tests.PlayMode",
+          "references": [
+            "PawArena.Core",
+            "PawArena.Gameplay",
+            "PawArena.UI",
+            "PawArena.Bootstrap"
+          ],
+          "includePlatforms": [],
+          "excludePlatforms": [],
+          "allowUnsafeCode": false,
+          "overrideReferences": false,
+          "precompiledReferences": [],
+          "autoReferenced": false,
+          "defineConstraints": [],
+          "versionDefines": [],
+          "noEngineReferences": false,
+          "optionalUnityReferences": [
+            "TestAssemblies"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": [
+    {
+      "resource": "dynamic pose/velocity",
+      "writer": "PhysX",
+      "exceptions": "Lifecycle disabled reset",
+      "forbidden": "Animator, motor direct velocity, NetworkTransform"
+    },
+    {
+      "resource": "forces/torques/joint drives",
+      "writer": "CharacterSimulation",
+      "exceptions": "none",
+      "forbidden": "individual controllers writing Rigidbody"
+    },
+    {
+      "resource": "grip constraint lifecycle",
+      "writer": "CharacterSimulation via GripCoordinator",
+      "exceptions": "Lifecycle teardown lease",
+      "forbidden": "visual parenting"
+    },
+    {
+      "resource": "desired pose",
+      "writer": "PoseResolver",
+      "exceptions": "preview isolated only",
+      "forbidden": "multiple bone writers"
+    },
+    {
+      "resource": "visual bones",
+      "writer": "DeformationPresenter",
+      "exceptions": "isolated preview",
+      "forbidden": "Animator + physical mapping together"
+    },
+    {
+      "resource": "blendshape weights",
+      "writer": "CorrectiveEvaluator",
+      "exceptions": "neutral lifecycle before presentation",
+      "forbidden": "animation keys plus evaluator"
+    },
+    {
+      "resource": "global physics settings",
+      "writer": "project configuration",
+      "exceptions": "explicit future approved migration",
+      "forbidden": "per-character IgnoreLayerCollision initialization"
+    }
+  ]
+}

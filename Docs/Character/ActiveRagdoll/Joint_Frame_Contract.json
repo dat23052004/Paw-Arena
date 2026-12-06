@@ -1,0 +1,1052 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "frames": [
+      {
+        "id": "Pelvis__UpperTorso",
+        "child": "UpperTorso",
+        "parent": "Pelvis",
+        "world_pivot_m": [
+          0.0,
+          0.8252686318063951,
+          0.01273240842838419
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          0.0,
+          0.23091462135752394,
+          0.007928524034937823
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "secondary_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -25,
+          "highX": 35,
+          "Y": 25,
+          "Z": 20
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X forward torso/down head/plantar ankle; positive Y right yaw; positive Z left roll",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "UpperTorso__Head",
+        "child": "Head",
+        "parent": "UpperTorso",
+        "world_pivot_m": [
+          0.0,
+          1.4661246836185455,
+          0.001424305290584016
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          0.0,
+          0.6408560518121504,
+          -0.011308103137800174
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "secondary_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -30,
+          "highX": 35,
+          "Y": 55,
+          "Z": 25
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X forward torso/down head/plantar ankle; positive Y right yaw; positive Z left roll",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "UpperTorso__LeftUpperArm",
+        "child": "LeftUpperArm",
+        "parent": "UpperTorso",
+        "world_pivot_m": [
+          -0.36407630080556963,
+          1.3194258993732433,
+          -0.0019700714866814906
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          -0.36407630080556963,
+          0.4941572675668482,
+          -0.01470247991506568
+        ],
+        "axis": [
+          -0.6789623647856644,
+          -0.7341569294310444,
+          0.004869309297929075
+        ],
+        "secondary_axis": [
+          0.0033061169503295663,
+          0.0035748795433751426,
+          0.9999881448432081
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            -0.6789623647856644,
+            0.0033061169503295663,
+            -0.7341656330797356
+          ],
+          [
+            -0.7341569294310444,
+            0.0035748795433751426,
+            0.6789704140863804
+          ],
+          [
+            0.004869309297929075,
+            0.9999881448432081,
+            0.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 0.9999999999999998,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -65,
+          "highX": 65,
+          "Y": 110,
+          "Z": 110
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X right-hand twist about segment; positive Z bends segment toward projected character forward; positive Y bends toward body/downward for arms (opposite side reverses); verify numeric basis for hip",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "LeftUpperArm__LeftLowerArm",
+        "child": "LeftLowerArm",
+        "parent": "LeftUpperArm",
+        "world_pivot_m": [
+          -0.6233704439380787,
+          1.0390530807683263,
+          -0.00011049362561366431
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          -0.2592941431325091,
+          -0.28037281860491703,
+          0.0018595778610678263
+        ],
+        "axis": [
+          -0.7296915655524728,
+          0.6837764394607212,
+          0.0
+        ],
+        "secondary_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            -0.7296915655524728,
+            0.0,
+            0.6837764394607212
+          ],
+          [
+            0.6837764394607212,
+            0.0,
+            0.7296915655524728
+          ],
+          [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Locked",
+          "Locked"
+        ],
+        "drive_mode": "XYAndZ",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": 0,
+          "highX": 120,
+          "Y": 0,
+          "Z": 0
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X bends forearm toward character forward",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "LeftLowerArm__LeftHand",
+        "child": "LeftHand",
+        "parent": "LeftLowerArm",
+        "world_pivot_m": [
+          -0.9012140836498297,
+          0.742552428303668,
+          0.0062254915844406344
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          -0.27784363971175097,
+          -0.2965006524646583,
+          0.006335985210054299
+        ],
+        "axis": [
+          -0.6417732807243935,
+          -0.7667668164152224,
+          0.01398947435443043
+        ],
+        "secondary_axis": [
+          0.008978949509464138,
+          0.010727714501223472,
+          0.9999021425155997
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            -0.6417732807243935,
+            0.008978949509464138,
+            -0.7668418576303428
+          ],
+          [
+            -0.7667668164152224,
+            0.010727714501223472,
+            0.641836089189479
+          ],
+          [
+            0.01398947435443043,
+            0.9999021425155997,
+            8.673617379884035e-19
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -35,
+          "highX": 35,
+          "Y": 30,
+          "Z": 30
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X right-hand twist about segment; positive Z bends segment toward projected character forward; positive Y bends toward body/downward for arms (opposite side reverses); verify numeric basis for hip",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "Pelvis__LeftUpperLeg",
+        "child": "LeftUpperLeg",
+        "parent": "Pelvis",
+        "world_pivot_m": [
+          -0.19845462630122856,
+          0.5712625890941112,
+          0.003218435924125629
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          -0.19845462630122856,
+          -0.023091421354759945,
+          -0.0015854484693207382
+        ],
+        "axis": [
+          -0.13068687758267378,
+          -0.9911520889369698,
+          0.02320509908559833
+        ],
+        "secondary_axis": [
+          0.0030334187660156723,
+          0.023005977357252624,
+          0.9997307254338178
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            -0.13068687758267378,
+            0.0030334187660156723,
+            -0.9914190528723369
+          ],
+          [
+            -0.9911520889369698,
+            0.023005977357252624,
+            0.1307220777134405
+          ],
+          [
+            0.02320509908559833,
+            0.9997307254338178,
+            4.336808689942018e-19
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0000000000000002,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -25,
+          "highX": 25,
+          "Y": 65,
+          "Z": 65
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X right-hand twist about segment; positive Z bends segment toward projected character forward; positive Y bends toward body/downward for arms (opposite side reverses); verify numeric basis for hip",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "LeftUpperLeg__LeftLowerLeg",
+        "child": "LeftLowerLeg",
+        "parent": "LeftUpperLeg",
+        "world_pivot_m": [
+          -0.242203033101827,
+          0.23946703631838062,
+          0.010986515883054437
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          -0.04374840680059844,
+          -0.3317955527757306,
+          0.0077680799589288085
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "secondary_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Locked",
+          "Locked"
+        ],
+        "drive_mode": "XYAndZ",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": 0,
+          "highX": 105,
+          "Y": 0,
+          "Z": 0
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X bends shin backward",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "LeftLowerLeg__LeftFoot",
+        "child": "LeftFoot",
+        "parent": "LeftLowerLeg",
+        "world_pivot_m": [
+          -0.2622399581221089,
+          0.12900520787437753,
+          0.02751641937848881
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          -0.02003692502028187,
+          -0.1104618284440031,
+          0.016529903495434373
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "secondary_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -20,
+          "highX": 30,
+          "Y": 12,
+          "Z": 15
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X forward torso/down head/plantar ankle; positive Y right yaw; positive Z left roll",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "UpperTorso__RightUpperArm",
+        "child": "RightUpperArm",
+        "parent": "UpperTorso",
+        "world_pivot_m": [
+          0.36407630080556963,
+          1.3194258993732433,
+          -0.0019700714866814906
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          0.36407630080556963,
+          0.4941572675668482,
+          -0.01470247991506568
+        ],
+        "axis": [
+          0.6789623647856644,
+          -0.7341569294310444,
+          0.004869309297929075
+        ],
+        "secondary_axis": [
+          -0.0033061169503295663,
+          0.0035748795433751426,
+          0.9999881448432081
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            0.6789623647856644,
+            -0.0033061169503295663,
+            -0.7341656330797356
+          ],
+          [
+            -0.7341569294310444,
+            0.0035748795433751426,
+            -0.6789704140863804
+          ],
+          [
+            0.004869309297929075,
+            0.9999881448432081,
+            0.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 0.9999999999999998,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -65,
+          "highX": 65,
+          "Y": 110,
+          "Z": 110
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X right-hand twist about segment; positive Z bends segment toward projected character forward; positive Y bends away from body/upward for arms (opposite side reverses); verify numeric basis for hip",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "RightUpperArm__RightLowerArm",
+        "child": "RightLowerArm",
+        "parent": "RightUpperArm",
+        "world_pivot_m": [
+          0.6233704439380787,
+          1.0390530807683263,
+          -0.00011049362561366431
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          0.2592941431325091,
+          -0.28037281860491703,
+          0.0018595778610678263
+        ],
+        "axis": [
+          -0.7296915655524728,
+          -0.6837764394607212,
+          0.0
+        ],
+        "secondary_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            -0.7296915655524728,
+            0.0,
+            -0.6837764394607212
+          ],
+          [
+            -0.6837764394607212,
+            0.0,
+            0.7296915655524728
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Locked",
+          "Locked"
+        ],
+        "drive_mode": "XYAndZ",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": 0,
+          "highX": 120,
+          "Y": 0,
+          "Z": 0
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X bends forearm toward character forward",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "RightLowerArm__RightHand",
+        "child": "RightHand",
+        "parent": "RightLowerArm",
+        "world_pivot_m": [
+          0.9012140836498297,
+          0.742552428303668,
+          0.0062254915844406344
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          0.27784363971175097,
+          -0.2965006524646583,
+          0.006335985210054299
+        ],
+        "axis": [
+          0.6417732807243935,
+          -0.7667668164152224,
+          0.01398947435443043
+        ],
+        "secondary_axis": [
+          -0.008978949509464138,
+          0.010727714501223472,
+          0.9999021425155997
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            0.6417732807243935,
+            -0.008978949509464138,
+            -0.7668418576303428
+          ],
+          [
+            -0.7667668164152224,
+            0.010727714501223472,
+            -0.641836089189479
+          ],
+          [
+            0.01398947435443043,
+            0.9999021425155997,
+            -8.673617379884035e-19
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -35,
+          "highX": 35,
+          "Y": 30,
+          "Z": 30
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X right-hand twist about segment; positive Z bends segment toward projected character forward; positive Y bends away from body/upward for arms (opposite side reverses); verify numeric basis for hip",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "Pelvis__RightUpperLeg",
+        "child": "RightUpperLeg",
+        "parent": "Pelvis",
+        "world_pivot_m": [
+          0.19845462630122856,
+          0.5712625890941112,
+          0.003218435924125629
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          0.19845462630122856,
+          -0.023091421354759945,
+          -0.0015854484693207382
+        ],
+        "axis": [
+          0.13068687758267378,
+          -0.9911520889369698,
+          0.02320509908559833
+        ],
+        "secondary_axis": [
+          -0.0030334187660156723,
+          0.023005977357252624,
+          0.9997307254338178
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            0.13068687758267378,
+            -0.0030334187660156723,
+            -0.9914190528723369
+          ],
+          [
+            -0.9911520889369698,
+            0.023005977357252624,
+            -0.1307220777134405
+          ],
+          [
+            0.02320509908559833,
+            0.9997307254338178,
+            -4.336808689942018e-19
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0000000000000002,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -25,
+          "highX": 25,
+          "Y": 65,
+          "Z": 65
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X right-hand twist about segment; positive Z bends segment toward projected character forward; positive Y bends away from body/upward for arms (opposite side reverses); verify numeric basis for hip",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "RightUpperLeg__RightLowerLeg",
+        "child": "RightLowerLeg",
+        "parent": "RightUpperLeg",
+        "world_pivot_m": [
+          0.242203033101827,
+          0.23946703631838062,
+          0.010986515883054437
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          0.04374840680059844,
+          -0.3317955527757306,
+          0.0077680799589288085
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "secondary_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Locked",
+          "Locked"
+        ],
+        "drive_mode": "XYAndZ",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": 0,
+          "highX": 105,
+          "Y": 0,
+          "Z": 0
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X bends shin backward",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      },
+      {
+        "id": "RightLowerLeg__RightFoot",
+        "child": "RightFoot",
+        "parent": "RightLowerLeg",
+        "world_pivot_m": [
+          0.2622399581221089,
+          0.12900520787437753,
+          0.02751641937848881
+        ],
+        "anchor_local_m": [
+          0,
+          0,
+          0
+        ],
+        "connected_anchor_local_m": [
+          0.02003692502028187,
+          -0.1104618284440031,
+          0.016529903495434373
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "secondary_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "joint_to_child_basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_layout": "3x3 row-major matrix; columns X,Y,Z",
+        "determinant": 1.0,
+        "configuredInWorldSpace": false,
+        "swapBodies": false,
+        "autoConfigureConnectedAnchor": false,
+        "linear_motion": [
+          "Locked",
+          "Locked",
+          "Locked"
+        ],
+        "angular_motion": [
+          "Limited",
+          "Limited",
+          "Limited"
+        ],
+        "drive_mode": "Slerp",
+        "useAcceleration": false,
+        "hard_limit_degrees": {
+          "lowX": -20,
+          "highX": 30,
+          "Y": 12,
+          "Z": 15
+        },
+        "desired_envelope": "Must be narrower than validated deformation envelope; per-action tuning Phase03/04",
+        "sign_convention": "positive X forward torso/down head/plantar ankle; positive Y right yaw; positive Z left roll",
+        "classification": "PROVISIONAL",
+        "target_formula": "inv(J)*inv(Rd)*R0*J"
+      }
+    ],
+    "initial_body_rotation": "character identity; collider children align to segments",
+    "R0": "inv(parentBind)*childBind",
+    "Rd": "inv(parentDesired)*childDesired",
+    "J": "joint-to-child rotation",
+    "target": "inv(J)*inv(Rd)*R0*J",
+    "inverse": "R0*J*inv(target)*inv(J)",
+    "initialization": "Place/synchronize both body transforms before adding ConfigurableJoint. Validated by failed/fixed spike."
+  }
+}

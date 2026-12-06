@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "classification": "PROVISIONAL",
+  "classification_rule": "Inherited by fields unless locally overridden. Design is not runtime proof.",
+  "data": {
+    "global": [
+      "Alive",
+      "Stunned",
+      "KO",
+      "Recovering",
+      "Disabled"
+    ],
+    "locomotion": [
+      "SupportedIdle",
+      "Run",
+      "Takeoff",
+      "Airborne",
+      "Landing",
+      "Unstable"
+    ],
+    "left_arm": [
+      "Relaxed",
+      "PunchWindup",
+      "Strike",
+      "PunchRecovery",
+      "GrabReach",
+      "GrabHold",
+      "Lift",
+      "Release",
+      "Disabled"
+    ],
+    "right_arm": [
+      "Relaxed",
+      "PunchWindup",
+      "Strike",
+      "PunchRecovery",
+      "GrabReach",
+      "GrabHold",
+      "Lift",
+      "Release",
+      "Disabled"
+    ],
+    "grip": [
+      "None",
+      "Candidate",
+      "PendingAuthority",
+      "Attached",
+      "Breaking",
+      "Released"
+    ],
+    "priority": [
+      "LifecycleAuthority",
+      "KO_Disabled",
+      "Stun",
+      "GripSafety",
+      "PerArmRequest",
+      "Locomotion",
+      "Relaxation"
+    ],
+    "clock": "fixed simulation ticks",
+    "idempotency": "actor generation + sequence ID",
+    "one_run_gait": true,
+    "arm_transitions": [
+      {
+        "from": "Relaxed",
+        "to": "PunchWindup",
+        "guard": "accepted punch edge; no attached grip; global Alive",
+        "effect": "allocate strike ID; ramp muscle"
+      },
+      {
+        "from": "PunchWindup",
+        "to": "Strike",
+        "guard": "windup timer reached and request still valid",
+        "effect": "open physical hit window"
+      },
+      {
+        "from": "Strike",
+        "to": "PunchRecovery",
+        "guard": "strike window expired or interrupted",
+        "effect": "close hit window; preserve dedup ledger"
+      },
+      {
+        "from": "PunchRecovery",
+        "to": "Relaxed",
+        "guard": "recovery timer complete",
+        "effect": "ramp relaxed target; do not reset legs"
+      },
+      {
+        "from": "Relaxed",
+        "to": "GrabReach",
+        "guard": "grab held and no grip",
+        "effect": "acquire reachable candidate, no teleport"
+      },
+      {
+        "from": "GrabReach",
+        "to": "GrabHold",
+        "guard": "authority accepts actual contact attachment",
+        "effect": "create grip through coordinator once"
+      },
+      {
+        "from": "GrabReach",
+        "to": "Relaxed",
+        "guard": "input release or timeout/no candidate",
+        "effect": "clear candidate"
+      },
+      {
+        "from": "GrabHold",
+        "to": "Lift",
+        "guard": "lift request and valid shared-object/load policy",
+        "effect": "raise hand targets within finite effort"
+      },
+      {
+        "from": "GrabHold or Lift",
+        "to": "Release",
+        "guard": "release/break/target loss",
+        "effect": "close grip and release ignore leases once"
+      },
+      {
+        "from": "Release",
+        "to": "Relaxed",
+        "guard": "cleanup acknowledged",
+        "effect": "clear grip ID"
+      },
+      {
+        "from": "Any",
+        "to": "Disabled",
+        "guard": "global KO/Disabled or arm unavailable",
+        "effect": "close hit window and release grip; disable spring per profile"
+      }
+    ],
+    "locomotion_transitions": [
+      [
+        "SupportedIdle",
+        "Run",
+        "nonzero move intent; support valid"
+      ],
+      [
+        "Run",
+        "SupportedIdle",
+        "speed/intent below stop hysteresis"
+      ],
+      [
+        "SupportedIdle or Run",
+        "Takeoff",
+        "eligible unconsumed jump edge"
+      ],
+      [
+        "Takeoff",
+        "Airborne",
+        "one launch issued; support lost"
+      ],
+      [
+        "Airborne",
+        "Landing",
+        "qualified actual downward contact"
+      ],
+      [
+        "Landing",
+        "SupportedIdle or Run",
+        "support stable; landing compliance elapsed"
+      ],
+      [
+        "Supported state",
+        "Unstable",
+        "support/load/tilt outside budget"
+      ],
+      [
+        "Unstable",
+        "Airborne or SupportedIdle",
+        "actual support recovery/loss"
+      ]
+    ],
+    "global_transitions": [
+      [
+        "Alive",
+        "Stunned",
+        "accepted nonlethal hit"
+      ],
+      [
+        "Alive or Stunned",
+        "KO",
+        "health/knockout rule"
+      ],
+      [
+        "KO",
+        "Recovering",
+        "recovery authorized and support conditions"
+      ],
+      [
+        "Recovering",
+        "Alive",
+        "finite muscle ramp + stability gate"
+      ],
+      [
+        "Any",
+        "Disabled",
+        "lifecycle/authority loss"
+      ],
+      [
+        "Disabled",
+        "Alive",
+        "validated initialization transaction"
+      ]
+    ],
+    "timer_values": "profile seconds; REQUIRES_PROTOTYPE_TUNING; never Animator normalizedTime"
+  }
+}

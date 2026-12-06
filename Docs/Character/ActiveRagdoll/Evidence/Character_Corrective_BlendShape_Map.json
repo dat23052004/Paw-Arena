@@ -1,0 +1,5985 @@
+{
+  "count": 72,
+  "neutral": 0,
+  "lookup": "Exact name -> imported index cached during initialization",
+  "correctives": [
+    {
+      "name": "COR_LeftLowerLeg_X_P30",
+      "unity_index": 0,
+      "max_delta_error_metres": 6.363699947798136e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftLowerLeg_X_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(0.52359878))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftLowerLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftLowerLeg_X_P60",
+      "unity_index": 1,
+      "max_delta_error_metres": 4.815464749777015e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftLowerLeg_X_P60\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.52359878))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(1.04719755))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftLowerLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftLowerLeg_X_P90",
+      "unity_index": 2,
+      "max_delta_error_metres": 2.923304885081653e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftLowerLeg_X_P90\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(1.04719755))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(1.57079633))/(0.34906585),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftLowerLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftLowerLeg_X_P110",
+      "unity_index": 3,
+      "max_delta_error_metres": 3.669605725735821e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftLowerLeg_X_P110\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(1.57079633))/(0.34906585),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftLowerLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperLeg_X_N30",
+      "unity_index": 4,
+      "max_delta_error_metres": 6.694987067748959e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperLeg_X_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((-1*a)-(0.52359878))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperLeg_X_N60",
+      "unity_index": 5,
+      "max_delta_error_metres": 5.884274166658952e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperLeg_X_N60\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.52359878))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((-1*a)-(1.04719755))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperLeg_X_N90",
+      "unity_index": 6,
+      "max_delta_error_metres": 2.8444761110599766e-06,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperLeg_X_N90\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(1.04719755))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperLeg_X_P30",
+      "unity_index": 7,
+      "max_delta_error_metres": 6.084145699325846e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperLeg_X_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperLeg_Z_N30",
+      "unity_index": 8,
+      "max_delta_error_metres": 5.220996118804407e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperLeg_Z_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((-1*a)-(0.52359878))/(0.26179939),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperLeg",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperLeg_Z_N45",
+      "unity_index": 9,
+      "max_delta_error_metres": 1.886959174206584e-06,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperLeg_Z_N45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.52359878))/(0.26179939),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperLeg",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperLeg_Z_P12",
+      "unity_index": 10,
+      "max_delta_error_metres": 5.740163614018705e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperLeg_Z_P12\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.20943951),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperLeg",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftLowerArm_X_P45",
+      "unity_index": 11,
+      "max_delta_error_metres": 5.856724147873856e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftLowerArm_X_P45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.78539816),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(0.78539816))/(0.78539816),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftLowerArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftLowerArm_X_P90",
+      "unity_index": 12,
+      "max_delta_error_metres": 8.244152428209672e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftLowerArm_X_P90\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.78539816))/(0.78539816),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(1.57079633))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftLowerArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftLowerArm_X_P120",
+      "unity_index": 13,
+      "max_delta_error_metres": 7.867939401655325e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftLowerArm_X_P120\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(1.57079633))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftLowerArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperArm_Z_N35",
+      "unity_index": 14,
+      "max_delta_error_metres": 1.7833545462369943e-06,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperArm_Z_N35\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.61086524),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperArm",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperArm_Z_P47",
+      "unity_index": 15,
+      "max_delta_error_metres": 8.341356466811097e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperArm_Z_P47\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.82030475),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(0.82030475))/(0.66322512),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperArm",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperArm_Z_P85",
+      "unity_index": 16,
+      "max_delta_error_metres": 8.402484685580913e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperArm_Z_P85\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.82030475))/(0.66322512),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperArm",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperArm_X_N30",
+      "unity_index": 17,
+      "max_delta_error_metres": 9.530940718225201e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperArm_X_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperArm_X_P50",
+      "unity_index": 18,
+      "max_delta_error_metres": 6.610886799672915e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperArm_X_P50\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.87266463),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(0.87266463))/(0.43633231),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperArm_X_P75",
+      "unity_index": 19,
+      "max_delta_error_metres": 9.511724811654059e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperArm_X_P75\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.87266463))/(0.43633231),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperArm_Y_N45",
+      "unity_index": 20,
+      "max_delta_error_metres": 6.193315851527422e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperArm_Y_N45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.78539816),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperArm",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftUpperArm_Y_P45",
+      "unity_index": 21,
+      "max_delta_error_metres": 6.591996288600784e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftUpperArm_Y_P45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.78539816),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftUpperArm",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftLowerArm_Y_N45",
+      "unity_index": 22,
+      "max_delta_error_metres": 6.591554881417236e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftLowerArm_Y_N45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.78539816),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftLowerArm",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftLowerArm_Y_P45",
+      "unity_index": 23,
+      "max_delta_error_metres": 6.193018134400986e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftLowerArm_Y_P45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.78539816),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftLowerArm",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftHand_X_N30",
+      "unity_index": 24,
+      "max_delta_error_metres": 7.837972300255519e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftHand_X_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftHand",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_LeftHand_X_P35",
+      "unity_index": 25,
+      "max_delta_error_metres": 6.84383127027714e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_LeftHand_X_P35\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.61086524),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "LeftHand",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightLowerLeg_X_P30",
+      "unity_index": 26,
+      "max_delta_error_metres": 6.688449372867019e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightLowerLeg_X_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(0.52359878))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightLowerLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightLowerLeg_X_P60",
+      "unity_index": 27,
+      "max_delta_error_metres": 4.354504452837352e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightLowerLeg_X_P60\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.52359878))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(1.04719755))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightLowerLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightLowerLeg_X_P90",
+      "unity_index": 28,
+      "max_delta_error_metres": 2.624878839124128e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightLowerLeg_X_P90\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(1.04719755))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(1.57079633))/(0.34906585),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightLowerLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightLowerLeg_X_P110",
+      "unity_index": 29,
+      "max_delta_error_metres": 1.1650769182447783e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightLowerLeg_X_P110\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(1.57079633))/(0.34906585),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightLowerLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperLeg_X_N30",
+      "unity_index": 30,
+      "max_delta_error_metres": 5.771226242879242e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperLeg_X_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((-1*a)-(0.52359878))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperLeg_X_N60",
+      "unity_index": 31,
+      "max_delta_error_metres": 5.960054596284067e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperLeg_X_N60\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.52359878))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((-1*a)-(1.04719755))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperLeg_X_N90",
+      "unity_index": 32,
+      "max_delta_error_metres": 6.005154281654807e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperLeg_X_N90\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(1.04719755))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperLeg_X_P30",
+      "unity_index": 33,
+      "max_delta_error_metres": 5.279558257598994e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperLeg_X_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperLeg",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperLeg_Z_P30",
+      "unity_index": 34,
+      "max_delta_error_metres": 5.598592203702741e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperLeg_Z_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(0.52359878))/(0.26179939),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperLeg",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperLeg_Z_P45",
+      "unity_index": 35,
+      "max_delta_error_metres": 6.289841425585272e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperLeg_Z_P45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.52359878))/(0.26179939),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperLeg",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperLeg_Z_N12",
+      "unity_index": 36,
+      "max_delta_error_metres": 4.899412936456334e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperLeg_Z_N12\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.20943951),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperLeg",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightLowerArm_X_P45",
+      "unity_index": 37,
+      "max_delta_error_metres": 7.040915227498343e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightLowerArm_X_P45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.78539816),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(0.78539816))/(0.78539816),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightLowerArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightLowerArm_X_P90",
+      "unity_index": 38,
+      "max_delta_error_metres": 7.924020944582116e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightLowerArm_X_P90\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.78539816))/(0.78539816),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(1.57079633))/(0.52359878),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightLowerArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightLowerArm_X_P120",
+      "unity_index": 39,
+      "max_delta_error_metres": 7.784512554859912e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightLowerArm_X_P120\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(1.57079633))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightLowerArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperArm_Z_P35",
+      "unity_index": 40,
+      "max_delta_error_metres": 9.92134264976199e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperArm_Z_P35\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.61086524),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperArm",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperArm_Z_N47",
+      "unity_index": 41,
+      "max_delta_error_metres": 8.341356466811097e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperArm_Z_N47\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.82030475),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((-1*a)-(0.82030475))/(0.66322512),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperArm",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperArm_Z_N85",
+      "unity_index": 42,
+      "max_delta_error_metres": 7.816206112054443e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperArm_Z_N85\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.82030475))/(0.66322512),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperArm",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperArm_X_N30",
+      "unity_index": 43,
+      "max_delta_error_metres": 9.555114389182587e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperArm_X_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperArm_X_P50",
+      "unity_index": 44,
+      "max_delta_error_metres": 9.49749676205794e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperArm_X_P50\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.87266463),0),1)))*(1-(0.5-0.5*cos(pi*min(max(((1*a)-(0.87266463))/(0.43633231),0),1))))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperArm_X_P75",
+      "unity_index": 45,
+      "max_delta_error_metres": 6.875142701109055e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperArm_X_P75\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.87266463))/(0.43633231),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperArm",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperArm_Y_N45",
+      "unity_index": 46,
+      "max_delta_error_metres": 5.826070087053974e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperArm_Y_N45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.78539816),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperArm",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightUpperArm_Y_P45",
+      "unity_index": 47,
+      "max_delta_error_metres": 6.591796053940902e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightUpperArm_Y_P45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.78539816),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightUpperArm",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightLowerArm_Y_N45",
+      "unity_index": 48,
+      "max_delta_error_metres": 4.977623891826e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightLowerArm_Y_N45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.78539816),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightLowerArm",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightLowerArm_Y_P45",
+      "unity_index": 49,
+      "max_delta_error_metres": 5.371667504031892e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightLowerArm_Y_P45\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.78539816),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightLowerArm",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightHand_X_N30",
+      "unity_index": 50,
+      "max_delta_error_metres": 7.838226023374434e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightHand_X_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightHand",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_RightHand_X_P35",
+      "unity_index": 51,
+      "max_delta_error_metres": 6.242616899864528e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_RightHand_X_P35\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.61086524),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "RightHand",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Spine_X_N20",
+      "unity_index": 52,
+      "max_delta_error_metres": 4.7452339758531557e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Spine_X_N20\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.34906585),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Spine",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Spine_X_P30",
+      "unity_index": 53,
+      "max_delta_error_metres": 1.1255996968628972e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Spine_X_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Spine",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Spine_Y_N30",
+      "unity_index": 54,
+      "max_delta_error_metres": 4.6657620557117897e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Spine_Y_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Spine",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Spine_Y_P30",
+      "unity_index": 55,
+      "max_delta_error_metres": 4.669646480289232e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Spine_Y_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Spine",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Spine_Z_N20",
+      "unity_index": 56,
+      "max_delta_error_metres": 4.894320165457509e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Spine_Z_N20\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.34906585),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Spine",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Spine_Z_P20",
+      "unity_index": 57,
+      "max_delta_error_metres": 4.870927067863026e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Spine_Z_P20\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.34906585),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Spine",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Chest_X_N20",
+      "unity_index": 58,
+      "max_delta_error_metres": 6.005154978120862e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Chest_X_N20\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.34906585),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Chest",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Chest_X_P30",
+      "unity_index": 59,
+      "max_delta_error_metres": 3.581244203417987e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Chest_X_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Chest",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Chest_Y_N30",
+      "unity_index": 60,
+      "max_delta_error_metres": 4.6671795401350475e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Chest_Y_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Chest",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Chest_Y_P30",
+      "unity_index": 61,
+      "max_delta_error_metres": 5.289350195742283e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Chest_Y_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Chest",
+                "transform_type": "ROT_Y",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Chest_Z_N20",
+      "unity_index": 62,
+      "max_delta_error_metres": 4.884192526361479e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Chest_Z_N20\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.34906585),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Chest",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Chest_Z_P20",
+      "unity_index": 63,
+      "max_delta_error_metres": 4.822256671004929e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Chest_Z_P20\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.34906585),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Chest",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Tail_02_X_N30",
+      "unity_index": 64,
+      "max_delta_error_metres": 1.0551136911958913e-06,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Tail_02_X_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Tail_02",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Tail_02_X_P30",
+      "unity_index": 65,
+      "max_delta_error_metres": 1.147560559007514e-06,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Tail_02_X_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Tail_02",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Tail_02_Z_N30",
+      "unity_index": 66,
+      "max_delta_error_metres": 1.0423897802019197e-06,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Tail_02_Z_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Tail_02",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Tail_02_Z_P30",
+      "unity_index": 67,
+      "max_delta_error_metres": 1.0423198239305385e-06,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Tail_02_Z_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Tail_02",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Tail_03_X_N30",
+      "unity_index": 68,
+      "max_delta_error_metres": 2.946314030053677e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Tail_03_X_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Tail_03",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Tail_03_X_P30",
+      "unity_index": 69,
+      "max_delta_error_metres": 2.347890524525276e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Tail_03_X_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Tail_03",
+                "transform_type": "ROT_X",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Tail_03_Z_N30",
+      "unity_index": 70,
+      "max_delta_error_metres": 6.026975019788959e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Tail_03_Z_N30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((-1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Tail_03",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    },
+    {
+      "name": "COR_Tail_03_Z_P30",
+      "unity_index": 71,
+      "max_delta_error_metres": 6.0317722331336e-07,
+      "frames": 1,
+      "source_driver": {
+        "path": "key_blocks[\"COR_Tail_03_Z_P30\"].value",
+        "index": 0,
+        "type": "SCRIPTED",
+        "expression": "(0.5-0.5*cos(pi*min(max(((1*a)-(0.00000000))/(0.52359878),0),1)))",
+        "variables": [
+          {
+            "name": "a",
+            "type": "TRANSFORMS",
+            "targets": [
+              {
+                "id": {
+                  "id_type": "Object",
+                  "name": "CatArmature"
+                },
+                "id_type": "OBJECT",
+                "data_path": "",
+                "bone_target": "Tail_03",
+                "transform_type": "ROT_Z",
+                "rotation_mode": "XYZ",
+                "transform_space": "LOCAL_SPACE",
+                "context_property": "ACTIVE_SCENE",
+                "use_fallback_value": false,
+                "fallback_value": 0.0,
+                "is_fallback_used": false
+              }
+            ]
+          }
+        ],
+        "fcurve": [
+          {
+            "co": [
+              0.0,
+              0.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              -0.3333333432674408,
+              -0.3333333432674408
+            ],
+            "handle_right": [
+              0.3333333432674408,
+              0.3333333432674408
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          },
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "interpolation": "BEZIER",
+            "handle_left": [
+              0.6666666269302368,
+              0.6666666269302368
+            ],
+            "handle_right": [
+              1.3333333730697632,
+              1.3333333730697632
+            ],
+            "handle_left_type": "AUTO_CLAMPED",
+            "handle_right_type": "AUTO_CLAMPED"
+          }
+        ],
+        "extrapolation": "LINEAR",
+        "modifiers": []
+      },
+      "source_activation_range": [
+        0,
+        1
+      ],
+      "unity_weight_range": [
+        0,
+        100
+      ],
+      "runtime_rule": "UnityWeight = 100 * sourceActivation; resolve by exact name once; preserve source FCurve as well as expression."
+    }
+  ],
+  "runtime_evaluator_implemented": false,
+  "rotation_contract": "Use rest-relative local rotations transformed through measured basis; decompose to Blender XYZ LOCAL_SPACE, then evaluate expression and driver FCurve."
+}
