@@ -2219,7 +2219,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6166365720655311544}
-  - component: {fileID: 5337521210474754386}
+  - component: {fileID: 8912438905698286023}
   m_Layer: 0
   m_Name: Collider
   m_TagString: Untagged
@@ -2243,8 +2243,8 @@ Transform:
   - {fileID: 3183323961606732784}
   m_Father: {fileID: 920940026862759940}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &5337521210474754386
-BoxCollider:
+--- !u!64 &8912438905698286023
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2261,9 +2261,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.29723796, y: 0.13791662, z: 0.33434018}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: b1a781af84208b347823949a4a02933f, type: 2}
 --- !u!1 &3892987492111745031
 GameObject:
   m_ObjectHideFlags: 0
@@ -2545,7 +2546,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.29723796, y: 0.13791662, z: 0.33434018}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6166365720655311544}
@@ -2557,7 +2558,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4363450394699545048}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 4300000, guid: b1a781af84208b347823949a4a02933f, type: 2}
 --- !u!23 &6732488457080847282
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3978,7 +3979,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.2966175, y: 0.13850689, z: 0.33342263}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8975610260000056563}
@@ -3990,7 +3991,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5355677884061816109}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 4300000, guid: 2c949d0d3b2056d488befd647d6545b3, type: 2}
 --- !u!23 &2857407001865456653
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4484,7 +4485,7 @@ SkinnedMeshRenderer:
   m_Quality: 4
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: -6071851781918874918, guid: be19069c7c662184a88c0de528b02337, type: 3}
+  m_Mesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
   m_Bones:
   - {fileID: 5739651105018057572}
   - {fileID: 3583107481392949413}
@@ -5059,7 +5060,7 @@ MonoBehaviour:
   _motionProfile: {fileID: 11400000, guid: 02046102092f9cf45a5eadcc6e00b13a, type: 2}
   _startMotionActive: 1
   _profile: {fileID: 11400000, guid: 531826dd4924ee049a3e2f88a4a51316, type: 2}
-  _generatedFingerprint: 249520b4bf2a4cd215bb00191c1ce042
+  _generatedFingerprint: 774c45e4909695533c55b0e787de56bb
   _bodies:
   - {fileID: 2426299369692700446}
   - {fileID: 1569466512007557262}
@@ -5085,13 +5086,13 @@ MonoBehaviour:
   - {fileID: 8631558167402071131}
   - {fileID: 8352440872450525273}
   - {fileID: 1776648595526407586}
-  - {fileID: 5337521210474754386}
+  - {fileID: 8912438905698286023}
   - {fileID: 1658857554833194479}
   - {fileID: 937868337945669318}
   - {fileID: 7324773110972457490}
   - {fileID: 3812292015906789177}
   - {fileID: 8292175150370741815}
-  - {fileID: 3381913048161819737}
+  - {fileID: 7592343939062901089}
   _joints:
   - {fileID: 3636565079091227085}
   - {fileID: 171348812695122826}
@@ -6020,22 +6021,22 @@ ConfigurableJoint:
     spring: 0
     damper: 0
   m_LowAngularXLimit:
-    limit: -45
+    limit: -65
     bounciness: 0
     contactDistance: 0
   m_HighAngularXLimit:
-    limit: 75
+    limit: 100
     bounciness: 0
     contactDistance: 0
   m_AngularYZLimitSpring:
     spring: 0
     damper: 0
   m_AngularYLimit:
-    limit: 12
+    limit: 25
     bounciness: 0
     contactDistance: 0
   m_AngularZLimit:
-    limit: 15
+    limit: 40
     bounciness: 0
     contactDistance: 0
   m_TargetPosition: {x: 0, y: 0, z: 0}
@@ -6452,22 +6453,22 @@ ConfigurableJoint:
     spring: 0
     damper: 0
   m_LowAngularXLimit:
-    limit: -45
+    limit: -65
     bounciness: 0
     contactDistance: 0
   m_HighAngularXLimit:
-    limit: 75
+    limit: 100
     bounciness: 0
     contactDistance: 0
   m_AngularYZLimitSpring:
     spring: 0
     damper: 0
   m_AngularYLimit:
-    limit: 12
+    limit: 25
     bounciness: 0
     contactDistance: 0
   m_AngularZLimit:
-    limit: 15
+    limit: 40
     bounciness: 0
     contactDistance: 0
   m_TargetPosition: {x: 0, y: 0, z: 0}
@@ -6599,7 +6600,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8975610260000056563}
-  - component: {fileID: 3381913048161819737}
+  - component: {fileID: 7592343939062901089}
   m_Layer: 0
   m_Name: Collider
   m_TagString: Untagged
@@ -6623,8 +6624,8 @@ Transform:
   - {fileID: 3126577313923504097}
   m_Father: {fileID: 197264488477634920}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &3381913048161819737
-BoxCollider:
+--- !u!64 &7592343939062901089
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -6641,9 +6642,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.2966175, y: 0.13850689, z: 0.33342263}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 2c949d0d3b2056d488befd647d6545b3, type: 2}
 --- !u!1 &9145036915874896315
 GameObject:
   m_ObjectHideFlags: 0

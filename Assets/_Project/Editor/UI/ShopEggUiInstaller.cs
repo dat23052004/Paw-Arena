@@ -3,23 +3,19 @@ using System.IO;
 using PawArena.UI.Shop;
 using TMPro;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace PawArena.Editor.UI
 {
     /// <summary>
     /// Builds the two production Egg offer prefabs, wires them into PawArenaCanvas,
-    /// and installs an edit-mode Shop preview in SampleScene.
+    /// and validates the runtime canvas.
     /// </summary>
     public static class ShopEggUiInstaller
     {
         private const string CanvasPrefabPath =
             "Assets/_Project/Prefabs/UI/PawArenaUI/PawArenaCanvas.prefab";
-        private const string SampleScenePath =
-            "Assets/_Project/Scenes/Prototype/SampleScene.unity";
         private const string ShopFolder =
             "Assets/_Project/Prefabs/UI/PawArenaUI/Shop";
         private const string StandardEggPrefabPath =
@@ -122,7 +118,7 @@ namespace PawArena.Editor.UI
             }
         }
 
-        [MenuItem("Paw Arena/UI/Rebuild Shop Egg UI In SampleScene")]
+        [MenuItem("Paw Arena/UI/Rebuild Shop Egg UI")]
         public static void ApplyFromMenu() => ApplyAll();
 
         /// <summary>Batch-mode entry point used by the validation workflow.</summary>
@@ -142,12 +138,11 @@ namespace PawArena.Editor.UI
         {
             RebuildEggPrefabs();
             RewireCanvasPrefab();
-            InstallSampleScenePreview();
             AssetDatabase.SaveAssets();
             ValidateAssets();
             Debug.Log(
                 "Shop Egg UI rebuilt with separate Standard/Limited prefabs and " +
-                "installed in SampleScene.");
+                "installed in PawArenaCanvas.");
         }
 
         private static void RunPendingInstall()
@@ -746,73 +741,6 @@ namespace PawArena.Editor.UI
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         }
 
-        private static void InstallSampleScenePreview()
-        {
-            var activeScene = SceneManager.GetActiveScene();
-            var wasAlreadyLoaded = activeScene.path == SampleScenePath;
-            var scene = wasAlreadyLoaded
-                ? activeScene
-                : EditorSceneManager.OpenScene(SampleScenePath, OpenSceneMode.Additive);
-            try
-            {
-                var canvas = FindSceneObject(scene, "PawArenaCanvas");
-                if (canvas == null)
-                {
-                    canvas = (GameObject)PrefabUtility.InstantiatePrefab(
-                        LoadPrefab(CanvasPrefabPath),
-                        scene);
-                    canvas.name = "PawArenaCanvas";
-                }
-
-                canvas.SetActive(true);
-                var modalLayer = Find(canvas.transform, "ModalLayer");
-                if (modalLayer != null)
-                {
-                    modalLayer.gameObject.SetActive(true);
-                }
-
-                SetWindowVisibility(canvas.transform, "Window_Shop");
-                var shop = Require(canvas.transform, "Window_Shop");
-                shop.gameObject.SetActive(true);
-                var standard = Require(shop, "ShopEggStandardTemplate");
-                var limited = Require(shop, "ShopEggLimitedTemplate");
-                standard.gameObject.SetActive(true);
-                limited.gameObject.SetActive(true);
-
-                var scroll = shop.GetComponentInChildren<ScrollRect>(true);
-                if (scroll != null)
-                {
-                    scroll.verticalNormalizedPosition = 1f;
-                }
-
-                EditorSceneManager.MarkSceneDirty(scene);
-                EditorSceneManager.SaveScene(scene);
-            }
-            finally
-            {
-                if (!wasAlreadyLoaded)
-                {
-                    EditorSceneManager.CloseScene(scene, true);
-                }
-            }
-        }
-
-        private static void SetWindowVisibility(Transform root, string visibleWindow)
-        {
-            var descendants = root.GetComponentsInChildren<Transform>(true);
-            for (var index = 0; index < descendants.Length; index++)
-            {
-                var item = descendants[index];
-                if (!item.name.StartsWith("Window_", StringComparison.Ordinal))
-                {
-                    continue;
-                }
-
-                item.gameObject.SetActive(
-                    string.Equals(item.name, visibleWindow, StringComparison.Ordinal));
-            }
-        }
-
         private static void ValidateAssets()
         {
             ValidateOfferPrefab(StandardEggPrefabPath, false, StandardOfferHeight);
@@ -840,28 +768,6 @@ namespace PawArena.Editor.UI
             finally
             {
                 PrefabUtility.UnloadPrefabContents(canvas);
-            }
-
-            var activeScene = SceneManager.GetActiveScene();
-            var wasAlreadyLoaded = activeScene.path == SampleScenePath;
-            var scene = wasAlreadyLoaded
-                ? activeScene
-                : EditorSceneManager.OpenScene(SampleScenePath, OpenSceneMode.Additive);
-            try
-            {
-                var previewCanvas = FindSceneObject(scene, "PawArenaCanvas");
-                if (previewCanvas == null)
-                {
-                    throw new InvalidOperationException(
-                        "SampleScene does not contain PawArenaCanvas.");
-                }
-            }
-            finally
-            {
-                if (!wasAlreadyLoaded)
-                {
-                    EditorSceneManager.CloseScene(scene, true);
-                }
             }
         }
 
@@ -1337,19 +1243,6 @@ namespace PawArena.Editor.UI
             }
         }
 
-        private static GameObject FindSceneObject(Scene scene, string objectName)
-        {
-            var roots = scene.GetRootGameObjects();
-            for (var index = 0; index < roots.Length; index++)
-            {
-                if (string.Equals(roots[index].name, objectName, StringComparison.Ordinal))
-                {
-                    return roots[index];
-                }
-            }
-
-            return null;
-        }
 
         private static Transform Require(Transform root, string objectName)
         {

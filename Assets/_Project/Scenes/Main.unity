@@ -153,7 +153,7 @@ MonoBehaviour:
   ShoulderOffset: {x: 0.35, y: 0.15, z: 0}
   VerticalArmLength: 0.25
   CameraSide: 0.55
-  CameraDistance: 15
+  CameraDistance: 13.5
   AvoidObstacles:
     Enabled: 1
     CollisionFilter:
@@ -172,7 +172,7 @@ Transform:
   m_GameObject: {fileID: 108800542}
   serializedVersion: 2
   m_LocalRotation: {x: 0.13917312, y: -0, z: 0, w: 0.9902681}
-  m_LocalPosition: {x: -0.021637041, y: 0.95564175, z: -0.45040035}
+  m_LocalPosition: {x: 0.026407517, y: 1.3768406, z: 0.043805122}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -498,7 +498,7 @@ Transform:
   m_GameObject: {fileID: 463797754}
   serializedVersion: 2
   m_LocalRotation: {x: 0.13917312, y: 0, z: 0, w: 0.9902681}
-  m_LocalPosition: {x: -0.021637041, y: 0.95564175, z: -0.45040035}
+  m_LocalPosition: {x: 0.026407517, y: 1.3768406, z: 0.043805122}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -792,6 +792,18 @@ PrefabInstance:
     - target: {fileID: 133367360738615081, guid: 53608923796f5604abd9594fb4596b8d, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 184542099238545809, guid: 53608923796f5604abd9594fb4596b8d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 184542099238545809, guid: 53608923796f5604abd9594fb4596b8d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 184542099238545809, guid: 53608923796f5604abd9594fb4596b8d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 304021509051991338, guid: 53608923796f5604abd9594fb4596b8d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2351,6 +2363,7 @@ MonoBehaviour:
   _outputCamera: {fileID: 463797757}
   _aim: {fileID: 1461123363}
   _gameFlow: {fileID: 2023769977}
+  _standaloneView: 1
   _lobbyCamera: {fileID: 108800545}
   _matchCamera: {fileID: 1715673098}
   _spectatorCamera: {fileID: 2051231574}
@@ -2401,6 +2414,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1596937998}
+  - component: {fileID: 1596937999}
   m_Layer: 0
   m_Name: Actors
   m_TagString: Untagged
@@ -2425,6 +2439,19 @@ Transform:
   - {fileID: 256916575}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1596937999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596937997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 731afb912da9b144db279660c11b0c7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PawArena.PhysicsFirst::PawArena.Gameplay.Characters.PhysicsFirst.PlayablePhysicsSettings
+  _fixedTimestep: 0.008333334
 --- !u!1 &1692724704
 GameObject:
   m_ObjectHideFlags: 0
@@ -3121,6 +3148,7 @@ MonoBehaviour:
   _player: {fileID: 926746533}
   _botPrefab: {fileID: 2775092986592346047, guid: 3cef895604c1d2f4bb84e1dd50f7dc7b, type: 3}
   _actorsRoot: {fileID: 1596937998}
+  _lobbyCombatTarget: {fileID: 256916575}
 --- !u!114 &2023769980
 MonoBehaviour:
   m_ObjectHideFlags: 0

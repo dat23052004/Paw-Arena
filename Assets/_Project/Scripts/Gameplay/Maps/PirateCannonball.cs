@@ -35,7 +35,7 @@ namespace PawArena.Gameplay.Maps
             for (var i = 0; i < count; i++)
             {
                 var hit = _hits[i];
-                if (hit.collider.transform.IsChildOf(_cannon) || (_owner != null && hit.collider.transform.IsChildOf(_owner.transform))) { continue; }
+                if (hit.collider.transform.IsChildOf(_cannon) || (_owner != null && ResolveActor(hit) == _owner)) { continue; }
                 if (hit.distance < closest) { closest = hit.distance; nearest = i; }
             }
             if (nearest >= 0)
@@ -49,16 +49,21 @@ namespace PawArena.Gameplay.Maps
             _age += delta;
             if (_age >= 8) { gameObject.SetActive(false); }
         }
+        private static CatCombatant ResolveActor(RaycastHit hit)
+        {
+            var body = Characters.CatLocomotion.ResolveActorBody(hit.rigidbody);
+            return body != null ? body.GetComponentInParent<CatCombatant>() : hit.collider.GetComponentInParent<CatCombatant>();
+        }
         private void Impact(RaycastHit hit)
         {
             var impulse = _velocity.normalized * _knockback + Vector3.up * (_knockback * .2f);
-            var combatant = hit.collider.GetComponentInParent<CatCombatant>();
+            var combatant = ResolveActor(hit);
             if (combatant != null)
             {
                 if (!combatant.ReceiveHit(_owner, _damage, impulse) && combatant.Body != null && !combatant.Body.isKinematic)
                 {
                     // Knocked-out or briefly immune players are still physically pushed by a cannonball.
-                    combatant.Body.AddForce(impulse, ForceMode.Impulse);
+                    combatant.Motor.PhysicalActor.ApplyVelocityChange(impulse);
                 }
                 return;
             }

@@ -51,6 +51,7 @@ namespace PawArena.Editor.PhysicsFirst
                 Collider collider;
                 if (spec.Shape == "Sphere") { var c = shape.AddComponent<SphereCollider>(); c.radius = spec.Size.x * .5f; collider = c; }
                 else if (spec.Shape == "Capsule") { var c = shape.AddComponent<CapsuleCollider>(); c.radius = spec.Size.x * .5f; c.height = spec.Size.y; collider = c; }
+                else if (spec.Shape == "RoundedSole") { collider = R06PlayableBuilder.AddRoundedSole(shape, spec); }
                 else { var c = shape.AddComponent<BoxCollider>(); c.size = spec.Size; collider = c; }
                 collider.contactOffset = .002f; SemanticColliders[i] = collider;
             }

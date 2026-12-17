@@ -18,7 +18,6 @@ namespace PawArena.Editor.PhysicsFirst
         public const string Revision = "P02-builder03-profile-preprocessing";
         public const string Output = "Docs/Character/ActiveRagdoll/Implementation";
         public const string PrefabPath = "Assets/_Project/Prefabs/Characters/Cat/R06/PhysicsFirst/PF_Cat_R06_PhysicsPrototype.prefab";
-        public const string ScenePath = "Assets/_Project/Scenes/Tests/PawArena_R06_PassiveFoundation.unity";
         public const string ProfilePath = "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/Balanced15.asset";
         public const string VisualPath = "Assets/_Project/Prefabs/Characters/Cat/R06/PF_Cat_R06_Visual.prefab";
         private const string Architecture = "Docs/Character/ActiveRagdoll/";
@@ -38,7 +37,6 @@ namespace PawArena.Editor.PhysicsFirst
         [Serializable] private sealed class FitEvidence { public FitRegion[] regions; }
         [Serializable] private sealed class FitRegion { public string body, method; public int vertices; public float boneLength; public Vector3 size, center; }
 
-        [MenuItem("Tools/Paw Arena/R06 Physics/Build Passive Foundation")]
         public static void Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) { throw new InvalidOperationException("Exit Play Mode first."); }
@@ -77,7 +75,6 @@ namespace PawArena.Editor.PhysicsFirst
                 PrefabUtility.SaveAsPrefabAsset(rig, PrefabPath);
             }
             finally { EditorSceneManager.ClosePreviewScene(preview); }
-            BuildScene();
             AssetDatabase.SaveAssets();
             Debug.Log("R06 P02 assets saved. No active gameplay implementation claimed.");
         }
@@ -174,6 +171,7 @@ namespace PawArena.Editor.PhysicsFirst
                 shape.transform.localPosition = s.Center; shape.transform.localRotation = s.ColliderRotation;
                 if (s.Shape == "Sphere") { var c = shape.AddComponent<SphereCollider>(); c.radius = s.Size.x * .5f; colliders[i] = c; }
                 else if (s.Shape == "Capsule") { var c = shape.AddComponent<CapsuleCollider>(); c.radius = s.Size.x * .5f; c.height = s.Size.y; colliders[i] = c; }
+                else if (s.Shape == "RoundedSole") { colliders[i] = R06PlayableBuilder.AddRoundedSole(shape, s); }
                 else { var c = shape.AddComponent<BoxCollider>(); c.size = s.Size; colliders[i] = c; }
                 colliders[i].contactOffset = .002f;
                 if (render) { AddShapeVisual(shape.transform, s, i); }
@@ -209,6 +207,11 @@ namespace PawArena.Editor.PhysicsFirst
             var visual = GameObject.CreatePrimitive(type); Object.DestroyImmediate(visual.GetComponent<Collider>());
             visual.name = "PhysicalShapePreview"; visual.transform.SetParent(parent, false);
             visual.transform.localScale = body.Shape == "Capsule" ? new Vector3(body.Size.x, body.Size.y * .5f, body.Size.z) : body.Size;
+            if (body.Shape == "RoundedSole")
+            {
+                visual.GetComponent<MeshFilter>().sharedMesh = parent.GetComponent<MeshCollider>().sharedMesh;
+                visual.transform.localScale = Vector3.one;
+            }
             var path = Path.GetDirectoryName(ProfilePath) + "/M_Physics_" + index + ".mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null)
@@ -217,32 +220,6 @@ namespace PawArena.Editor.PhysicsFirst
                 material.color = Color.HSVToRGB(index / 15f, .5f, .8f); AssetDatabase.CreateAsset(material, path);
             }
             visual.GetComponent<MeshRenderer>().sharedMaterial = material;
-        }
-
-        private static void BuildScene()
-        {
-            var old = SceneManager.GetActiveScene();
-            // A fresh batch editor has an untitled scene; Unity rejects additive creation in that state.
-            // Interactive sessions must keep their unsaved work, so only the disposable batch scene is replaced.
-            if (!Application.isBatchMode && string.IsNullOrEmpty(old.path))
-            { throw new InvalidOperationException("Save the current untitled scene before building the test scene."); }
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,
-                Application.isBatchMode && string.IsNullOrEmpty(old.path) ? NewSceneMode.Single : NewSceneMode.Additive);
-            try
-            {
-                SceneManager.SetActiveScene(scene);
-                var rig = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath), scene);
-                rig.transform.position = Vector3.up;
-                rig.AddComponent<PassivePrototypeControls>().Bind(rig.GetComponent<CharacterSimulation>());
-                var floor = GameObject.CreatePrimitive(PrimitiveType.Cube); floor.name = "Ground";
-                floor.transform.position = new Vector3(0, -.25f, 0); floor.transform.localScale = new Vector3(15, .5f, 15);
-                var camera = new GameObject("Camera").AddComponent<Camera>(); camera.transform.position = new Vector3(4, 3, 6);
-                camera.transform.LookAt(new Vector3(0, 1, 0)); camera.tag = "MainCamera";
-                var light = new GameObject("Light").AddComponent<Light>(); light.type = LightType.Directional; light.intensity = 2;
-                light.transform.rotation = Quaternion.Euler(45, -30, 0);
-                EditorSceneManager.SaveScene(scene, ScenePath);
-            }
-            finally { if (old.IsValid() && old.isLoaded) { EditorSceneManager.CloseScene(scene, true); SceneManager.SetActiveScene(old); } }
         }
 
         public static void Write(string name, object data) { Directory.CreateDirectory(Output); File.WriteAllText(Output + "/" + name, JsonUtility.ToJson(data, true)); }

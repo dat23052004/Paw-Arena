@@ -12,51 +12,109 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4b396bf2015fa14a9e931a70c811dc9, type: 3}
   m_Name: PlayableMotion
   m_EditorClassIdentifier: PawArena.PhysicsFirst::PawArena.Gameplay.Characters.PhysicsFirst.ExperimentalMotionProfile
-  _version: EXPERIMENTAL-motion06-loaded-posture-NOT-ACCEPTED
+  _version: PLAYABLE-STRIDE-30
   _torso:
-    <Stiffness>k__BackingField: 400
-    <Damping>k__BackingField: 16
-    <TorqueCap>k__BackingField: 35
+    <Stiffness>k__BackingField: 2400
+    <Damping>k__BackingField: 80
+    <TorqueCap>k__BackingField: 260
   _head:
-    <Stiffness>k__BackingField: 80
-    <Damping>k__BackingField: 4
-    <TorqueCap>k__BackingField: 10
-  _hip:
-    <Stiffness>k__BackingField: 720
-    <Damping>k__BackingField: 16
-    <TorqueCap>k__BackingField: 60
-  _knee:
     <Stiffness>k__BackingField: 480
-    <Damping>k__BackingField: 10
-    <TorqueCap>k__BackingField: 40
+    <Damping>k__BackingField: 20
+    <TorqueCap>k__BackingField: 60
+  _hip:
+    <Stiffness>k__BackingField: 3100
+    <Damping>k__BackingField: 64
+    <TorqueCap>k__BackingField: 95
+  _knee:
+    <Stiffness>k__BackingField: 1680
+    <Damping>k__BackingField: 40
+    <TorqueCap>k__BackingField: 200
   _ankle:
-    <Stiffness>k__BackingField: 400
-    <Damping>k__BackingField: 10
-    <TorqueCap>k__BackingField: 35
+    <Stiffness>k__BackingField: 730
+    <Damping>k__BackingField: 28
+    <TorqueCap>k__BackingField: 160
+  _ankleShinCompensation: 0.33
   _relaxedArm:
-    <Stiffness>k__BackingField: 1.5
-    <Damping>k__BackingField: 0.3
-    <TorqueCap>k__BackingField: 3
-  _activationSeconds: 0.6
-  _targetRadiansPerSecond: 10
-  _maxSpeed: 0.8
-  _responseSeconds: 0.16
-  _motorForce: 90
-  _motorIntegralGain: 100
-  _supportCenterStiffness: 120
-  _airForce: 5
-  _airBalanceFraction: 0.3
+    <Stiffness>k__BackingField: 74
+    <Damping>k__BackingField: 7
+    <TorqueCap>k__BackingField: 32
+  _activationSeconds: 0.4
+  _targetRadiansPerSecond: 23
+  _maxSpeed: 3.5
+  _responseSeconds: 0.022
+  _motorForce: 355
+  _distributedDrive: 0.88
+  _motorIntegralGain: 410
+  _supportCenterStiffness: 20
+  _airForce: 140
+  _airBalanceFraction: 1
+  _airLegStrength: 1
+  _airYawBalanceFraction: 1
+  _useStableAirPose: 1
+  _airTurnRadiansPerSecond: 2.8
   _structuralAbortDistance: 0.08
-  _uprightStiffness: 360
-  _uprightDamping: 40
-  _uprightTorque: 100
-  _turnTorque: 15
-  _cadence: 3.2
-  _stepLength: 0.13
-  _footClearance: 0.07
-  _takeoffSpeed: 2.6
-  _jumpImpulseCap: 36
+  _uprightStiffness: 8100
+  _uprightDamping: 330
+  _uprightTorque: 740
+  _turnTorque: 180
+  _headingStiffness: 900
+  _headingDamping: 65
+  _groundTurnRadiansPerSecond: 4.2
+  _cadence: 3.05
+  _strafeCadence: 3.15
+  _stepLength: 0.052
+  _footClearance: 0.048
+  _useContinuousGait: 1
+  _supportGraceSeconds: 0.08
+  _moveAcceleration: 13.5
+  _swingPhaseFraction: 0.445
+  _slowWalkLiftFraction: 0.72
+  _earlyFootLift: 0.19
+  _lateralGatherLift: 0.012
+  _swingSteering: 0.72
+  _backwardReachReduction: 0.16
+  _restartStrideOnLanding: 0
+  _armFollowStride: 53
+  _turnArmSwing: 4
+  _turnStepShortening: 0.08
+  _turnSupport: 0.8
+  _useStandingPose: 1
+  _standingKneeDegrees: 11
+  _restWeightShiftDegrees: 2.5
+  _stanceHeightReduction: 0.025
+  _levelMovingSoles: 1
+  _jumpCrouchSeconds: 0.125
+  _jumpCrouchKneeDegrees: 65
+  _jumpBrakingResponseSeconds: 0.08
+  _preserveJumpMovement: 1
+  _runningJumpCrouchKneeDegrees: 46
+  _airFootLeadSeconds: 0.011
+  _movingAirKneeDegrees: 18
+  _jumpExtensionFraction: 0.23
+  _jumpTuckDegrees: 34
+  _landingGaitSeconds: 0.13
+  _takeoffSpeed: 1.95
+  _jumpImpulseCap: 48
   _fallAngle: 60
-  _swingFootStiffness: 600
-  _swingFootDamping: 22
-  _swingFootForceCap: 90
+  _autoStand: 1
+  _legSmoothingSeconds: 0.008
+  _legAlignment: 0.95
+  _reverseAcceleration: 13
+  _directionChangeAcceleration: 25
+  _backpedalLean: 0.75
+  _strafeLift: 0.013
+  _strafeDriftGain: 200
+  _strideDriveSeconds: 0.01
+  _runningKneeDamping: 24
+  _swingFootStiffness: 1700
+  _swingFootDamping: 24
+  _swingFootForceCap: 180
+  _swingFootVelocityTracking: 0.38
+  _worldPosture: 1
+  _travelLean: 0.6
+  _strafeTorsoYaw: 8
+  _postureResponse: 0.09
+  _stanceDampingSeconds: 0.065
+  _actionTorsoTorqueCap: 180
+  _passiveJointDamping: 1
+  _passiveJointTorqueCap: 8

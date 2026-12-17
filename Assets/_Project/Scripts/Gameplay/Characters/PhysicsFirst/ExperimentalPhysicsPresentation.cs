@@ -27,6 +27,10 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         private RuntimeCorrectives _correctives;
         public int ActiveCorrectives => _correctives?.ActiveCount ?? 0;
         private readonly Pose[] _presented = new Pose[15];
+        private readonly Pose[] _legSamples = new Pose[15];
+        private readonly Pose[] _smoothLegs = new Pose[15];
+        private uint _sampleGeneration;
+        private bool _hasLegSamples;
         public int BindingCount => _bindings.Length;
         private void Awake()
         {
@@ -36,11 +40,15 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             if (_correctiveSource != null) { _correctives = new RuntimeCorrectives(_correctiveSource, _skin, _bindings); }
             for (var i = 0; i < _skin.sharedMesh.blendShapeCount; i++) { _skin.SetBlendShapeWeight(i, 0); }
         }
+        private void OnDisable() { _hasLegSamples = false; }
         private void LateUpdate() { Present(); }
-        public void Present(bool physicalSnapshot = false)
+        public void Present(bool physicalSnapshot = false) => PresentPose(physicalSnapshot, Time.deltaTime);
+
+        private void PresentPose(bool physicalSnapshot, float dt)
         {
             if (_simulation == null || _bindings.Length != 22) { return; }
             for (var i = 0; i < 15; i++) { _presented[i] = physicalSnapshot ? _simulation.GetPhysicalBodyPose(i) : _simulation.GetPresentedBodyPose(i); }
+            if (!physicalSnapshot) { SmoothLegs(dt); }
             // Builder orders parents before children. Clavicles/tail retain original local rest transforms.
             foreach (var binding in _bindings)
             {
@@ -51,7 +59,50 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             }
             _correctives?.Evaluate();
         }
+
+        private void SmoothLegs(float dt)
+        {
+            var seconds = _simulation.LegSmoothingSeconds;
+            // Keep interpolation history across toe-off, flight, landing and recovery.
+            // Only a lifecycle reset or suspension invalidates the sampled poses.
+            if (seconds <= 0 || !_simulation.MotionActive || !_simulation.isActiveAndEnabled)
+            {
+                _hasLegSamples = false;
+                return;
+            }
+
+            // Filter relative to the moving pelvis so travelling at speed never pulls both feet behind the body.
+            var origin = _presented[0].position;
+            var seed = !_hasLegSamples || _sampleGeneration != _simulation.Generation;
+            var blend = seed ? 1f : 1 - Mathf.Exp(-dt / seconds);
+            for (var i = 1; i < _presented.Length; i++)
+            {
+                if (!_simulation.IsLegBody(i)) { continue; }
+                var pose = _presented[i];
+                pose.position -= origin;
+                if (seed)
+                {
+                    _legSamples[i] = _smoothLegs[i] = pose;
+                    continue;
+                }
+                _legSamples[i] = BlendLegPose(_legSamples[i], pose, blend);
+                _smoothLegs[i] = BlendLegPose(_smoothLegs[i], _legSamples[i], blend);
+                // Keep the paw on its interpolated contact even when render and physics
+                // rates differ. Only soften small high-frequency changes around that pose.
+                var residual = _smoothLegs[i].position - pose.position;
+                // Leave 0.02 mm for world/local transform rounding within the arena.
+                const float maxCorrection = .00798f;
+                _presented[i].position += Vector3.ClampMagnitude(residual, maxCorrection);
+                _presented[i].rotation = Quaternion.RotateTowards(pose.rotation, _smoothLegs[i].rotation, 3f);
+            }
+            _sampleGeneration = _simulation.Generation;
+            _hasLegSamples = true;
+        }
+
+        private static Pose BlendLegPose(Pose previous, Pose next, float blend) =>
+            new(Vector3.Lerp(previous.position, next.position, blend), Quaternion.Slerp(previous.rotation, next.rotation, blend));
 #if UNITY_EDITOR
+        public void PresentTestFrame(float dt) { PresentPose(false, dt); }
         public void Bind(CharacterSimulation simulation, SkinnedMeshRenderer skin, Binding[] bindings)
         { _simulation = simulation; _skin = skin; _bindings = bindings; }
         public void BindCorrectiveSource(TextAsset source) { _correctiveSource = source; }

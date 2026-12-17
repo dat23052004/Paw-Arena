@@ -14,10 +14,8 @@ namespace PawArena.Editor.PhysicsFirst
     public static class R06ExperimentalMotionBuilder
     {
         public const string PrefabPath = "Assets/_Project/Prefabs/Characters/Cat/R06/PhysicsFirst/PF_Cat_R06_MotionExperimental.prefab";
-        public const string ScenePath = "Assets/_Project/Scenes/Tests/PawArena_R06_MotionExperimental.unity";
         public const string ProfilePath = "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/MotionExperimental.asset";
 
-        [MenuItem("Tools/Paw Arena/R06 Physics/Build EXPERIMENTAL Motion Sandbox")]
         public static void Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) { throw new InvalidOperationException("Exit Play Mode before building."); }
@@ -71,36 +69,9 @@ namespace PawArena.Editor.PhysicsFirst
             if (correctives == null) { throw new InvalidOperationException("Export authoritative corrective profile first."); }
             presentation.BindCorrectiveSource(correctives);
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
-            var bottom = root.GetComponentsInChildren<Collider>().Min(c => c.bounds.min.y);
-            root.transform.position = Vector3.up * (.003f - bottom);
-            var ground = GameObject.CreatePrimitive(PrimitiveType.Cube); ground.name = "PrototypeGround";
-            ground.transform.SetPositionAndRotation(new Vector3(0, -.2f, 0), Quaternion.identity); ground.transform.localScale = new Vector3(25, .4f, 25);
-            Undo.RegisterCreatedObjectUndo(ground, "Create sandbox ground");
-            for (var i = 0; i < 3; i++)
-            {
-                var prop = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                prop.name = new[] { "Light_0.5kg", "Medium_3kg", "Heavy_18kg" }[i];
-                prop.transform.position = new Vector3((i - 1) * 1.1f, .5f, 1.5f);
-                prop.transform.localScale = new Vector3(.5f, 1, .45f);
-                var body = prop.AddComponent<Rigidbody>(); body.mass = new[] { .5f, 3f, 18f }[i];
-                body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
-                prop.AddComponent<PhysicalGrabbable>(); Undo.RegisterCreatedObjectUndo(prop, "Create physical interaction load");
-            }
-            var camera = new GameObject("PrototypeCamera").AddComponent<Camera>(); camera.tag = "MainCamera";
-            camera.transform.position = new Vector3(3.6f, 3, -5); camera.transform.LookAt(Vector3.up);
-            var light = new GameObject("PrototypeLight").AddComponent<Light>(); light.type = LightType.Directional; light.intensity = 2;
-            light.transform.rotation = Quaternion.Euler(40, -30, 0);
-            Undo.RegisterCreatedObjectUndo(camera.gameObject, "Create sandbox camera");
-            Undo.RegisterCreatedObjectUndo(light.gameObject, "Create sandbox light");
-            Undo.AddComponent<ExperimentalMotionControls>(root).Bind(simulation, camera, registry.Renderer, previews);
-            EditorSceneManager.SaveScene(scene, ScenePath); AssetDatabase.SaveAssets();
-            Directory.CreateDirectory(R06PhysicsRigBuilder.Output);
-            File.WriteAllText(R06PhysicsRigBuilder.Output + "/Experimental_Motion_Assets.json", JsonUtility.ToJson(new AssetReport
-            { prefab = PrefabPath, scene = ScenePath, profile = ProfilePath, bodies = physical.Length, bindings = bindings.Length }, true));
-            Debug.Log("R06 experimental motion sandbox saved. NOT a phase-pass or complete action-system claim.");
+            AssetDatabase.SaveAssets();
+            UnityEngine.Object.DestroyImmediate(root);
         }
         private static int Depth(Transform bone) { var depth = 0; while (bone.parent != null) { depth++; bone = bone.parent; } return depth; }
-        [Serializable] private sealed class AssetReport
-        { public string status = "EXPERIMENTAL_NOT_ACCEPTED", prefab, scene, profile; public int bodies, bindings; }
     }
 }

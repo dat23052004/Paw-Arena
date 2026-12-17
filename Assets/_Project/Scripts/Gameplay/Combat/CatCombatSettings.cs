@@ -14,23 +14,16 @@ namespace PawArena.Gameplay.Combat
         [SerializeField] private float _ringOutY = -3;
 
         [Header("Punch")]
-        [SerializeField, Min(.1f)] private float _punchSeconds = .34f;
-        [SerializeField, Min(0)] private float _punchContactStart = .105f;
-        [SerializeField, Min(0)] private float _punchContactEnd = .17f;
-        [SerializeField, Min(.1f)] private float _punchRange = 1.45f;
-        [SerializeField, Range(10, 180)] private float _punchAngle = 100;
         [SerializeField, Min(0)] private float _punchDamage = 6;
-        [SerializeField, Min(0)] private float _punchImpulse = 1.6f;
+        [SerializeField, Min(0)] private float _punchImpulse = 2.6f;
         [SerializeField, Min(0)] private float _punchLiftImpulse = .35f;
-        [SerializeField, Min(0)] private float _comboBufferSeconds = .14f;
 
         [Header("Grab / throw")]
-        [SerializeField, Min(.1f)] private float _grabRange = 1.7f;
-        [SerializeField, Min(.1f)] private float _grabWindupSeconds = .4f;
-        [SerializeField, Min(.1f)] private float _holdSeconds = 3;
-        [SerializeField, Min(.1f)] private float _liftSeconds = .75f;
-        [SerializeField, Min(.1f)] private float _gripDistance = 1;
-        [SerializeField, Min(.1f)] private float _carryHeight = .75f;
+        [SerializeField, Range(.5f, 1)] private float _carrySpeedScale = .8f;
+        [SerializeField, Range(1, 2)] private float _carryDriveScale = 1.4f;
+        [SerializeField, Range(2, 12)] private int _strugglePresses = 6;
+        [SerializeField, Min(.2f)] private float _struggleResetSeconds = .85f;
+        [SerializeField, Min(0)] private float _escapeGraceSeconds = .85f;
         [SerializeField, Min(.1f)] private float _throwImpulse = 6;
 
         [Header("Abilities")]
@@ -51,21 +44,14 @@ namespace PawArena.Gameplay.Combat
         public float KnockoutSeconds => _knockoutSeconds;
         public float HitImmunitySeconds => _hitImmunitySeconds;
         public float RingOutY => _ringOutY;
-        public float PunchSeconds => _punchSeconds;
-        public float PunchContactStart => _punchContactStart;
-        public float PunchContactEnd => _punchContactEnd;
-        public float PunchRange => _punchRange;
-        public float PunchAngle => _punchAngle;
         public float PunchDamage => _punchDamage;
         public float PunchImpulse => _punchImpulse;
         public float PunchLiftImpulse => _punchLiftImpulse;
-        public float ComboBufferSeconds => _comboBufferSeconds;
-        public float GrabRange => _grabRange;
-        public float GrabWindupSeconds => _grabWindupSeconds;
-        public float HoldSeconds => _holdSeconds;
-        public float LiftSeconds => _liftSeconds;
-        public float GripDistance => _gripDistance;
-        public float CarryHeight => _carryHeight;
+        public float CarrySpeedScale => _carrySpeedScale;
+        public float CarryDriveScale => _carryDriveScale;
+        public int StrugglePresses => _strugglePresses;
+        public float StruggleResetSeconds => _struggleResetSeconds;
+        public float EscapeGraceSeconds => _escapeGraceSeconds;
         public float ThrowImpulse => _throwImpulse;
 
         public CatAbilityTuning Ability(CatCombatAbility ability) => ability switch
@@ -83,12 +69,5 @@ namespace PawArena.Gameplay.Combat
             CatCombatAbility.WindShurikens => _windShurikens,
             _ => _dash
         };
-
-        private void OnValidate()
-        {
-            _punchContactStart = Mathf.Clamp(_punchContactStart, 0, _punchSeconds - .02f);
-            _punchContactEnd = Mathf.Clamp(_punchContactEnd, _punchContactStart + .01f, _punchSeconds);
-            _comboBufferSeconds = Mathf.Clamp(_comboBufferSeconds, 0, _punchSeconds);
-        }
     }
 }

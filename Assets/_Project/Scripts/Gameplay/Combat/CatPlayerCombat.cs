@@ -1,6 +1,7 @@
 using System;
 using PawArena.Gameplay.Characters;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace PawArena.Gameplay.Combat
 {
@@ -10,55 +11,45 @@ namespace PawArena.Gameplay.Combat
     public sealed class CatPlayerCombat : MonoBehaviour
     {
         private const int TargetCapacity = 16;
-        private const string GrabIdleClip = "Cat_Grab";
-        private const string LiftClip = "Cat_Lift";
 
-        [SerializeField] private CatCombatSettings _settings;
+        private CatCombatSettings Settings => _actor != null ? _actor.Settings : null;
         [SerializeField] private CatCombatant _actor;
-        [SerializeField] private CatAnimationController _animation;
         [SerializeField] private CatCombatEffects _effects;
         [SerializeField] private CatCombatAbility _selectedAbility = CatCombatAbility.Dash;
         [SerializeField] private bool _abilitiesEnabled;
 
         private readonly float[] _cooldowns = new float[11];
-        private readonly EntityId[] _hitIds = new EntityId[TargetCapacity];
-        private readonly Collider[] _environmentHits = new Collider[64];
+        private readonly Rigidbody[] _hitBodies = new Rigidbody[TargetCapacity];
+        private readonly RaycastHit[] _obstacles = new RaycastHit[32];
+        private readonly Collider[] _environmentHits = new Collider[256];
         private float _actionElapsed;
-        private float _holdElapsed;
-        private float _anchorVisualRemaining;
-        private float _stepDelta;
+        private float _liftStartHeight;
+        private bool _throwQueued;
         private int _hitCount;
-        private int _punchSequence;
         private bool _attackHeld;
         private bool _attackRequested;
         private bool _liftRequested;
+        private bool _liftHeld;
         private bool _abilityRequested;
         private bool _grabHeld;
         private bool _queuedPunch;
         private bool _actionTriggered;
         private bool _secondTrigger;
         private bool _initialized;
-        private bool _punchUsesLeftArm;
-        private Vector3 _punchAimPoint;
         private CatCombatAbility _castingAbility;
         private CatCombatant _abilityTarget;
 
         public CatCombatAbility SelectedAbility => _selectedAbility;
         /// <summary>Gets whether this actor may request retained abilities.</summary>
         public bool AbilitiesEnabled => _abilitiesEnabled;
-        /// <summary>Gets which arm presents the current punch.</summary>
-        public bool PunchUsesLeftArm => _punchUsesLeftArm;
-        /// <summary>Gets the current world-space target used by the procedural punch pose.</summary>
-        public Vector3 PunchAimPoint => _punchAimPoint;
-        /// <summary>Gets the normalized contact time inside the punch action.</summary>
-        public float PunchContactNormalized => _settings == null
-            ? .35f
-            : Mathf.Clamp01(_settings.PunchContactStart / Mathf.Max(.01f, _settings.PunchSeconds));
+        private IPhysicalActor Rig => _actor.Motor.PhysicalActor;
+        public bool AcceptsBodyImpact => isActiveAndEnabled && _actor.Phase == CatCombatPhase.Ability &&
+            _actionTriggered && _castingAbility is CatCombatAbility.Dash or CatCombatAbility.Pounce;
         public float SelectedCooldown => _cooldowns[(int)_selectedAbility];
         /// <summary>Gets the total configured cooldown for the selected ability.</summary>
-        public float SelectedCooldownDuration => _settings == null
+        public float SelectedCooldownDuration => Settings == null
             ? 0f
-            : Mathf.Max(0f, _settings.Ability(_selectedAbility).Cooldown);
+            : Mathf.Max(0f, Settings.Ability(_selectedAbility).Cooldown);
 
         /// <summary>Gets the selected cooldown as a zero-to-one value for presentation.</summary>
         public float SelectedCooldownNormalized => SelectedCooldownDuration <= 0f
@@ -66,19 +57,21 @@ namespace PawArena.Gameplay.Combat
             : Mathf.Clamp01(SelectedCooldown / SelectedCooldownDuration);
 
         public bool CanMove => _actor != null && _actor.CanMove;
+        public bool IsHeld => _actor != null && _actor.Holder != null;
+        public int StruggleCount => _actor.StruggleCount;
+        public int StruggleGoal => Settings.StrugglePresses;
+        public void Struggle(Vector2Int direction) => _actor.TryStruggle(direction);
         public bool CanTurn => _actor != null && _actor.CanTurn;
         public float ActionNormalizedTime
         {
             get
             {
-                if (_actor == null || _settings == null) { return 0; }
+                if (_actor == null || Settings == null) { return 0; }
+                if (_actor.Phase == CatCombatPhase.Punch) { return Rig.PunchProgress; }
                 var duration = _actor.Phase switch
                 {
-                    CatCombatPhase.Punch => _settings.PunchSeconds,
-                    CatCombatPhase.Grab => _settings.GrabWindupSeconds,
-                    CatCombatPhase.Lifting => _settings.LiftSeconds,
-                    CatCombatPhase.Throwing => .45f,
-                    CatCombatPhase.Ability => _settings.Ability(_castingAbility).CastSeconds,
+                    CatCombatPhase.Throwing => .2f,
+                    CatCombatPhase.Ability => Settings.Ability(_castingAbility).CastSeconds,
                     _ => 1
                 };
                 return Mathf.Clamp01(_actionElapsed / Mathf.Max(.01f, duration));
@@ -92,15 +85,15 @@ namespace PawArena.Gameplay.Combat
         private void OnDisable()
         {
             ClearInput();
-            _animation?.ClearStance();
-            _actor?.Motor?.SetMovementControl(true);
+            _effects?.ClearEffects();
+            if (_actor != null && _actor.Motor != null) { _actor.ReleaseHeld(Vector3.zero); }
         }
 
         /// <summary>Idempotent setup for scene play and deterministic tests.</summary>
         public void Initialize()
         {
             if (_initialized) { return; }
-            if (_settings == null || _actor == null || _animation == null || _effects == null)
+            if (Settings == null || _actor == null || _effects == null)
             {
                 Debug.LogError($"{nameof(CatPlayerCombat)} has missing references.", this);
                 enabled = false;
@@ -112,13 +105,26 @@ namespace PawArena.Gameplay.Combat
         }
 
         /// <summary>Queues one primary attack edge. Carrying converts it into a throw.</summary>
-        public void RequestAttack()
+        public void RequestAttack(bool repeatWhileHeld = false)
         {
             if (PrimaryInteraction != null && PrimaryInteraction(this)) { return; }
             _attackRequested = true;
+            // Only an unconsumed punch press can start auto-repeat. A throw or an
+            // equipment interaction must not turn into a punch when control returns.
+            if (repeatWhileHeld && _actor.Phase is CatCombatPhase.Free or CatCombatPhase.Punch)
+            { _attackHeld = true; }
         }
 
-        /// <summary>Supplies automatic attack intent for non-device owners such as bots.</summary>
+        /// <summary>Requests a specific free hand. Primary attacks alternate starting with the left.</summary>
+        public bool RequestPunch(int side)
+        {
+            Initialize();
+            if (!_initialized || !isActiveAndEnabled || !Rig.TryPunch(side)) { return false; }
+            if (_actor.Phase == CatCombatPhase.Free) { BeginAction(CatCombatPhase.Punch); }
+            return true;
+        }
+
+        /// <summary>Supplies continuous attack intent or ends it on release.</summary>
         public void SetAttackHeld(bool held) => _attackHeld = held;
 
         /// <summary>Map-owned nearby interaction may consume a primary press before punching.</summary>
@@ -126,6 +132,9 @@ namespace PawArena.Gameplay.Combat
 
         /// <summary>Supplies the continuous grab intent from the held right mouse button.</summary>
         public void SetGrabHeld(bool held) => _grabHeld = held;
+
+        /// <summary>Raise free hands while Shift is held, including before making contact.</summary>
+        public void SetLiftHeld(bool held) => _liftHeld = held;
 
         /// <summary>Queues a lift edge from Left Shift for the currently held target.</summary>
         public void RequestLift() => _liftRequested = true;
@@ -147,12 +156,9 @@ namespace PawArena.Gameplay.Combat
         public void ResetForRespawn()
         {
             ClearInput();
+            _effects.ClearEffects();
             Array.Clear(_cooldowns, 0, _cooldowns.Length);
             _actionElapsed = 0f;
-            _holdElapsed = 0f;
-            _anchorVisualRemaining = 0f;
-            _punchSequence = 0;
-            _punchAimPoint = transform.position + transform.forward * _settings.PunchRange + Vector3.up * .92f;
             _abilityTarget = null;
         }
 
@@ -202,17 +208,17 @@ namespace PawArena.Gameplay.Combat
         /// <summary>Clears device intent and safely drops a held target.</summary>
         public void ClearInput()
         {
-            _attackHeld = _attackRequested = _liftRequested = _abilityRequested = _grabHeld = _queuedPunch = false;
+            _actor?.Motor?.PhysicalActor?.DropGrips();
+            _throwQueued = false;
+            _attackHeld = _attackRequested = _liftHeld = _liftRequested = _abilityRequested = _grabHeld = _queuedPunch = false;
         }
 
         /// <summary>Advances action windows and resolves validated contacts.</summary>
         public void Step(float delta)
         {
             Initialize();
-            if (!_initialized || !float.IsFinite(delta) || delta <= 0) { return; }
-            _stepDelta = delta;
+            if (!_initialized || _actor.Motor.Suspended || !float.IsFinite(delta) || delta <= 0) { return; }
             for (var i = 0; i < _cooldowns.Length; i++) { _cooldowns[i] = Mathf.Max(0, _cooldowns[i] - delta); }
-            UpdateAnchorVisual(delta);
 
             if (_actor.Phase == CatCombatPhase.Ability)
             {
@@ -223,6 +229,8 @@ namespace PawArena.Gameplay.Combat
                 return;
             }
 
+            if (_actor.IsKnockedOut || _actor.Phase == CatCombatPhase.HitStun)
+            { _queuedPunch = _attackHeld = false; }
             if (_actor.IsKnockedOut)
             {
                 if (_abilityRequested && _selectedAbility == CatCombatAbility.NineLives) { TryActivateAbility(); }
@@ -265,96 +273,75 @@ namespace PawArena.Gameplay.Combat
 
         private void TickPunch()
         {
-            if (_attackRequested || (_attackHeld &&
-                _actionElapsed >= _settings.PunchSeconds - _settings.ComboBufferSeconds))
+            _queuedPunch |= _attackRequested;
+            if (Rig.PunchActive)
             {
-                _queuedPunch = true;
+                if ((_queuedPunch || _attackHeld) && Rig.TryPunch())
+                {
+                    _queuedPunch = false;
+                    BeginAction(CatCombatPhase.Punch);
+                }
+                return;
             }
-            // Resolve when the simulation crosses the contact marker; a long frame must not skip the hit entirely.
-            if (!_actionTriggered && _actionElapsed >= _settings.PunchContactStart)
-            {
-                _actionTriggered = true;
-                HitCone(_settings.PunchRange, _settings.PunchAngle, _settings.PunchDamage * _actor.DamageMultiplier,
-                    _settings.PunchImpulse * _actor.DamageMultiplier, _settings.PunchLiftImpulse);
-            }
-            if (_actionElapsed < _settings.PunchSeconds) { return; }
-            if (_queuedPunch) { BeginPunch(); }
-            else
-            {
-                _animation.ClearAction();
-                if (_grabHeld) { BeginAction(CatCombatPhase.Grab); }
-                else { _actor.SetPhase(CatCombatPhase.Free); }
-            }
+            if (_queuedPunch || _attackHeld) { BeginPunch(); }
+            else { BeginAction(_grabHeld ? CatCombatPhase.Grab : CatCombatPhase.Free); }
         }
 
         private void TickGrab()
         {
             if (_attackRequested) { BeginPunch(); return; }
-            if (!_grabHeld) { _actor.SetPhase(CatCombatPhase.Free); return; }
-            if (_actionElapsed < _settings.GrabWindupSeconds) { return; }
-            var target = FindTarget(_settings.GrabRange, 110);
-            if (target != null && _actor.TryHold(target)) { _holdElapsed = 0; }
-            // Keep the grab stance active while RMB remains held. Returning to Free here made
-            // movement lock/unlock every frame and repeatedly blended Idle/Run under the pose.
+            if (!_grabHeld) { _actor.SetPhase(CatCombatPhase.Free); }
+        }
+
+        private bool MaintainGrip()
+        {
+            if (_grabHeld && _actor.Held != null) { return true; }
+            _actor.ReleaseHeld(Vector3.zero);
+            return false;
         }
 
         private void TickHolding()
         {
-            _holdElapsed += _stepDelta;
-            if (!_grabHeld || _holdElapsed >= _settings.HoldSeconds) { _actor.ReleaseHeld(Vector3.zero); return; }
-            if (_liftRequested && _actor.Held != null)
-            {
-                BeginAction(CatCombatPhase.Lifting);
-                _actor.Held.SetPhase(CatCombatPhase.Carried);
-            }
+            if (!MaintainGrip()) { return; }
+            if (!_liftRequested && !_liftHeld) { return; }
+            _throwQueued = false;
+            _liftStartHeight = _actor.Held.Motor.PhysicalActor.Pelvis.position.y - Rig.Pelvis.position.y;
+            BeginAction(CatCombatPhase.Lifting);
         }
 
         private void TickLifting()
         {
-            if (!_grabHeld || _actor.Held == null) { _actor.ReleaseHeld(Vector3.zero); return; }
-            if (_actionElapsed >= _settings.LiftSeconds) { _actor.SetPhase(CatCombatPhase.Carrying); }
+            if (!MaintainGrip()) { return; }
+            _throwQueued |= _attackRequested;
+            if (!Rig.Lifting || _actor.Held.Motor.PhysicalActor.Pelvis.position.y - Rig.Pelvis.position.y < _liftStartHeight + .04f)
+            { return; }
+            BeginAction(CatCombatPhase.Carrying);
+            _actor.Held.SetPhase(CatCombatPhase.Carried);
         }
 
         private void TickCarrying()
         {
-            _holdElapsed += _stepDelta;
-            if (!_grabHeld || _holdElapsed >= _settings.HoldSeconds) { _actor.ReleaseHeld(Vector3.zero); return; }
-            if (_attackRequested) { BeginAction(CatCombatPhase.Throwing); }
+            if (!MaintainGrip()) { return; }
+            if (!Rig.Lifting)
+            {
+                _actor.Held.SetPhase(CatCombatPhase.Held);
+                BeginAction(CatCombatPhase.Lifting);
+                return;
+            }
+            if (_attackRequested || _throwQueued) { BeginAction(CatCombatPhase.Throwing); }
         }
 
         private void TickThrowing()
         {
-            if (!_actionTriggered && _actionElapsed >= .2f)
-            {
-                _actionTriggered = true;
-                var target = _actor.Held;
-                if (target != null)
-                {
-                    _actor.ReleaseHeld(Vector3.zero);
-                    target.ReceiveHit(_actor, _settings.PunchDamage,
-                        transform.forward * _settings.ThrowImpulse + Vector3.up * 2.5f);
-                }
-            }
-            if (_actionElapsed >= .45f) { _actor.SetPhase(CatCombatPhase.Free); }
+            if (_actionElapsed < .2f) { return; }
+            _actor.ReleaseHeld(Rig.Lifting ? transform.forward * Settings.ThrowImpulse + Vector3.up * 2.5f : Vector3.zero);
         }
 
         private void BeginPunch()
         {
             _queuedPunch = false;
-            SelectPunchPresentation();
-            BeginAction(CatCombatPhase.Punch);
-            _animation.PlayAction("Cat_Punch", _settings.PunchSeconds, false);
-        }
-
-        private void SelectPunchPresentation()
-        {
-            _punchUsesLeftArm = (_punchSequence & 1) == 0;
-            _punchSequence++;
-
-            var target = FindTarget(_settings.PunchRange, _settings.PunchAngle);
-            _punchAimPoint = target != null
-                ? target.transform.position + Vector3.up * .92f
-                : transform.position + transform.forward * _settings.PunchRange + Vector3.up * .92f;
+            Rig.SetStance(false, false);
+            BeginAction(Rig.TryPunch() ? CatCombatPhase.Punch : CatCombatPhase.Free);
         }
 
         private bool TryActivateAbility()
@@ -377,7 +364,9 @@ namespace PawArena.Gameplay.Combat
                 if (!_actor.CanAct) { return false; }
                 if (ability is CatCombatAbility.Pounce)
                 {
-                    target = FindTarget(_settings.Ability(ability).Range, 130);
+                    var pounce = Settings.Ability(ability);
+                    var travel = pounce.Power * Mathf.Max(0, pounce.CastSeconds - .3f);
+                    target = FindTarget(Mathf.Min(pounce.Range, travel), 130);
                     if (target == null || !_actor.Motor.Grounded) { return false; }
                 }
                 if (ability == CatCombatAbility.Stomp && !_actor.Motor.Grounded) { return false; }
@@ -385,26 +374,24 @@ namespace PawArena.Gameplay.Combat
             }
             _castingAbility = ability;
             _abilityTarget = target;
-            _cooldowns[(int)ability] = _settings.Ability(ability).Cooldown;
+            _cooldowns[(int)ability] = Settings.Ability(ability).Cooldown;
             _actionElapsed = 0;
             _actionTriggered = _secondTrigger = false;
             _hitCount = 0;
-            _animation.PlayAction(AbilityClip(ability), _settings.Ability(ability).CastSeconds, false);
             AbilityUsed?.Invoke(ability);
             return true;
         }
 
         private void TickAbility()
         {
-            var tuning = _settings.Ability(_castingAbility);
+            var tuning = Settings.Ability(_castingAbility);
             switch (_castingAbility)
             {
                 case CatCombatAbility.Dash:
                     TriggerOnce(.13f, () =>
                     {
-                        _actor.Motor.SetMovementControl(false);
-                        _actor.Body.linearVelocity = transform.forward * tuning.Power + Vector3.up * _actor.Body.linearVelocity.y;
-                        HitCone(tuning.Range, 80, 18, tuning.Power * .5f);
+                        Rig.ApplyVelocityChange(transform.forward * tuning.Power -
+                            Vector3.ProjectOnPlane(_actor.Body.linearVelocity, Vector3.up));
                     });
                     break;
                 case CatCombatAbility.NineLives:
@@ -424,17 +411,13 @@ namespace PawArena.Gameplay.Combat
                     TriggerOnce(.3f, () =>
                     {
                         if (_abilityTarget == null) { return; }
-                        var direction = Vector3.ProjectOnPlane(_abilityTarget.transform.position - transform.position, Vector3.up).normalized;
-                        _actor.Body.rotation = Quaternion.LookRotation(direction);
-                        _actor.Body.linearVelocity = direction * tuning.Power + Vector3.up * 6;
-                        _animation.PlayAction("Cat_Ability_Pounce_Air", Mathf.Max(.1f, tuning.CastSeconds - .3f), true);
+                        var offset = Vector3.ProjectOnPlane(_abilityTarget.Body.position - _actor.Body.position, Vector3.up);
+                        // Aim the ballistic arc at the target's feet. Close pounces have a
+                        // shallow trajectory and the same horizontal speed as distant ones.
+                        var flight = Mathf.Clamp(offset.magnitude / Mathf.Max(.1f, tuning.Power), .2f, .68f);
+                        var rise = Mathf.Abs(Physics.gravity.y) * flight * .5f;
+                        Rig.ApplyVelocityChange(offset.normalized * tuning.Power + Vector3.up * rise - _actor.Body.linearVelocity);
                     });
-                    if (_actionElapsed >= .34f && _abilityTarget != null && !WasHit(_abilityTarget) &&
-                        Vector3.Distance(transform.position, _abilityTarget.transform.position) <= 2)
-                    {
-                        MarkHit(_abilityTarget);
-                        _abilityTarget.ReceiveHit(_actor, 32, transform.forward * 10 + Vector3.up * 2);
-                    }
                     break;
                 case CatCombatAbility.Anchor:
                 case CatCombatAbility.Catnip:
@@ -443,7 +426,11 @@ namespace PawArena.Gameplay.Combat
                         () => _actor.ApplyBuff(_castingAbility, tuning.Duration));
                     break;
                 case CatCombatAbility.Stomp:
-                    TriggerOnce(.43f, () => HitArea(tuning.Range, 28, tuning.Power));
+                    if (!_actionTriggered && _actionElapsed >= .43f && Rig.TryGetFootContact(out var ground))
+                    {
+                        _actionTriggered = true;
+                        Stomp(ground + Vector3.up * .08f, tuning.Range, tuning.Power);
+                    }
                     break;
                 case CatCombatAbility.Hairball:
                     TriggerOnce(.33f, () => _effects.SpawnPuddle(_actor,
@@ -459,15 +446,7 @@ namespace PawArena.Gameplay.Combat
                     break;
             }
             if (_actionElapsed < tuning.CastSeconds) { return; }
-            if (_castingAbility == CatCombatAbility.Dash) { _actor.Motor.SetMovementControl(true); }
             _actor.SetPhase(CatCombatPhase.Free);
-            if (_castingAbility == CatCombatAbility.Pounce && _actor.Motor.Grounded)
-            { _animation.PlayAction("Cat_Ability_Pounce_Land", .5f, false); }
-            if (_castingAbility == CatCombatAbility.Anchor)
-            {
-                _anchorVisualRemaining = tuning.Duration;
-                _animation.PlayAction("Cat_Ability_Anchor_Hold", tuning.Duration, true);
-            }
         }
 
         private void TriggerOnce(float time, Action action)
@@ -477,61 +456,82 @@ namespace PawArena.Gameplay.Combat
             action();
         }
 
-        private void HitCone(float range, float angle, float damage, float impulse, float liftImpulse = 1.2f)
+        // Called only after the arm has validated the contact tick, strike ID and impact speed.
+        public void OnPunchContact(Rigidbody body, Vector3 point)
         {
-            HitEnvironment(range, angle, damage, impulse, liftImpulse);
-            var actors = CatCombatant.Active;
-            for (var i = 0; i < actors.Count; i++)
+            if (!isActiveAndEnabled || _actor.IsKnockedOut || _actor.Phase == CatCombatPhase.HitStun) { return; }
+            var root = CatLocomotion.ResolveActorBody(body);
+            if (root == null || root == _actor.Body) { return; }
+            // The hand already validated and deduplicated this strike. Close strikes
+            // have little run-up, so supplement the collision through the target rig.
+            var damage = Settings.PunchDamage * _actor.DamageMultiplier;
+            if (root.TryGetComponent<CatCombatant>(out var target))
             {
-                var target = actors[i];
-                if (!IsTargetInCone(target, range, angle) || WasHit(target)) { continue; }
-                MarkHit(target);
-                var direction = Vector3.ProjectOnPlane(target.transform.position - transform.position, Vector3.up).normalized;
-                target.ReceiveHit(_actor, damage, direction * impulse + Vector3.up * liftImpulse);
+                var offset = Vector3.ProjectOnPlane(root.position - _actor.Body.position, Vector3.up);
+                var direction = offset.sqrMagnitude > .001f ? offset.normalized : transform.forward;
+                var close = 1 - Mathf.InverseLerp(.55f, .95f, offset.magnitude);
+                var push = Settings.PunchImpulse * (1 + .25f * close);
+                target.ReceiveHit(_actor, damage, direction * push + Vector3.up * Settings.PunchLiftImpulse);
             }
+            else if (root.TryGetComponent<ICombatImpactReceiver>(out var receiver)) { receiver.ApplyImpact(point, Vector3.zero, damage); }
         }
 
-        private void HitArea(float range, float damage, float impulse)
+        public void OnBodyImpact(Rigidbody body, Vector3 point)
         {
-            HitEnvironment(range, 360f, damage, impulse);
-            var actors = CatCombatant.Active;
-            for (var i = 0; i < actors.Count; i++)
-            {
-                var target = actors[i];
-                if (target == null || target == _actor || WasHit(target)) { continue; }
-                var offset = Vector3.ProjectOnPlane(target.transform.position - transform.position, Vector3.up);
-                if (offset.sqrMagnitude > range * range) { continue; }
-                MarkHit(target);
-                target.ReceiveHit(_actor, damage, offset.normalized * impulse + Vector3.up * 4);
-            }
+            if (!AcceptsBodyImpact) { return; }
+            if (_castingAbility == CatCombatAbility.Dash)
+            { Impact(body, point, 18, Settings.Ability(_castingAbility).Power * .5f, 1.2f); }
+            else { Impact(body, point, 32, Settings.Ability(_castingAbility).Power, 2); }
         }
 
-        private void HitEnvironment(float range, float angle, float damage, float impulse, float liftImpulse = 1.2f)
+        private void Impact(Rigidbody body, Vector3 point, float damage, float strength, float lift)
         {
-            var origin = transform.position + Vector3.up * .8f;
-            var count = Physics.OverlapSphereNonAlloc(origin, range, _environmentHits,
+            var root = CatLocomotion.ResolveActorBody(body);
+            if (root == null || root == _actor.Body || _hitCount == TargetCapacity) { return; }
+            for (var i = 0; i < _hitCount; i++) { if (_hitBodies[i] == root) { return; } }
+            var target = root.GetComponent<CatCombatant>();
+            var receiver = root.GetComponent<ICombatImpactReceiver>();
+            if (target == null && receiver == null) { return; }
+            _hitBodies[_hitCount++] = root;
+            var direction = Vector3.ProjectOnPlane((target != null ? root.position : point) - _actor.Body.position, Vector3.up);
+            var impulse = (direction.sqrMagnitude > .001f ? direction.normalized : transform.forward) * strength + Vector3.up * lift;
+            if (target != null) { target.ReceiveHit(_actor, damage, impulse); }
+            else { receiver.ApplyImpact(point, impulse, damage); }
+        }
+
+        private void Stomp(Vector3 origin, float range, float impulse)
+        {
+            var count = gameObject.scene.GetPhysicsScene().OverlapSphere(origin, range, _environmentHits,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            var minimumDot = Mathf.Cos(angle * .5f * Mathf.Deg2Rad);
             for (var i = 0; i < count; i++)
             {
                 var collider = _environmentHits[i];
-                var body = collider.attachedRigidbody;
-                if (body == null || !body.TryGetComponent<ICombatImpactReceiver>(out var receiver)) { continue; }
-                var duplicate = false;
-                for (var j = 0; j < i; j++)
-                {
-                    if (_environmentHits[j].attachedRigidbody == body) { duplicate = true; break; }
-                }
-                if (duplicate) { continue; }
-                var contact = collider.ClosestPoint(origin);
-                var direction = Vector3.ProjectOnPlane(contact - origin, Vector3.up).normalized;
-                if (direction.sqrMagnitude < .001f) { direction = transform.forward; }
-                if (Vector3.Dot(transform.forward, direction) < minimumDot) { continue; }
-                receiver.ApplyImpact(contact, direction * impulse + Vector3.up * liftImpulse, damage);
+                if (collider.attachedRigidbody == null) { continue; }
+                var body = CatLocomotion.ResolveActorBody(collider.attachedRigidbody);
+                if (body == _actor.Body || (!body.TryGetComponent<CatCombatant>(out _) &&
+                    !body.TryGetComponent<ICombatImpactReceiver>(out _))) { continue; }
+                var point = collider.ClosestPoint(origin);
+                if (Blocked(origin, point, body)) { continue; }
+                Impact(body, point, 28, impulse, 4);
             }
             Array.Clear(_environmentHits, 0, count);
         }
 
+        private bool Blocked(Vector3 origin, Vector3 point, Rigidbody target)
+        {
+            var offset = point - origin;
+            if (offset.sqrMagnitude < .0001f) { return false; }
+            var count = gameObject.scene.GetPhysicsScene().Raycast(origin, offset.normalized, _obstacles,
+                offset.magnitude, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (var i = 0; i < count; i++)
+            {
+                var body = CatLocomotion.ResolveActorBody(_obstacles[i].rigidbody);
+                if (body != _actor.Body && body != target) { return true; }
+            }
+            return false;
+        }
+
+        // Selection only steers Pounce. A physical body impact is still required.
         private CatCombatant FindTarget(float range, float angle)
         {
             var actors = CatCombatant.Active;
@@ -551,7 +551,7 @@ namespace PawArena.Gameplay.Combat
 
         private bool IsTargetInCone(CatCombatant target, float range, float angle)
         {
-            if (target == null || target == _actor || !target.isActiveAndEnabled || target.IsKnockedOut) { return false; }
+            if (target == null || target == _actor || target.Motor.Suspended || target.gameObject.scene != gameObject.scene || !target.isActiveAndEnabled || target.IsKnockedOut) { return false; }
             var offset = Vector3.ProjectOnPlane(target.transform.position - transform.position, Vector3.up);
             return offset.sqrMagnitude <= range * range && offset.sqrMagnitude > .001f &&
                 Vector3.Angle(transform.forward, offset) <= angle * .5f;
@@ -579,54 +579,10 @@ namespace PawArena.Gameplay.Combat
         {
             var grabPhase = _actor.Phase is CatCombatPhase.Grab or CatCombatPhase.Holding or
                 CatCombatPhase.Lifting or CatCombatPhase.Carrying or CatCombatPhase.Throwing;
-            // Preserve the held stance beneath Punch rather than replaying Grab's entry afterwards.
-            grabPhase |= _actor.Phase == CatCombatPhase.Punch && _grabHeld;
-            if (_actor.Phase is CatCombatPhase.HitStun or CatCombatPhase.KnockedOut or CatCombatPhase.Held or CatCombatPhase.Carried)
-            { _animation.ClearAction(); }
-            if (!grabPhase)
-            {
-                _animation.ClearStance();
-                return;
-            }
-            _animation.SetStance(_actor.Phase is CatCombatPhase.Lifting or CatCombatPhase.Carrying or CatCombatPhase.Throwing
-                ? LiftClip : GrabIdleClip);
-        }
-
-        private void UpdateAnchorVisual(float delta)
-        {
-            if (_anchorVisualRemaining <= 0) { return; }
-            _anchorVisualRemaining = Mathf.Max(0, _anchorVisualRemaining - delta);
-            if (_anchorVisualRemaining <= 0) { _animation.PlayAction("Cat_Ability_Anchor_End", .6f, false); }
-        }
-
-        private bool WasHit(CatCombatant target)
-        {
-            var id = target.GetEntityId();
-            for (var i = 0; i < _hitCount; i++) { if (_hitIds[i] == id) { return true; } }
-            return false;
-        }
-
-        private void MarkHit(CatCombatant target)
-        {
-            if (_hitCount < _hitIds.Length) { _hitIds[_hitCount++] = target.GetEntityId(); }
+            var raiseHands = _liftHeld && _actor.Phase is CatCombatPhase.Free or CatCombatPhase.Grab;
+            Rig.SetStance(grabPhase, raiseHands || _actor.Phase is CatCombatPhase.Lifting or CatCombatPhase.Carrying or CatCombatPhase.Throwing);
         }
 
         private void ConsumeEdges() => _attackRequested = _liftRequested = _abilityRequested = false;
-
-        private static string AbilityClip(CatCombatAbility ability) => ability switch
-        {
-            CatCombatAbility.Dash => "Cat_Ability_Dash",
-            CatCombatAbility.NineLives => "Cat_Ability_NineLives_FaceUp",
-            CatCombatAbility.Hiss => "Cat_Ability_Hiss",
-            CatCombatAbility.Pounce => "Cat_Ability_Pounce_Start",
-            CatCombatAbility.Anchor => "Cat_Ability_Anchor_Start",
-            CatCombatAbility.Stomp => "Cat_Ability_Stomp",
-            CatCombatAbility.Catnip => "Cat_Ability_Catnip",
-            CatCombatAbility.FluffUp => "Cat_Ability_FluffUp",
-            CatCombatAbility.Hairball => "Cat_Ability_Hairball",
-            CatCombatAbility.SharkAttack => "Cat_Ability_SharkAttack",
-            CatCombatAbility.WindShurikens => "Cat_Ability_WindShurikens",
-            _ => "Cat_Idle"
-        };
     }
 }

@@ -31,7 +31,8 @@ namespace PawArena.Editor.PhysicsFirst
         private static void Run()
         {
             var run = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss");
-            var directory = R06PlayableBuilder.Evidence + "/Regression_" + run;
+            var evidence = R06PlayableBuilder.Evidence;
+            var directory = evidence + "/Regression_" + run;
             Directory.CreateDirectory(directory);
             var staging = new GameObject("InactiveFixtureStaging"); staging.SetActive(false);
             var template = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(R06PlayableBuilder.PrefabPath), staging.transform);
@@ -50,7 +51,7 @@ namespace PawArena.Editor.PhysicsFirst
             result.lifecyclePassed = R06PassiveValidation.Lifecycle(template, directory + "/Lifecycle.json"); result.lifecycleCycles = 100;
             result.allPassed = result.scenarios.All(s => s.passed) && result.lifecyclePassed;
             File.WriteAllText(directory + "/Passive_Regression.json", JsonUtility.ToJson(result, true));
-            File.WriteAllText(R06PlayableBuilder.Evidence + "/Latest_Regression.txt", directory);
+            File.WriteAllText(evidence + "/Latest_Regression.txt", directory);
             Object.DestroyImmediate(template);
             Debug.Log("Playable passive regression: " + result.scenarios.Count(s => s.passed) + "/18; lifecycle=" + result.lifecyclePassed);
         }

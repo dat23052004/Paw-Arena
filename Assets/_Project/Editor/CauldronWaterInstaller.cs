@@ -17,7 +17,7 @@ namespace PawArena.Editor
         private const string RequestPath = "Logs/CauldronWater.install-request.txt";
         private const string MapPath = "Assets/_Project/Prefabs/Maps/Cauldron/PF_Map_Cauldron.prefab";
         private const string WaterPath = "Assets/_Project/Prefabs/Maps/Cauldron/PF_CauldronWater.prefab";
-        private const string ScenePath = "Assets/_Project/Scenes/Maps/Cauldron_ScalePreview.unity";
+        private const string ScenePath = "Assets/_Project/Scenes/Maps/Cauldron.unity";
         private const string MaterialFolder = "Assets/_Project/Materials/Maps/Cauldron";
         private const string MeshFolder = "Assets/_Project/Models/Maps/Cauldron/Meshes";
         private const string AudioFolder = "Assets/_Project/Audio/Maps/Cauldron";

@@ -12,7 +12,7 @@ namespace PawArena.Editor.PhysicsFirst
     {
         [Serializable] private sealed class JointSample
         {
-            public string joint, parent, child, bodyState, locomotion, angularXMode, angularYMode, angularZMode;
+            public string joint, parent, child, actorName, bodyState, locomotion, angularXMode, angularYMode, angularZMode;
             public int actor, grips, childContactIndex, parentContactIndex; public ulong physicsTick;
             public Vector3 parentAnchor, childAnchor, parentVelocity, childVelocity, parentOmega, childOmega;
             public Vector3 parentInertia, childInertia, force, torque, motorRequest, balanceRequest;
@@ -35,12 +35,13 @@ namespace PawArena.Editor.PhysicsFirst
             public string scenario, firstJoint, worstJoint, worstAngularJoint;
             public string[] firstJoints;
             public string semantics = "Post-PhysX body poses and just-applied targets/requests; contacts in sibling CSV. Limit violation is quaternion distance to logical physical envelope (not a PhysX internal solver residual). Drive demand is a conservative PD estimate, not measured drive torque. currentTorque includes constraint reactions.";
-            public int firstStep = -1, worstStep = -1, samples, worstAngularStep = -1;
+            public int firstStep = -1, firstTransientStep = -1, worstStep = -1, samples, worstAngularStep = -1;
+            public string firstTransientJoint;
             public float maximumLogicalLimitViolation;
             public float transientGateMetres = .03f, maximumSeparation, stepSeconds;
             public float maximumIntegrationResidual;
             public string projectionCaveat = "Native projection frequency/magnitude is not exposed by Unity. Integration residual = delta position - final velocity * dt; solver/contact velocity changes can also contribute, so this is not a direct projection measurement.";
-            public Frame[] firstWindow, worstWindow, angularWorstWindow;
+            public Frame[] firstWindow, firstTransientWindow, worstWindow, angularWorstWindow;
             public JointSummary[] perJoint;
             public float initialPenetration;
             public string initialPenetrationPair;
@@ -110,6 +111,7 @@ namespace PawArena.Editor.PhysicsFirst
                 var row = new JointSample
                 {
                     joint = child.name, child = child.name, parent = parent.name, actor = actor == null ? child.transform.root.GetInstanceID() : actor.GetInstanceID(), physicsTick = actor?.PhysicsTick ?? (ulong)(step + 1),
+                    actorName = actor == null ? child.transform.root.name : actor.name,
                     childContactIndex = child.GetComponent<R06ContactTrace>().BodyIndex, parentContactIndex = parent.GetComponent<R06ContactTrace>().BodyIndex,
                     bodyState = actor == null ? "PurePhysX" : actor.BodyCondition.ToString(), locomotion = actor?.Motion?.State.ToString() ?? "Passive", grips = actor?.ActiveGripCount ?? 0,
                     parentAnchor = parent.position + parent.rotation * j.connectedAnchor, childAnchor = child.position + child.rotation * j.anchor,
@@ -149,6 +151,8 @@ namespace PawArena.Editor.PhysicsFirst
                 }
                 if (_report.firstStep < 0 && row.separation > gate)
                 { _report.firstStep = step; _report.firstJoint = row.joint; }
+                if (_report.firstTransientStep < 0 && row.separation > _report.transientGateMetres)
+                { _report.firstTransientStep = step; _report.firstTransientJoint = row.actorName + "/" + row.joint; }
                 if (row.separation > _report.maximumSeparation)
                 { _report.maximumSeparation = row.separation; _report.worstStep = step; _report.worstJoint = row.joint; }
                 frame.joints[i] = row;
@@ -164,6 +168,7 @@ namespace PawArena.Editor.PhysicsFirst
             _contacts.Dispose();
             _report.samples = _samples.Count;
             _report.firstWindow = Window(_report.firstStep); _report.worstWindow = Window(_report.worstStep);
+            _report.firstTransientWindow = Window(_report.firstTransientStep);
             _report.angularWorstWindow = Window(_report.worstAngularStep);
             File.WriteAllText(_path, JsonUtility.ToJson(_report, true));
         }

@@ -20,7 +20,6 @@ namespace PawArena.Gameplay.Maps
         private Rigidbody _body;
         private CapsuleCollider _capsule;
         private CauldronWaterSurface _water;
-        private bool _motorEnabled;
         private bool _inputEnabled;
         private bool _combatEnabled;
         private bool _movementEnabled;
@@ -67,8 +66,8 @@ namespace PawArena.Gameplay.Maps
             var target = Vector3.down * _sinkSpeed;
             var next = Vector3.Lerp(velocity, target, 1 - Mathf.Exp(-_waterDrag * Time.fixedDeltaTime));
             // Counter the next gravity step while converging to a controlled terminal sinking speed.
-            if (_body.useGravity) { next -= Physics.gravity * Time.fixedDeltaTime; }
-            _body.linearVelocity = next;
+            next -= Physics.gravity * Time.fixedDeltaTime;
+            _motor.PhysicalActor.ApplyVelocityChange(next - velocity);
             _bubbleTimer -= Time.fixedDeltaTime;
             if (_bubbleTimer <= 0)
             {
@@ -94,7 +93,6 @@ namespace PawArena.Gameplay.Maps
             _elapsed = .001f;
             _bubbleTimer = 0;
             _completed = false;
-            _motorEnabled = _motor.enabled;
             _movementEnabled = _motor.MovementControlEnabled;
             _inputEnabled = _input != null && _input.enabled;
             _combatEnabled = _combatInput != null && _combatInput.enabled;
@@ -105,10 +103,10 @@ namespace PawArena.Gameplay.Maps
             }
             if (_input != null) { _input.enabled = false; }
             if (_combatInput != null) { _combatInput.enabled = false; }
-            _motor.enabled = false;
+            _motor.SetMovementControl(false);
             var velocity = _body.linearVelocity;
             velocity.y = Mathf.Max(velocity.y, -4);
-            _body.linearVelocity = velocity;
+            _motor.PhysicalActor.ApplyVelocityChange(velocity - _body.linearVelocity);
             water.Splash(feet, speed);
         }
 
@@ -120,7 +118,6 @@ namespace PawArena.Gameplay.Maps
             _completed = false;
             if (_motor != null)
             {
-                _motor.enabled = _motorEnabled;
                 _motor.ClearInput();
             }
             if (_input != null) { _input.enabled = _inputEnabled; }

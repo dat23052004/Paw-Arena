@@ -21,7 +21,7 @@ namespace PawArena.Editor
         private const string PrefabFolder = "Assets/_Project/Prefabs/Maps/Cauldron";
         private const string TilePath = PrefabFolder + "/Tiles/PF_CauldronTile.prefab";
         private const string MapPath = PrefabFolder + "/PF_Map_Cauldron.prefab";
-        private const string ScenePath = "Assets/_Project/Scenes/Maps/Cauldron_ScalePreview.unity";
+        private const string ScenePath = "Assets/_Project/Scenes/Maps/Cauldron.unity";
         private const int ExpectedTileCount = 676;
 
         /// <summary>Creates only Cauldron-owned assets; existing preview scenes are never overwritten.</summary>

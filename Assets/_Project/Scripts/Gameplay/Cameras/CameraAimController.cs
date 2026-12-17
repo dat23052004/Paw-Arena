@@ -4,6 +4,11 @@ using UnityEngine.InputSystem;
 
 namespace PawArena.Gameplay.Cameras
 {
+    public interface ICameraFollowAnchor
+    {
+        Vector3 CameraFollowPosition { get; }
+    }
+
     /// <summary>Owns local camera input and a world-space pivot consumed by Cinemachine rigs.</summary>
     [DisallowMultipleComponent, DefaultExecutionOrder(-150)]
     public sealed class CameraAimController : MonoBehaviour, ICameraHeadingProvider
@@ -11,6 +16,7 @@ namespace PawArena.Gameplay.Cameras
         [SerializeField] private Transform _pivot;
 
         private Transform _target;
+        private ICameraFollowAnchor _followAnchor;
         private float _followHeight = 1.05f;
         private float _lookSensitivity = 1;
         private float _zoomSensitivity = 1;
@@ -191,6 +197,7 @@ namespace PawArena.Gameplay.Cameras
         public void Follow(Transform target)
         {
             _target = target;
+            _followAnchor = target != null ? target.GetComponent<ICameraFollowAnchor>() : null;
             AlignBehindTarget();
             PresentPivot();
         }
@@ -252,7 +259,7 @@ namespace PawArena.Gameplay.Cameras
 
             _pivot.SetPositionAndRotation(
                 _equipmentTarget != null ? _equipmentTarget.position + Vector3.up * _equipmentHeight :
-                    _target.position + Vector3.up * _followHeight,
+                    (_followAnchor?.CameraFollowPosition ?? _target.position) + Vector3.up * _followHeight,
                 Quaternion.Euler(_pitch, _yaw, 0));
         }
 

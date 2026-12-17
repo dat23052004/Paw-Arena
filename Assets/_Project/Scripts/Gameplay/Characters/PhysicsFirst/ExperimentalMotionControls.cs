@@ -22,8 +22,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
                 (keyboard.wKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed ? 1 : 0)));
             if (keyboard.spaceKey.wasPressedThisFrame) { _simulation.RequestJump(); }
             var mouse = Mouse.current;
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame) { _simulation.RequestPunch(0); }
-            if (mouse != null && mouse.rightButton.wasPressedThisFrame) { _simulation.RequestPunch(1); }
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame) { _simulation.RequestComboPunch(); }
             _simulation.SetGrabIntent(0, keyboard.qKey.isPressed); _simulation.SetGrabIntent(1, keyboard.eKey.isPressed);
             _simulation.SetLiftIntent(keyboard.leftShiftKey.isPressed);
             if (keyboard.rKey.wasPressedThisFrame) { _simulation.ResetPhysicalState(_spawn, _rotation); }

@@ -11,19 +11,59 @@ namespace PawArena.Editor.PhysicsFirst.Tests
         private ArmActionProfile _profile;
         [SetUp] public void SetUp() { _profile = ScriptableObject.CreateInstance<ArmActionProfile>(); }
         [TearDown] public void TearDown() { Object.DestroyImmediate(_profile); }
-        [Test] public void Punch_OneArmDoesNotResetOppositeGrip()
+        [Test] public void Punch_LeftHandDoesNotResetRightGrip()
         {
             var left = new ArmActionState(_profile); var right = new ArmActionState(_profile);
-            left.Tick(true, false, true, true, false, .02f); right.Tick(true, true, false, false, false, .02f);
-            Assert.That(left.State, Is.EqualTo(ArmActionState.Phase.GrabHold)); Assert.That(right.State, Is.EqualTo(ArmActionState.Phase.PunchWindup));
-            right.Tick(true, false, false, false, false, _profile.WindupSeconds);
-            Assert.That(right.State, Is.EqualTo(ArmActionState.Phase.PunchStrike));
-            Assert.That(left.State, Is.EqualTo(ArmActionState.Phase.GrabHold));
+            right.Tick(true, false, true, true, false, .02f); left.Tick(true, true, false, false, false, .02f);
+            Assert.That(right.State, Is.EqualTo(ArmActionState.Phase.GrabHold)); Assert.That(left.State, Is.EqualTo(ArmActionState.Phase.PunchWindup));
+            left.Tick(true, false, false, false, false, _profile.WindupSeconds + _profile.LoadingSeconds);
+            Assert.That(left.State, Is.EqualTo(ArmActionState.Phase.PunchStrike));
+            Assert.That(right.State, Is.EqualTo(ArmActionState.Phase.GrabHold));
+        }
+        [Test] public void Punch_HitWindowFollowsTheHandAndClosesOnInterruption()
+        {
+            var arm = new ArmActionState(_profile);
+            arm.Tick(true, true, false, false, false, .01f);
+            Assert.That(arm.HitWindow, Is.False);
+            arm.Tick(true, false, false, false, false, _profile.WindupSeconds);
+            Assert.That(arm.State, Is.EqualTo(ArmActionState.Phase.PunchLoading));
+            Assert.That(arm.TryHit(1, arm.StrikeId, 10), Is.False);
+            arm.Tick(true, false, false, false, false, _profile.LoadingSeconds);
+            Assert.That(arm.HitWindow, Is.True);
+            arm.Tick(true, false, false, false, false, _profile.StrikeSeconds);
+            Assert.That(arm.State, Is.EqualTo(ArmActionState.Phase.PunchFollowThrough));
+            Assert.That(arm.TryHit(1, arm.StrikeId, 2), Is.True);
+            arm.Tick(true, false, false, false, false, _profile.FollowThroughSeconds);
+            Assert.That(arm.State, Is.EqualTo(ArmActionState.Phase.PunchRecovery));
+            Assert.That(arm.TryHit(2, arm.StrikeId, 2), Is.False);
+            arm.CancelPunch();
+            Assert.That(arm.Strength, Is.Zero);
+            Assert.That(arm.Punching, Is.False);
+        }
+        [Test] public void Punch_ReachHoldEndsOnContactWithoutExtendingDamageWindow()
+        {
+            var profile = UnityEditor.AssetDatabase.LoadAssetAtPath<ArmActionProfile>(
+                "Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/PlayableArms.asset");
+            Assert.That(profile.PunchReachHold, Is.GreaterThan(0));
+            var free = new ArmActionState(profile);
+            var blocked = new ArmActionState(profile);
+            foreach (var arm in new[] { free, blocked })
+            {
+                arm.Tick(true, true, false, false, false, .01f);
+                arm.Tick(true, false, false, false, false, profile.WindupSeconds + profile.LoadingSeconds);
+                if (arm == blocked) { arm.YieldToContact(); }
+                arm.Tick(true, false, false, false, false, profile.StrikeSeconds + profile.FollowThroughSeconds +
+                    profile.RecoverySeconds * profile.PunchReachHold * .5f);
+                Assert.That(arm.State, Is.EqualTo(ArmActionState.Phase.PunchRecovery));
+                Assert.That(arm.HitWindow, Is.False);
+            }
+            Assert.That(free.Retraction, Is.Zero);
+            Assert.That(blocked.Retraction, Is.GreaterThan(0));
         }
         [Test] public void Contact_DeduplicatesActorPerStrikeAndRejectsOldSequence()
         {
             var arm = new ArmActionState(_profile);
-            arm.Tick(true, true, false, false, false, .02f); arm.Tick(true, false, false, false, false, _profile.WindupSeconds);
+            arm.Tick(true, true, false, false, false, .02f); arm.Tick(true, false, false, false, false, _profile.WindupSeconds + _profile.LoadingSeconds);
             Assert.That(arm.TryHit(10, arm.StrikeId, 1), Is.True);
             Assert.That(arm.TryHit(10, arm.StrikeId, 1), Is.False);
             Assert.That(arm.TryHit(11, arm.StrikeId - 1, 1), Is.False);

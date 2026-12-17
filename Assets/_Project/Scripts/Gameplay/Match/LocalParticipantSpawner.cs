@@ -17,11 +17,14 @@ namespace PawArena.Gameplay.Match
         [SerializeField] private CatPlayerController _player = null;
         [SerializeField] private GameObject _botPrefab = null;
         [SerializeField] private Transform _actorsRoot = null;
+        [SerializeField] private Transform _lobbyCombatTarget = null;
 
         private readonly List<GameObject> _bots = new(AuthoritativeMatchServer.MaximumLobbyMembers - 1);
         private readonly List<LocalMatchActor> _actors = new(AuthoritativeMatchServer.MaximumLobbyMembers);
         private int _activeBotCount;
         private bool _readyHold;
+        private bool _restoreCombatTarget;
+        private bool _inLobby;
 
         /// <summary>Gets the currently presented match actors.</summary>
         public IReadOnlyList<LocalMatchActor> Actors => _actors;
@@ -200,6 +203,10 @@ namespace PawArena.Gameplay.Match
                 return false;
             }
 
+            // AFK cancels or reschedules a countdown. Refresh the lobby roster
+            // without respawning the human already playing in this lobby.
+            var keepPlayer = isLobby && _inLobby;
+            _inLobby = false;
             DeactivateBots();
             _actors.Clear();
             for (var index = 0; index < participants.Count; index++)
@@ -225,7 +232,7 @@ namespace PawArena.Gameplay.Match
                         _player.GetComponent<CatCombatant>(),
                         participant.TeamIndex,
                         isLocalTeammate);
-                    ConfigureActorAtSpawn(actor, point, isLobby);
+                    if (!keepPlayer) { ConfigureActorAtSpawn(actor, point, isLobby); }
                     _actors.Add(actor);
                     continue;
                 }
@@ -252,6 +259,24 @@ namespace PawArena.Gameplay.Match
                 return false;
             }
 
+            // The optional practice bot is not a match participant. Keep a manually
+            // disabled target off when the roster returns to the lobby.
+            if (_lobbyCombatTarget != null)
+            {
+                var target = _lobbyCombatTarget.gameObject;
+                if (!isLobby && target.activeSelf)
+                {
+                    _restoreCombatTarget = true;
+                    target.SetActive(false);
+                }
+                else if (isLobby && _restoreCombatTarget)
+                {
+                    _restoreCombatTarget = false;
+                    target.SetActive(true);
+                }
+            }
+
+            _inLobby = isLobby;
             return true;
         }
 

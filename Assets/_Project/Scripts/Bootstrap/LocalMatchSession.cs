@@ -221,6 +221,9 @@ namespace PawArena.Bootstrap
                 _dailyQuests.RefreshDailyReset();
             }
 
+            var struggling = _playerCombat != null && _playerCombat.IsHeld;
+            _abilityHud.ShowStruggle(struggling ? _playerCombat.StruggleCount : -1,
+                struggling ? _playerCombat.StruggleGoal : 0);
             if (_localPlayerActiveInRound && _playerCombat != null)
             {
                 _abilityHud.SetCooldown(

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0106004aa074ec1b01a000000000001, type: 3}
   m_Name: PlayableRig
   m_EditorClassIdentifier: PawArena.PhysicsFirst::PawArena.Gameplay.Characters.PhysicsFirst.CharacterRigProfile
-  _version: PLAYABLE-HeavyExtremities-04-ANKLE-REACH-ENGINEERING-PENDING
-  _provenance: Playable HeavyExtremities masses; ankle pitch -75/+45 permits a flat
-    foot with the short-shin knee bend. Immutable recovery reference unchanged.
+  _version: PLAYABLE-SOLE-26
+  _provenance: R06 Playable. Rounded convex soles with 18 mm lower edge radius. Original
+    bounds, sole height, joint axes and masses.
   _bodies:
   - <Id>k__BackingField: Pelvis
     <Bone>k__BackingField: Hips
@@ -125,13 +125,13 @@ MonoBehaviour:
     <Parent>k__BackingField: 7
     <Position>k__BackingField: {x: -0.26223963, y: 0.12900512, z: 0.027516678}
     <Mass>k__BackingField: 0.68
-    <Shape>k__BackingField: Box
+    <Shape>k__BackingField: RoundedSole
     <Center>k__BackingField: {x: -0.00072464347, y: -0.034388393, z: -0.00071415305}
     <ColliderRotation>k__BackingField: {x: 0, y: 0, z: 0, w: 1}
     <Size>k__BackingField: {x: 0.29723796, y: 0.13791662, z: 0.33434018}
     <Axis>k__BackingField: {x: 1, y: 0, z: 0}
     <SecondaryAxis>k__BackingField: {x: 0, y: 1, z: 0}
-    <Limits>k__BackingField: {x: -75, y: 45, z: 12, w: 15}
+    <Limits>k__BackingField: {x: -100, y: 65, z: 25, w: 40}
     <Hinge>k__BackingField: 0
   - <Id>k__BackingField: RightUpperArm
     <Bone>k__BackingField: RightUpperArm
@@ -203,16 +203,16 @@ MonoBehaviour:
     <Parent>k__BackingField: 13
     <Position>k__BackingField: {x: 0.26223963, y: 0.12900516, z: 0.027516603}
     <Mass>k__BackingField: 0.68
-    <Shape>k__BackingField: Box
+    <Shape>k__BackingField: RoundedSole
     <Center>k__BackingField: {x: -0.00041514635, y: -0.033981904, z: 0.00048303604}
     <ColliderRotation>k__BackingField: {x: 0, y: 0, z: 0, w: 1}
     <Size>k__BackingField: {x: 0.2966175, y: 0.13850689, z: 0.33342263}
     <Axis>k__BackingField: {x: 1, y: 0, z: 0}
     <SecondaryAxis>k__BackingField: {x: 0, y: 1, z: 0}
-    <Limits>k__BackingField: {x: -75, y: 45, z: 12, w: 15}
+    <Limits>k__BackingField: {x: -100, y: 65, z: 25, w: 40}
     <Hinge>k__BackingField: 0
-  _solverIterations: 24
-  _solverVelocityIterations: 8
+  _solverIterations: 64
+  _solverVelocityIterations: 32
   _jointPreprocessing: 1
   _maxAngularVelocity: 50
   _maxDepenetrationVelocity: 10

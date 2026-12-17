@@ -11,13 +11,12 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         private void OnCollisionStay(Collision collision) { Record(collision); }
         private void Record(Collision collision)
         {
-            if (_owner == null || collision.rigidbody == null || collision.contactCount == 0) { return; }
-            var otherActor = collision.rigidbody.GetComponentInParent<CharacterSimulation>();
+            if (_owner == null || collision.contactCount == 0) { return; }
+            var body = collision.rigidbody;
+            var otherActor = body != null ? body.GetComponentInParent<CharacterSimulation>() : null;
             if (otherActor == _owner) { return; }
-            var grabbable = collision.rigidbody.GetComponentInParent<PhysicalGrabbable>();
-            if (otherActor == null && grabbable == null) { return; }
-            _owner.RecordHandContact(_side, collision.rigidbody, collision.collider, collision.GetContact(0).point,
-                collision.relativeVelocity.magnitude, otherActor, grabbable);
+            var grabbable = body != null ? body.GetComponentInParent<PhysicalGrabbable>() : null;
+            _owner.RecordHandContact(_side, collision, otherActor, grabbable);
         }
 #if UNITY_EDITOR
         public void Bind(CharacterSimulation owner, int side) { _owner = owner; _side = side; }

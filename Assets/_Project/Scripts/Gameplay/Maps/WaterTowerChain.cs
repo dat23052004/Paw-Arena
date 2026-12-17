@@ -27,6 +27,8 @@ namespace PawArena.Gameplay.Maps
             _visuals = new Transform[count];
             _joints = new ConfigurableJoint[count + 1];
             var colliders = new SphereCollider[count];
+            var firstPelvis = first.Motor.PhysicalActor.Pelvis;
+            var secondPelvis = second.Motor.PhysicalActor.Pelvis;
             var a = first.Transform.TransformPoint(_anchor);
             var b = second.Transform.TransformPoint(_anchor);
             for (var i = 0; i < count; i++)
@@ -50,10 +52,11 @@ namespace PawArena.Gameplay.Maps
                 visual.AddComponent<MeshFilter>().sharedMesh = _mesh;
                 visual.AddComponent<MeshRenderer>().sharedMaterial = material;
                 _visuals[i] = visual.transform;
-                _joints[i] = Connect(body, i == 0 ? first.Motor.Body : _links[i - 1],
-                    i == 0 ? _anchor : Vector3.zero, spacing);
+                _joints[i] = Connect(body, i == 0 ? firstPelvis : _links[i - 1],
+                    i == 0 ? Quaternion.Inverse(firstPelvis.rotation) * (a - firstPelvis.position) : Vector3.zero, spacing);
             }
-            _joints[count] = Connect(_links[count - 1], second.Motor.Body, _anchor, spacing);
+            _joints[count] = Connect(_links[count - 1], secondPelvis,
+                Quaternion.Inverse(secondPelvis.rotation) * (b - secondPelvis.position), spacing);
             // The chain collides with architecture, but cannot snag inside its owners or itself.
             var actorColliders = new System.Collections.Generic.List<Collider>(32);
             first.Instance.GetComponentsInChildren(false, actorColliders);
@@ -89,7 +92,7 @@ namespace PawArena.Gameplay.Maps
             if (_released || _links == null || _second.Transform == null) { return; }
             for (var i = 0; i < _links.Length; i++)
             {
-                var end = i + 1 < _links.Length ? _links[i + 1].position : _second.Transform.TransformPoint(_anchor);
+                var end = i + 1 < _links.Length ? _links[i + 1].position : _joints[^1].connectedBody.transform.TransformPoint(_joints[^1].connectedAnchor);
                 var direction = end - _links[i].position;
                 if (direction.sqrMagnitude > .0001f)
                 {

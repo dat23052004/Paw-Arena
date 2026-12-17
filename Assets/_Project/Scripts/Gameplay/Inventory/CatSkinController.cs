@@ -13,6 +13,8 @@ namespace PawArena.Gameplay.Inventory
     {
         [SerializeField] private SkinnedMeshRenderer _bodyRenderer = null;
         [SerializeField] private GameObject _defaultOutfitRoot = null;
+        [Tooltip("Optional source mesh for a rig that accepts the same coat material in slot zero.")]
+        [SerializeField] private Mesh _coatSourceMesh;
         private Material[] _fallbackMaterials = Array.Empty<Material>();
         private CatSkinLibrary _library;
         private IInventoryService _inventory;
@@ -28,6 +30,15 @@ namespace PawArena.Gameplay.Inventory
 
         /// <summary>The successfully applied appearance ID, not the UI selection.</summary>
         public string CurrentSkinId { get; private set; }
+
+        internal Transform SkeletonRoot
+        {
+            get
+            {
+                var registry = _bodyRenderer != null ? _bodyRenderer.GetComponentInParent<Characters.CharacterBoneRegistry>() : null;
+                return registry != null ? registry.transform : transform;
+            }
+        }
 
         private void Awake()
         {
@@ -235,7 +246,7 @@ namespace PawArena.Gameplay.Inventory
             }
 
             return _bodyRenderer != null && skin != null && skin.IsValid &&
-                   _bodyRenderer.sharedMesh == skin.CompatibleMesh &&
+                   (_bodyRenderer.sharedMesh == skin.CompatibleMesh || _coatSourceMesh == skin.CompatibleMesh) &&
                    _bodyRenderer.sharedMaterials.Length > 0;
         }
 

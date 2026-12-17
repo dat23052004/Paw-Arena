@@ -16,6 +16,8 @@ namespace PawArena.Gameplay.Cameras
         [SerializeField] private Camera _outputCamera;
         [SerializeField] private CameraAimController _aim;
         [SerializeField] private GameFlowController _gameFlow;
+        [Tooltip("Initial view for standalone scenes without a game-flow controller.")]
+        [SerializeField] private GameFlowState _standaloneView = GameFlowState.Lobby;
 
         [Header("Virtual cameras")]
         [SerializeField] private CinemachineCamera _lobbyCamera;
@@ -40,6 +42,8 @@ namespace PawArena.Gameplay.Cameras
         private float _savedArm, _savedSide;
 
         public Camera OutputCamera => _outputCamera;
+        public GameFlowState CurrentView => _currentState;
+        public CameraInputMode InputMode => _aim.InputMode;
         public ICameraHeadingProvider HeadingProvider => _aim;
         /// <summary>Mouse heading in the equipment frame, independent of camera rendering order.</summary>
         public Vector3 EquipmentAimDirection => _aim.LookForward;
@@ -98,7 +102,7 @@ namespace PawArena.Gameplay.Cameras
 
         private void Start()
         {
-            ApplyState(_gameFlow == null ? GameFlowState.Lobby : _gameFlow.CurrentState);
+            ApplyState(_gameFlow == null ? _standaloneView : _gameFlow.CurrentState);
         }
 
         private void Update()
@@ -176,6 +180,16 @@ namespace PawArena.Gameplay.Cameras
         }
 
         public void AlignBehindTarget() => _aim?.AlignBehindTarget();
+
+        /// <summary>Selects a camera view in standalone scenes; a bound game flow retains ownership.</summary>
+        public bool SetStandaloneView(GameFlowState state)
+        {
+            if (_gameFlow != null || (state != GameFlowState.Lobby && state != GameFlowState.Playing &&
+                state != GameFlowState.Spectating && state != GameFlowState.Results)) { return false; }
+            _standaloneView = state;
+            ApplyState(state);
+            return true;
+        }
 
         /// <summary>Establishes the final match view at spawn; GO only releases input, never resets its orbit.</summary>
         public bool PrepareMatchView(Transform player)

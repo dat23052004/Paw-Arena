@@ -13,7 +13,7 @@ namespace PawArena.Gameplay.Maps
         public void Initialize(Rigidbody body, float direction) { _body = body; _direction = direction; }
         /// <summary>Rotates around the authored Unity local Z axle.</summary>
         public void Rotate(float degrees) => _body.MoveRotation(_body.rotation * Quaternion.AngleAxis(degrees * _direction, Vector3.forward));
-        private void OnCollisionEnter(Collision hit) { if (hit.rigidbody != null) { _contacts[hit.collider] = hit.rigidbody; } }
+        private void OnCollisionEnter(Collision hit) { if (hit.rigidbody != null) { _contacts[hit.collider] = Characters.CatLocomotion.ResolveActorBody(hit.rigidbody); } }
         private void OnCollisionExit(Collision hit) => _contacts.Remove(hit.collider);
         private void OnDisable() => _contacts.Clear();
         /// <summary>Multiple colliders on one player do not reset contact when only one exits.</summary>

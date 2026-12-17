@@ -78,6 +78,34 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             return origin + direction * along + pole.normalized * height;
         }
 
+        /// <summary>Solves a leg using its real knee hinge, retaining the lateral hinge direction.</summary>
+        public static Quaternion SolveHingedLeg(Vector3 origin, Vector3 target, Quaternion facing,
+            Vector3 upper, Vector3 lower, Vector3 hingeAxis, float minimumBend, float maximumBend,
+            out Quaternion kneeRotation, out Vector3 reachableTarget)
+        {
+            var axis = hingeAxis.normalized;
+            var upperPerpendicular = Vector3.ProjectOnPlane(upper, axis);
+            var lowerPerpendicular = Vector3.ProjectOnPlane(lower, axis);
+            var cosine = Vector3.Dot(upperPerpendicular, lowerPerpendicular);
+            var sine = Vector3.Dot(upperPerpendicular, Vector3.Cross(axis, lowerPerpendicular));
+            var amplitude = Mathf.Sqrt(cosine * cosine + sine * sine);
+            var offset = target - origin;
+            var direction = offset.sqrMagnitude > 1e-8f ? offset.normalized : Vector3.down;
+            var constant = upper.sqrMagnitude + lower.sqrMagnitude +
+                2 * Vector3.Dot(upper, axis) * Vector3.Dot(lower, axis);
+            var angle = Mathf.Atan2(sine, cosine) + Mathf.Acos(Mathf.Clamp(
+                (offset.sqrMagnitude - constant) / Mathf.Max(1e-8f, 2 * amplitude), -1, 1));
+            kneeRotation = Quaternion.AngleAxis(Mathf.Clamp(angle * Mathf.Rad2Deg, minimumBend, maximumBend), axis);
+            var reach = upper + kneeRotation * lower;
+            var upperRotation = Quaternion.FromToRotation(reach, direction);
+            var currentAxis = Vector3.ProjectOnPlane(upperRotation * axis, direction);
+            var wantedAxis = Vector3.ProjectOnPlane(facing * axis, direction);
+            if (currentAxis.sqrMagnitude > 1e-8f && wantedAxis.sqrMagnitude > 1e-8f)
+            { upperRotation = Quaternion.AngleAxis(Vector3.SignedAngle(currentAxis, wantedAxis, direction), direction) * upperRotation; }
+            reachableTarget = origin + direction * reach.magnitude;
+            return upperRotation;
+        }
+
         public static bool Finite(Quaternion q) => float.IsFinite(q.x) && float.IsFinite(q.y) && float.IsFinite(q.z) && float.IsFinite(q.w);
     }
 }

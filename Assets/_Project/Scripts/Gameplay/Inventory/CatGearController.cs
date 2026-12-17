@@ -14,6 +14,7 @@ namespace PawArena.Gameplay.Inventory
         private CatGearLibrary _library;
         private IInventoryService _inventory;
         private bool _listening;
+        private Transform _skeleton;
 
         /// <summary>Returns the actually displayed item in a slot, or null for an empty slot.</summary>
         public string GetDisplayedItem(int slot) => slot >= 0 && slot < _ids.Length ? _ids[slot] : null;
@@ -25,9 +26,9 @@ namespace PawArena.Gameplay.Inventory
             _library = library ?? throw new ArgumentNullException(nameof(library));
             _inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
             _bones.Clear();
-            var animator = GetComponent<Animator>();
-            if (animator == null) { throw new InvalidOperationException("Gear requires the approved cat Animator root."); }
-            foreach (var bone in animator.GetComponentsInChildren<Transform>(true))
+            var skin = GetComponent<CatSkinController>();
+            _skeleton = skin != null ? skin.SkeletonRoot : transform;
+            foreach (var bone in _skeleton.GetComponentsInChildren<Transform>(true))
             {
                 if (!bone.name.StartsWith("EquippedGear_", StringComparison.Ordinal)) { _bones.TryAdd(bone.name, bone); }
             }
@@ -85,7 +86,7 @@ namespace PawArena.Gameplay.Inventory
             }
             var instance = new GameObject("EquippedGear_" + id);
             instance.layer = gameObject.layer;
-            instance.transform.SetParent(transform, false);
+            instance.transform.SetParent(_skeleton, false);
             instance.transform.localPosition = definition.LocalPosition;
             instance.transform.localRotation = definition.LocalRotation;
             instance.transform.localScale = definition.LocalScale;

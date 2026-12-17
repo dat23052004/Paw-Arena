@@ -32,6 +32,7 @@ namespace PawArena.Gameplay.Maps
         public void Touch(CauldronFallingTile tile, Rigidbody body)
         {
             if (!_map.HasRoundStarted || tile.Activated || body == null) { return; }
+            body = Characters.CatLocomotion.ResolveActorBody(body);
             for (var i = 0; i < _map.Actors.Count; i++)
             {
                 var actor = _map.Actors[i];

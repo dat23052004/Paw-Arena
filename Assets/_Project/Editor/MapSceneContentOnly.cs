@@ -19,8 +19,7 @@ namespace PawArena.Editor
             {
                 (Scene: "BasePlate", Map: "BasePlate"),
                 (Scene: "BoxingRing", Map: "BoxingRing"),
-                (Scene: "Cauldron_ScalePreview", Map: "Cauldron"),
-                (Scene: "Cauldron_WaterPreview", Map: "Cauldron")
+                (Scene: "Cauldron", Map: "Cauldron")
             };
             var backup = "Blender/Map/Backups/BeforeMapOnlyScenes_" + DateTime.UtcNow.ToString("yyyyMMdd_HHmmssfff");
             Directory.CreateDirectory(backup);

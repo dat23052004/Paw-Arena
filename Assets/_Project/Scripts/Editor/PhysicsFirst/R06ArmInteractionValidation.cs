@@ -29,7 +29,7 @@ namespace PawArena.Editor.PhysicsFirst
         }
         public static void Run()
         {
-            var names = new[] { "LeftRelease", "RightRelease", "BothLift", "LightLift", "MediumLift", "HeavyLift", "Destroy", "Reset", "Passive", "Break", "Break30Stress", "PunchRightGrabLeft", "ReachLightLift", "ReachBothLift", "PunchContact", "Stunned", "Knockout" };
+            var names = new[] { "LeftRelease", "RightRelease", "BothLift", "LightLift", "MediumLift", "HeavyLift", "Destroy", "Reset", "Passive", "Break", "Break30Stress", "PunchLeftGrabRight", "ReachLightLift", "ReachBothLift", "PunchContact", "Stunned", "Knockout" };
             R06PhysicsRigBuilder.Write("Arm_Interaction_" + DateTime.UtcNow.ToString("yyyyMMdd_HHmmss") + ".json", new Report { rows = names.Select(Test).ToArray() });
         }
         private static Row Test(string name)
@@ -43,7 +43,7 @@ namespace PawArena.Editor.PhysicsFirst
             floor.transform.position = Vector3.down * .2f; floor.AddComponent<BoxCollider>().size = new Vector3(30, .4f, 30);
             var bottom = root.GetComponentsInChildren<Collider>().Min(c => c.bounds.min.y);
             var spawn = Vector3.up * (.003f - bottom); sim.ResetPhysicalState(spawn, Quaternion.identity);
-            var side = name == "RightRelease" ? 1 : 0;
+            var side = name is "RightRelease" or "PunchLeftGrabRight" ? 1 : 0;
             var handCollider = bodies[anatomy.Hand[side]].GetComponentInChildren<Collider>();
             var mass = name == "HeavyLift" ? 18 : name == "MediumLift" || name == "BothLift" ? 3 : .5f;
             var prop = new GameObject("ContactLoad"); SceneManager.MoveGameObjectToScene(prop, scene);
@@ -84,7 +84,7 @@ namespace PawArena.Editor.PhysicsFirst
             for (var tick = 0; tick < 300; tick++)
             {
                 if (tick == 20) { liftBase = prop != null ? prop.transform.position.y : 0; sim.SetLiftIntent(name.Contains("Lift")); }
-                if (tick == 25 && name == "PunchRightGrabLeft") { sim.RequestPunch(1); sim.SetMoveIntent(Vector2.up); }
+                if (tick == 25 && name == "PunchLeftGrabRight") { sim.RequestPunch(0); sim.SetMoveIntent(Vector2.up); }
                 if (name == "PunchContact" && tick % 50 == 25) { sim.RequestPunch(0); }
                 if (tick == 50)
                 {

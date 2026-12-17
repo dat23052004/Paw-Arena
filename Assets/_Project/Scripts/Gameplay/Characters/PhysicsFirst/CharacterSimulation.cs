@@ -5,9 +5,10 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
 {
     /// <summary>Sole physics writer. P02 implements passive lifecycle and bounded external impulse requests only.</summary>
     [DisallowMultipleComponent]
-    public sealed partial class CharacterSimulation : MonoBehaviour
+    public sealed partial class CharacterSimulation : MonoBehaviour, IActorRig
     {
-        public const string RuntimeRevision = "Playable10-grip-loop-preprocessing-off-fault-release";
+        public Rigidbody OwnerBody { get; internal set; }
+        public const string RuntimeRevision = "Playable-Main-19";
         [SerializeField] private CharacterRigProfile _profile;
         [SerializeField] private string _generatedFingerprint;
         [SerializeField] private Rigidbody[] _bodies = Array.Empty<Rigidbody>();

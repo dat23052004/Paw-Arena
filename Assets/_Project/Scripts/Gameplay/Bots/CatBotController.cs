@@ -32,7 +32,7 @@ namespace PawArena.Gameplay.Bots
         [Header("Awareness")]
         [SerializeField, Min(.05f)] private float _decisionInterval = .12f;
         [SerializeField, Min(.1f)] private float _targetRefreshInterval = .4f;
-        [SerializeField, Min(.5f)] private float _engageDistance = 1.55f;
+        [SerializeField, Min(.5f)] private float _engageDistance = .91f;
         [SerializeField, Min(1f)] private float _targetDropDistance = 30f;
         [Header("Navigation")]
         [SerializeField] private LayerMask _navigationMask = ~0;
@@ -59,6 +59,7 @@ namespace PawArena.Gameplay.Bots
         private float _nextJumpAt;
         private float _attackReleaseAt;
         private float _grabReleaseAt;
+        private CatCombatant _struggleAgainst;
         private int _nextAbilityIndex;
         private uint _randomState = 1;
         private BotNavigationSensor _navigation;
@@ -190,9 +191,24 @@ namespace PawArena.Gameplay.Bots
             {
                 ChangeState(BotState.Recovering);
                 _motor.ClearInput();
-                TryRequestContextAbility(CatCombatAbility.Hiss, now);
+                if (_struggleAgainst != _combatant.Holder)
+                {
+                    _struggleAgainst = _combatant.Holder;
+                    ScheduleNextAction(now);
+                    return;
+                }
+                if (now < _nextActionAt) { return; }
+                // Give the carrier time to lift even on maps with Hiss enabled.
+                if (_combatant.StruggleCount * 2 >= _combatant.Settings.StrugglePresses)
+                {
+                    TryRequestContextAbility(CatCombatAbility.Hiss, now);
+                    if (now < _nextActionAt) { return; }
+                }
+                _combatant.TryStruggle(_combatant.StruggleCount % 2 == 0 ? Vector2Int.left : Vector2Int.right);
+                ScheduleNextAction(now);
                 return;
             }
+            _struggleAgainst = null;
 
             if (_combatant.IsKnockedOut)
             {
@@ -418,7 +434,7 @@ namespace PawArena.Gameplay.Bots
             var phaseCanUseGrab = _combatant.Phase is CatCombatPhase.Free or
                 CatCombatPhase.Punch or CatCombatPhase.Grab or CatCombatPhase.Holding or
                 CatCombatPhase.Lifting or CatCombatPhase.Carrying;
-            var holdGrab = phaseCanUseGrab && now < _grabReleaseAt;
+            var holdGrab = phaseCanUseGrab && (_combatant.Held != null || now < _grabReleaseAt);
             _combat.SetAttackHeld(now < _attackReleaseAt && !holdGrab);
             _combat.SetGrabHeld(holdGrab);
         }
@@ -437,6 +453,7 @@ namespace PawArena.Gameplay.Bots
             _combat?.ClearInput();
             _attackReleaseAt = 0f;
             _grabReleaseAt = 0f;
+            _struggleAgainst = null;
         }
 
         private void ChangeState(BotState state)

@@ -1,8 +1,47 @@
 # Active Ragdoll — hướng dẫn tinh chỉnh
 
-## Vị trí cấu hình
+## Main hiện tại dùng R06 Playable
 
-Player và Bot cùng dùng asset:
+Mở `Main.unity` và chọn `Actors/Player/ActiveRagdoll` hoặc `Actors/CombatTarget/ActiveRagdoll`. Mỗi nhân vật có một `CharacterSimulation` điều khiển 15 Rigidbody và 14 khớp. `PlayableActor` trên đối tượng cha kết nối mô phỏng với điều khiển và combat. `ExperimentalPhysicsPresentation` cập nhật bộ xương hiển thị từ tư thế vật lý.
+
+Ba asset dùng chung nằm trong `Assets/_Project/ScriptableObjects/Characters/R06/PhysicsFirst/`.
+
+- `PlayableRig.asset` quy định cấu trúc thân, khối lượng và khớp. Thay đổi cấu trúc cần tạo lại prefab vật lý bằng công cụ R06.
+- `PlayableMotion.asset` điều chỉnh giữ thăng bằng, bước chân và nhảy.
+- `PlayableArms.asset` điều chỉnh tay và tương tác.
+
+### Đọc cấu trúc vật lý trong Inspector
+
+Ở `Player`, Rigidbody 1 kg tắt trọng lực và khóa xoay. Khi chạy, `PlayableActor` cho nó bám theo hông và chuyển thay đổi vận tốc từ gameplay sang cơ thể. Capsule Collider bật `Is Trigger` để phát hiện vùng chồng lấn. Bàn chân chịu lực từ sàn.
+
+Trong `ActiveRagdoll/PhysicsBodies`, 15 phần cơ thể có tổng khối lượng 12 kg. Mỗi phần có một Rigidbody chịu trọng lực và một đối tượng con `Collider` mô tả bề mặt va chạm. Mỗi bàn chân dùng một Mesh Collider bật Convex, đáy phẳng và mép dưới bo theo bán kính 18 mm. Hai mesh `LeftFootSole` và `RightFootSole` nằm trong `Assets/_Project/Models/Characters/Cat/R06/`. Mỗi bên giữ nguyên kích thước ngoài, tâm và cao độ đáy của hộp cũ. `ExperimentalFootContact` báo mặt đỡ cho bộ điều khiển khi chân chạm sàn.
+
+Trong `PlayableMotion`, `Ankle` điều chỉnh độ cứng, giảm chấn và trần mô-men cổ chân. `Ankle Shin Compensation` bù một phần tốc độ xoay của cẳng chân khi nhân vật còn điểm tựa để bàn chân ít bị kéo theo. Giá trị 0 tắt phần bù. Để so sánh, thử chạy thẳng, đổi A/D, đảo W/S rồi nhảy khi đang chạy. Quan sát cả bàn chân và độ nảy của hông sau khi chạm đất.
+
+14 Configurable Joint nối các phần qua `Connected Body`. Chọn `LeftLowerLeg` để xem khớp gối nối với `LeftUpperLeg`. Hai điểm neo được giữ cùng vị trí. Gối chỉ xoay quanh trục bản lề, với biên độ gập vật lý 0–105°. Inspector của rig này hiển thị giới hạn X theo chiều ngược, từ -105° đến 0°. Khi chạy, `CharacterSimulation` cập nhật góc đích và lực dẫn động. Spring kéo về góc đích, Damper hãm dao động và Maximum Force giới hạn lực hoặc mô-men.
+
+### Chuyển hướng và tiếp đất trong PlayableMotion
+
+- Giữ `Use Continuous Gait` bật và `Restart Stride On Landing` tắt để tiếp tục nhịp bước đang dở. Khi tiếp đất, quỹ đạo còn lại bắt đầu từ vị trí thực của bàn chân.
+- `Direction Change Acceleration` (20 m/s²) tăng gia tốc khi đang chạy trên mặt đất và đổi hướng ngang hoặc ngược hướng cũ. Nhịp bước tiếp tục khi vận tốc đi qua 0. Đặt bằng 0 để tắt hỗ trợ đổi hướng. `Move Acceleration` và `Reverse Acceleration` vẫn điều khiển lúc xuất phát và chạy lùi thông thường.
+- `Standing Knee Degrees` đặt độ chùng gối khi nghỉ. `Rest Weight Shift Degrees` cho hai gối luân phiên chùng và duỗi nhẹ theo chu kỳ 3,6 giây. Đặt bằng 0 để tắt chuyển động này. Góc đo trên khớp còn phụ thuộc vào tải trọng.
+- Khi đứng nghỉ, `Support Center Stiffness` kéo trọng tâm theo phương ngang về vùng tiếp xúc. `Motor Integral Gain` còn giúp bù trượt chậm so với mặt sàn. Lực bù khi nghỉ tối đa bằng 5% `Motor Force` và ngắt khi bắt đầu bước, nhảy hoặc chịu va chạm gây mất thăng bằng.
+- `Stride Drive Seconds` làm mượt góc đích của khớp chân khi chạy, nhún, bật và đáp. Tăng quá cao sẽ làm chân phản ứng chậm. `Leg Smoothing Seconds` làm mượt phần hiển thị, với mức bù vị trí tối đa 7,98 mm so với tư thế vật lý đã nội suy.
+- `Swing Steering` điều chỉnh mức thay đổi điểm đặt chân khi tăng tốc, hãm hoặc đảo hướng giữa bước. Tác dụng giảm dần khi bàn chân sắp chạm đất.
+- `Landing Gait Seconds` chỉnh thời gian đưa lực vung chân và độ nâng chân trở lại sau khi chạm sàn. Giảm quá nhiều có thể làm chuyển động gắt hơn.
+- Khi thử W/S và A/D, giữ hướng mới ngay lúc nhả hướng cũ. Vận tốc đi qua 0 khi đảo chiều, trong khi nhịp bước vẫn tiếp tục. Thử thêm nhảy giữa bước, đảo hướng trên không và nhảy lại ngay khi chạm đất.
+
+### Chỉnh nhảy trong PlayableMotion
+
+- `Takeoff Speed` là vận tốc bật mong muốn theo m/s. `Jump Impulse Cap` giới hạn tổng xung lực của cả 15 phần.
+- `Jump Crouch Seconds` chỉnh thời gian nhún. `Jump Crouch Knee Degrees` và `Running Jump Crouch Knee Degrees` chỉnh góc gập mục tiêu khi đứng và chạy.
+- `Jump Extension Fraction` chỉnh phần đầu của pha đi lên dành cho duỗi gối. Giá trị 0 bỏ pha duỗi riêng. `Jump Tuck Degrees` chỉnh mức co thêm gần đỉnh. `Moving Air Knee Degrees` đặt góc nền khi chuẩn bị chạm đất.
+- `Air Leg Strength` bằng 1 giữ nguyên mức dẫn động cơ bản của chân khi ở trên không. Góc thực tế phụ thuộc tải, giới hạn khớp và thời gian đáp ứng.
+- `Hip → Torque Cap` giới hạn mô-men khớp háng khi chuyển tư thế. Bộ giữ thăng bằng phân bổ dần tối đa 20% mô-men chống nghiêng sang thân trên khi hông nghiêng từ 3° đến 10°. Hông vẫn điều khiển hướng quay. Tổng mô-men giữ thăng bằng được giữ nguyên.
+
+## Tham khảo hệ cũ
+
+Các mục dưới đây mô tả `CatActiveRagdoll` trên prefab cũ. Player và bot trong Main hiện không dùng asset này.
 
 `Assets/_Project/ScriptableObjects/Characters/CatActiveRagdollSettings.asset`
 

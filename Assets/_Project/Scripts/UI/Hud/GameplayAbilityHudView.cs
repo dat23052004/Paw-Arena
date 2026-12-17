@@ -69,6 +69,8 @@ namespace PawArena.UI.Hud
         private readonly RectTransform[] _controlRoots = new RectTransform[ControlRootNames.Length];
 
         private RectTransform _matchControlsRoot;
+        private TextMeshProUGUI _escapeText;
+        private int _shownStruggleCount = -1;
         private GameObject _eventWindow;
         private UIScreen _eventScreen;
         private GameObject _modalDimmer;
@@ -88,6 +90,7 @@ namespace PawArena.UI.Hud
 
         private void OnDisable()
         {
+            ShowStruggle(-1, 0);
             SetMatchLayoutActive(false);
             HideCard();
         }
@@ -185,6 +188,32 @@ namespace PawArena.UI.Hud
 
             Hide();
             return true;
+        }
+
+        public void ShowStruggle(int count, int goal)
+        {
+            if (count == _shownStruggleCount || !_initialized) { return; }
+            _shownStruggleCount = count;
+            if (count < 0)
+            {
+                if (_escapeText != null) { RuntimeUiState.SetActive(_escapeText.transform.parent.gameObject, false); }
+                return;
+            }
+            if (_escapeText == null)
+            {
+                var panel = new GameObject("StruggleHint", typeof(RectTransform), typeof(Image));
+                var rect = (RectTransform)panel.transform;
+                rect.SetParent(ResolveHudRoot(), false);
+                rect.anchorMin = rect.anchorMax = new Vector2(.5f, .18f);
+                rect.sizeDelta = new Vector2(368, 44);
+                var background = panel.GetComponent<Image>();
+                background.color = new Color32(20, 25, 44, 215);
+                background.raycastTarget = false;
+                _escapeText = CreateAnchoredText(rect, "Progress", "", Vector2.zero, new Vector2(352, 38),
+                    20, _abilityNameText != null ? _abilityNameText.font : null);
+            }
+            RuntimeUiState.SetActive(_escapeText.transform.parent.gameObject, true);
+            _escapeText.SetText("Escape    A / D  or  W / S     {0} / {1}", count, goal);
         }
 
         /// <summary>Dims the ability icon while the gameplay-owned cooldown is active.</summary>

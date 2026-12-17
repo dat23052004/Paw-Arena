@@ -18,7 +18,6 @@ namespace PawArena.Gameplay.Combat
 
         private Rigidbody _body;
         private CapsuleCollider _capsule;
-        private CatActiveRagdoll _activeRagdoll;
         private Vector3 _spawnPosition;
         private Quaternion _spawnRotation;
         private float _phaseRemaining;
@@ -27,10 +26,19 @@ namespace PawArena.Gameplay.Combat
         private float _catnipRemaining;
         private float _fluffRemaining;
         private float _slipRemaining;
+        private float _struggleAge, _escapeGrace;
+        private Vector2Int _lastStruggle;
+        private CatCombatant _escapedFrom;
+        public int StruggleCount { get; private set; }
+        public float StruggleLean => Holder != null && StruggleCount > 0
+            ? (_lastStruggle.x + _lastStruggle.y) * Mathf.SmoothStep(1, 0, _struggleAge / .24f) : 0;
         private float _lastAttackedAt = float.NegativeInfinity;
         private bool _initialized;
         private bool _automaticRingOutRecovery = true;
         private CatCombatant _lastAttacker;
+        private CatCombatant _thrower;
+        private float _throwRemaining;
+        public bool AwaitingThrowImpact => _thrower != null && _throwRemaining > 0;
 
         public static IReadOnlyList<CatCombatant> Active => ActiveCombatants;
         public CatCombatSettings Settings => _settings;
@@ -47,7 +55,7 @@ namespace PawArena.Gameplay.Combat
         public bool IsKnockedOut => Phase == CatCombatPhase.KnockedOut;
         public bool CanAct => Phase == CatCombatPhase.Free;
         public bool CanMove => Phase is CatCombatPhase.Free or CatCombatPhase.Punch or CatCombatPhase.Grab or
-            CatCombatPhase.Holding or CatCombatPhase.Carrying;
+            CatCombatPhase.Holding or CatCombatPhase.Lifting or CatCombatPhase.Carrying;
         public bool CanTurn => Phase is CatCombatPhase.Free or CatCombatPhase.Punch or CatCombatPhase.Grab or
             CatCombatPhase.Holding or CatCombatPhase.Lifting or CatCombatPhase.Carrying or CatCombatPhase.Throwing;
         public float DamageMultiplier => _fluffRemaining > 0 ? 1.6f : 1;
@@ -72,22 +80,9 @@ namespace PawArena.Gameplay.Combat
 
         private void Update() => Step(Time.deltaTime);
 
-        private float _gripHeight = .15f;
-
-        private void FixedUpdate()
-        {
-            if (Held == null || Held._body == null) { return; }
-            var carrying = Phase is CatCombatPhase.Lifting or CatCombatPhase.Carrying or CatCombatPhase.Throwing;
-            var height = carrying ? _settings.CarryHeight : .15f;
-            _gripHeight = Mathf.MoveTowards(_gripHeight, height,
-                Mathf.Abs(_settings.CarryHeight - .15f) / Mathf.Max(.01f, _settings.LiftSeconds) * Time.fixedDeltaTime);
-            var target = _body.position + transform.forward * _settings.GripDistance + Vector3.up * _gripHeight;
-            Held._body.MovePosition(target);
-            Held._body.MoveRotation(_body.rotation);
-        }
-
         private void OnDisable()
         {
+            _thrower = null;
             ActiveCombatants.Remove(this);
             ReleaseHeld(Vector3.zero);
             if (Holder != null) { Holder.ReleaseHeld(Vector3.zero); }
@@ -108,7 +103,6 @@ namespace PawArena.Gameplay.Combat
             _motor.Initialize();
             _body = GetComponent<Rigidbody>();
             _capsule = GetComponent<CapsuleCollider>();
-            _activeRagdoll = GetComponent<CatActiveRagdoll>();
             Health = _settings.MaxHealth;
             _spawnPosition = transform.position;
             _spawnRotation = transform.rotation;
@@ -121,11 +115,19 @@ namespace PawArena.Gameplay.Combat
         {
             Initialize();
             if (!_initialized || !float.IsFinite(delta) || delta <= 0) { return; }
+            _throwRemaining = Mathf.Max(0, _throwRemaining - delta);
             _hitImmunity = Mathf.Max(0, _hitImmunity - delta);
             _anchorRemaining = Mathf.Max(0, _anchorRemaining - delta);
             _catnipRemaining = Mathf.Max(0, _catnipRemaining - delta);
             _fluffRemaining = Mathf.Max(0, _fluffRemaining - delta);
             _slipRemaining = Mathf.Max(0, _slipRemaining - delta);
+            if (_escapeGrace > 0)
+            {
+                _escapeGrace = Mathf.Max(0, _escapeGrace - delta);
+                if (_escapeGrace == 0) { _escapedFrom = null; }
+            }
+            if (StruggleCount > 0 && (_struggleAge += delta) > _settings.StruggleResetSeconds)
+            { ResetStruggle(); }
             _motor.SetSpeedMultiplier(MovementMultiplier);
             if (transform.position.y < _settings.RingOutY)
             {
@@ -168,16 +170,13 @@ namespace PawArena.Gameplay.Combat
         public bool ReceiveHit(CatCombatant attacker, float damage, Vector3 impulse)
         {
             Initialize();
-            if (!_initialized || _hitImmunity > 0 || IsKnockedOut) { return false; }
+            if (!_initialized || !isActiveAndEnabled || _motor.Suspended || _hitImmunity > 0 || IsKnockedOut) { return false; }
             RecordAttacker(attacker);
             if (Holder != null) { Holder.ReleaseHeld(Vector3.zero); }
             ReleaseHeld(Vector3.zero);
             Health = Mathf.Max(0, Health - Mathf.Max(0, damage));
-            _motor.SetMovementControl(true);
-            _motor.SetSuspended(false);
-            var appliedImpulse = impulse * KnockbackMultiplier;
-            if (!_body.isKinematic) { _body.AddForce(appliedImpulse, ForceMode.Impulse); }
-            _activeRagdoll?.ApplyImpulse(appliedImpulse, _body.worldCenterOfMass + Vector3.up * .55f);
+            _thrower = null;
+            if (impulse.sqrMagnitude > 0) { _motor.PhysicalActor.ApplyVelocityChange(impulse * KnockbackMultiplier); }
             _hitImmunity = _settings.HitImmunitySeconds;
             if (Health <= 0)
             {
@@ -190,59 +189,95 @@ namespace PawArena.Gameplay.Combat
             return true;
         }
 
-        /// <summary>Attempts to create a single non-cyclic grab link.</summary>
-        public bool TryHold(CatCombatant target)
+        private void ResetStruggle()
         {
-            Initialize();
-            if (!_initialized || target == null || target == this || Held != null || Holder != null ||
-                target.Holder != null || target.Held != null || target.IsKnockedOut) { return false; }
+            StruggleCount = 0;
+            _struggleAge = 0;
+            _lastStruggle = Vector2Int.zero;
+        }
+
+        // A press must oppose the previous press. Holding a key or pressing both
+        // directions at once cannot free a character, even across a lift transition.
+        public void TryStruggle(Vector2Int direction)
+        {
+            if (Holder == null || Phase is not (CatCombatPhase.Held or CatCombatPhase.Carried) ||
+                direction.sqrMagnitude != 1 || (StruggleCount > 0 && (_struggleAge < .09f || direction != -_lastStruggle))) { return; }
+            _lastStruggle = direction;
+            _struggleAge = 0;
+            StruggleCount++;
+            if (StruggleCount < _settings.StrugglePresses) { return; }
+            _escapedFrom = Holder;
+            _escapeGrace = _settings.EscapeGraceSeconds;
+            Holder.ReleaseHeld(Vector3.zero);
+        }
+
+        // Called for targeting and again before the two physical hand joints are created.
+        public bool CanGrip(CatCombatant target)
+        {
+            if (target == null || target == this || !target.isActiveAndEnabled || target.IsKnockedOut ||
+                target.Motor.Suspended || target.Held != null || Holder != null) { return false; }
+            return Phase == CatCombatPhase.Grab && Held == null && target.Holder == null &&
+                !(target._escapeGrace > 0 && target._escapedFrom == this);
+        }
+
+        public void OnGripAttached(CatCombatant target)
+        {
+            if (!CanGrip(target)) { return; }
             Held = target;
-            _gripHeight = .15f;
             target.Holder = this;
+            target.ResetStruggle();
+            target._thrower = null;
             target.RecordAttacker(this);
             SetPhase(CatCombatPhase.Holding);
             target.SetPhase(CatCombatPhase.Held);
-            target._motor.SetMovementControl(true);
-            target._motor.SetSuspended(true);
-            Physics.IgnoreCollision(_capsule, target._capsule, true);
-            Changed?.Invoke(this);
-            target.Changed?.Invoke(target);
-            return true;
         }
 
-        /// <summary>Changes the current exclusive action while preserving grab links.</summary>
-        public void SetPhase(CatCombatPhase phase, float duration = 0)
+        public void OnGripDetached(CatCombatant target)
         {
-            Phase = phase;
-            _phaseRemaining = Mathf.Max(0, duration);
-            Changed?.Invoke(this);
-        }
-
-        /// <summary>Releases the current target and optionally launches it.</summary>
-        public void ReleaseHeld(Vector3 impulse)
-        {
-            if (Held == null) { return; }
-            var target = Held;
+            if (target == null || Held != target) { return; }
             Held = null;
             target.Holder = null;
-            Physics.IgnoreCollision(_capsule, target._capsule, false);
-            if (impulse.sqrMagnitude > .01f)
-            {
-                target.RecordAttacker(this);
-            }
-
-            target._motor.SetMovementControl(true);
-            target._motor.SetSuspended(false);
-            target.SetPhase(impulse.sqrMagnitude > .01f ? CatCombatPhase.HitStun : CatCombatPhase.Free,
-                impulse.sqrMagnitude > .01f ? _settings.HitStunSeconds : 0);
-            if (impulse.sqrMagnitude > 0)
-            {
-                if (!target._body.isKinematic) { target._body.AddForce(impulse, ForceMode.Impulse); }
-                target._activeRagdoll?.ApplyImpulse(impulse, target._body.worldCenterOfMass + Vector3.up * .55f);
-            }
+            target.ResetStruggle();
+            if (target.Phase is CatCombatPhase.Held or CatCombatPhase.Carried)
+            { target.SetPhase(CatCombatPhase.Free); }
             if (Phase is CatCombatPhase.Holding or CatCombatPhase.Lifting or CatCombatPhase.Carrying or CatCombatPhase.Throwing)
             { SetPhase(CatCombatPhase.Free); }
-            target.Changed?.Invoke(target);
+        }
+
+        public void SetPhase(CatCombatPhase phase, float duration = 0)
+        {
+            var wasOut = IsKnockedOut;
+            Phase = phase;
+            _phaseRemaining = Mathf.Max(0, duration);
+            if (wasOut != IsKnockedOut) { _motor.PhysicalActor.SetKnockedOut(IsKnockedOut); }
+            _motor.SetMovementControl(CanMove || CanTurn);
+            Changed?.Invoke(this);
+        }
+
+        /// <summary>Detach both hands before imparting the throw to the released rig.</summary>
+        public void ReleaseHeld(Vector3 impulse)
+        {
+            var target = Held;
+            _motor?.PhysicalActor?.DropGrips();
+            if (target == null) { return; }
+            OnGripDetached(target);
+            if (impulse.sqrMagnitude <= .01f) { return; }
+            target.RecordAttacker(this);
+            target.SetPhase(CatCombatPhase.HitStun, _settings.HitStunSeconds);
+            target._thrower = this;
+            target._throwRemaining = 1.25f;
+            target._motor.PhysicalActor.ApplyVelocityChange(impulse * target.KnockbackMultiplier);
+        }
+
+        // The release only launches. Charge the original throw damage once, on impact.
+        public void OnThrowImpact(Rigidbody body, float normalSpeed)
+        {
+            if (!AwaitingThrowImpact || normalSpeed < 2.5f) { return; }
+            var other = CatLocomotion.ResolveActorBody(body);
+            if (other == _body || other == _thrower.Body) { return; }
+            var source = _thrower;
+            _thrower = null;
+            ReceiveHit(source, source.Settings.PunchDamage, Vector3.zero);
         }
 
         /// <summary>Activates one of the three persistent ability statuses.</summary>
@@ -285,6 +320,10 @@ namespace PawArena.Gameplay.Combat
             Health = _settings.MaxHealth;
             _hitImmunity = 1;
             _anchorRemaining = _catnipRemaining = _fluffRemaining = _slipRemaining = 0;
+            _escapeGrace = 0;
+            _escapedFrom = null;
+            ResetStruggle();
+            _thrower = null;
             _lastAttacker = null;
             _lastAttackedAt = float.NegativeInfinity;
             _motor.SetSuspended(false);

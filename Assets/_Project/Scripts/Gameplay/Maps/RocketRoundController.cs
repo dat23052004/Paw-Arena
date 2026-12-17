@@ -228,7 +228,7 @@ namespace PawArena.Gameplay.Maps
             {
                 var forward = _map.transform.TransformDirection(Vector3.back);
                 rider.Actor.Motor.Warp(seat.position + forward * .9f - Vector3.up * .55f, rider.Actor.Transform.rotation);
-                rider.Actor.Motor.Body.linearVelocity = forward * _ejectSpeed + Vector3.up * 2;
+                rider.Actor.Motor.PhysicalActor.ApplyVelocityChange(forward * _ejectSpeed + Vector3.up * 2);
             }
         }
         private void ReleaseParticipant(string id)
