@@ -31,34 +31,26 @@ MonoBehaviour:
   - Hips
   - Spine
   - Chest
-  - Neck
   - Head
-  - LeftEar
-  - RightEar
-  - HeadGearSocket
-  - LeftShoulder
+  - LeftClavicle
   - LeftUpperArm
   - LeftLowerArm
   - LeftHand
-  - RightShoulder
+  - RightClavicle
   - RightUpperArm
   - RightLowerArm
   - RightHand
   - LeftUpperLeg
   - LeftLowerLeg
   - LeftFoot
-  - LeftToes
   - RightUpperLeg
   - RightLowerLeg
   - RightFoot
-  - RightToes
   - Tail_01
   - Tail_02
   - Tail_03
-  - Tail_04
-  - Tail_05
   _rootBoneName: Root
   _localPosition: {x: 0, y: 0, z: 0}
-  _localRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071067}
-  _localScale: {x: 100, y: 99.99999, z: 99.99999}
+  _localRotation: {x: 0, y: 0, z: 0, w: 1}
+  _localScale: {x: 1, y: 1, z: 1}
   _thumbnail: {fileID: 2800000, guid: 74f07e136f90a4a4eabd2de67cfb402d, type: 3}

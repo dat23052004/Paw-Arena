@@ -25,6 +25,7 @@ MonoBehaviour:
   _spawnPointCount: 8
   _supportedModes: 00000000
   _minimumDuoTeams: 3
+  _enableAllAbilities: 1
   _timing:
     _roundDurationSeconds: 120
     _endOnlyOnElimination: 1

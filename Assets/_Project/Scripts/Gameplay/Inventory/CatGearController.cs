@@ -14,7 +14,7 @@ namespace PawArena.Gameplay.Inventory
         private CatGearLibrary _library;
         private IInventoryService _inventory;
         private bool _listening;
-        private Transform _skeleton;
+        private SkinnedMeshRenderer _body;
 
         /// <summary>Returns the actually displayed item in a slot, or null for an empty slot.</summary>
         public string GetDisplayedItem(int slot) => slot >= 0 && slot < _ids.Length ? _ids[slot] : null;
@@ -25,12 +25,23 @@ namespace PawArena.Gameplay.Inventory
             StopListening();
             _library = library ?? throw new ArgumentNullException(nameof(library));
             _inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
-            _bones.Clear();
             var skin = GetComponent<CatSkinController>();
-            _skeleton = skin != null ? skin.SkeletonRoot : transform;
-            foreach (var bone in _skeleton.GetComponentsInChildren<Transform>(true))
+            var body = skin != null ? skin.BodyRenderer : null;
+            if (body == null)
             {
-                if (!bone.name.StartsWith("EquippedGear_", StringComparison.Ordinal)) { _bones.TryAdd(bone.name, bone); }
+                Debug.LogError("Cannot attach gear without a bound cat renderer.", this);
+                _inventory = null;
+                return;
+            }
+            if (_body != body)
+            {
+                for (var i = 0; i < _renderers.Length; i++) { Clear(i); }
+            }
+            _body = body;
+            _bones.Clear();
+            foreach (var bone in _body.bones)
+            {
+                if (bone != null) { _bones.TryAdd(bone.name, bone); }
             }
             if (isActiveAndEnabled) { Listen(); RefreshAll(); }
         }
@@ -65,8 +76,10 @@ namespace PawArena.Gameplay.Inventory
             if (!_inventory.TryGetEquipped(slot, out var id)) { Clear(index); return; }
             if (_ids[index] == id && _renderers[index] != null) { return; }
             var definition = _library.Find(id);
-            if (definition == null || !definition.IsValid || !definition.BuildDescriptor().SupportsSlot(slot))
+            if (definition == null || !definition.IsValid || definition.Mesh.bindposeCount != definition.BoneNames.Length ||
+                !definition.BuildDescriptor().SupportsSlot(slot))
             {
+                Clear(index);
                 Debug.LogError("Invalid gear definition: " + id, this);
                 return;
             }
@@ -75,30 +88,46 @@ namespace PawArena.Gameplay.Inventory
             {
                 if (!_bones.TryGetValue(definition.BoneNames[i], out mapped[i]))
                 {
+                    Clear(index);
                     Debug.LogError("Gear bone is missing: " + definition.BoneNames[i], this);
                     return;
                 }
             }
             if (!_bones.TryGetValue(definition.RootBoneName, out var root))
             {
+                Clear(index);
                 Debug.LogError("Gear root bone is missing: " + definition.RootBoneName, this);
                 return;
             }
-            var instance = new GameObject("EquippedGear_" + id);
-            instance.layer = gameObject.layer;
-            instance.transform.SetParent(_skeleton, false);
+            var renderer = _renderers[index];
+            if (renderer == null)
+            {
+                var go = new GameObject();
+                go.SetActive(false);
+                go.layer = _body.gameObject.layer;
+                go.transform.SetParent(_body.transform, false);
+                renderer = go.AddComponent<SkinnedMeshRenderer>();
+                _renderers[index] = renderer;
+            }
+            var instance = renderer.gameObject;
+            instance.SetActive(false);
+            instance.name = "EquippedGear_" + id;
+            renderer.sharedMesh = null;
             instance.transform.localPosition = definition.LocalPosition;
             instance.transform.localRotation = definition.LocalRotation;
             instance.transform.localScale = definition.LocalScale;
-            var renderer = instance.AddComponent<SkinnedMeshRenderer>();
             renderer.sharedMesh = definition.Mesh;
             renderer.sharedMaterial = definition.Material;
             renderer.bones = mapped;
             renderer.rootBone = root;
-            renderer.updateWhenOffscreen = false;
-            Clear(index);
-            _renderers[index] = renderer;
+            renderer.quality = SkinQuality.Bone4;
+            renderer.updateWhenOffscreen = _body.updateWhenOffscreen;
+            var bounds = _body.localBounds;
+            bounds.Encapsulate(definition.Mesh.bounds);
+            bounds.Expand(0.45f);
+            renderer.localBounds = bounds;
             _ids[index] = id;
+            instance.SetActive(true);
         }
 
         private void Clear(int index)

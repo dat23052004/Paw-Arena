@@ -11,16 +11,43 @@ namespace PawArena.Gameplay.Inventory
     {
         [Header("Development preview")]
         [Tooltip("Temporarily unlocked in Editor / Development Build. Not saved as ownership. Disable after art approval. New fur assets enable this by default.")]
-        [SerializeField] private bool _unlockForTesting = true;
+        [SerializeField] private bool _unlockForTesting;
         [Header("Shared geometry contract")]
         [SerializeField] private Mesh _compatibleMesh = null;
-        [Header("Addressable fur material for V23 renderer slot 0")]
+        [Header("Addressable fur material for R06 renderer slot 0")]
         [SerializeField] private AssetReference _coatReference = null;
         [Tooltip("Legacy eye reference retained so existing catalog assets and Addressable GUIDs stay stable.")]
         [SerializeField] private AssetReference _eyesReference = null;
         [SerializeField] private Texture2D _thumbnail = null;
-        [Tooltip("Common/Rare/Epic and recolor-only Legendary skins keep the black default outfit. Mythic skins never use it.")]
+        [Tooltip("Only used by older prefabs with an outfit root.")]
         [SerializeField] private bool _wearDefaultOutfit = true;
+        [System.Serializable]
+        private struct Ornament
+        {
+            public string Bone;
+            public Mesh Mesh;
+            public Material Material;
+            public Quaternion Rotation;
+        }
+
+        [SerializeField] private Ornament[] _ornaments = System.Array.Empty<Ornament>();
+
+        public void AttachOrnaments(SkinnedMeshRenderer body, System.Collections.Generic.List<GameObject> created)
+        {
+            var bones = body.bones;
+            foreach (var ornament in _ornaments)
+            {
+                var bone = System.Array.Find(bones, t => t && t.name == ornament.Bone);
+                if (!bone || !ornament.Mesh || !ornament.Material) continue;
+                var part = new GameObject("Fur • " + ornament.Bone);
+                part.layer = body.gameObject.layer;
+                part.transform.SetParent(bone, false);
+                part.transform.localRotation = ornament.Rotation;
+                part.AddComponent<MeshFilter>().sharedMesh = ornament.Mesh;
+                part.AddComponent<MeshRenderer>().sharedMaterial = ornament.Material;
+                created.Add(part);
+            }
+        }
         [Header("Optional skin geometry in body-renderer local space")]
         [SerializeField] private Mesh _detailMesh = null;
         [SerializeField] private Material _detailMaterial = null;

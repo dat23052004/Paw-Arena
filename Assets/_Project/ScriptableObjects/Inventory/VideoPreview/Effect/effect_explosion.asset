@@ -9,16 +9,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a3efcf0e2c28da4aaf611620634f6f1, type: 3}
   m_Name: effect_explosion
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EffectDefinition
   _itemId: effect_explosion
   _displayName: Explosion
-  _description: Explosion inventory preview reconstructed from the reference video.
+  _description: A bright shock wave rolls into a cloud of smoke.
   _category: 3
   _rarity: 2
   _unlockType: 1
   _price: 5000
   _icon: {fileID: 21300000, guid: 92ae2fa5c2c347e4b9c7b87587986a3b, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 6
+    _index: 0
+  _triggerType: 3
+  Style: 16
+  Duration: 1.16
+  Size: 1
+  Primary: {r: 1, g: 0.251, b: 0.016, a: 1}
+  Highlight: {r: 1, g: 0.957, b: 0.361, a: 1}
+  Media:
+    Sound: {fileID: 8300000, guid: 3b76cd054e13400b48b641b16976d049, type: 3}
+    Volume: 0.36
+    Preview: {fileID: 2800000, guid: 4d9689a1ac426a0bdedc58952051d6df, type: 3}
+    PreviewSeconds: 1.48
+  _previewForTesting: 0

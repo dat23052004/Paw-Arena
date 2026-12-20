@@ -4,6 +4,7 @@ using PawArena.Core.Eggs;
 using PawArena.Core.Inventory;
 using PawArena.Core.Profiles;
 using PawArena.Core.Services;
+using PawArena.Core.Settings;
 using PawArena.Core.Time;
 using PawArena.Gameplay.Eggs;
 using PawArena.Gameplay.Inventory;
@@ -41,6 +42,17 @@ namespace PawArena.Bootstrap
         private bool _registeredItemCatalog;
         private bool _registeredProfile;
         private bool _registeredWallet;
+        private bool _registeredSettings;
+        private float _settingsDeadline;
+
+        private void SettingsChanged(PlayerSettingsData settings) => _settingsDeadline = Time.unscaledTime + .45f;
+
+        private void Update()
+        {
+            if (_settingsDeadline <= 0 || Time.unscaledTime < _settingsDeadline) return;
+            _settingsDeadline = 0;
+            TrySaveOwnedProfile();
+        }
         private bool _registeredInventory;
         private bool _registeredPurchases;
         private bool _registeredEggCatalog;
@@ -101,6 +113,12 @@ namespace PawArena.Bootstrap
             if (_registeredInventory)
             {
                 ServiceRegistry.Unregister(_profile?.Inventory);
+            }
+
+            if (_registeredSettings)
+            {
+                _profile.Settings.Changed -= SettingsChanged;
+                ServiceRegistry.Unregister(_profile.Settings);
             }
 
             if (_registeredWallet)
@@ -204,6 +222,13 @@ namespace PawArena.Bootstrap
 
         private void RegisterProfileServices()
         {
+            if (!ServiceRegistry.TryGet<ISettingsService>(out _))
+            {
+                ServiceRegistry.Register(_profile.Settings);
+                _profile.Settings.Changed += SettingsChanged;
+                _registeredSettings = true;
+            }
+
             if (!ServiceRegistry.TryGet<IWalletService>(out _))
             {
                 ServiceRegistry.Register(_profile.Wallet);

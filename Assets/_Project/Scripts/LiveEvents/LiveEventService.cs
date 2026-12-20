@@ -195,7 +195,7 @@ namespace PawArena.LiveEvents
 
             var offer = _shop?.FindOffer(offerId);
             return _purchasedShopOfferIds.Contains(offerId) ||
-                   offer != null && _inventory.IsOwned(offer.ItemId);
+                   offer != null && _inventory.IsPermanentlyOwned(offer.ItemId);
         }
 
         public bool IsBundlePurchased(string bundleId) =>

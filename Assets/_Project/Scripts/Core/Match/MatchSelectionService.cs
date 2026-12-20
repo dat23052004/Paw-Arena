@@ -11,6 +11,7 @@ namespace PawArena.Core.Match
         private const string AutomaticBotIdPrefix = "bot-auto-";
 
         private readonly Random _random;
+        private string _previousMapId;
 
         /// <summary>Creates a deterministic selector from a server-owned random seed.</summary>
         public MatchSelectionService(int randomSeed)
@@ -73,7 +74,14 @@ namespace PawArena.Core.Match
                 return false;
             }
 
+            // Avoid a repeat only when a different compatible arena exists.
+            if (candidateMaps.Count > 1 && _previousMapId != null)
+            {
+                int previous = candidateMaps.FindIndex(map => map.MapId == _previousMapId);
+                if (previous >= 0) { candidateMaps.RemoveAt(previous); }
+            }
             var selectedMap = candidateMaps[_random.Next(candidateMaps.Count)];
+            _previousMapId = selectedMap.MapId;
             var participantCount = GetBackfilledParticipantCount(
                 selectedMap,
                 eligibleHumans.Count);

@@ -325,7 +325,7 @@ namespace PawArena.Editor
         public static void CaptureSavedScene()
         {
             if (!Application.isBatchMode) { throw new InvalidOperationException("Batch capture only."); }
-            EditorSceneManager.OpenScene(ScenePath);
+            EditorSceneManager.OpenScene(MapSceneContentOnly.PreviewPath(ScenePath));
             RenderPresentation();
             Debug.Log("BOXING_RING_SAVED_SCENE_RENDERED");
         }
@@ -342,7 +342,7 @@ namespace PawArena.Editor
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
-            var scene = EditorSceneManager.OpenScene(ScenePath);
+            var scene = EditorSceneManager.OpenScene(MapSceneContentOnly.PreviewPath(ScenePath));
             var instance = scene.GetRootGameObjects().Single(obj => obj.name == "PF_Map_BoxingRing");
             Undo.RecordObject(instance.transform, "Normalize Boxing Ring scene root");
             instance.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);

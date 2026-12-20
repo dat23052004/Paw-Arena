@@ -17,6 +17,8 @@ namespace PawArena.Gameplay.Maps
         [SerializeField] private Sprite _thumbnail = null;
         [SerializeField] private Color _thumbnailTint = new(0.18f, 0.62f, 0.9f, 1f);
         [SerializeField] private bool _showModeSelection;
+        [SerializeField, Tooltip("Display the round clock, survivors, portraits and objective during play.")]
+        private bool _showRoundStatus;
 
         [Header("Map Placement")]
         [SerializeField, Tooltip("Whole-map position relative to Main's GameplayMapAnchor, not a player spawn. Zero keeps the shared anchor position. Applied on the next map load.")]
@@ -68,6 +70,7 @@ namespace PawArena.Gameplay.Maps
         public Color ThumbnailTint => _thumbnailTint;
 
         /// <summary>Gets whether the client should display the server-selected mode cards.</summary>
+        public bool ShowRoundStatus => _showRoundStatus;
         public bool ShowModeSelection => _showModeSelection;
 
         /// <summary>Gets whether ring-outs reset actors instead of eliminating them.</summary>

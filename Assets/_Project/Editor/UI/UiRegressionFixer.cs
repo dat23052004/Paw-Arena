@@ -255,6 +255,16 @@ namespace PawArena.Editor.UI
                     continue;
                 }
 
+                var scrollbar = image.GetComponentInParent<Scrollbar>(true);
+                if ((scrollbar != null && scrollbar.handleRect == image.rectTransform) ||
+                    image.name == "UpdateScrollbar")
+                {
+                    InventoryUiSkinInstaller.ApplyScrollbarThumb(image);
+                    EditorUtility.SetDirty(image);
+                    repaired++;
+                    continue;
+                }
+
                 var sprite = ResolvePresentationSprite(image.name);
                 if (sprite == null)
                 {
@@ -305,12 +315,6 @@ namespace PawArena.Editor.UI
                 objectName.EndsWith("BuyTenIcon", StringComparison.OrdinalIgnoreCase))
             {
                 return LoadSprite(CoinSpritePath);
-            }
-
-            if (objectName.EndsWith("ScrollbarHandle", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(objectName, "Handle", StringComparison.Ordinal))
-            {
-                return LoadSprite(SpriteFolder + "UI_Pill_Navy_BG.png");
             }
 
             return null;

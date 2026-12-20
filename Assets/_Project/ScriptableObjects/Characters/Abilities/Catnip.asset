@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dde3047a7e2e32b54d859510911b8cff, type: 3}
+  m_Name: Catnip
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.CatnipTuning
+  Cooldown: 15
+  CastSeconds: 0.18
+  Effects:
+    Count: 9
+    Tint: {r: 0.025, g: 0.66, b: 0.16, a: 1}
+    Size: {x: 0.095, y: 0.03, z: 0.18}
+    Life: 0.56
+    FadeSeconds: 0.11111111
+    Arc: 360
+    Height: 0
+    Radius: 0.32
+    Speed: 1.3
+    Rise: 1
+    RiseVariation: 2
+    PitchDegrees: 35
+    SpinStep: 35
+    Sound: {fileID: 8300000, guid: 4503ac2d198a29eae527caf8db507314, type: 3}
+    Volume: 0.39
+    SpatialBlend: 0.85
+    Near: 3
+    Far: 16
+    TintEnd: {r: 0.85, g: 1, b: 0.05, a: 1}
+  EffectSeconds: 3
+  SpeedBonus: 0.2
+  RampSeconds: 0.25
+  Lean: 4
+  BreathLean: -6
+  Head: -3
+  Shoulder: 12
+  Presentation:
+    Motion: 1
+    FollowThrough: 1
+    Enabled: 1
+    Primary: {r: 0.025, g: 0.66, b: 0.16, a: 1}
+    Highlight: {r: 0.85, g: 1, b: 0.05, a: 1}
+    Scale: 1
+    Stroke: 1.2
+    BurstSeconds: 0.55
+    Spin: 1
+    Opacity: 1

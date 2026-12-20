@@ -428,9 +428,7 @@ namespace PawArena.UI.Hud
                 mode = UnityEngine.UI.Navigation.Mode.None
             };
             var colors = button.colors;
-            colors.highlightedColor = new Color(0.9f, 0.96f, 1f, 1f);
-            colors.pressedColor = new Color(0.7f, 0.82f, 1f, 1f);
-            colors.selectedColor = colors.highlightedColor;
+            colors.highlightedColor = colors.pressedColor = colors.selectedColor = colors.normalColor;
             colors.disabledColor = new Color(0.5f, 0.55f, 0.65f, 0.65f);
             colors.fadeDuration = 0.08f;
             button.colors = colors;

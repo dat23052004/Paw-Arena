@@ -9,16 +9,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: b74d78df9c806354983fb1e658d1f6ad, type: 3}
   m_Name: ability_hairball
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.AbilityDefinition
   _itemId: ability_hairball
   _displayName: Hairball
-  _description: Hairball inventory preview reconstructed from the reference video.
+  _description: Spit a furball that leaves a slowing patch on the ground. Jump to avoid it.
   _category: 0
   _rarity: 3
   _unlockType: 1
   _price: 12000
   _icon: {fileID: 21300000, guid: dbd3aea7ea7a1af4c999ab9683ff1ffa, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 0
+    _index: 0
+  _combat: {fileID: 11400000, guid: 026ddaef6ec95514e8fbdbbd322fe08a, type: 2}
+  _targetingMode: 4
+  _balanceVersion: 2

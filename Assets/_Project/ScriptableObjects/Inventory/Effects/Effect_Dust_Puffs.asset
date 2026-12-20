@@ -17,11 +17,22 @@ MonoBehaviour:
   _description: Soft puffs while you move.
   _category: 3
   _rarity: 0
-  _unlockType: 0
-  _price: 0
+  _unlockType: 1
+  _price: 750
   _icon: {fileID: 21300000, guid: fbad5aa012495ab42aa5f6fd47265339, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 5
     _index: 0
   _triggerType: 2
+  Style: 3
+  Duration: 0.37
+  Size: 1
+  Primary: {r: 0.71, g: 0.47, b: 0.23, a: 1}
+  Highlight: {r: 1, g: 0.87, b: 0.57, a: 1}
+  Media:
+    Sound: {fileID: 0}
+    Volume: 0.102
+    Preview: {fileID: 2800000, guid: 911a6f9aed493ffc7a0e30fac2bce9df, type: 3}
+    PreviewSeconds: 2.40
+  _previewForTesting: 0

@@ -32,7 +32,12 @@ namespace PawArena.Gameplay.Match
             SetVisible(false);
         }
 
-        private void LateUpdate()
+        // Cinemachine can switch views later in the same frame as the arena spawn.
+        private void OnEnable() => Canvas.preWillRenderCanvases += FaceCamera;
+
+        private void OnDisable() => Canvas.preWillRenderCanvases -= FaceCamera;
+
+        private void FaceCamera()
         {
             if (!IsVisible || _camera == null)
             {
@@ -82,6 +87,7 @@ namespace PawArena.Gameplay.Match
             }
 
             _visualRoot.gameObject.SetActive(visible);
+            if (visible) { FaceCamera(); }
         }
 
         private void BuildView()
@@ -117,7 +123,7 @@ namespace PawArena.Gameplay.Match
             Stretch(labelRect, new Vector2(8f, 3f), new Vector2(-8f, -3f));
             var label = labelObject.GetComponent<Text>();
             label.text = LabelText;
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = Resources.Load<Font>("Fonts/Fredoka-SemiBold");
             label.fontStyle = FontStyle.Bold;
             label.fontSize = 28;
             label.resizeTextForBestFit = true;

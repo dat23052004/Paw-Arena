@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.AbilityDefinition
   _itemId: ability_anchor
   _displayName: Anchor
-  _description: Stay grounded for a moment.
+  _description: Resist knockback but move slower. Jumping or being lifted ends it.
   _category: 0
   _rarity: 1
   _unlockType: 1
@@ -24,7 +24,6 @@ MonoBehaviour:
   _allowedSlots:
   - _type: 0
     _index: 0
-  _cooldownSeconds: 6
-  _durationSeconds: 0.35
+  _combat: {fileID: 11400000, guid: 026ddaef6ec95514e8fbdbbd322fe08a, type: 2}
   _targetingMode: 0
-  _balanceVersion: 1
+  _balanceVersion: 2

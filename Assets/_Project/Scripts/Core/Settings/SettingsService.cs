@@ -105,7 +105,9 @@ namespace PawArena.Core.Settings
                    Math.Abs(left.InterfaceVolume - right.InterfaceVolume) < 0.0001f &&
                    left.ScreenShakeEnabled == right.ScreenShakeEnabled &&
                    left.CopyrightedMusicEnabled == right.CopyrightedMusicEnabled &&
-                   left.GiftsPolicy == right.GiftsPolicy;
+                   left.GiftsPolicy == right.GiftsPolicy &&
+                   left.InvitePolicy == right.InvitePolicy &&
+                   Math.Abs(left.LookMultiplier - right.LookMultiplier) < .0001f;
         }
     }
 }

@@ -1,3 +1,4 @@
+using PawArena.Gameplay.Combat;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,6 +17,8 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         private readonly Quaternion[] _jointFrames = new Quaternion[14];
         private readonly Quaternion[] _slewedTargets = new Quaternion[14];
         private readonly ulong[] _footContactTick = new ulong[2];
+        private readonly Vector3[] _footNormals = { Vector3.up, Vector3.up };
+        internal CatCosmetics SocialPresentation => _combatant != null ? _combatant.Cosmetics : null;
         private readonly Vector3[] _footContactPoint = new Vector3[2];
         private readonly Vector3[] _footContactVelocity = new Vector3[2];
         private readonly bool[] _hasFootContact = new bool[2];
@@ -133,7 +136,14 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             if (_motion == null || side < 0 || side > 1 || Vector3.Dot(normal, Vector3.up) < .65f ||
                 !CharacterRigProfile.Finite(point) || !CharacterRigProfile.Finite(velocity)) { return; }
             _footContactTick[side] = PhysicsTick; _hasFootContact[side] = true;
+            _footNormals[side] = normal;
             _footContactPoint[side] = point; _footContactVelocity[side] = velocity;
+        }
+
+        internal bool TryGetFootContact(int side, out Vector3 point)
+        {
+            point = _footContactPoint[side];
+            return _hasFootContact[side] && PhysicsTick - _footContactTick[side] <= 1;
         }
 
         // Combat needs fresh contact, even when locomotion still allows a short
@@ -157,7 +167,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         public Pose GetPhysicalBodyPose(int index) => new(_bodies[index].position, _bodies[index].rotation);
 
         // A prone character can rest on its chest or back with neither paw on the ground.
-        private bool HasRecoveryFloor()
+        internal bool HasRecoveryFloor()
         {
             if (_incomingGripHolders.Count > 0) { return false; }
             var scene = gameObject.scene.GetPhysicsScene();
@@ -177,10 +187,12 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             if (_motion == null) { return; }
             CaptureMotionBodies();
             _interruption.Tick(dt);
+            int supportMask = 0;
             var supportCount = 0; var supportVelocity = Vector3.zero; var supportCenter = Vector3.zero; var groundY = 0f;
             for (var side = 0; side < 2; side++)
             {
                 if (!_hasFootContact[side] || PhysicsTick - _footContactTick[side] > 2) { continue; }
+                supportMask |= 1 << side;
                 supportCount++; supportVelocity += _footContactVelocity[side]; groundY += _footContactPoint[side].y;
                 supportCenter += _footContactPoint[side];
             }
@@ -206,8 +218,21 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             }
             _motion.Tick(_motionBodies, _moveIntent * paceScale, jump, supportCount > 0, supportVelocity, groundY, dt, bodyActive, supportCenter,
                 ActiveGripCount == 0, ArmPostureRequest(), facing,
-                bodyActive && _motionProfile.AutoStand && _motion.HasFallen && HasRecoveryFloor(), _speedScale, _traction, _travelControlled);
+                bodyActive && _motionProfile.AutoStand && _motion.HasFallen && HasRecoveryFloor(), _speedScale, _traction, _travelControlled,
+                _combat != null && _combat.Reviving);
             var actuate = bodyActive && _motion.State != ProceduralMotion.MotionState.Falling;
+            var cosmetics = SocialPresentation;
+            if (cosmetics != null)
+            {
+                cosmetics.Tick(dt, jump || !bodyActive || _liftHeld || _grabHeld[0] || _grabHeld[1],
+                    actuate && _motion.Grounded ? supportMask : 0, _footContactPoint[0], _footContactPoint[1], _bodies[2].position,
+                    _footNormals[0], _footNormals[1]);
+            }
+            if (actuate && !_motion.HasFallen)
+            {
+                if (cosmetics != null && cosmetics.Emote != null) { ApplyGesture(cosmetics); }
+                else { ApplyAbilityPose(); }
+            }
             StepArms(dt, actuate && _motion.State != ProceduralMotion.MotionState.GettingUp);
             _activation = actuate ? Mathf.MoveTowards(_activation, 1, dt / _motionProfile.ActivationSeconds) : 0;
             MaximumTrackingError = 0; EstimatedSaturatedMuscles = 0;

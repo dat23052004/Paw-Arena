@@ -14,6 +14,11 @@ namespace PawArena.Core.Eggs
             int chanceBasisPoints,
             IReadOnlyList<string> itemIds)
         {
+            if (rarity < ItemRarity.Rare || rarity > ItemRarity.Mythic)
+            {
+                throw new ArgumentOutOfRangeException(nameof(rarity), "Egg rewards must be Rare or higher.");
+            }
+
             if (chanceBasisPoints <= 0 || chanceBasisPoints > 10000)
             {
                 throw new ArgumentOutOfRangeException(nameof(chanceBasisPoints));

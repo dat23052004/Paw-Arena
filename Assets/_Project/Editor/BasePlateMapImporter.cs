@@ -178,7 +178,7 @@ namespace PawArena.Editor
             if (!Application.isBatchMode) { throw new InvalidOperationException("This capture is for isolated batch authoring only."); }
             Import();
             const string scenePath = "Assets/_Project/Scenes/Maps/BasePlate.unity";
-            var scene = EditorSceneManager.OpenScene(scenePath);
+            var scene = EditorSceneManager.OpenScene(MapSceneContentOnly.PreviewPath(scenePath));
             // Capture helpers are temporary: saved map scenes contain only map content.
             var cameraObject = new GameObject("Temporary BasePlate Camera");
             var camera = cameraObject.AddComponent<Camera>();

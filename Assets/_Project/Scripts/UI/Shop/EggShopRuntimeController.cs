@@ -148,7 +148,7 @@ namespace PawArena.UI.Shop
 
         private void HandleGiftRequested(string eggId)
         {
-            _overlay.ShowMessage("Gift", "Gift to a friend is coming soon. This button is UI-only for now.");
+            _overlay.ShowMessage("Gift", "Gifting will be available soon.");
         }
 
         private void SelectTier(EggDescriptor egg, EggTierDescriptor tier)

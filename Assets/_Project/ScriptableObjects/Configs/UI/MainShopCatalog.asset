@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: MainShopCatalog
   m_EditorClassIdentifier: PawArena.UI::PawArena.UI.Shop.ShopCatalog
   _eggs:
-  - _id: halloween-egg
-    _title: Jester Egg
+  - _id: naughty-or-nice-egg
+    _title: Naughty or Nice Egg
     _subtitle: Limited seasonal rewards
-    _artwork: {fileID: 21300000, guid: 19f7429be2f14563a8757b26bff9200b, type: 3}
+    _artwork: {fileID: 21300000, guid: a20284595343525db28bb9e21351e803, type: 3}
     _rewardCategory: 1
     _limitedTime: 1
-    _endsAtUtc: 2026-12-07T00:00:00Z
+    _endsAtUtc: 2027-01-08T00:00:00Z
     _hatchCurrency: 0
-    _hatchPrice: 2000
+    _hatchPrice: 200
     _packCurrency: 2
     _buyOnePrice: 13
     _buyThreePrice: 35
@@ -32,36 +32,107 @@ MonoBehaviour:
     _buyTenDiscountPercent: 24
     _showTiers: 0
     _rewards:
-    - _title: Pumpkin Fur
+    - _title: 3 Skins
       _subtitle: Rare Fur
-      _icon: {fileID: 21300000, guid: 33cea82c687835d4cafd89fcc6e37ec8, type: 3}
+      _icon: {fileID: 21300000, guid: 9844c54e124c588cac9203ac58fe5266, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 9844c54e124c588cac9203ac58fe5266, type: 3}
+      - {fileID: 21300000, guid: 4e3f50831e6456769943683bef9bb02c, type: 3}
+      - {fileID: 21300000, guid: 3141756b7a3652469fe268ec713b7ba9, type: 3}
       _category: 1
       _rarity: 1
-      _rarityBackground: {fileID: 21300000, guid: 28615c7bd38fbac9b491c0f9707318a0, type: 3}
-      _chancePercent: 67.5
+      _rarityBackground: {fileID: 21300000, guid: 5b4e516b3a9f59adbbdf86d0c682e633, type: 3}
+      _chancePercent: 68
       _locked: 0
-    - _title: Black Widow
+    - _title: Berry Knit
       _subtitle: Epic Fur
-      _icon: {fileID: 21300000, guid: 52a461335a6e3264b82a6f85e5fc9fcd, type: 3}
+      _icon: {fileID: 21300000, guid: 454b1b4a0f785916bbe55bf6c8c90529, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 454b1b4a0f785916bbe55bf6c8c90529, type: 3}
       _category: 1
       _rarity: 2
-      _rarityBackground: {fileID: 21300000, guid: 86274e38438c48550168d98fbce8cfc4, type: 3}
+      _rarityBackground: {fileID: 21300000, guid: e9582a8f4ad55a02869eeaa93679317d, type: 3}
       _chancePercent: 30
       _locked: 0
-    - _title: Snow Leopard
+    - _title: Cookie Guard
       _subtitle: Legendary Fur
-      _icon: {fileID: 21300000, guid: 27308c2e36c466b40b79a3211a5cf864, type: 3}
+      _icon: {fileID: 21300000, guid: 0e41ec6ce4e8504bb2f6726a1849e87c, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 0e41ec6ce4e8504bb2f6726a1849e87c, type: 3}
       _category: 1
       _rarity: 3
-      _rarityBackground: {fileID: 21300000, guid: 07bdc117ebd5535d501a915028e65e69, type: 3}
-      _chancePercent: 2
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
+      _chancePercent: 1.5
       _locked: 0
-    - _title: Ninja
+    - _title: Aurora Lynx
       _subtitle: Mythic Fur
-      _icon: {fileID: 21300000, guid: d3e0512272080654d971a6d3fdf94dba, type: 3}
+      _icon: {fileID: 21300000, guid: 4271192346215d95afe509399ab088df, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 4271192346215d95afe509399ab088df, type: 3}
       _category: 1
       _rarity: 4
-      _rarityBackground: {fileID: 21300000, guid: 036863a1f07401ef3b8d28748e45beb6, type: 3}
+      _rarityBackground: {fileID: 21300000, guid: 810f5fd248d65210ad94b268269f127f, type: 3}
+      _chancePercent: 0.5
+      _locked: 0
+  - _id: present-egg
+    _title: Present Egg
+    _subtitle: Limited seasonal rewards
+    _artwork: {fileID: 21300000, guid: 6ad7d5f043a957048f1407cc4225afc7, type: 3}
+    _rewardCategory: 1
+    _limitedTime: 1
+    _endsAtUtc: 2027-01-08T00:00:00Z
+    _hatchCurrency: 0
+    _hatchPrice: 200
+    _packCurrency: 2
+    _buyOnePrice: 13
+    _buyThreePrice: 35
+    _buyThreeOriginalPrice: 39
+    _buyThreeDiscountPercent: 10
+    _buyTenPrice: 99
+    _buyTenOriginalPrice: 130
+    _buyTenDiscountPercent: 24
+    _showTiers: 0
+    _rewards:
+    - _title: 3 Skins
+      _subtitle: Rare Fur
+      _icon: {fileID: 21300000, guid: 77b5b5599591599788e37e748df1382a, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 77b5b5599591599788e37e748df1382a, type: 3}
+      - {fileID: 21300000, guid: 6442aaf938e2520fb8e5a8e86816fba9, type: 3}
+      - {fileID: 21300000, guid: 49b6e3f6caa257899bf7778cc7dd25e0, type: 3}
+      _category: 1
+      _rarity: 1
+      _rarityBackground: {fileID: 21300000, guid: 5b4e516b3a9f59adbbdf86d0c682e633, type: 3}
+      _chancePercent: 68
+      _locked: 0
+    - _title: Holly Knit
+      _subtitle: Epic Fur
+      _icon: {fileID: 21300000, guid: 1af0006ca1585584b976d521a48d9f82, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 1af0006ca1585584b976d521a48d9f82, type: 3}
+      _category: 1
+      _rarity: 2
+      _rarityBackground: {fileID: 21300000, guid: e9582a8f4ad55a02869eeaa93679317d, type: 3}
+      _chancePercent: 30
+      _locked: 0
+    - _title: Solstice Stag
+      _subtitle: Legendary Fur
+      _icon: {fileID: 21300000, guid: 0cc76cd4de635c9dae4a0565a743d295, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 0cc76cd4de635c9dae4a0565a743d295, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
+      _chancePercent: 1.5
+      _locked: 0
+    - _title: Noel Prince
+      _subtitle: Mythic Fur
+      _icon: {fileID: 21300000, guid: 4aa7d86499825056b4f68f9c2b010119, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 4aa7d86499825056b4f68f9c2b010119, type: 3}
+      _category: 1
+      _rarity: 4
+      _rarityBackground: {fileID: 21300000, guid: 810f5fd248d65210ad94b268269f127f, type: 3}
       _chancePercent: 0.5
       _locked: 0
   - _id: emote-egg
@@ -83,37 +154,53 @@ MonoBehaviour:
     _buyTenDiscountPercent: 12
     _showTiers: 0
     _rewards:
-    - _title: Wave
-      _subtitle: Emote
-      _icon: {fileID: 21300000, guid: f1696d7c66e41e74580cd7babef36630, type: 3}
+    - _title: 5 Items
+      _subtitle: Rare Emote
+      _icon: {fileID: 21300000, guid: 43abe5e165b99fc418ae8779c908e04f, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 43abe5e165b99fc418ae8779c908e04f, type: 3}
+      - {fileID: 21300000, guid: 4cbfd5380f5411947bf34da5b079ef0f, type: 3}
+      - {fileID: 21300000, guid: 39162f040d7f63a4da72681692e76888, type: 3}
+      - {fileID: 21300000, guid: dd0235d4ee03ecf45991ce3c6ff62f91, type: 3}
+      - {fileID: 21300000, guid: b2a202d988771524b88fa30b344f185e, type: 3}
       _category: 4
-      _rarity: 0
-      _rarityBackground: {fileID: 21300000, guid: c530c994168e8e58a774ce62be307c10, type: 3}
-      _chancePercent: 45
+      _rarity: 1
+      _rarityBackground: {fileID: 21300000, guid: 5b4e516b3a9f59adbbdf86d0c682e633, type: 3}
+      _chancePercent: 89
       _locked: 0
-    - _title: Stretch
-      _subtitle: Emote
-      _icon: {fileID: 21300000, guid: 6e845f927ec0cc54cb478d9436c48f0d, type: 3}
+    - _title: 4 Items
+      _subtitle: Epic Emote
+      _icon: {fileID: 21300000, guid: fca4f1f25e97e354895dc19da0aa901f, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: fca4f1f25e97e354895dc19da0aa901f, type: 3}
+      - {fileID: 21300000, guid: 29b14f01d8e3ffc40b69f1a2b8379609, type: 3}
+      - {fileID: 21300000, guid: 98f081f70712da74580c91d6f7bc5dc5, type: 3}
+      - {fileID: 21300000, guid: 4f27f277478296f4cb09b0409f3752b3, type: 3}
       _category: 4
-      _rarity: 0
-      _rarityBackground: {fileID: 21300000, guid: c530c994168e8e58a774ce62be307c10, type: 3}
-      _chancePercent: 35
+      _rarity: 2
+      _rarityBackground: {fileID: 21300000, guid: e9582a8f4ad55a02869eeaa93679317d, type: 3}
+      _chancePercent: 8.5
       _locked: 0
-    - _title: Beam Me Up
-      _subtitle: Emote
+    - _title: 2 Items
+      _subtitle: Legendary Emote
       _icon: {fileID: 21300000, guid: 91b83cdc1909d1444891db124eca72f6, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: 91b83cdc1909d1444891db124eca72f6, type: 3}
+      - {fileID: 21300000, guid: c23e2337aaf070e4c930afdd137d03f2, type: 3}
       _category: 4
       _rarity: 3
-      _rarityBackground: {fileID: 21300000, guid: 07bdc117ebd5535d501a915028e65e69, type: 3}
-      _chancePercent: 15
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
+      _chancePercent: 2.2
       _locked: 0
     - _title: Nine Lives
-      _subtitle: Emote
+      _subtitle: Mythic Emote
       _icon: {fileID: 21300000, guid: dd9548a90d879c240bf90ddae9db9e15, type: 3}
+      _previewIcons:
+      - {fileID: 21300000, guid: dd9548a90d879c240bf90ddae9db9e15, type: 3}
       _category: 4
       _rarity: 4
-      _rarityBackground: {fileID: 21300000, guid: 036863a1f07401ef3b8d28748e45beb6, type: 3}
-      _chancePercent: 5
+      _rarityBackground: {fileID: 21300000, guid: 810f5fd248d65210ad94b268269f127f, type: 3}
+      _chancePercent: 0.3
       _locked: 0
   _bundles:
   - _id: grave-warlock
@@ -128,26 +215,28 @@ MonoBehaviour:
     _price: 299
     _discountPercent: 73
     _rewards:
-    - _title: Featured Item
-      _subtitle: Exclusive
+    - _title: Grave Warlock
+      _subtitle: Mythic Fur
       _icon: {fileID: 21300000, guid: ad8ce29fc5fb2414b8ef8cc2809bc4fa, type: 3}
+      _category: 1
+      _rarity: 4
+      _rarityBackground: {fileID: 21300000, guid: 810f5fd248d65210ad94b268269f127f, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
       _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
       _chancePercent: 0
       _locked: 0
-    - _title: Effect
-      _subtitle: Bundle
+    - _title: Sparks
+      _subtitle: Rare Effect
       _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
-      _chancePercent: 0
-      _locked: 0
-    - _title: Bonus Item
-      _subtitle: Bundle
-      _icon: {fileID: 21300000, guid: ad8ce29fc5fb2414b8ef8cc2809bc4fa, type: 3}
-      _rarity: 0
-      _rarityBackground: {fileID: 0}
+      _category: 3
+      _rarity: 1
+      _rarityBackground: {fileID: 21300000, guid: 5b4e516b3a9f59adbbdf86d0c682e633, type: 3}
       _chancePercent: 0
       _locked: 0
   - _id: oni-ronin
@@ -162,31 +251,33 @@ MonoBehaviour:
     _price: 299
     _discountPercent: 70
     _rewards:
-    - _title: Featured Item
-      _subtitle: Exclusive
+    - _title: Oni Ronin
+      _subtitle: Legendary Fur
       _icon: {fileID: 21300000, guid: e5dede3e1bb226140b64f0845048e3bb, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
       _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
       _chancePercent: 0
       _locked: 0
-    - _title: Effect
-      _subtitle: Bundle
+    - _title: Sparks
+      _subtitle: Rare Effect
       _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
-      _chancePercent: 0
-      _locked: 0
-    - _title: Bonus Item
-      _subtitle: Bundle
-      _icon: {fileID: 21300000, guid: e5dede3e1bb226140b64f0845048e3bb, type: 3}
-      _rarity: 0
-      _rarityBackground: {fileID: 0}
+      _category: 3
+      _rarity: 1
+      _rarityBackground: {fileID: 21300000, guid: 5b4e516b3a9f59adbbdf86d0c682e633, type: 3}
       _chancePercent: 0
       _locked: 0
   - _id: voltage
     _title: Voltage Bundle
-    _subtitle: Four electric rewards in one pack
+    _subtitle: Voltage fur, Sparks and coins
     _artwork: {fileID: 21300000, guid: b1a9d051006f28f48b4cce02923e3ddc, type: 3}
     _soldOut: 0
     _specialPack: 0
@@ -196,26 +287,28 @@ MonoBehaviour:
     _price: 299
     _discountPercent: 87
     _rewards:
-    - _title: Featured Item
-      _subtitle: Exclusive
+    - _title: Voltage
+      _subtitle: Rare Fur
       _icon: {fileID: 21300000, guid: b1a9d051006f28f48b4cce02923e3ddc, type: 3}
+      _category: 1
+      _rarity: 1
+      _rarityBackground: {fileID: 21300000, guid: 5b4e516b3a9f59adbbdf86d0c682e633, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
       _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
       _chancePercent: 0
       _locked: 0
-    - _title: Effect
-      _subtitle: Bundle
+    - _title: Sparks
+      _subtitle: Rare Effect
       _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
-      _chancePercent: 0
-      _locked: 0
-    - _title: Bonus Item
-      _subtitle: Bundle
-      _icon: {fileID: 21300000, guid: b1a9d051006f28f48b4cce02923e3ddc, type: 3}
-      _rarity: 0
-      _rarityBackground: {fileID: 0}
+      _category: 3
+      _rarity: 1
+      _rarityBackground: {fileID: 21300000, guid: 5b4e516b3a9f59adbbdf86d0c682e633, type: 3}
       _chancePercent: 0
       _locked: 0
   - _id: vip
@@ -233,16 +326,25 @@ MonoBehaviour:
     - _title: Featured Item
       _subtitle: Exclusive
       _icon: {fileID: 21300000, guid: 1fce6cc7c27e4902890d4c48c7afc30b, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
       _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Effect
       _subtitle: Bundle
       _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
+      _category: 3
+      _rarity: 1
+      _rarityBackground: {fileID: 21300000, guid: 5b4e516b3a9f59adbbdf86d0c682e633, type: 3}
       _chancePercent: 0
       _locked: 0
   - _id: double-coins
@@ -260,16 +362,25 @@ MonoBehaviour:
     - _title: Featured Item
       _subtitle: Exclusive
       _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Coins
       _subtitle: Bonus
       _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _category: 1
+      _rarity: 3
+      _rarityBackground: {fileID: 21300000, guid: ee18ec8a3db45485b9da5557103494d0, type: 3}
       _chancePercent: 0
       _locked: 0
     - _title: Effect
       _subtitle: Bundle
       _icon: {fileID: 21300000, guid: ca5471eef8ae1f8418e3447c3efd2ac6, type: 3}
+      _category: 3
+      _rarity: 1
+      _rarityBackground: {fileID: 21300000, guid: 5b4e516b3a9f59adbbdf86d0c682e633, type: 3}
       _chancePercent: 0
       _locked: 0
   _coinPacks:

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PawArena.Core.Time;
+using PawArena.Core.Profiles;
 
 namespace PawArena.Core.Match
 {
@@ -41,6 +42,55 @@ namespace PawArena.Core.Match
         private bool _notifyingMatchStart;
         private bool _preparationAuthorized;
         private MatchMode _modeVoteTieBreaker;
+        private readonly List<ArenaMapRule> _rankedMaps = new();
+        public void RegisterRankedMap(ArenaMapRule map) => _rankedMaps.Add(map);
+        private MatchAssignment _casualAssignment;
+        public bool Ranked => _casualAssignment != null;
+        public bool CanQueue => CurrentAssignment != null && !_preparationAuthorized && !_startAuthorized &&
+                                _clock.UtcNow < CurrentAssignment.StartsAtUtc;
+
+        /// <summary>Reserve the current local countdown, keeping the match identity and its server deadline.</summary>
+        public bool QueueRanked(string playerId, MatchMode mode, string partnerId)
+        {
+            if (!CanQueue || Ranked || (mode != MatchMode.Solos && mode != MatchMode.Duos) ||
+                !ContainsParticipant(CurrentAssignment, playerId) || _members.Count != 1 ||
+                _members[0].IsBot || _members[0].IsAfk || _members[0].PlayerId != playerId) return false;
+
+            const int count = 6;
+            var arenas = new List<ArenaMapRule>();
+            foreach (var map in _rankedMaps)
+            {
+                if (map.SupportsParticipantCount(mode, count) && map.SpawnPointCount >= count) arenas.Add(map);
+            }
+            if (arenas.Count == 0) return false;
+            var participants = new List<MatchParticipant> { new MatchParticipant(playerId, false) };
+            if (mode == MatchMode.Duos && !string.IsNullOrEmpty(partnerId))
+            {
+                if (!RankSeason.IsBot(partnerId)) return false;
+                participants.Add(new MatchParticipant(partnerId, true));
+            }
+            for (int i = 1; participants.Count < count; ++i)
+            {
+                string id = RankSeason.BotId(i);
+                if (mode != MatchMode.Duos || id != partnerId) participants.Add(new MatchParticipant(id, true));
+            }
+            var mapId = arenas[(CurrentAssignment.MatchId.GetHashCode() & int.MaxValue) % arenas.Count].MapId;
+            _casualAssignment = CurrentAssignment;
+            CurrentAssignment = new MatchAssignment(_casualAssignment.MatchId, mapId, participants, _casualAssignment.StartsAtUtc, mode);
+            CurrentModeVoteState = new MatchModeVoteState(CurrentAssignment, new[] { mode }, 0, 0, 0);
+            ModeVoteStateChanged?.Invoke(CurrentModeVoteState);
+            return true;
+        }
+
+        public bool CancelRanked()
+        {
+            if (!Ranked || !CanQueue) return false;
+            CurrentAssignment = _casualAssignment;
+            _casualAssignment = null;
+            CurrentModeVoteState = CreateModeVoteState(CurrentAssignment);
+            ModeVoteStateChanged?.Invoke(CurrentModeVoteState);
+            return true;
+        }
 
         /// <summary>Creates a local host for the same authority rules used by a future remote server.</summary>
         public AuthoritativeMatchServer(
@@ -275,7 +325,7 @@ namespace PawArena.Core.Match
         /// </summary>
         public bool TrySubmitModeVote(string playerId, MatchMode mode)
         {
-            if (CurrentAssignment == null || CurrentModeVoteState == null || _startAuthorized ||
+            if (Ranked || CurrentAssignment == null || CurrentModeVoteState == null || _startAuthorized ||
                 _clock.UtcNow >= CurrentAssignment.StartsAtUtc ||
                 !CurrentModeVoteState.IsAvailable(mode))
             {
@@ -379,8 +429,11 @@ namespace PawArena.Core.Match
 
                 if (!_preparationAuthorized)
                 {
-                    ApplyWinningMode();
-                    CurrentModeVoteState = CreateModeVoteState(CurrentAssignment);
+                    if (!Ranked)
+                    {
+                        ApplyWinningMode();
+                        CurrentModeVoteState = CreateModeVoteState(CurrentAssignment);
+                    }
                     _preparationAuthorized = true;
                     MatchPreparationAuthorized?.Invoke(CurrentAssignment);
                     return;
@@ -604,6 +657,8 @@ namespace PawArena.Core.Match
                 }
             }
 
+            foreach (var map in _rankedMaps)
+                if (map.MapId == mapId) return map;
             throw new InvalidOperationException($"Map '{mapId}' is missing from the server catalog.");
         }
 
@@ -628,6 +683,7 @@ namespace PawArena.Core.Match
             _preparationAuthorized = false;
             GameplayStartsAtUtc = null;
             ClearMatchDeadline();
+            _casualAssignment = null;
             CurrentAssignment = null;
             CurrentModeVoteState = null;
             _modeVotes.Clear();

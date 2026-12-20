@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
   _itemId: fur_grey
   _displayName: Grey
-  _description: Material-only cat skin. Shared mesh, UV, rig and animations.
+  _description: A soft coat of smoke.
   _category: 1
   _rarity: 0
   _unlockType: 1
   _price: 250
-  _icon: {fileID: 21300000, guid: 385e8c6bc583d594caa57849e4bfe05c, type: 3}
+  _icon: {fileID: 21300000, guid: db53d1e8320f7f8380cb060bd8fd8df1, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 1
     _index: 0
   _unlockForTesting: 0
-  _compatibleMesh: {fileID: -4818945162956550824, guid: 2a27e938618e9514d8d0f5bdd9871e66, type: 3}
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
   _coatReference:
-    m_AssetGUID: f93ff20440f23d74781a16c17d846b39
+    m_AssetGUID: 2d6c4a7dffaff644ea287048d6cc43b9
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
@@ -38,10 +38,32 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
-  _thumbnail: {fileID: 2800000, guid: 6db9a341d59935742a3b0e7030615e06, type: 3}
-  _wearDefaultOutfit: 1
-  _detailMesh: {fileID: 0}
-  _detailMaterial: {fileID: 0}
-  _detailBoneNames: []
+  _thumbnail: {fileID: 2800000, guid: db53d1e8320f7f8380cb060bd8fd8df1, type: 3}
+  _wearDefaultOutfit: 0
+  _detailMesh: {fileID: 4300000, guid: 593f1c5473300ba47bed55b1f1420902, type: 2}
+  _detailMaterial: {fileID: 2100000, guid: 39bd3a126f25e3a4bb68d443395a0cdb, type: 2}
+  _detailBoneNames:
+  - Root
+  - Hips
+  - Spine
+  - Chest
+  - Head
+  - LeftClavicle
+  - LeftUpperArm
+  - LeftLowerArm
+  - LeftHand
+  - RightClavicle
+  - RightUpperArm
+  - RightLowerArm
+  - RightHand
+  - LeftUpperLeg
+  - LeftLowerLeg
+  - LeftFoot
+  - RightUpperLeg
+  - RightLowerLeg
+  - RightFoot
+  - Tail_01
+  - Tail_02
+  - Tail_03
   _legacyCoat: {fileID: 0}
   _legacyEyes: {fileID: 0}

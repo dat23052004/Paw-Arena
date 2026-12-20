@@ -9,12 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fd46e4baef5263bad7f064b0e53e54d, type: 3}
   m_Name: Emote_Beam_Me_Up
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EmoteDefinition
   _itemId: emote_beam
   _displayName: Beam Me Up
-  _description: Teleport in style.
+  _description: Call down a beam of light. Stay right where you are.
   _category: 4
   _rarity: 3
   _unlockType: 2
@@ -24,3 +24,81 @@ MonoBehaviour:
   _allowedSlots:
   - _type: 9
     _index: 0
+  Gesture: 5
+  ArmDrive: 0.52
+  Amplitude: 1
+  BlendSeconds: 0.22
+  Poses:
+  - Time: 0
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.1
+    Left: {x: -11, y: 16, z: 16}
+    Right: {x: 14, y: 42, z: 11}
+    Chest: {x: 4, y: -16, z: -7}
+    Head: {x: -12, y: -21, z: -9}
+    Knees: {x: 5, y: 9}
+  - Time: 0.204
+    Left: {x: 28, y: 51, z: 25}
+    Right: {x: -9, y: 22, z: 29}
+    Chest: {x: -3, y: 17, z: 9}
+    Head: {x: -21, y: 20, z: 13}
+    Knees: {x: 9, y: 4}
+  - Time: 0.306
+    Left: {x: 15, y: 71, z: 10}
+    Right: {x: 21, y: 62, z: 9}
+    Chest: {x: 15, y: 5, z: 1}
+    Head: {x: 13, y: -1, z: 2}
+    Knees: {x: 22, y: 19}
+  - Time: 0.458
+    Left: {x: 112, y: 13, z: 62}
+    Right: {x: 131, y: 9, z: 54}
+    Chest: {x: -8, y: -8, z: -6}
+    Head: {x: -18, y: 4, z: -4}
+    Knees: {x: 1, y: 2}
+  - Time: 0.592
+    Left: {x: 78, y: 21, z: 76}
+    Right: {x: 98, y: 12, z: 68}
+    Chest: {x: -4, y: 9, z: 6}
+    Head: {x: -10, y: 12, z: 5}
+    Knees: {x: 3, y: 1}
+  - Time: 0.73
+    Left: {x: 154, y: 11, z: 36}
+    Right: {x: 143, y: 14, z: 41}
+    Chest: {x: -7, y: -7, z: -5}
+    Head: {x: -19, y: -13, z: -8}
+    Knees: {x: 1, y: 0}
+  - Time: 0.818
+    Left: {x: 118, y: 22, z: 65}
+    Right: {x: 129, y: 20, z: 63}
+    Chest: {x: -4, y: -2, z: -1}
+    Head: {x: -8, y: 7, z: 1}
+    Knees: {x: 3, y: 3}
+  - Time: 0.908
+    Left: {x: -8, y: 32, z: 31}
+    Right: {x: 9, y: 21, z: 27}
+    Chest: {x: 12, y: 5, z: 4}
+    Head: {x: 14, y: -6, z: 4}
+    Knees: {x: 15, y: 17}
+  - Time: 1
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  TailMotion: 1.1
+  PawTrail: 0.57
+  FollowThrough: 0.046
+  Duration: 2.8
+  Size: 1
+  Primary: {r: 0.11, g: 0.49, b: 1, a: 1}
+  Highlight: {r: 0.42, g: 1, b: 1, a: 1}
+  Media:
+    Sound: {fileID: 0}
+    Volume: 0.33
+    Preview: {fileID: 2800000, guid: 21291d1ae53fc51590340ab97d61de0a, type: 3}
+    PreviewSeconds: 3.12
+  _previewForTesting: 0

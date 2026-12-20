@@ -92,9 +92,9 @@ namespace PawArena.Gameplay.Eggs
                         CreateOptions(200L, 9L, 25L, 79L),
                         new[]
                         {
-                            Pool(ItemRarity.Common, 8900, "emote_wave", "emote_stretch", "emote_lick_paw"),
-                            Pool(ItemRarity.Rare, 850, "emote_nap_attack", "emote_tea_ceremony"),
-                            Pool(ItemRarity.Legendary, 220, "emote_beam"),
+                            Pool(ItemRarity.Rare, 8900, "emote_nap_attack", "emote_tea_ceremony", "emote_video_preview_11", "emote_video_preview_12", "emote_salt_throw"),
+                            Pool(ItemRarity.Epic, 850, "emote_bumper_cart", "emote_video_preview_13", "emote_video_preview_14", "emote_video_preview_15"),
+                            Pool(ItemRarity.Legendary, 220, "emote_beam", "emote_fish_shred"),
                             Pool(ItemRarity.Mythic, 30, "emote_nine_lives")
                         })
                 });

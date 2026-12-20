@@ -45,6 +45,48 @@ namespace PawArena.UI.Navigation
         /// <inheritdoc />
         public bool CanGoBack => _history.Count > 0;
 
+        // Selectables register themselves on enable. Reuse buffers and only bind new
+        // entries, including controls built at runtime and slots swapped on removal.
+        private Selectable[] _controls = Array.Empty<Selectable>();
+        private Selectable[] _previous = Array.Empty<Selectable>();
+        private UIButtonMotion[] _feedback = Array.Empty<UIButtonMotion>();
+        private int _previousCount;
+
+        private void LateUpdate()
+        {
+            int count = Selectable.allSelectableCount;
+            if (count > _controls.Length)
+            {
+                int capacity = Mathf.NextPowerOfTwo(count);
+                Array.Resize(ref _controls, capacity);
+                Array.Resize(ref _previous, capacity);
+                Array.Resize(ref _feedback, capacity);
+            }
+
+            if (count > 0) count = Selectable.AllSelectablesNoAlloc(_controls);
+            for (int i = 0; i < count; i++)
+            {
+                var control = _controls[i];
+                if (!ReferenceEquals(_previous[i], control))
+                {
+                    _previous[i] = control;
+                    _feedback[i] = null;
+                    if (control is Button || control is Toggle)
+                    {
+                        if (!control.TryGetComponent(out _feedback[i]))
+                            _feedback[i] = control.gameObject.AddComponent<UIButtonMotion>();
+                    }
+                }
+                _feedback[i]?.SyncInteraction();
+            }
+            for (int i = count; i < _previousCount; i++)
+            {
+                _controls[i] = _previous[i] = null;
+                _feedback[i] = null;
+            }
+            _previousCount = count;
+        }
+
         private void Awake()
         {
             Initialize();
@@ -206,7 +248,12 @@ namespace PawArena.UI.Navigation
         }
 
         /// <summary>Handles an Escape, gamepad back or close-button intent.</summary>
-        public void HandleBackRequested() => GoBack();
+        public void HandleBackRequested()
+        {
+            if (BackHandler?.Invoke() != true) GoBack();
+        }
+
+        public Func<bool> BackHandler { get; set; }
 
         private void CreateBackAction()
         {
@@ -225,7 +272,7 @@ namespace PawArena.UI.Navigation
         {
             if (CurrentScreen != UIScreenId.None)
             {
-                GoBack();
+                HandleBackRequested();
             }
         }
 

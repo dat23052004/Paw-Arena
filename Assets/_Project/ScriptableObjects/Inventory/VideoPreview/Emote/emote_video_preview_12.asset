@@ -9,16 +9,96 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fd46e4baef5263bad7f064b0e53e54d, type: 3}
   m_Name: emote_video_preview_12
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EmoteDefinition
   _itemId: emote_video_preview_12
-  _displayName: Locked Emote
-  _description: Locked Emote inventory preview reconstructed from the reference video.
+  _displayName: Super Cat
+  _description: Strike a heroic pose with a billowing cape.
   _category: 4
   _rarity: 1
   _unlockType: 2
   _price: 0
   _icon: {fileID: 21300000, guid: dd0235d4ee03ecf45991ce3c6ff62f91, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 9
+    _index: 0
+  Gesture: 12
+  ArmDrive: 0.58
+  Amplitude: 1
+  BlendSeconds: 0.21
+  Poses:
+  - Time: 0
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.12
+    Left: {x: 4, y: 86, z: 31}
+    Right: {x: 12, y: 88, z: 33}
+    Chest: {x: 10, y: -16, z: 5}
+    Head: {x: 9, y: -11, z: 8}
+    Knees: {x: 18, y: 15}
+  - Time: 0.21
+    Left: {x: 26, y: 66, z: 47}
+    Right: {x: 44, y: 98, z: 19}
+    Chest: {x: 13, y: 21, z: -9}
+    Head: {x: -8, y: 11, z: -8}
+    Knees: {x: 19, y: 17}
+  - Time: 0.31
+    Left: {x: 3, y: 73, z: 39}
+    Right: {x: 165, y: 9, z: 14}
+    Chest: {x: -9, y: -16, z: 9}
+    Head: {x: -17, y: -9, z: 10}
+    Knees: {x: 1, y: 2}
+  - Time: 0.42
+    Left: {x: 8, y: 78, z: 37}
+    Right: {x: 149, y: 18, z: 21}
+    Chest: {x: -4, y: -10, z: 5}
+    Head: {x: -8, y: -11, z: 5}
+    Knees: {x: 7, y: 5}
+  - Time: 0.57
+    Left: {x: 1, y: 79, z: 38}
+    Right: {x: 160, y: 10, z: 18}
+    Chest: {x: -8, y: -14, z: 7}
+    Head: {x: -12, y: 17, z: -3}
+    Knees: {x: 3, y: 4}
+  - Time: 0.69
+    Left: {x: 5, y: 82, z: 36}
+    Right: {x: 152, y: 16, z: 24}
+    Chest: {x: -5, y: -11, z: 7}
+    Head: {x: -5, y: -4, z: 8}
+    Knees: {x: 5, y: 5}
+  - Time: 0.8
+    Left: {x: 6, y: 77, z: 32}
+    Right: {x: 97, y: 48, z: 33}
+    Chest: {x: -6, y: -7, z: 3}
+    Head: {x: -7, y: -8, z: 2}
+    Knees: {x: 4, y: 4}
+  - Time: 0.91
+    Left: {x: 3, y: 74, z: 31}
+    Right: {x: 4, y: 81, z: 31}
+    Chest: {x: -4, y: 1, z: 0}
+    Head: {x: -8, y: 0, z: 0}
+    Knees: {x: 4, y: 4}
+  - Time: 1
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  TailMotion: 1
+  PawTrail: 0.38
+  FollowThrough: 0.047
+  Duration: 2.85
+  Size: 1
+  Primary: {r: 0.922, g: 0.129, b: 0.18, a: 1}
+  Highlight: {r: 1, g: 0.812, b: 0.153, a: 1}
+  Media:
+    Sound: {fileID: 0}
+    Volume: 0.38
+    Preview: {fileID: 2800000, guid: 045ac7d177c7370b8bf045a40805130a, type: 3}
+    PreviewSeconds: 3.17
+  _previewForTesting: 0

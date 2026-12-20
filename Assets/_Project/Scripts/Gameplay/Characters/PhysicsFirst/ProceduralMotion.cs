@@ -132,7 +132,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         public void Tick(MotionBodyState[] bodies, Vector2 movement, bool jumpEdge, bool supported,
             Vector3 supportVelocity, float groundY, float deltaTime, bool active, Vector3 supportCenter = default, bool faceMovement = true,
             PostureRequest posture = default, Vector3 facingIntent = default, bool recoveryFloor = false,
-            float speedScale = 1, float traction = 1, bool travelControlled = true)
+            float speedScale = 1, float traction = 1, bool travelControlled = true, bool reviving = false)
         {
             MotorForce = BalanceTorque = GuardTorque = Vector3.zero; LaunchImpulse = 0;
             var previousState = State;
@@ -177,9 +177,9 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
                 _jumpPreparing = false; _jumpCompression = 0;
                 _motorIntegral = Vector3.zero;
                 // Consume this edge as a get-up request, never as a takeoff.
-                if (jumpEdge && recoveryFloor && travelControlled) { _standRequested = true; }
+                if ((reviving || jumpEdge && travelControlled) && recoveryFloor) { _standRequested = true; }
                 else if (jumpEdge) { RejectedJumps++; }
-                if (!travelControlled) { _standRequested = false; }
+                if (!travelControlled && !reviving) { _standRequested = false; }
                 if (_tuning.AutoStand)
                 {
                     RecoverStance(bodies, recoveryFloor, tilt, deltaTime);

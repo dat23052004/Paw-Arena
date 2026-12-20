@@ -193,3 +193,14 @@ __pycache__/
 # Reproducible isolated R06 physics builder and gate tests.
 !/Assets/_Project/Scripts/Editor/PhysicsFirst/
 !/Assets/_Project/Scripts/Editor/PhysicsFirst.meta
+
+# Local map previews, captures and generated workspace copies.
+/Assets/_Project/Scenes/Maps/
+/Assets/_Project/Scenes/Maps.meta
+/CodexUnityShopApply/
+/References/
+/Docs/Character/ActiveRagdoll/Implementation/Checkpoints/
+/Docs/Character/ActiveRagdoll/Implementation/Refinement/
+/Docs/Character/ActiveRagdoll/Implementation/Playable/Run_*/
+/Docs/Character/ActiveRagdoll/Implementation/Playable/Regression_*/
+/Docs/Character/ActiveRagdoll/Implementation/Solver_Comparison/Reproduction/

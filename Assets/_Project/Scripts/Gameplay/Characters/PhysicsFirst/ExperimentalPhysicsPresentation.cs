@@ -25,6 +25,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         [SerializeField] private SkinnedMeshRenderer _skin;
         [SerializeField] private TextAsset _correctiveSource;
         private RuntimeCorrectives _correctives;
+        private readonly Transform[] _tail = new Transform[3];
         public int ActiveCorrectives => _correctives?.ActiveCount ?? 0;
         private readonly Pose[] _presented = new Pose[15];
         private readonly Pose[] _legSamples = new Pose[15];
@@ -37,6 +38,12 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             if (_simulation == null || _skin == null || _bindings.Length != 22)
             { Debug.LogError("Experimental mapper requires all 22 original bone bindings.", this); enabled = false; return; }
             _skin.updateWhenOffscreen = true;
+            foreach (var binding in _bindings)
+            {
+                if (binding.Body >= 0) { continue; }
+                int link = binding.Bone.name switch { "Tail_01" => 0, "Tail_02" => 1, "Tail_03" => 2, _ => -1 };
+                if (link >= 0) { _tail[link] = binding.Bone; }
+            }
             if (_correctiveSource != null) { _correctives = new RuntimeCorrectives(_correctiveSource, _skin, _bindings); }
             for (var i = 0; i < _skin.sharedMesh.blendShapeCount; i++) { _skin.SetBlendShapeWeight(i, 0); }
         }
@@ -56,6 +63,18 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
                 { binding.Bone.SetLocalPositionAndRotation(binding.LocalPosition, binding.LocalRotation); continue; }
                 var pose = _presented[binding.Body];
                 binding.Bone.SetPositionAndRotation(pose.position + pose.rotation * binding.Offset, pose.rotation * binding.RotationOffset);
+            }
+            // The unpowered tail inherits the pelvis pose. Each segment trails the
+            // previous segment, starting from the bind rotation again on every frame.
+            var social = _simulation.SocialPresentation;
+            if (social != null && social.Emote != null)
+            {
+                var basis = _presented[0].rotation;
+                for (int i = 0; i < _tail.Length; i++)
+                {
+                    if (_tail[i] == null) { continue; }
+                    _tail[i].rotation = basis * social.TailOffset(i) * Quaternion.Inverse(basis) * _tail[i].rotation;
+                }
             }
             _correctives?.Evaluate();
         }

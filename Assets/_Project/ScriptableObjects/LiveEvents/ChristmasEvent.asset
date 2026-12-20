@@ -1,0 +1,653 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b4379838ac55b147bf1bb6589470d23, type: 3}
+  m_Name: ChristmasEvent
+  m_EditorClassIdentifier: PawArena.LiveEvents::PawArena.LiveEvents.LiveEventDefinition
+  _eventId: noel-2026
+  _displayName: Noel Pass
+  _startsAtUtc: 2026-12-18T00:00:00Z
+  _endsAtUtc: 2027-01-08T00:00:00Z
+  _dailyResetHourUtc: 0
+  _banner: {fileID: 21300000, guid: 6f45ab19f68b25d488b42fefa3f1522f, type: 3}
+  _currencyId: noel-gifts
+  _currencyDisplayName: Snowflakes
+  _currencyIcon: {fileID: 21300000, guid: 104331ac4f7952b69a57d92f2af694bd, type: 3}
+  _primaryColor: {r: 0.02, g: 0.16, b: 0.26, a: 1}
+  _accentColor: {r: 0.15, g: 1, b: 0.78, a: 1}
+  _dailyQuests:
+  - _questId: daily-play-1
+    _title: Play a match
+    _metric: 0
+    _target: 1
+    _eventCurrencyReward: 20
+  - _questId: daily-play-5
+    _title: Play 5 matches
+    _metric: 0
+    _target: 5
+    _eventCurrencyReward: 30
+  - _questId: daily-ko-3
+    _title: Knock out 3 cats
+    _metric: 2
+    _target: 3
+    _eventCurrencyReward: 30
+  - _questId: daily-emote-3
+    _title: Do 3 emotes
+    _metric: 4
+    _target: 3
+    _eventCurrencyReward: 20
+  - _questId: daily-obby-1
+    _title: Finish the obby
+    _metric: 5
+    _target: 1
+    _eventCurrencyReward: 30
+  - _questId: daily-ability-10
+    _title: Use an ability 10 times
+    _metric: 3
+    _target: 10
+    _eventCurrencyReward: 30
+  _hardQuests:
+  - _questId: hard-ko-8
+    _title: Knock out 8 cats
+    _metric: 2
+    _target: 8
+    _eventCurrencyReward: 150
+  - _questId: hard-play-12
+    _title: Play 12 matches
+    _metric: 0
+    _target: 12
+    _eventCurrencyReward: 120
+  - _questId: hard-win-2
+    _title: Win 2 matches
+    _metric: 1
+    _target: 2
+    _eventCurrencyReward: 200
+  - _questId: hard-throw-3
+    _title: Grab and throw out 3 cats
+    _metric: 6
+    _target: 3
+    _eventCurrencyReward: 130
+  - _questId: hard-obby-2
+    _title: Finish the obby twice
+    _metric: 5
+    _target: 2
+    _eventCurrencyReward: 100
+  _rewardWeeks:
+  - _weekId: week-1
+    _title: First Snow
+    _startHourOffset: 0
+    _endHourOffset: 168
+    _backgroundColor: {r: 0.02, g: 0.18, b: 0.35, a: 1}
+    _trackColor: {r: 0.07, g: 0.66, b: 0.9, a: 1}
+  - _weekId: week-2
+    _title: Toy Workshop
+    _startHourOffset: 168
+    _endHourOffset: 336
+    _backgroundColor: {r: 0.34, g: 0.025, b: 0.11, a: 1}
+    _trackColor: {r: 0.98, g: 0.04, b: 0.29, a: 1}
+  - _weekId: week-3
+    _title: Aurora
+    _startHourOffset: 336
+    _endHourOffset: 504
+    _backgroundColor: {r: 0.015, g: 0.25, b: 0.21, a: 1}
+    _trackColor: {r: 1, g: 0.55, b: 0.02, a: 1}
+  _rewards:
+  - _rewardId: noel-1
+    _weekId: week-1
+    _tier: 0
+    _cardColor: {r: 0.16, g: 0.34, b: 0.91, a: 1}
+    _eventCurrencyPrice: 10
+    _premiumPrice: 2
+    _unlockHourOffset: 0
+    _title: 300 Coins
+    _subtitle: Common Reward
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+    _grant:
+      _kind: 0
+      _currency: 0
+      _itemId:
+      _amount: 300
+  - _rewardId: noel-2
+    _weekId: week-1
+    _tier: 0
+    _cardColor: {r: 0.16, g: 0.34, b: 0.91, a: 1}
+    _eventCurrencyPrice: 20
+    _premiumPrice: 4
+    _unlockHourOffset: 0
+    _title: Wave
+    _subtitle: Common Emote
+    _icon: {fileID: 21300000, guid: f1696d7c66e41e74580cd7babef36630, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: emote_wave
+      _amount: 1
+  - _rewardId: noel-3
+    _weekId: week-1
+    _tier: 0
+    _cardColor: {r: 0.16, g: 0.34, b: 0.91, a: 1}
+    _eventCurrencyPrice: 20
+    _premiumPrice: 4
+    _unlockHourOffset: 0
+    _title: 500 Coins
+    _subtitle: Common Reward
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+    _grant:
+      _kind: 0
+      _currency: 0
+      _itemId:
+      _amount: 500
+  - _rewardId: noel-4
+    _weekId: week-1
+    _tier: 0
+    _cardColor: {r: 0.16, g: 0.34, b: 0.91, a: 1}
+    _eventCurrencyPrice: 30
+    _premiumPrice: 6
+    _unlockHourOffset: 0
+    _title: White
+    _subtitle: Common Fur
+    _icon: {fileID: 21300000, guid: 547ba368ee908c8ebbbfe0a515423bb0, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: fur_white
+      _amount: 1
+  - _rewardId: noel-5
+    _weekId: week-1
+    _tier: 1
+    _cardColor: {r: 0.16, g: 0.77, b: 0.97, a: 1}
+    _eventCurrencyPrice: 40
+    _premiumPrice: 8
+    _unlockHourOffset: 0
+    _title: Sparkle Steps
+    _subtitle: Rare Effect
+    _icon: {fileID: 21300000, guid: 71b99958e2771ae47835fb45949fc08f, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: effect_sparkle_steps
+      _amount: 1
+  - _rewardId: noel-6
+    _weekId: week-2
+    _tier: 1
+    _cardColor: {r: 0.16, g: 0.77, b: 0.97, a: 1}
+    _eventCurrencyPrice: 40
+    _premiumPrice: 8
+    _unlockHourOffset: 168
+    _title: 700 Coins
+    _subtitle: Rare Reward
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+    _grant:
+      _kind: 0
+      _currency: 0
+      _itemId:
+      _amount: 700
+  - _rewardId: noel-7
+    _weekId: week-2
+    _tier: 1
+    _cardColor: {r: 0.16, g: 0.77, b: 0.97, a: 1}
+    _eventCurrencyPrice: 55
+    _premiumPrice: 11
+    _unlockHourOffset: 168
+    _title: Box Peek
+    _subtitle: Rare Emote
+    _icon: {fileID: 21300000, guid: 39162f040d7f63a4da72681692e76888, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: emote_video_preview_11
+      _amount: 1
+  - _rewardId: noel-8
+    _weekId: week-2
+    _tier: 1
+    _cardColor: {r: 0.16, g: 0.77, b: 0.97, a: 1}
+    _eventCurrencyPrice: 60
+    _premiumPrice: 12
+    _unlockHourOffset: 168
+    _title: Crimson Mawashi
+    _subtitle: Rare Gear
+    _icon: {fileID: 21300000, guid: 10c9702569505e841a5af1ae8163e7f7, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: gear_crimson_mawashi
+      _amount: 1
+  - _rewardId: noel-9
+    _weekId: week-2
+    _tier: 2
+    _cardColor: {r: 0.65, g: 0.14, b: 0.95, a: 1}
+    _eventCurrencyPrice: 75
+    _premiumPrice: 15
+    _unlockHourOffset: 168
+    _title: Sakura Trail
+    _subtitle: Epic Effect
+    _icon: {fileID: 21300000, guid: e414bc613136cd949883b4145d0f6780, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: effect_sakura_trail
+      _amount: 1
+  - _rewardId: noel-10
+    _weekId: week-2
+    _tier: 2
+    _cardColor: {r: 0.65, g: 0.14, b: 0.95, a: 1}
+    _eventCurrencyPrice: 75
+    _premiumPrice: 15
+    _unlockHourOffset: 168
+    _title: 1000 Coins
+    _subtitle: Epic Reward
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+    _grant:
+      _kind: 0
+      _currency: 0
+      _itemId:
+      _amount: 1000
+  - _rewardId: noel-11
+    _weekId: week-2
+    _tier: 2
+    _cardColor: {r: 0.65, g: 0.14, b: 0.95, a: 1}
+    _eventCurrencyPrice: 90
+    _premiumPrice: 18
+    _unlockHourOffset: 168
+    _title: Box Surprise
+    _subtitle: Epic Emote
+    _icon: {fileID: 21300000, guid: 98f081f70712da74580c91d6f7bc5dc5, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: emote_video_preview_14
+      _amount: 1
+  - _rewardId: noel-12
+    _weekId: week-3
+    _tier: 2
+    _cardColor: {r: 0.65, g: 0.14, b: 0.95, a: 1}
+    _eventCurrencyPrice: 100
+    _premiumPrice: 20
+    _unlockHourOffset: 336
+    _title: Crystal
+    _subtitle: Epic Fur
+    _icon: {fileID: 21300000, guid: 4aef01b6904faf0d11d7a366c65ca31e, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: fur_crystal
+      _amount: 1
+  - _rewardId: noel-13
+    _weekId: week-3
+    _tier: 3
+    _cardColor: {r: 1, g: 0.55, b: 0.02, a: 1}
+    _eventCurrencyPrice: 110
+    _premiumPrice: 22
+    _unlockHourOffset: 336
+    _title: 1500 Coins
+    _subtitle: Legendary Reward
+    _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+    _grant:
+      _kind: 0
+      _currency: 0
+      _itemId:
+      _amount: 1500
+  - _rewardId: noel-14
+    _weekId: week-3
+    _tier: 3
+    _cardColor: {r: 1, g: 0.55, b: 0.02, a: 1}
+    _eventCurrencyPrice: 125
+    _premiumPrice: 25
+    _unlockHourOffset: 336
+    _title: Gold Rain
+    _subtitle: Legendary Effect
+    _icon: {fileID: 21300000, guid: cb1ad7cc561f3054cb2fe01fccc587e0, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: effect_gold_rain
+      _amount: 1
+  - _rewardId: noel-15
+    _weekId: week-3
+    _tier: 3
+    _cardColor: {r: 1, g: 0.55, b: 0.02, a: 1}
+    _eventCurrencyPrice: 150
+    _premiumPrice: 30
+    _unlockHourOffset: 336
+    _title: Beam Me Up
+    _subtitle: Legendary Emote
+    _icon: {fileID: 21300000, guid: 91b83cdc1909d1444891db124eca72f6, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: emote_beam
+      _amount: 1
+  - _rewardId: noel-16
+    _weekId: week-3
+    _tier: 4
+    _cardColor: {r: 0.98, g: 0.04, b: 0.29, a: 1}
+    _eventCurrencyPrice: 220
+    _premiumPrice: 44
+    _unlockHourOffset: 336
+    _title: Galaxy Emperor
+    _subtitle: Mythic Fur
+    _icon: {fileID: 21300000, guid: 08f6e1202774c60125da37653df6ff4d, type: 3}
+    _grant:
+      _kind: 1
+      _currency: 0
+      _itemId: fur_galaxy_emperor
+      _amount: 1
+  _shopPeriods:
+  - _periodId: noel-store-0
+    _endHourOffset: 72
+    _offers:
+    - _offerId: gift-effect_paw_prints
+      _title: Paw Prints
+      _rarity: COMMON EFFECT
+      _icon: {fileID: 21300000, guid: b667983e28f6e2549985267293b67e5f, type: 3}
+      _itemId: effect_paw_prints
+      _priceCurrency: 1
+      _price: 35
+    - _offerId: gift-emote_tea_ceremony
+      _title: Tea Ceremony
+      _rarity: RARE EMOTE
+      _icon: {fileID: 21300000, guid: 4cbfd5380f5411947bf34da5b079ef0f, type: 3}
+      _itemId: emote_tea_ceremony
+      _priceCurrency: 1
+      _price: 65
+    - _offerId: gift-fur_porcelain
+      _title: Porcelain
+      _rarity: RARE FUR
+      _icon: {fileID: 21300000, guid: 0fbc193ac0675a401d69dd2db2d8bef4, type: 3}
+      _itemId: fur_porcelain
+      _priceCurrency: 1
+      _price: 65
+    - _offerId: gift-gear_yokozuna_rope
+      _title: Yokozuna Rope
+      _rarity: LEGENDARY GEAR
+      _icon: {fileID: 21300000, guid: b6b6624137bf3f74e8bead42c81f3932, type: 3}
+      _itemId: gear_yokozuna_rope
+      _priceCurrency: 1
+      _price: 145
+  - _periodId: noel-store-1
+    _endHourOffset: 144
+    _offers:
+    - _offerId: gift-emote_lick_paw
+      _title: Lick Paw
+      _rarity: COMMON EMOTE
+      _icon: {fileID: 21300000, guid: 3eddc67be03f8d947bfb763b83a02a0c, type: 3}
+      _itemId: emote_lick_paw
+      _priceCurrency: 1
+      _price: 35
+    - _offerId: gift-effect_bird_flock
+      _title: Bird Flock
+      _rarity: RARE EFFECT
+      _icon: {fileID: 21300000, guid: 679cdde9836277748942362a9f93a51b, type: 3}
+      _itemId: effect_bird_flock
+      _priceCurrency: 1
+      _price: 65
+  - _periodId: noel-store-2
+    _endHourOffset: 216
+    _offers:
+    - _offerId: gift-fur_russian_blue
+      _title: Russian Blue
+      _rarity: COMMON FUR
+      _icon: {fileID: 21300000, guid: 5c7a98b147065829058098d5e23f05e2, type: 3}
+      _itemId: fur_russian_blue
+      _priceCurrency: 1
+      _price: 35
+    - _offerId: gift-emote_video_preview_12
+      _title: Super Cat
+      _rarity: RARE EMOTE
+      _icon: {fileID: 21300000, guid: dd0235d4ee03ecf45991ce3c6ff62f91, type: 3}
+      _itemId: emote_video_preview_12
+      _priceCurrency: 1
+      _price: 65
+    - _offerId: gift-effect_explosion
+      _title: Explosion
+      _rarity: EPIC EFFECT
+      _icon: {fileID: 21300000, guid: 92ae2fa5c2c347e4b9c7b87587986a3b, type: 3}
+      _itemId: effect_explosion
+      _priceCurrency: 1
+      _price: 95
+  - _periodId: noel-store-3
+    _endHourOffset: 288
+    _offers:
+    - _offerId: gift-fur_geode
+      _title: Geode
+      _rarity: LEGENDARY FUR
+      _icon: {fileID: 21300000, guid: 5e4301a8d616d3dee08307d039a4959a, type: 3}
+      _itemId: fur_geode
+      _priceCurrency: 1
+      _price: 145
+  - _periodId: noel-store-4
+    _endHourOffset: 360
+    _offers:
+    - _offerId: gift-emote_salt_throw
+      _title: Salt Throw
+      _rarity: RARE EMOTE
+      _icon: {fileID: 21300000, guid: b2a202d988771524b88fa30b344f185e, type: 3}
+      _itemId: emote_salt_throw
+      _priceCurrency: 1
+      _price: 65
+    - _offerId: gift-fur_siamese
+      _title: Siamese
+      _rarity: RARE FUR
+      _icon: {fileID: 21300000, guid: 2ca02e1896f1c3828be6e2893b95a328, type: 3}
+      _itemId: fur_siamese
+      _priceCurrency: 1
+      _price: 65
+    - _offerId: gift-gear_kesho_mawashi
+      _title: Kesho Mawashi
+      _rarity: EPIC GEAR
+      _icon: {fileID: 21300000, guid: 87c53ac376cb55048817e695bc367c85, type: 3}
+      _itemId: gear_kesho_mawashi
+      _priceCurrency: 1
+      _price: 95
+    - _offerId: gift-effect_bullseye
+      _title: Bullseye
+      _rarity: EPIC EFFECT
+      _icon: {fileID: 21300000, guid: eb2f43f5813194b4d8f43f1e733364e6, type: 3}
+      _itemId: effect_bullseye
+      _priceCurrency: 1
+      _price: 95
+  - _periodId: noel-store-5
+    _endHourOffset: 432
+    _offers:
+    - _offerId: gift-fur_candy_corn
+      _title: Candy Corn
+      _rarity: COMMON FUR
+      _icon: {fileID: 21300000, guid: 58c3656e1b2929408c4d9ea611a1235c, type: 3}
+      _itemId: fur_candy_corn
+      _priceCurrency: 1
+      _price: 35
+    - _offerId: gift-emote_video_preview_15
+      _title: Flying Leap
+      _rarity: EPIC EMOTE
+      _icon: {fileID: 21300000, guid: 4f27f277478296f4cb09b0409f3752b3, type: 3}
+      _itemId: emote_video_preview_15
+      _priceCurrency: 1
+      _price: 95
+  - _periodId: noel-store-6
+    _endHourOffset: 504
+    _offers:
+    - _offerId: gift-emote_nap_attack
+      _title: Nap Attack
+      _rarity: RARE EMOTE
+      _icon: {fileID: 21300000, guid: 43abe5e165b99fc418ae8779c908e04f, type: 3}
+      _itemId: emote_nap_attack
+      _priceCurrency: 1
+      _price: 65
+    - _offerId: gift-fur_gold
+      _title: Gold
+      _rarity: EPIC FUR
+      _icon: {fileID: 21300000, guid: fb5de1cafa01c7e681fcca01a54b0a67, type: 3}
+      _itemId: fur_gold
+      _priceCurrency: 1
+      _price: 95
+    - _offerId: gift-effect_shattered
+      _title: Shattered
+      _rarity: LEGENDARY EFFECT
+      _icon: {fileID: 21300000, guid: cb6a5c8fbdb9b014dbb49b0a2cbd7884, type: 3}
+      _itemId: effect_shattered
+      _priceCurrency: 1
+      _price: 145
+  _shopOffers: []
+  _wheels:
+  - _wheelId: noel-wheel
+    _displayName: Noel Wheel
+    _navigationLabel: Noel Wheel
+    _startHourOffset: 0
+    _endHourOffset: 504
+    _presentation: {fileID: 11400000, guid: ec9a33828e9b4608bf1960a6483aad10, type: 2}
+    _maxFreeSpins: 3
+    _freeSpinRefillMinutes: 15
+    _pityThreshold: 100
+    _packCurrency: 2
+    _buyOneOriginalPrice: 10
+    _buyOnePrice: 5
+    _buyThreePrice: 19
+    _buyTenPrice: 59
+    _dailyDealEnabled: 1
+    _bestValueEnabled: 1
+    _featuredPrizeId: wheel-aurora-lynx
+    _prizes:
+    - _prizeId: wheel-25-coins
+      _title: 25 Coins
+      _typeLabel: Coin reward
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _weight: 32
+      _displayOrder: 2
+      _grant:
+        _kind: 0
+        _currency: 0
+        _itemId: 
+        _amount: 25
+    - _prizeId: wheel-50-coins
+      _title: 50 Coins
+      _typeLabel: Coin reward
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _weight: 28
+      _displayOrder: 4
+      _grant:
+        _kind: 0
+        _currency: 0
+        _itemId: 
+        _amount: 50
+    - _prizeId: wheel-100-coins
+      _title: 100 Coins
+      _typeLabel: Coin reward
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _weight: 21
+      _displayOrder: 1
+      _grant:
+        _kind: 0
+        _currency: 0
+        _itemId: 
+        _amount: 100
+    - _prizeId: wheel-250-coins
+      _title: 250 Coins
+      _typeLabel: Coin reward
+      _icon: {fileID: 21300000, guid: 66c6995a30505c3e40584e22790bfde4, type: 3}
+      _weight: 15
+      _displayOrder: 3
+      _grant:
+        _kind: 0
+        _currency: 0
+        _itemId: 
+        _amount: 250
+    - _prizeId: wheel-cookie-guard
+      _title: Cookie Guard
+      _typeLabel: Legendary Fur
+      _icon: {fileID: 21300000, guid: 0e41ec6ce4e8504bb2f6726a1849e87c, type: 3}
+      _weight: 3
+      _displayOrder: 5
+      _grant:
+        _kind: 1
+        _currency: 0
+        _itemId: fur_cookie_guard
+        _amount: 1
+    - _prizeId: wheel-aurora-lynx
+      _title: Aurora Lynx
+      _typeLabel: Mythic Fur
+      _icon: {fileID: 21300000, guid: 4271192346215d95afe509399ab088df, type: 3}
+      _weight: 1
+      _displayOrder: 0
+      _grant:
+        _kind: 1
+        _currency: 0
+        _itemId: fur_aurora_lynx
+        _amount: 1
+  _bundles:
+  - _bundleId: noel-empress
+    _title: Aurora Empress Bundle
+    _description: Launch a packed snowball to knock the first opponent back.
+    _banner: {fileID: 21300000, guid: 8a9e73ac45735e7e8dc11f0c7aea5763, type: 3}
+    _presentation: {fileID: 11400000, guid: ec9a33828e9b4608bf1960a6483aad11, type: 2}
+    _priceCurrency: 2
+    _originalPrice: 1699
+    _salePrice: 399
+    _startHourOffset: 0
+    _endHourOffset: 504
+    _grants:
+    - _kind: 1
+      _currency: 0
+      _itemId: fur_aurora_empress
+      _amount: 1
+    - _kind: 1
+      _currency: 0
+      _itemId: ability_snowball_cannon
+      _amount: 1
+    - _kind: 0
+      _currency: 0
+      _itemId:
+      _amount: 500
+  - _bundleId: noel-yeti
+    _title: Abomeownable Bundle
+    _description: Chill and slow opponents in a cone in front of you.
+    _banner: {fileID: 21300000, guid: 021db5df41525436bdaf343e6e604bda, type: 3}
+    _presentation: {fileID: 11400000, guid: ec9a33828e9b4608bf1960a6483aad11, type: 2}
+    _priceCurrency: 2
+    _originalPrice: 2499
+    _salePrice: 699
+    _startHourOffset: 0
+    _endHourOffset: 504
+    _grants:
+    - _kind: 1
+      _currency: 0
+      _itemId: fur_abomeownable
+      _amount: 1
+    - _kind: 1
+      _currency: 0
+      _itemId: ability_frost_breath
+      _amount: 1
+    - _kind: 0
+      _currency: 0
+      _itemId:
+      _amount: 500
+  - _bundleId: noel-equalizer
+    _title: Equalizer Bundle
+    _description: Send a bass wave in every direction to launch nearby opponents.
+    _banner: {fileID: 21300000, guid: 9ebf480ded9555159a1ca66f03ab10bf, type: 3}
+    _presentation: {fileID: 11400000, guid: ec9a33828e9b4608bf1960a6483aad11, type: 2}
+    _priceCurrency: 2
+    _originalPrice: 3599
+    _salePrice: 899
+    _startHourOffset: 0
+    _endHourOffset: 504
+    _grants:
+    - _kind: 1
+      _currency: 0
+      _itemId: fur_equalizer
+      _amount: 1
+    - _kind: 1
+      _currency: 0
+      _itemId: ability_bass_drop
+      _amount: 1
+    - _kind: 0
+      _currency: 0
+      _itemId:
+      _amount: 500

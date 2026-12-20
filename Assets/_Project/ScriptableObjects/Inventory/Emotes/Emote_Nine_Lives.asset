@@ -9,12 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fd46e4baef5263bad7f064b0e53e54d, type: 3}
   m_Name: Emote_Nine_Lives
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EmoteDefinition
   _itemId: emote_nine_lives
   _displayName: Nine Lives
-  _description: A mythic cat spirit performance.
+  _description: Summon nine orbiting cat spirits. Cosmetic only.
   _category: 4
   _rarity: 4
   _unlockType: 2
@@ -24,3 +24,81 @@ MonoBehaviour:
   _allowedSlots:
   - _type: 9
     _index: 0
+  Gesture: 6
+  ArmDrive: 0.52
+  Amplitude: 1
+  BlendSeconds: 0.22
+  Poses:
+  - Time: 0
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.1
+    Left: {x: 43, y: 86, z: -16}
+    Right: {x: 48, y: 73, z: -13}
+    Chest: {x: 9, y: -12, z: -7}
+    Head: {x: 14, y: 5, z: -5}
+    Knees: {x: 14, y: 10}
+  - Time: 0.23
+    Left: {x: 128, y: 18, z: 48}
+    Right: {x: 25, y: 52, z: 19}
+    Chest: {x: -3, y: 17, z: 11}
+    Head: {x: -11, y: -15, z: 8}
+    Knees: {x: 2, y: 7}
+  - Time: 0.36
+    Left: {x: 35, y: 61, z: -9}
+    Right: {x: 64, y: 70, z: 3}
+    Chest: {x: 11, y: 6, z: 4}
+    Head: {x: 7, y: 13, z: 2}
+    Knees: {x: 12, y: 14}
+  - Time: 0.488
+    Left: {x: 18, y: 42, z: 17}
+    Right: {x: 142, y: 11, z: 39}
+    Chest: {x: -6, y: -21, z: -11}
+    Head: {x: -13, y: 17, z: -9}
+    Knees: {x: 7, y: 1}
+  - Time: 0.599
+    Left: {x: 72, y: 60, z: -7}
+    Right: {x: 44, y: 56, z: -10}
+    Chest: {x: 9, y: -8, z: -3}
+    Head: {x: 12, y: 10, z: -3}
+    Knees: {x: 12, y: 13}
+  - Time: 0.72
+    Left: {x: 135, y: 14, z: 57}
+    Right: {x: 117, y: 17, z: 60}
+    Chest: {x: -6, y: 14, z: 7}
+    Head: {x: -13, y: -8, z: 7}
+    Knees: {x: 0, y: 2}
+  - Time: 0.821
+    Left: {x: 86, y: 7, z: 78}
+    Right: {x: 95, y: 9, z: 73}
+    Chest: {x: -4, y: -6, z: -3}
+    Head: {x: -7, y: 8, z: 2}
+    Knees: {x: 2, y: 2}
+  - Time: 0.92
+    Left: {x: 12, y: 27, z: 29}
+    Right: {x: 19, y: 34, z: 26}
+    Chest: {x: 7, y: -3, z: 1}
+    Head: {x: 9, y: 0, z: -4}
+    Knees: {x: 9, y: 9}
+  - Time: 1
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  TailMotion: 1.2
+  PawTrail: 0.95
+  FollowThrough: 0.046
+  Duration: 3.1
+  Size: 1
+  Primary: {r: 0.72, g: 0.115, b: 1, a: 1}
+  Highlight: {r: 1, g: 0.63, b: 0.99, a: 1}
+  Media:
+    Sound: {fileID: 0}
+    Volume: 0.33
+    Preview: {fileID: 2800000, guid: 14c16949a07c8cb69bab334fc5568330, type: 3}
+    PreviewSeconds: 3.42
+  _previewForTesting: 0

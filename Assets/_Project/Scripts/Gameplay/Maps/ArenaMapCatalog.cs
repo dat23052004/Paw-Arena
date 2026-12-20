@@ -11,6 +11,8 @@ namespace PawArena.Gameplay.Maps
         [SerializeField] private ArenaMapDefinition[] _maps = Array.Empty<ArenaMapDefinition>();
 
         /// <summary>Gets all configured maps.</summary>
+        [SerializeField] private ArenaMapDefinition[] _ranked = Array.Empty<ArenaMapDefinition>();
+        public IReadOnlyList<ArenaMapDefinition> Ranked => _ranked ?? Array.Empty<ArenaMapDefinition>();
         public IReadOnlyList<ArenaMapDefinition> Maps => _maps ?? Array.Empty<ArenaMapDefinition>();
 
         /// <summary>Finds a map by its server id.</summary>
@@ -26,6 +28,10 @@ namespace PawArena.Gameplay.Maps
                 }
             }
 
+            foreach (var map in Ranked)
+            {
+                if (map && map.MapId == mapId) { definition = map; return true; }
+            }
             definition = null;
             return false;
         }

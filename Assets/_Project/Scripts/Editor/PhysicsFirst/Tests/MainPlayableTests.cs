@@ -81,6 +81,49 @@ namespace PawArena.Editor.PhysicsFirst.Tests
                 Mathf.Abs(v.x) > baseRing.Max(p => Mathf.Abs(p.x)) && Mathf.Abs(v.x) < half.x - .001f), Is.True);
         }
 
+        [TestCase("Assets/_Project/Prefabs/Player/PF_Player.prefab")]
+        [TestCase("Assets/_Project/Prefabs/Bots/PF_Bot.prefab")]
+        public void R06FursKeepFaceSkeletonAndPhysicsWhenSwapping(string path)
+        {
+            const string folder = "Assets/_Project/ScriptableObjects/Inventory/CatSkins/";
+            var library = AssetDatabase.LoadAssetAtPath<CatSkinLibrary>(folder + "CatSkinLibrary.asset");
+            var instance = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(path));
+            try
+            {
+                var controller = instance.GetComponent<CatSkinController>();
+                var body = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true)
+                    .Single(r => r.name == "SK_Cat_UnityRefined");
+                var original = body.sharedMesh;
+                var face = body.sharedMaterials.Skip(1).ToArray();
+                var bones = body.bones;
+                var colliders = instance.GetComponentsInChildren<Collider>(true);
+                Assert.That(library.Skins.Select(s => s.ItemId).Distinct().Count(), Is.EqualTo(53));
+                Assert.That(library.Skins.Count(s => s.DetailMesh != null && s.DetailMesh.vertexCount > 0), Is.EqualTo(53));
+                Assert.That(library.Skins.Select(s => s.DetailMesh).Distinct().Count(), Is.EqualTo(53));
+                Assert.That(library.Skins.Count(s => s.DetailMesh != null && s.DetailMesh.blendShapeCount == 3), Is.EqualTo(5));
+                foreach (var skin in library.Skins.Concat(new[] { library.DefaultSkin }))
+                {
+                    Assert.That(skin.CompatibleMesh, Is.SameAs(original), skin.ItemId);
+                    Assert.That(controller.TryApply(skin), Is.True, skin.ItemId);
+                    Assert.That(body.sharedMesh, Is.SameAs(original));
+                    Assert.That(body.sharedMaterials[0], Is.SameAs(skin.Coat));
+                    Assert.That(body.sharedMaterials.Skip(1), Is.EqualTo(face));
+                    Assert.That(body.bones, Is.EqualTo(bones));
+                    var detail = body.transform.Find("Skin Detail Geometry");
+                    Assert.That(detail != null && detail.gameObject.activeSelf, Is.EqualTo(skin.DetailMesh != null));
+                    if (skin.DetailMesh != null)
+                    {
+                        var renderer = detail.GetComponent<SkinnedMeshRenderer>();
+                        Assert.That(renderer.bones, Is.EqualTo(bones));
+                        Assert.That(renderer.sharedMesh, Is.SameAs(skin.DetailMesh));
+                    }
+                }
+                Assert.That(instance.GetComponentsInChildren<Collider>(true), Is.EqualTo(colliders));
+            }
+            finally { Object.DestroyImmediate(instance); }
+        }
+
+
         [Test]
         public void MainLoadsBothActorsAndTheSamePlayablePrefab()
         {

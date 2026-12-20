@@ -9,16 +9,102 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fd46e4baef5263bad7f064b0e53e54d, type: 3}
   m_Name: emote_fish_shred
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EmoteDefinition
   _itemId: emote_fish_shred
   _displayName: Fish Shred
-  _description: Fish Shred inventory preview reconstructed from the reference video.
+  _description: Strike a power chord on a fish guitar and finish with a flourish.
   _category: 4
   _rarity: 3
-  _unlockType: 3
+  _unlockType: 2
   _price: 0
   _icon: {fileID: 21300000, guid: c23e2337aaf070e4c930afdd137d03f2, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 9
+    _index: 0
+  Gesture: 9
+  ArmDrive: 0.59
+  Amplitude: 1
+  BlendSeconds: 0.21
+  Poses:
+  - Time: 0
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.1
+    Left: {x: 47, y: 51, z: 40}
+    Right: {x: 64, y: 72, z: 8}
+    Chest: {x: 9, y: -9, z: -8}
+    Head: {x: 9, y: -18, z: -3}
+    Knees: {x: 14, y: 7}
+  - Time: 0.2
+    Left: {x: 84, y: 33, z: 52}
+    Right: {x: 23, y: 34, z: 10}
+    Chest: {x: -8, y: 8, z: 9}
+    Head: {x: -14, y: 15, z: 10}
+    Knees: {x: 4, y: 4}
+  - Time: 0.31
+    Left: {x: 69, y: 39, z: 43}
+    Right: {x: 81, y: 68, z: 5}
+    Chest: {x: 12, y: -11, z: -6}
+    Head: {x: 15, y: -16, z: 0}
+    Knees: {x: 18, y: 12}
+  - Time: 0.4
+    Left: {x: 80, y: 36, z: 53}
+    Right: {x: 25, y: 29, z: 15}
+    Chest: {x: 2, y: 6, z: 10}
+    Head: {x: -3, y: 6, z: 12}
+    Knees: {x: 7, y: 7}
+  - Time: 0.49
+    Left: {x: 71, y: 46, z: 44}
+    Right: {x: 85, y: 69, z: 9}
+    Chest: {x: 10, y: -8, z: -3}
+    Head: {x: 14, y: -12, z: 1}
+    Knees: {x: 15, y: 18}
+  - Time: 0.58
+    Left: {x: 88, y: 24, z: 57}
+    Right: {x: 19, y: 38, z: 16}
+    Chest: {x: -5, y: 12, z: 11}
+    Head: {x: -13, y: 9, z: 10}
+    Knees: {x: 2, y: 3}
+  - Time: 0.71
+    Left: {x: 56, y: 54, z: 38}
+    Right: {x: 76, y: 68, z: 6}
+    Chest: {x: 15, y: -15, z: -8}
+    Head: {x: 14, y: -9, z: -14}
+    Knees: {x: 18, y: 16}
+  - Time: 0.8
+    Left: {x: 115, y: 19, z: 43}
+    Right: {x: 4, y: 12, z: 36}
+    Chest: {x: -10, y: 9, z: 11}
+    Head: {x: -15, y: 5, z: 14}
+    Knees: {x: 1, y: 3}
+  - Time: 0.92
+    Left: {x: 74, y: 34, z: 29}
+    Right: {x: 18, y: 26, z: 24}
+    Chest: {x: -3, y: 4, z: 5}
+    Head: {x: 1, y: 2, z: 5}
+    Knees: {x: 3, y: 7}
+  - Time: 1
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  TailMotion: 1.1
+  PawTrail: 0.52
+  FollowThrough: 0.033
+  Duration: 3.44
+  Size: 1
+  Primary: {r: 0.973, g: 0.141, b: 0.42, a: 1}
+  Highlight: {r: 1, g: 0.855, b: 0.224, a: 1}
+  Media:
+    Sound: {fileID: 8300000, guid: 52342bf5a5824534176786e0ab5d4070, type: 3}
+    Volume: 0.31
+    Preview: {fileID: 2800000, guid: 40219bd5f096356b914df0573546cb6a, type: 3}
+    PreviewSeconds: 3.76
+  _previewForTesting: 0

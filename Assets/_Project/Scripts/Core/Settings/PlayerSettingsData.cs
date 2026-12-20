@@ -8,6 +8,8 @@ namespace PawArena.Core.Settings
     [Serializable]
     public sealed class PlayerSettingsData
     {
+        public float LookMultiplier = 1f;
+        public GiftsPolicy InvitePolicy = GiftsPolicy.Everyone;
         public float MusicVolume = 1f;
         public float SoundsVolume = 1f;
         public float InterfaceVolume = 1f;
@@ -22,6 +24,8 @@ namespace PawArena.Core.Settings
         {
             return new PlayerSettingsData
             {
+                LookMultiplier = LookMultiplier,
+                InvitePolicy = InvitePolicy,
                 MusicVolume = MusicVolume,
                 SoundsVolume = SoundsVolume,
                 InterfaceVolume = InterfaceVolume,
@@ -36,6 +40,8 @@ namespace PawArena.Core.Settings
         /// </summary>
         public void Normalize()
         {
+            LookMultiplier = !float.IsFinite(LookMultiplier) || LookMultiplier <= 0
+                ? 1f : Math.Clamp(LookMultiplier, .1f, 3f);
             MusicVolume = Clamp01(MusicVolume);
             SoundsVolume = Clamp01(SoundsVolume);
             InterfaceVolume = Clamp01(InterfaceVolume);

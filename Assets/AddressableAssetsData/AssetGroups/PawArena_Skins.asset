@@ -15,14 +15,128 @@ MonoBehaviour:
   m_GroupName: PawArena_Skins
   m_GUID: de6ed3fbdffabd748875e2cd32b15705
   m_SerializeEntries:
+  - m_GUID: c318f9804ed050848d9cd890d3a3bf87
+    m_Address: paw-arena/r06/fur_peppermint/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a8ec614ca9a45526b4dacd7dde985878
+    m_Address: paw-arena/r06/fur_pinecone/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb4fa4ab0efc5bcfab2ce65abdc34dda
+    m_Address: paw-arena/r06/fur_winter_mint/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e493252d3d42559d857c1e56eb0b0029
+    m_Address: paw-arena/r06/fur_holly_knit/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 154900be807e562f9bd75dc1d66d0f3a
+    m_Address: paw-arena/r06/fur_solstice_stag/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3498844694a958f7a6be4d6f8e225119
+    m_Address: paw-arena/r06/fur_noel_prince/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a4b686685ddf56ef96c940b29816db86
+    m_Address: paw-arena/r06/fur_cinder/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6f8e814d8c195155a70ca402646fe515
+    m_Address: paw-arena/r06/fur_snowdrop/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 53f6504153685e968533c5ce1a746bc5
+    m_Address: paw-arena/r06/fur_snow_scout/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d4464f4da01e5acd877b374ba880547c
+    m_Address: paw-arena/r06/fur_berry_knit/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1248131cec75104ab5287aab6fbd944
+    m_Address: paw-arena/r06/fur_cookie_guard/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0b36532335152ec8821aa01cf750d2a
+    m_Address: paw-arena/r06/fur_aurora_lynx/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 02c669ac2c718f84ca9bc4fdb1d8eef6
+    m_Address: paw-arena/r06/fur_black/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 02d0bbb2edd1eba45b98846cf22ef8c9
+    m_Address: paw-arena/r06/fur_cathulhu/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 049a43ed168b3c146acc59ac12f4adf1
+    m_Address: paw-arena/r06/fur_ninja/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 04ebc1456c0ef124db892e692f3d6579
+    m_Address: paw-arena/r06/fur_frankencat/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 050411edd313a3749a5afd5af0b48a39
     m_Address: paw-arena/skins/fur_russian_blue/coat
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0b9901f641054e94b95e336a12b2adff
+    m_Address: paw-arena/r06/fur_rainbow/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0f50c3fb493fd7845a7e9cf4a7957054
+    m_Address: paw-arena/r06/fur_tiger/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 14140cf3030427f43bc8835683fb8c7a
     m_Address: paw-arena/skins/fur_black_widow/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 14c7ea5c3f424d549b2c77aa253cd1a1
+    m_Address: paw-arena/r06/fur_calico/coat
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
@@ -51,8 +165,38 @@ MonoBehaviour:
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d49194d61f1b6c4697a68faf5222e58
+    m_Address: paw-arena/r06/fur_geode/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d6c4a7dffaff644ea287048d6cc43b9
+    m_Address: paw-arena/r06/fur_grey/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2ff003139be40be4898e6e300fe3695f
     m_Address: paw-arena/skins/fur_black_widow/eyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 326add4cb2fa47642ab7ffece189f598
+    m_Address: paw-arena/r06/fur_roswell_grey/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3462155d14031fb4780981e5a315195d
+    m_Address: paw-arena/r06/fur_hazmat/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 403ff00538d0c8946a67b04a3d7f6a22
+    m_Address: paw-arena/r06/fur_wild_card/coat
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
@@ -81,6 +225,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50d52e7ff4cb1b240b64364f825ca456
+    m_Address: paw-arena/r06/fur_toxic_tabby/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 53377fb89169e8649b1dd4c24531a727
     m_Address: paw-arena/skins/fur_pumpkin/coat
     m_ReadOnly: 0
@@ -99,14 +249,44 @@ MonoBehaviour:
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 57da615003e8eb84caa5b08e3b26b28a
+    m_Address: paw-arena/r06/fur_gold/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5d2c7847a271611478229abd62111571
     m_Address: paw-arena/skins/fur_siamese/coat
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67e7071079f7ea543af46d7542f72daf
+    m_Address: paw-arena/r06/fur_galaxy_emperor/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6842e025554a84941be00d094b927053
     m_Address: paw-arena/skins/fur_gold/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 693caf50937788a4ab93cbcbab653e89
+    m_Address: paw-arena/r06/fur_siamese/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bc1928b3549d8d4380e26a56972f924
+    m_Address: paw-arena/r06/fur_black_widow/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ea985629397d254e8cb5e3c9e826e0a
+    m_Address: paw-arena/r06/fur_mummy/coat
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
@@ -135,14 +315,56 @@ MonoBehaviour:
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 82784c75a7834ca4b8579a0405a17f2a
+    m_Address: paw-arena/r06/fur_hellfire/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8422d197b7a83624584d791c0ce5cd7e
+    m_Address: paw-arena/r06/fur_scarecrow/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8491a96843fd223419af6442ba8a0938
+    m_Address: paw-arena/r06/fur_snow_leopard/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 857357e8358b58848a5817ac8cff2367
     m_Address: paw-arena/skins/fur_tiger/eyes
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 941757ec0f13bd44fbbfcce2db233875
+    m_Address: paw-arena/r06/fur_apothecat/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 97031faee0ff7d04e8e43257fc270824
+    m_Address: paw-arena/r06/fur_white/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9db0f00fc7a9bfb43906c770e0c631b9
+    m_Address: paw-arena/r06/fur_vampire/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9f352a53d54dd1949b7cfa9bd27cec8e
     m_Address: paw-arena/skins/fur_ninja/eyes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a17d82d03922b8146b2ace47e73540b7
+    m_Address: paw-arena/r06/fur_death_moth/coat
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
@@ -159,10 +381,22 @@ MonoBehaviour:
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a992bf262ffe68c42b343f0cd17839db
+    m_Address: paw-arena/r06/fur_plasma/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ab8eb4ecacce9004c8aa78c2451e827b
     m_Address: cat/skins/geode/coat
     m_ReadOnly: 0
     m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aea7c911e4d5c49498b8accafae83f2c
+    m_Address: paw-arena/r06/fur_glitch/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b557df280ed1da6448761e616662057b
     m_Address: paw-arena/skins/fur_ginger/eyes
@@ -182,8 +416,38 @@ MonoBehaviour:
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be827283f2e46714fb8f09a8bf492d03
+    m_Address: paw-arena/r06/fur_tuxedo/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bf2869f58cabb04488a066d68b5bb338
+    m_Address: paw-arena/r06/fur_wraith/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c361e6ee66a121940ab0b2d90b053b0f
+    m_Address: paw-arena/r06/fur_crystal/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ccb98d6a3f2954843b84d839ed6be8e1
+    m_Address: paw-arena/r06/fur_porcelain/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ce578b43e162bef44bde72cf4afc7c9c
     m_Address: paw-arena/skins/fur_ninja/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf2b85d7bad6e9f4185dbb9ff2bde4bb
+    m_Address: paw-arena/r06/fur_skeleton/coat
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
@@ -212,14 +476,56 @@ MonoBehaviour:
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df1f20f41606ae04593b3f50e5001d76
+    m_Address: paw-arena/r06/fur_ginger/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e1cee64cab278a94bbfa5491aa3bc777
     m_Address: paw-arena/skins/fur_grey/eyes
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3e343286fa0e664aaa5c84179e90d43
+    m_Address: paw-arena/r06/fur_pumpkin/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e41b1b6db04c6d941b489ac2918f9b0e
+    m_Address: paw-arena/r06/fur_harlequin/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eb7f288ea7bdc264fb569fbc33cc3ee1
     m_Address: paw-arena/skins/fur_hologram/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ec276d36e8e326b4ba803de3c6537e2c
+    m_Address: paw-arena/r06/fur_oni_ronin/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee244c23b69bc734696aa6554bdd9229
+    m_Address: paw-arena/r06/fur_candy_corn/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: efcf78fb63450c24b85b14fa0a448312
+    m_Address: paw-arena/r06/fur_hologram/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f19247450a429454e95cac14d1ad9b2d
+    m_Address: paw-arena/r06/fur_voltage/coat
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material
@@ -238,6 +544,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f93ff20440f23d74781a16c17d846b39
     m_Address: paw-arena/skins/fur_grey/coat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - skin_material
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fc5f942d360e2174c86e29c17a27f566
+    m_Address: paw-arena/r06/fur_russian_blue/coat
     m_ReadOnly: 0
     m_SerializedLabels:
     - skin_material

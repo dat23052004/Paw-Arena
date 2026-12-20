@@ -99,7 +99,7 @@ namespace PawArena.Core.Inventory
             {
                 _profile.Save();
                 HasSaveError = false;
-                Status = "Đã lưu trên máy.";
+                Status = string.Empty;
             }
             catch (Exception)
             {

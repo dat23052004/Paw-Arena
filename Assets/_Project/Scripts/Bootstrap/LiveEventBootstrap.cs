@@ -54,6 +54,22 @@ namespace PawArena.Bootstrap
                     _catalog ??= _fallbackCatalog;
                 }
 
+                if (_catalog is ItemCatalog concrete)
+                {
+                    _view.CreateFurPreview = (parent, id) =>
+                    {
+                        if (string.IsNullOrEmpty(id) || !concrete.TryGetDefinition(id, out var item) ||
+                            !(item is CatSkinDefinition fur)) return false;
+                        var collection = _view.GetComponentInChildren<NoelShowcase>(true);
+                        if (!collection || !collection.VisualModel) return false;
+                        var studio = KrampusTheatre.Create(parent, collection.VisualModel, null, null, null, true, true);
+                        if (studio.ApplyWheelFur(fur)) return true;
+                        studio.gameObject.SetActive(false);
+                        Destroy(studio.gameObject);
+                        return false;
+                    };
+                    _view.ResolveItemIcon = id => concrete.TryGetDefinition(id, out var item) ? item.Icon : null;
+                }
                 _view.Bind(
                     _service,
                     _profile?.Wallet ?? ServiceRegistry.GetRequired<PawArena.Core.Economy.IWalletService>(),
@@ -78,6 +94,7 @@ namespace PawArena.Bootstrap
 
         private void OnDestroy()
         {
+            if (_view) _view.CreateFurPreview = null;
             _view?.Unbind();
             if (_service != null)
             {
@@ -102,7 +119,8 @@ namespace PawArena.Bootstrap
                 out _profile,
                 out _catalog,
                 out var clock,
-                out var eventBus);
+                out var eventBus,
+                out var progressKey);
             var validationErrors = LiveEventDefinitionValidator.Validate(_definition, _catalog);
             if (validationErrors.Count > 0)
             {
@@ -112,7 +130,7 @@ namespace PawArena.Bootstrap
             }
 
             _service = new LiveEventService(
-                _profile.PlayerId,
+                progressKey,
                 _profile.PlayerId,
                 _definition,
                 clock,
@@ -129,13 +147,22 @@ namespace PawArena.Bootstrap
             out IProfileService profile,
             out IItemCatalog catalog,
             out IClock clock,
-            out IEventBus eventBus)
+            out IEventBus eventBus,
+            out string progressKey)
         {
+            // Standalone Main supplies the HUD profile before Start, but may have no event bus.
+            // Preserve the previous seasonal save key for that preview when sharing its wallet.
             if (ServiceRegistry.TryGet(out profile) &&
                 ServiceRegistry.TryGet(out catalog) &&
-                ServiceRegistry.TryGet(out clock) &&
-                ServiceRegistry.TryGet(out eventBus))
+                ServiceRegistry.TryGet(out clock))
             {
+                progressKey = profile.PlayerId;
+                if (!ServiceRegistry.TryGet(out eventBus))
+                {
+                    eventBus = new EventBus();
+                    if (profile.PlayerId == "paw-arena-ui-preview" && !string.IsNullOrWhiteSpace(_standaloneProfileId))
+                        progressKey = _standaloneProfileId.Trim();
+                }
                 return;
             }
 
@@ -151,6 +178,7 @@ namespace PawArena.Bootstrap
             var profileId = string.IsNullOrWhiteSpace(_standaloneProfileId)
                 ? "paw-arena-event-preview"
                 : _standaloneProfileId.Trim();
+            progressKey = profileId;
             profile = new ProfileService(profileId, new JsonProfileStore(), catalog, clock);
         }
 

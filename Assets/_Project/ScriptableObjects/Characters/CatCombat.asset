@@ -26,80 +26,19 @@ MonoBehaviour:
   _struggleResetSeconds: 0.85
   _escapeGraceSeconds: 0.85
   _throwImpulse: 6
-  _dash:
-    _ability: 0
-    _cooldown: 8
-    _castSeconds: 0.35
-    _duration: 0.35
-    _power: 10
-    _range: 2.2
-  _nineLives:
-    _ability: 1
-    _cooldown: 25
-    _castSeconds: 1.2
-    _duration: 0
-    _power: 0
-    _range: 1
-  _hiss:
-    _ability: 2
-    _cooldown: 14
-    _castSeconds: 0.6
-    _duration: 0
-    _power: 4
-    _range: 2.4
-  _pounce:
-    _ability: 3
-    _cooldown: 14
-    _castSeconds: 1.1
-    _duration: 0
-    _power: 7.5
-    _range: 10
-  _anchor:
-    _ability: 4
-    _cooldown: 15
-    _castSeconds: 0.6
-    _duration: 3
-    _power: 0
-    _range: 1
-  _stomp:
-    _ability: 5
-    _cooldown: 16
-    _castSeconds: 0.8
-    _duration: 0
-    _power: 5
-    _range: 4
-  _catnip:
-    _ability: 6
-    _cooldown: 16
-    _castSeconds: 0.8
-    _duration: 3
-    _power: 0
-    _range: 1
-  _fluffUp:
-    _ability: 7
-    _cooldown: 16
-    _castSeconds: 0.9
-    _duration: 4
-    _power: 0
-    _range: 1
-  _hairball:
-    _ability: 8
-    _cooldown: 20
-    _castSeconds: 0.8
-    _duration: 6
-    _power: 0
-    _range: 4
-  _sharkAttack:
-    _ability: 9
-    _cooldown: 20
-    _castSeconds: 1.1
-    _duration: 0
-    _power: 7.5
-    _range: 14
-  _windShurikens:
-    _ability: 10
-    _cooldown: 25
-    _castSeconds: 1.1
-    _duration: 0
-    _power: 4.5
-    _range: 16
+  _abilityInk: {fileID: 2100000, guid: ec56c1b578d92ef09aec2de456a8f4ac, type: 2}
+  _dash: {fileID: 11400000, guid: 396283fc82afa848fe87aa182bc47c0d, type: 2}
+  _pounce: {fileID: 11400000, guid: 63f3c529d17799bffe29e5f2f84734fe, type: 2}
+  _hiss: {fileID: 11400000, guid: 8e5a9189457d00b13c2136a0d49ad29d, type: 2}
+  _anchor: {fileID: 11400000, guid: 07fae85f4bb8010dabb7c1bf06a01128, type: 2}
+  _stomp: {fileID: 11400000, guid: 6a7740ca7d94e7e30afc1ece10041358, type: 2}
+  _catnip: {fileID: 11400000, guid: ce43bb10f7231333253698bfaf73896d, type: 2}
+  _fluffUp: {fileID: 11400000, guid: f79c9b8f7e7127503c54a9c130702bbc, type: 2}
+  _hairball: {fileID: 11400000, guid: c6a4eee4d9fe736f768ce63214c66292, type: 2}
+  _nineLives: {fileID: 11400000, guid: f085453e521d164780e609b1c6ed73e6, type: 2}
+  _candyHook: {fileID: 11400000, guid: 80b6af7671ed50f280b94285fb881a04, type: 2}
+  _snowballCannon: {fileID: 11400000, guid: 4c02adf586255a0d9215d2cf47f039f5, type: 2}
+  _frostBreath: {fileID: 11400000, guid: 7ab18d591c5e5ce48bf1ed6442cf5772, type: 2}
+  _bassDrop: {fileID: 11400000, guid: ad794ddb6f4d5991b02f77a414c6c1b3, type: 2}
+  _sharkAttack: {fileID: 11400000, guid: 2a0c17e6ec902612aa005345c0332691, type: 2}
+  _windShurikens: {fileID: 11400000, guid: 5fb20af35f30fac0e331e72a0704ce42, type: 2}

@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
   _itemId: fur_mummy
   _displayName: Mummy
-  _description: Material-only cat skin. Shared mesh, UV, rig and animations.
+  _description: Wrapped up for centuries.
   _category: 1
   _rarity: 1
   _unlockType: 2
   _price: 0
-  _icon: {fileID: 21300000, guid: 2444367369beec54f87909dfa6b705b0, type: 3}
+  _icon: {fileID: 21300000, guid: 98b808f8f3c2231621c792a31abc4250, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 1
     _index: 0
   _unlockForTesting: 0
-  _compatibleMesh: {fileID: -4818945162956550824, guid: 2a27e938618e9514d8d0f5bdd9871e66, type: 3}
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
   _coatReference:
-    m_AssetGUID: b7d109c04bf35354e9507635f5d0b472
+    m_AssetGUID: 6ea985629397d254e8cb5e3c9e826e0a
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
@@ -38,10 +38,32 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
-  _thumbnail: {fileID: 2800000, guid: 48ecab8e3f0e3a44c89fccc25407ef07, type: 3}
-  _wearDefaultOutfit: 1
-  _detailMesh: {fileID: 0}
-  _detailMaterial: {fileID: 0}
-  _detailBoneNames: []
+  _thumbnail: {fileID: 2800000, guid: 98b808f8f3c2231621c792a31abc4250, type: 3}
+  _wearDefaultOutfit: 0
+  _detailMesh: {fileID: 4300000, guid: 9cbf25fdaba242b47bd676a76af54a27, type: 2}
+  _detailMaterial: {fileID: 2100000, guid: 39bd3a126f25e3a4bb68d443395a0cdb, type: 2}
+  _detailBoneNames:
+  - Root
+  - Hips
+  - Spine
+  - Chest
+  - Head
+  - LeftClavicle
+  - LeftUpperArm
+  - LeftLowerArm
+  - LeftHand
+  - RightClavicle
+  - RightUpperArm
+  - RightLowerArm
+  - RightHand
+  - LeftUpperLeg
+  - LeftLowerLeg
+  - LeftFoot
+  - RightUpperLeg
+  - RightLowerLeg
+  - RightFoot
+  - Tail_01
+  - Tail_02
+  - Tail_03
   _legacyCoat: {fileID: 0}
   _legacyEyes: {fileID: 0}

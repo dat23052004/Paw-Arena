@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
   _itemId: fur_snow_leopard
   _displayName: Snow Leopard
-  _description: Material-only cat skin. Shared mesh, UV, rig and animations.
+  _description: Rosettes on winter white.
   _category: 1
   _rarity: 3
   _unlockType: 2
   _price: 5000
-  _icon: {fileID: 21300000, guid: 27308c2e36c466b40b79a3211a5cf864, type: 3}
+  _icon: {fileID: 21300000, guid: eaac519cc41cc62d0d760389eac50ff3, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 1
     _index: 0
   _unlockForTesting: 0
-  _compatibleMesh: {fileID: -4818945162956550824, guid: 2a27e938618e9514d8d0f5bdd9871e66, type: 3}
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
   _coatReference:
-    m_AssetGUID: d9a461d3b8ec724459cac3ff0881c55a
+    m_AssetGUID: 8491a96843fd223419af6442ba8a0938
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
@@ -38,10 +38,32 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
-  _thumbnail: {fileID: 2800000, guid: 8f2fda98625629c4195cf7f737d34bc0, type: 3}
-  _wearDefaultOutfit: 1
-  _detailMesh: {fileID: 0}
-  _detailMaterial: {fileID: 0}
-  _detailBoneNames: []
+  _thumbnail: {fileID: 2800000, guid: eaac519cc41cc62d0d760389eac50ff3, type: 3}
+  _wearDefaultOutfit: 0
+  _detailMesh: {fileID: 4300000, guid: f13d06127979d7549b303ce287b5b70c, type: 2}
+  _detailMaterial: {fileID: 2100000, guid: 39bd3a126f25e3a4bb68d443395a0cdb, type: 2}
+  _detailBoneNames:
+  - Root
+  - Hips
+  - Spine
+  - Chest
+  - Head
+  - LeftClavicle
+  - LeftUpperArm
+  - LeftLowerArm
+  - LeftHand
+  - RightClavicle
+  - RightUpperArm
+  - RightLowerArm
+  - RightHand
+  - LeftUpperLeg
+  - LeftLowerLeg
+  - LeftFoot
+  - RightUpperLeg
+  - RightLowerLeg
+  - RightFoot
+  - Tail_01
+  - Tail_02
+  - Tail_03
   _legacyCoat: {fileID: 0}
   _legacyEyes: {fileID: 0}

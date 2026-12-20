@@ -2,6 +2,7 @@ using PawArena.Core.Services;
 using PawArena.Core.Settings;
 using PawArena.UI.Settings;
 using UnityEngine;
+using PawArena.Gameplay.Cameras;
 
 namespace PawArena.Bootstrap
 {
@@ -27,10 +28,21 @@ namespace PawArena.Bootstrap
                 ? registered
                 : new SettingsService();
             _view.Bind(_settings);
+            _settings.Changed += ApplyLook;
+            ApplyLook(_settings.Current);
+        }
+
+        private CameraAimController _aim;
+
+        private void ApplyLook(PlayerSettingsData data)
+        {
+            if (!_aim) _aim = FindAnyObjectByType<CameraAimController>(FindObjectsInactive.Include);
+            if (_aim) _aim.LookMultiplier = data.LookMultiplier;
         }
 
         private void OnDestroy()
         {
+            if (_settings != null) _settings.Changed -= ApplyLook;
             _view?.Unbind();
             _settings = null;
         }

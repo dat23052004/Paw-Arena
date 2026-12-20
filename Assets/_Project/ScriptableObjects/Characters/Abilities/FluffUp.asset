@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ff8981204f60f808e818db698168c68, type: 3}
+  m_Name: FluffUp
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.FluffUpTuning
+  Cooldown: 14
+  CastSeconds: 0.9
+  Effects:
+    Count: 12
+    Tint: {r: 1, g: 0.065, b: 0.02, a: 1}
+    Size: {x: 0.15, y: 0.12, z: 0.19}
+    Life: 0.42
+    FadeSeconds: 0.11111111
+    Arc: 360
+    Height: 0.28
+    Radius: 0.32
+    Speed: 1.6
+    Rise: 0.65
+    RiseVariation: 0
+    PitchDegrees: 0
+    SpinStep: 0
+    Sound: {fileID: 8300000, guid: 6e041b3eaeb14949e1ffa1241249414e, type: 3}
+    Volume: 0.43
+    SpatialBlend: 0.85
+    Near: 3
+    Far: 16
+    TintEnd: {r: 1, g: 0.77, b: 0.13, a: 1}
+  ArmDrive: 0.49
+  ArmFadeStart: 0.8
+  HeadCounter: 0.65
+  LegFlex: 0.5
+  LegSpread: 3
+  FadeOut: 0.14
+  EffectSeconds: 3
+  PunchMultiplier: 1.45
+  BlendIn: 0.35
+  Lean: -10
+  Shoulder: 28
+  Spread: 60
+  Elbow: 68
+  Knee: 20
+  Presentation:
+    Motion: 1
+    FollowThrough: 1
+    Enabled: 1
+    Primary: {r: 1, g: 0.065, b: 0.02, a: 1}
+    Highlight: {r: 1, g: 0.77, b: 0.13, a: 1}
+    Scale: 1
+    Stroke: 1
+    BurstSeconds: 0.54
+    Spin: 1
+    Opacity: 1

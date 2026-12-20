@@ -6,20 +6,23 @@ using PawArena.UI.Navigation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace PawArena.UI.Inventory
 {
-    /// <summary>Displays only the emotes owned by the active inventory profile.</summary>
+    /// <summary>Shows eight fixed positions per page. Only owned emotes can be played.</summary>
     [DisallowMultipleComponent]
     public sealed class EmoteWheelView : MonoBehaviour
     {
         private const int SlotsPerPage = 8;
+        public event Action<string> EmoteRequested;
 
         [SerializeField] private UIScreen _screen = null;
         [SerializeField] private Button _previousButton = null;
         [SerializeField] private Button _nextButton = null;
         [SerializeField] private TMP_Text _pageIndicator = null;
+        [SerializeField] private TMP_Text _emoteName = null;
         [SerializeField] private RectTransform _headerPanel = null;
         [SerializeField] private RectTransform[] _groups = Array.Empty<RectTransform>();
 
@@ -29,6 +32,7 @@ namespace PawArena.UI.Inventory
         private Func<string, Sprite> _iconResolver;
         private SlotBinding _hoveredSlot;
         private int _activePage;
+        private int _pageCount = 1;
         private bool _listening;
 
         /// <summary>Binds profile ownership and presentation sprites to the authored wheel.</summary>
@@ -54,6 +58,23 @@ namespace PawArena.UI.Inventory
         }
 
         private void OnDestroy() => Unbind();
+        private void OnDisable() => _hoveredSlot = null;
+
+        private void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (_session == null || keyboard == null || !keyboard.anyKey.wasPressedThisFrame) { return; }
+            for (int i = 0; i < SlotsPerPage; i++)
+            {
+                if (!keyboard[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame) { continue; }
+                foreach (var slot in _slots)
+                {
+                    if (slot.PageIndex != _activePage || slot.SlotIndex != i || !slot.Root.activeInHierarchy) { continue; }
+                    HandleSlotRequested(slot);
+                    return;
+                }
+            }
+        }
 
         private void Listen()
         {
@@ -136,15 +157,16 @@ namespace PawArena.UI.Inventory
             }
 
             var availablePages = Mathf.CeilToInt(_ownedEmotes.Count / (float)SlotsPerPage);
-            var pageCount = Mathf.Min(availablePages, _groups.Length);
-            var displayedPageCount = Mathf.Max(1, pageCount);
-            _activePage = pageCount == 0
-                ? 0
-                : Mathf.Clamp(_activePage, 0, pageCount - 1);
+            _pageCount = Mathf.Max(1, Mathf.Min(availablePages, _groups.Length));
+            _activePage = Mathf.Clamp(_activePage, 0, _pageCount - 1);
 
             if (_headerPanel != null)
             {
                 _headerPanel.gameObject.SetActive(true);
+            }
+            if (_pageIndicator != null)
+            {
+                _pageIndicator.text = $"{_activePage + 1}/{_pageCount}";
             }
 
             for (var groupIndex = 0; groupIndex < _groups.Length; groupIndex++)
@@ -152,7 +174,7 @@ namespace PawArena.UI.Inventory
                 var group = _groups[groupIndex];
                 if (group != null)
                 {
-                    group.gameObject.SetActive(groupIndex < displayedPageCount && groupIndex == _activePage);
+                    group.gameObject.SetActive(groupIndex == _activePage);
                 }
             }
 
@@ -160,9 +182,9 @@ namespace PawArena.UI.Inventory
             {
                 var slot = _slots[index];
                 var itemIndex = slot.PageIndex * SlotsPerPage + slot.SlotIndex;
-                var hasItem = slot.PageIndex < pageCount && itemIndex < _ownedEmotes.Count;
+                var hasItem = itemIndex < _ownedEmotes.Count;
                 slot.ItemId = hasItem ? _ownedEmotes[itemIndex].ItemId : string.Empty;
-                slot.Root.SetActive(slot.PageIndex < displayedPageCount);
+                slot.Root.SetActive(true);
                 if ((!hasItem || slot.PageIndex != _activePage) &&
                     ReferenceEquals(_hoveredSlot, slot))
                 {
@@ -203,53 +225,31 @@ namespace PawArena.UI.Inventory
 
             RefreshSelectionVisuals();
 
-            if (_pageIndicator != null)
-            {
-                _pageIndicator.text = $"{_activePage + 1} / {displayedPageCount}";
-            }
-
-            SetNavigationState(_previousButton, true, pageCount > 1 && _activePage > 0);
-            SetNavigationState(_nextButton, true, pageCount > 1 && _activePage + 1 < pageCount);
+            if (_previousButton != null) { _previousButton.interactable = _pageCount > 1; }
+            if (_nextButton != null) { _nextButton.interactable = _pageCount > 1; }
         }
 
-        private void ShowPreviousPage()
+        private void ShowPreviousPage() => ChangePage(-1);
+
+        private void ShowNextPage() => ChangePage(1);
+
+        private void ChangePage(int direction)
         {
-            if (_activePage <= 0)
-            {
-                return;
-            }
-
+            if (_pageCount <= 1) { return; }
             _hoveredSlot = null;
-            _activePage--;
-            Refresh();
-        }
-
-        private void ShowNextPage()
-        {
-            var pageCount = Mathf.Min(
-                Mathf.CeilToInt(_ownedEmotes.Count / (float)SlotsPerPage),
-                _groups.Length);
-            if (_activePage + 1 >= pageCount)
-            {
-                return;
-            }
-
-            _hoveredSlot = null;
-            _activePage++;
+            _activePage = (_activePage + direction + _pageCount) % _pageCount;
             Refresh();
         }
 
         private void HandleSlotRequested(SlotBinding slot)
         {
-            if (_session == null || string.IsNullOrWhiteSpace(slot.ItemId))
+            if (_session == null || slot.PageIndex != _activePage || string.IsNullOrWhiteSpace(slot.ItemId))
             {
                 return;
             }
 
-            if (_session.Select(slot.ItemId))
-            {
-                _session.ActivateSelected();
-            }
+            // The wheel plays an owned emote. Inventory handles the favorite slot.
+            if (_session.Inventory.IsOwned(slot.ItemId)) { EmoteRequested?.Invoke(slot.ItemId); }
         }
 
         private void HandleSlotHoverChanged(SlotBinding slot, bool hovered)
@@ -274,6 +274,10 @@ namespace PawArena.UI.Inventory
         private void RefreshSelectionVisuals()
         {
             var selectedSlot = ResolveSelectedSlot();
+            if (_emoteName != null)
+            {
+                _emoteName.text = selectedSlot == null ? "Emotes" : _session.Find(selectedSlot.ItemId)?.DisplayName;
+            }
             for (var index = 0; index < _slots.Count; index++)
             {
                 var slot = _slots[index];
@@ -293,7 +297,7 @@ namespace PawArena.UI.Inventory
                 return _hoveredSlot;
             }
 
-            SlotBinding firstEquippedSlot = null;
+            SlotBinding firstOwned = null;
             for (var index = 0; index < _slots.Count; index++)
             {
                 var slot = _slots[index];
@@ -303,21 +307,14 @@ namespace PawArena.UI.Inventory
                     continue;
                 }
 
-                if (_session != null &&
-                    string.Equals(_session.SelectedItemId, slot.ItemId, StringComparison.Ordinal))
+                firstOwned ??= slot;
+                if (_session != null && _session.Inventory.IsEquipped(slot.ItemId))
                 {
                     return slot;
                 }
-
-                if (firstEquippedSlot == null &&
-                    _session != null &&
-                    _session.Inventory.IsEquipped(slot.ItemId))
-                {
-                    firstEquippedSlot = slot;
-                }
             }
 
-            return firstEquippedSlot;
+            return firstOwned;
         }
 
         private void ResolveReferences()
@@ -327,6 +324,15 @@ namespace PawArena.UI.Inventory
             _nextButton ??= FindComponent<Button>("EmoteGroupNext");
             _pageIndicator ??= FindComponent<TMP_Text>("EmoteGroupIndicator");
             _headerPanel ??= FindTransform("EmotesHeaderPanel") as RectTransform;
+            _emoteName ??= FindComponent<TMP_Text>("EmotesTitle");
+            if (_emoteName != null)
+            {
+                _emoteName.rectTransform.sizeDelta = new Vector2(172, 124);
+                _emoteName.enableAutoSizing = true;
+                _emoteName.fontSizeMin = 20;
+                _emoteName.fontSizeMax = 44;
+                _emoteName.raycastTarget = false;
+            }
 
             if (_groups == null || _groups.Length == 0)
             {
@@ -362,7 +368,16 @@ namespace PawArena.UI.Inventory
                         continue;
                     }
 
+                    float angle = slotIndex * (2 * Mathf.PI / SlotsPerPage);
+                    ((RectTransform)slotTransform).anchoredPosition =
+                        new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * 211;
                     var button = slotTransform.GetComponent<Button>();
+                    if (button != null)
+                    {
+                        var colors = button.colors;
+                        colors.disabledColor = new Color(.87f, .9f, 1f, 1f);
+                        button.colors = colors;
+                    }
                     var motion = slotTransform.GetComponent<UIButtonMotion>() ??
                                  slotTransform.gameObject.AddComponent<UIButtonMotion>();
                     var binding = new SlotBinding(
@@ -374,6 +389,11 @@ namespace PawArena.UI.Inventory
                         slotTransform.GetComponent<Image>(),
                         slotTransform.Find($"EmoteIcon_{slotIndex}")?.GetComponent<Image>(),
                         slotTransform.Find("SelectionVisual")?.gameObject);
+                    if (binding.Icon != null)
+                    {
+                        binding.Icon.rectTransform.sizeDelta = new Vector2(126, 126);
+                        binding.Icon.rectTransform.anchoredPosition = Vector2.zero;
+                    }
                     binding.Action = () => HandleSlotRequested(binding);
                     binding.PointerEntered = () => HandleSlotHoverChanged(binding, true);
                     binding.PointerExited = () => HandleSlotHoverChanged(binding, false);
@@ -398,17 +418,6 @@ namespace PawArena.UI.Inventory
 
         private T FindComponent<T>(string objectName) where T : Component =>
             FindTransform(objectName)?.GetComponent<T>();
-
-        private static void SetNavigationState(Button button, bool visible, bool interactable)
-        {
-            if (button == null)
-            {
-                return;
-            }
-
-            button.gameObject.SetActive(visible);
-            button.interactable = visible && interactable;
-        }
 
         private sealed class SlotBinding
         {

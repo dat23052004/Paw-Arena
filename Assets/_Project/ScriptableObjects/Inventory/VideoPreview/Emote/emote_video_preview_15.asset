@@ -9,16 +9,96 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fd46e4baef5263bad7f064b0e53e54d, type: 3}
   m_Name: emote_video_preview_15
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EmoteDefinition
   _itemId: emote_video_preview_15
-  _displayName: Locked Emote
-  _description: Locked Emote inventory preview reconstructed from the reference video.
+  _displayName: Flying Leap
+  _description: Wind up and stretch both paws into a jet of wind.
   _category: 4
   _rarity: 2
   _unlockType: 1
   _price: 5000
   _icon: {fileID: 21300000, guid: 4f27f277478296f4cb09b0409f3752b3, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 9
+    _index: 0
+  Gesture: 15
+  ArmDrive: 0.57
+  Amplitude: 1
+  BlendSeconds: 0.21
+  Poses:
+  - Time: 0
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.1
+    Left: {x: 43, y: 47, z: 13}
+    Right: {x: 46, y: 42, z: 16}
+    Chest: {x: 8, y: 8, z: -4}
+    Head: {x: 10, y: 4, z: -5}
+    Knees: {x: 11, y: 11}
+  - Time: 0.25
+    Left: {x: -35, y: 14, z: 23}
+    Right: {x: -32, y: 13, z: 22}
+    Chest: {x: 16, y: 2, z: 1}
+    Head: {x: 11, y: 0, z: 0}
+    Knees: {x: 24, y: 24}
+  - Time: 0.39
+    Left: {x: 111, y: 9, z: 13}
+    Right: {x: 117, y: 11, z: 15}
+    Chest: {x: 11, y: -4, z: 1}
+    Head: {x: -17, y: 1, z: 3}
+    Knees: {x: 1, y: 3}
+  - Time: 0.49
+    Left: {x: 138, y: 12, z: 21}
+    Right: {x: 122, y: 16, z: 29}
+    Chest: {x: 8, y: 14, z: -8}
+    Head: {x: -11, y: 9, z: -10}
+    Knees: {x: 2, y: 6}
+  - Time: 0.63
+    Left: {x: 105, y: 19, z: 36}
+    Right: {x: 142, y: 13, z: 15}
+    Chest: {x: 11, y: -17, z: 9}
+    Head: {x: -14, y: -11, z: 8}
+    Knees: {x: 5, y: 1}
+  - Time: 0.74
+    Left: {x: 94, y: 19, z: 52}
+    Right: {x: 123, y: 14, z: 48}
+    Chest: {x: 3, y: -6, z: 3}
+    Head: {x: -11, y: 1, z: 0}
+    Knees: {x: 4, y: 6}
+  - Time: 0.84
+    Left: {x: 8, y: 24, z: 48}
+    Right: {x: 11, y: 20, z: 43}
+    Chest: {x: 15, y: 0, z: 0}
+    Head: {x: 18, y: 0, z: 4}
+    Knees: {x: 22, y: 22}
+  - Time: 0.93
+    Left: {x: -9, y: 22, z: 28}
+    Right: {x: -7, y: 21, z: 26}
+    Chest: {x: 3, y: 0, z: 0}
+    Head: {x: -2, y: 1, z: -1}
+    Knees: {x: 5, y: 7}
+  - Time: 1
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  TailMotion: 1
+  PawTrail: 0.59
+  FollowThrough: 0.038
+  Duration: 2.62
+  Size: 1
+  Primary: {r: 0.086, g: 0.42, b: 0.996, a: 1}
+  Highlight: {r: 0.545, g: 0.918, b: 1, a: 1}
+  Media:
+    Sound: {fileID: 0}
+    Volume: 0.38
+    Preview: {fileID: 2800000, guid: bd4bb3e736eadde7add042ab66ae6ed6, type: 3}
+    PreviewSeconds: 2.94
+  _previewForTesting: 0

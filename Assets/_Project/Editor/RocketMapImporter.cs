@@ -187,7 +187,7 @@ namespace PawArena.Editor
             }
             AssetDatabase.SaveAssets();
             var previous = SceneManager.GetActiveScene();
-            var scene = EditorSceneManager.OpenScene(ScenePath, Application.isBatchMode ? OpenSceneMode.Single : OpenSceneMode.Additive);
+            var scene = EditorSceneManager.OpenScene(MapSceneContentOnly.PreviewPath(ScenePath), Application.isBatchMode ? OpenSceneMode.Single : OpenSceneMode.Additive);
             SceneManager.SetActiveScene(scene);
             try
             {
@@ -465,7 +465,7 @@ namespace PawArena.Editor
             const string shellPath = Prefabs + "PF_Arena_Rocket.prefab";
             var backup = "Blender/Map/Rocket/Backups/UnityBeforeJumpPad_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
             Directory.CreateDirectory(backup);
-            foreach (var path in new[] { Prefabs + "PF_Map_Rocket.prefab", shellPath, ScenePath,
+            foreach (var path in new[] { Prefabs + "PF_Map_Rocket.prefab", shellPath, MapSceneContentOnly.PreviewPath(ScenePath),
                 Models + "Rocket_Map.fbx", Models + "Rocket_Materials.json" })
             { File.Copy(path, backup + "/" + Path.GetFileName(path)); }
             foreach (var filename in new[] { "Rocket_Map.fbx", "Rocket_Materials.json" })
@@ -510,7 +510,7 @@ namespace PawArena.Editor
             var scene = SceneManager.GetSceneByPath(ScenePath);
             var alreadyOpen = scene.IsValid() && scene.isLoaded;
             if (alreadyOpen && scene.isDirty) { throw new InvalidOperationException("Rocket scene has unsaved edits; prefab updated, scene left untouched."); }
-            if (!alreadyOpen) { scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive); }
+            if (!alreadyOpen) { scene = EditorSceneManager.OpenScene(MapSceneContentOnly.PreviewPath(ScenePath), OpenSceneMode.Additive); }
             try
             {
                 var roots = scene.GetRootGameObjects();

@@ -9,17 +9,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a3efcf0e2c28da4aaf611620634f6f1, type: 3}
   m_Name: effect_dragged_under
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EffectDefinition
   _itemId: effect_dragged_under
   _displayName: Dragged Under
-  _description: Dragged Under inventory preview reconstructed from the reference
-    video.
+  _description: Spectral tendrils spiral back into a whirlpool.
   _category: 3
   _rarity: 3
   _unlockType: 3
   _price: 0
   _icon: {fileID: 21300000, guid: 3c13dd68825123540ae96439a77a9abd, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 6
+    _index: 0
+  _triggerType: 3
+  Style: 15
+  Duration: 1.55
+  Size: 1
+  Primary: {r: 0.231, g: 0.063, b: 0.553, a: 1}
+  Highlight: {r: 0.016, g: 0.937, b: 0.776, a: 1}
+  Media:
+    Sound: {fileID: 8300000, guid: 41085e4f5c1aa03c4884b86d25f5e420, type: 3}
+    Volume: 0.28
+    Preview: {fileID: 2800000, guid: c593faf61c543bacf3585dda2bf44456, type: 3}
+    PreviewSeconds: 1.87
+  _previewForTesting: 0

@@ -92,13 +92,14 @@ namespace PawArena.Core.Inventory
 
             if (TryGetEquippedSlot(selected, out var equippedSlot))
             {
+                if (selected.Category == ItemCategory.Ability) { return InventorySessionResult.Equipped; }
                 var unequip = Inventory.TryUnequip(equippedSlot);
                 if (unequip != InventoryOperationResult.Success)
                 {
                     return Fail(InventorySessionResult.InventoryRejected, "Không thể tháo vật phẩm này.");
                 }
 
-                return SaveResult(InventorySessionResult.Unequipped, "Đã tháo vật phẩm.");
+                return SaveResult(InventorySessionResult.Unequipped);
             }
 
             if (!TryGetPreferredSlot(selected, out var slot))
@@ -112,7 +113,7 @@ namespace PawArena.Core.Inventory
                 return Fail(InventorySessionResult.InventoryRejected, "Không thể trang bị vật phẩm này.");
             }
 
-            return SaveResult(InventorySessionResult.Equipped, "Đã trang bị vật phẩm.");
+            return SaveResult(InventorySessionResult.Equipped);
         }
 
         /// <summary>Retries persistence after a recoverable local save failure.</summary>
@@ -127,7 +128,7 @@ namespace PawArena.Core.Inventory
             {
                 _profile.Save();
                 HasSaveError = false;
-                Status = "Đã lưu trên máy.";
+                Status = string.Empty;
             }
             catch (Exception)
             {
@@ -188,23 +189,21 @@ namespace PawArena.Core.Inventory
             }
 
             var finalResult = InventorySessionResult.Purchased;
-            var message = "Đã mở khóa vật phẩm.";
             if (TryGetPreferredSlot(item, out var slot))
             {
                 var equip = Inventory.TryEquip(item.ItemId, slot);
                 if (equip == InventoryOperationResult.Success || equip == InventoryOperationResult.AlreadyEquipped)
                 {
                     finalResult = InventorySessionResult.PurchasedAndEquipped;
-                    message = "Đã mở khóa và trang bị vật phẩm.";
                 }
             }
 
-            return SaveResult(finalResult, message);
+            return SaveResult(finalResult);
         }
 
-        private InventorySessionResult SaveResult(InventorySessionResult successResult, string successMessage)
+        private InventorySessionResult SaveResult(InventorySessionResult successResult)
         {
-            Status = successMessage;
+            Status = string.Empty;
             try
             {
                 _profile.Save();

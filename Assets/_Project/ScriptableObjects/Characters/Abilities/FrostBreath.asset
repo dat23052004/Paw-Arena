@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b1833314d6654d394767966bf3f7f97, type: 3}
+  m_Name: FrostBreath
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.NoelAbilityTuning
+  Cooldown: 15
+  CastSeconds: 1.15
+  Effects:
+    Count: 16
+    Tint: {r: 0.21, g: 0.46, b: 1, a: 1}
+    Size: {x: 0.095, y: 0.03, z: 0.18}
+    Life: 0.34
+    FadeSeconds: 0.11111111
+    Arc: 64
+    Height: 0
+    Radius: 0.32
+    Speed: 10
+    Rise: 0.65
+    RiseVariation: 0
+    PitchDegrees: 0
+    SpinStep: 0
+    Sound: {fileID: 8300000, guid: 490c341d55399ed8244b8cab4879f8e6, type: 3}
+    Volume: 0.48
+    SpatialBlend: 0.85
+    Near: 3
+    Far: 16
+    TintEnd: {r: 0.64, g: 1, b: 1, a: 1}
+  ArmDrive: 0.56
+  ArmFadeStart: 0.8
+  HeadCounter: 0.65
+  LegFlex: 0.5
+  LegSpread: 3
+  FadeOut: 0.14
+  ReleaseTime: 0.36
+  Range: 5.6
+  Speed: 19
+  Radius: 0.39
+  LaunchHeight: 0.22
+  Power: 5
+  Lift: 0.7
+  Damage: 8
+  BlendIn: 0.14
+  ThrustTime: 0.14
+  Lean: 18
+  Shoulder: -30
+  Reach: 93
+  Spread: 28
+  Elbow: 81
+  ReachElbow: 9
+  Knee: 33
+  Twist: 22
+  ProjectileMesh: {fileID: 0}
+  ProjectileColor: {r: 0.64, g: 1, b: 1, a: 1}
+  ProjectileScale: {x: 1, y: 1, z: 1}
+  Presentation:
+    Motion: 1
+    FollowThrough: 1
+    Enabled: 1
+    Primary: {r: 0.21, g: 0.46, b: 1, a: 1}
+    Highlight: {r: 0.64, g: 1, b: 1, a: 1}
+    Scale: 1
+    Stroke: 1
+    BurstSeconds: 0.79
+    Spin: 1
+    Opacity: 1
+  Skill: 13
+  HalfAngle: 32
+  ChillSeconds: 1.8
+  ChillSpeed: 0.42
+  Prop: {fileID: 4300000, guid: 749a1c3381f6ed849a450f00be569054, type: 2}
+  Finish: {fileID: 2100000, guid: db8b7920fc34d7c40a0696cada51c8f3, type: 2}
+  PropScale: 1

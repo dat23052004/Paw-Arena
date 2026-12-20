@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b268866e8ea89c9478b9668c9f92bc37, type: 3}
+  m_Name: fur_cookie_guard
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
+  _itemId: fur_cookie_guard
+  _displayName: Cookie Guard
+  _description: Baked crisp, trimmed with icing.
+  _category: 1
+  _rarity: 3
+  _unlockType: 2
+  _price: 0
+  _icon: {fileID: 21300000, guid: 0e41ec6ce4e8504bb2f6726a1849e87c, type: 3}
+  _previewPrefab: {fileID: 0}
+  _allowedSlots:
+  - _type: 1
+    _index: 0
+  _unlockForTesting: 0
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
+  _coatReference:
+    m_AssetGUID: f1248131cec75104ab5287aab6fbd944
+    m_SubObjectName:
+    m_SubObjectType:
+    m_SubObjectGUID:
+    m_EditorAssetChanged: 0
+  _eyesReference:
+    m_AssetGUID:
+    m_SubObjectName:
+    m_SubObjectType:
+    m_SubObjectGUID:
+    m_EditorAssetChanged: 0
+  _thumbnail: {fileID: 2800000, guid: 0e41ec6ce4e8504bb2f6726a1849e87c, type: 3}
+  _wearDefaultOutfit: 0
+  _detailMesh: {fileID: 4300000, guid: dbc741cd3e663504f8906391be064eeb, type: 2}
+  _detailMaterial: {fileID: 2100000, guid: 6cfe9bb668b15b1ea83c20eb63c49fe4, type: 2}
+  _detailBoneNames:
+  - Root
+  - Hips
+  - Spine
+  - Chest
+  - Head
+  - LeftClavicle
+  - LeftUpperArm
+  - LeftLowerArm
+  - LeftHand
+  - RightClavicle
+  - RightUpperArm
+  - RightLowerArm
+  - RightHand
+  - LeftUpperLeg
+  - LeftLowerLeg
+  - LeftFoot
+  - RightUpperLeg
+  - RightLowerLeg
+  - RightFoot
+  - Tail_01
+  - Tail_02
+  - Tail_03
+  _legacyCoat: {fileID: 0}
+  _legacyEyes: {fileID: 0}

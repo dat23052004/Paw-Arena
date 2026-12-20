@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using System.Collections.Generic;
 using PawArena.Core.Economy;
 using PawArena.Core.Inventory;
@@ -14,7 +15,7 @@ namespace PawArena.UI.Events
 {
     /// <summary>Renders every module of the currently bound live-event definition.</summary>
     [DisallowMultipleComponent]
-    public sealed class EventScreenView : MonoBehaviour
+    public sealed partial class EventScreenView : MonoBehaviour
     {
         private const int TabCount = 5;
         private const float RewardCardWidth = 250f;
@@ -135,8 +136,6 @@ namespace PawArena.UI.Events
         [SerializeField] private Image _fastSpinTrack = null;
         [SerializeField] private RectTransform _fastSpinKnob = null;
         [SerializeField] private TMP_Text _fastSpinStateText = null;
-        [SerializeField] private Sprite _fastSpinOffSprite = null;
-        [SerializeField] private Sprite _fastSpinOnSprite = null;
         [SerializeField] private Button _buyOneSpinButton = null;
         [SerializeField] private TMP_Text _buyOneSpinPrice = null;
         [SerializeField] private GameObject _buyOneDailyDealBadge = null;
@@ -192,11 +191,13 @@ namespace PawArena.UI.Events
         private ILiveEventService _service;
         private IWalletService _wallet;
         private IItemCatalog _bundleCatalog;
-        private LiveEventRewardDefinition _grandPrize;
+        private LiveEventRewardDefinition _selectedReward;
+        private int _selectedRewardIndex;
+        private GameObject _selectionEdge;
         private LiveEventBundleDefinition _selectedBundle;
         private int _featuredBundleIndex;
         private int _activeTab;
-        private int _regularRewardCount;
+        private int _rewardCount;
         private float _nextCountdownRefresh;
         private ulong _availabilityFingerprint;
         private bool _hasAvailabilityFingerprint;
@@ -205,7 +206,7 @@ namespace PawArena.UI.Events
         private CanvasGroup _visibilityCanvasGroup;
         private bool _wasWindowVisible;
         private bool _refreshPending;
-        private LiveEventWheelPrizeDefinition _selectedWheelPrize;
+        private LiveEventWheelPrizeDefinition _featuredWheelPrize;
         private UnityAction<bool> _fastSpinListener;
         private Image _eventWindowBackground;
         private GameObject _eventBannerChrome;
@@ -225,6 +226,9 @@ namespace PawArena.UI.Events
 
         /// <summary>Raised when the featured carousel bundle preview is requested.</summary>
         public event Action<string> BundlePreviewRequested;
+
+        public Func<Transform, string, bool> CreateFurPreview { get; set; }
+        public Func<string, Sprite> ResolveItemIcon { get; set; }
 
         private void Awake() => RefreshNavigationBadge();
 
@@ -268,6 +272,7 @@ namespace PawArena.UI.Events
         /// <summary>Removes listeners and generated rows without disposing shared services.</summary>
         public void Unbind()
         {
+            DismissMessage();
             CancelWheelPresentation();
             UnbindVisibilityScreen();
             if (_service != null)
@@ -303,13 +308,13 @@ namespace PawArena.UI.Events
             _service = null;
             _wallet = null;
             _bundleCatalog = null;
-            _grandPrize = null;
+            _selectedReward = null;
             _selectedBundle = null;
             _featuredBundles.Clear();
             _featuredBundleIndex = 0;
-            _selectedWheelPrize = null;
+            _featuredWheelPrize = null;
             _wheelDisplayPrizes.Clear();
-            _regularRewardCount = 0;
+            _rewardCount = 0;
             _availabilityFingerprint = 0UL;
             _hasAvailabilityFingerprint = false;
             _wasWindowVisible = false;
@@ -320,7 +325,7 @@ namespace PawArena.UI.Events
 
         private void OnDestroy() => Unbind();
 
-        private void OnDisable() => CancelWheelPresentation();
+        private void OnDisable() { CancelWheelPresentation(); DismissMessage(); }
 
         private void Update()
         {
@@ -345,6 +350,9 @@ namespace PawArena.UI.Events
                 RefreshAfterBecomingVisible();
                 return;
             }
+
+            if (_activeTab == 3 && _wheelAnimator && !_wheelInteractionLocked && !_message)
+                _wheelAnimator.TickIdle(_wheelDisplayPrizes.Count);
 
             if (Time.unscaledTime < _nextCountdownRefresh)
             {
@@ -453,6 +461,7 @@ namespace PawArena.UI.Events
 
         private void HandleScreenHidden()
         {
+            DismissMessage();
             CancelWheelPresentation();
             if (_activeTab == 3 || _activeTab == 4)
             {
@@ -495,6 +504,14 @@ namespace PawArena.UI.Events
 
         private void BindStaticButtons()
         {
+            if (_wheelPreviewButton != null && _primeBalance == null)
+            {
+                _primeBalance = MakeLabel(_tabPanels[3].transform, "PrimeBalance", "", -733, 406, 320, 74, 33);
+                _primeBalance.color = new Color32(255, 224, 120, 255);
+                StyleFeaturedPrize();
+            }
+            BindButton(FindButton(transform, "EventWheelClose"), CloseWheel);
+            BindButton(FindButton(transform, "EventBundleClose"), CloseCollection);
             for (var i = 0; i < _tabButtons.Length; i++)
             {
                 var tabIndex = i;
@@ -590,7 +607,7 @@ namespace PawArena.UI.Events
                 SetActive(pricePanel.gameObject, false);
             }
 
-            if (_grandPrizeActionLabel != null && _grandPrizeActionLabel != _grandPrizePrice)
+            if (_grandPrizePrice && _grandPrizeActionLabel && _grandPrizeActionLabel != _grandPrizePrice)
             {
                 SetActive(_grandPrizeActionLabel.gameObject, false);
             }
@@ -1153,6 +1170,14 @@ namespace PawArena.UI.Events
                 var background = button != null
                     ? button.targetGraphic as Image ?? button.GetComponent<Image>()
                     : null;
+                if (button && background)
+                {
+                    button.transition = Selectable.Transition.None;
+                    background.overrideSprite = null;
+                    background.canvasRenderer.SetColor(Color.white);
+                    background.preserveAspect = false;
+                    PlazaStyle.Skin(background, "Gold", 2.7f);
+                }
                 var binding = new QuestBinding(
                     quest,
                     hard,
@@ -1161,13 +1186,13 @@ namespace PawArena.UI.Events
                     FindImage(instance.transform, "QuestProgressFill"),
                     button,
                     background,
-                    background != null ? background.sprite : null,
-                    button != null ? button.spriteState.disabledSprite : null,
+                    PlazaStyle.Art("Gold"),
+                    PlazaStyle.Art("Gray"),
                     FindImage(instance.transform, "QuestRewardIcon"),
                     FindText(instance.transform, "QuestRewardAmount")
                         ?? FindText(instance.transform, "QuestActionLabel"));
                 _questBindings.Add(binding);
-                BindButton(binding.Button, () => ClaimQuest(quest.QuestId));
+                BindButton(binding.Button, () => ClaimQuest(quest));
             }
         }
 
@@ -1179,8 +1204,8 @@ namespace PawArena.UI.Events
             }
 
             var rewards = _service.Definition.Rewards;
-            _regularRewardCount = Math.Max(0, rewards.Count - 1);
-            var assignedRewards = new bool[_regularRewardCount];
+            _rewardCount = rewards.Count;
+            var assignedRewards = new bool[_rewardCount];
             var weeks = _service.Definition.RewardWeeks;
             for (var weekIndex = 0; weekIndex < weeks.Count; weekIndex++)
             {
@@ -1191,7 +1216,7 @@ namespace PawArena.UI.Events
                 }
 
                 var rewardIndexes = new List<int>();
-                for (var rewardIndex = 0; rewardIndex < _regularRewardCount; rewardIndex++)
+                for (var rewardIndex = 0; rewardIndex < _rewardCount; rewardIndex++)
                 {
                     var reward = rewards[rewardIndex];
                     if (reward == null || !string.Equals(reward.WeekId, week.WeekId, StringComparison.Ordinal))
@@ -1227,17 +1252,15 @@ namespace PawArena.UI.Events
             if (endCard != null)
             {
                 endCard.SetAsLastSibling();
+                SetText(FindText(endCard, "EventRewardEndTitle"), "Noel Pass");
             }
 
             if (rewards.Count > 0)
             {
-                _grandPrize = rewards[rewards.Count - 1];
-                SetImage(_grandPrizeIcon, _grandPrize.Icon);
-                SetText(_grandPrizeTitle, _grandPrize.Title);
-                SetText(_grandPrizeDescription, _grandPrize.Subtitle);
+                SelectReward(rewards.Count - 1);
                 BindButton(
                     _grandPrizeAction,
-                    () => ClaimReward(_grandPrize.RewardId, LiveEventPaymentCurrency.EventCurrency));
+                    () => ClaimReward(_selectedReward.RewardId, LiveEventPaymentCurrency.EventCurrency));
             }
 
             Canvas.ForceUpdateCanvases();
@@ -1342,6 +1365,38 @@ namespace PawArena.UI.Events
                 FindButton(instance.transform, "RewardPremiumAction"),
                 FindText(instance.transform, "RewardPremiumActionLabel"));
             _rewardBindings.Add(binding);
+            if (binding.Background)
+            {
+                // Keep browsing separate from the two purchase buttons below each card.
+                var tile = binding.Background.rectTransform;
+                // Preserve the authored bounds when moving the hover pivot off the top left.
+                var center = Vector2.one * .5f;
+                tile.anchoredPosition += Vector2.Scale(center - tile.pivot, tile.rect.size);
+                tile.pivot = center;
+                if (binding.CurrentHighlight)
+                {
+                    var rim = (RectTransform)binding.CurrentHighlight.transform;
+                    rim.SetParent(tile, false);
+                    rim.anchorMin = Vector2.zero;
+                    rim.anchorMax = Vector2.one;
+                    rim.offsetMin = Vector2.zero;
+                    rim.offsetMax = Vector2.zero;
+                    rim.SetAsLastSibling();
+                    if (rim.TryGetComponent<Image>(out var border))
+                    {
+                        border.raycastTarget = false;
+                        border.color = Color.white;
+                    }
+                }
+                var card = binding.Background.gameObject;
+                var inspect = card.GetComponent<Button>() ?? card.AddComponent<Button>();
+                var feedback = card.GetComponent<UIButtonMotion>() ?? card.AddComponent<UIButtonMotion>();
+                feedback.ConfigureHover(1.022f);
+                inspect.targetGraphic = binding.Background;
+                inspect.transition = Selectable.Transition.None;
+                binding.Background.raycastTarget = true;
+                BindButton(inspect, () => SelectReward(rewardIndex));
+            }
             BindButton(
                 binding.EventCurrencyButton,
                 () => ClaimReward(reward.RewardId, LiveEventPaymentCurrency.EventCurrency));
@@ -1383,6 +1438,16 @@ namespace PawArena.UI.Events
                     FindImage(instance.transform, "ShopCurrencyIcon"),
                     FindButton(instance.transform, "ShopBuy"),
                     FindText(instance.transform, "ShopBuyLabel"));
+                if (binding.PreviewBackground != null)
+                {
+                    var parent = binding.PreviewBackground.transform;
+                    var halo = PlazaStyle.Graphic(parent, "Spotlight", PlazaStyle.Art("Glow"), 0, 42, 275, 275);
+                    halo.color = new Color(1, 1, 1, .36f);
+                    halo.transform.SetAsFirstSibling();
+                    var caption = PlazaStyle.Graphic(parent, "Item caption", null, 0, -141, 258, 113);
+                    PlazaStyle.Skin(caption, "Night", 2.15f);
+                    caption.color = new Color(1, 1, 1, .94f);
+                }
                 _shopBindings.Add(binding);
                 BindButton(binding.Button, () => PurchaseShopOffer(offer.OfferId));
                 visibleItemCount++;
@@ -1421,7 +1486,9 @@ namespace PawArena.UI.Events
                 var prize = _wheelDisplayPrizes[i];
                 var instance = CreateRuntimeObject(_wheelPrizeTemplate, _wheelContent, "WheelPrize_" + prize.PrizeId);
                 _wheelRuntimeObjects.Add(instance);
-                SetImage(FindImage(instance.transform, "WheelPrizeIcon"), prize.Icon);
+                var prizeIcon = FindImage(instance.transform, "WheelPrizeIcon");
+                SetImage(prizeIcon, prize.Icon);
+                if (wheel.Presentation?.IsHoliday == true) PaintPrize(prizeIcon, prize);
                 SetText(FindText(instance.transform, "WheelPrizeTitle"), prize.Title);
                 var odds = totalWeight > 0 ? prize.Weight * 100f / totalWeight : 0f;
                 SetText(FindText(instance.transform, "WheelPrizeOdds"), odds.ToString("0.#") + "%");
@@ -1440,10 +1507,11 @@ namespace PawArena.UI.Events
                 BindButton(instance.GetComponent<Button>(), () => SelectWheelPrize(capturedPrize));
             }
 
-            _selectedWheelPrize = FindWheelPrize(wheel.FeaturedPrizeId) ??
+            _featuredWheelPrize = FindWheelPrize(wheel.FeaturedPrizeId) ??
                                   (_wheelDisplayPrizes.Count > 0 ? _wheelDisplayPrizes[0] : null);
+            SetText(_wheelResultText, string.Empty);
             RefreshWheelRareOdds(totalWeight);
-            RefreshSelectedWheelPrize();
+            RefreshFeaturedWheelPrize();
         }
 
         private void InsertWheelPrizeByDisplayOrder(LiveEventWheelPrizeDefinition prize)
@@ -1536,9 +1604,9 @@ namespace PawArena.UI.Events
             }
         }
 
-        private void RefreshSelectedWheelPrize()
+        private void RefreshFeaturedWheelPrize()
         {
-            if (_selectedWheelPrize == null)
+            if (_featuredWheelPrize == null)
             {
                 SetImage(_wheelPreviewImage, null);
                 SetText(_wheelRewardName, string.Empty);
@@ -1546,9 +1614,17 @@ namespace PawArena.UI.Events
                 return;
             }
 
-            SetImage(_wheelPreviewImage, _selectedWheelPrize.Icon);
-            SetText(_wheelRewardName, _selectedWheelPrize.Title);
-            SetText(_wheelRewardType, _selectedWheelPrize.TypeLabel);
+            SetImage(_wheelPreviewImage, _featuredWheelPrize.Icon);
+            var rarity = _featuredWheelPrize.TypeLabel;
+            var art = GetShopPreviewSprite(rarity);
+            if (_wheelPreviewImage && art)
+            {
+                var card = _wheelPreviewImage.transform.parent.GetComponent<Image>();
+                card.sprite = art;
+                card.color = Color.white;
+            }
+            SetText(_wheelRewardName, _featuredWheelPrize.Title);
+            SetText(_wheelRewardType, _featuredWheelPrize.TypeLabel);
         }
 
         private void RefreshWheelCountdown()
@@ -1564,24 +1640,21 @@ namespace PawArena.UI.Events
                 remaining <= TimeSpan.Zero
                     ? "Free spins full"
                     : "Next free spin in " + FormatCompactEnglishDuration(remaining));
+
         }
 
-        private void RefreshFastSpinVisual()
+        private void RefreshFastSpinVisual() =>
+            LobbySwitch.Set(_fastSpinToggle, _fastSpinTrack, _fastSpinKnob, _fastSpinStateText, _fastSpinEnabled);
+
+        public string SelectedBundleId => _selectedBundle?.BundleId;
+
+        public void SelectBundle(string id)
         {
-            if (_fastSpinTrack != null)
-            {
-                _fastSpinTrack.sprite = _fastSpinEnabled ? _fastSpinOnSprite : _fastSpinOffSprite;
-                _fastSpinTrack.color = _fastSpinEnabled
-                    ? new Color32(67, 188, 88, 255)
-                    : new Color32(27, 64, 111, 255);
-            }
-
-            if (_fastSpinKnob != null)
-            {
-                _fastSpinKnob.anchoredPosition = new Vector2(_fastSpinEnabled ? 24f : -24f, 0f);
-            }
-
-            SetText(_fastSpinStateText, _fastSpinEnabled ? "On" : "Off");
+            if (_featuredBundles.Count == 0) { return; }
+            var choice = _featuredBundles.Find(b => b.BundleId == id) ?? _featuredBundles[0];
+            if (choice == _selectedBundle) { return; }
+            _selectedBundle = choice;
+            BuildBundles();
         }
 
         private void BuildBundles()
@@ -1591,6 +1664,8 @@ namespace PawArena.UI.Events
                 return;
             }
 
+            var selectedId = SelectedBundleId;
+            DestroyBindings(_bundleBindings);
             _selectedBundle = null;
             _featuredBundles.Clear();
             for (var i = 0; i < _service.Definition.Bundles.Count; i++)
@@ -1602,7 +1677,7 @@ namespace PawArena.UI.Events
                 }
 
                 _featuredBundles.Add(bundle);
-                _selectedBundle ??= bundle;
+                if (_selectedBundle == null || bundle.BundleId == selectedId) { _selectedBundle = bundle; }
             }
 
             if (_selectedBundle != null)
@@ -1627,7 +1702,11 @@ namespace PawArena.UI.Events
                 }
             }
 
-            _featuredBundleIndex = _featuredBundles.Count > 1 ? 1 : 0;
+            _featuredBundleIndex = _featuredBundles.Count == 0 ? 0 : (_featuredBundles.IndexOf(_selectedBundle) + 1) % _featuredBundles.Count;
+            var multiple = _featuredBundles.Count > 1;
+            _bundlePreviousButton?.gameObject.SetActive(multiple);
+            _bundleNextButton?.gameObject.SetActive(multiple);
+            _bundleFeaturedBackground?.gameObject.SetActive(multiple && _selectedBundle?.BundleId.StartsWith("noel-") != true);
             RefreshBundleDetails();
             RefreshFeaturedBundle();
         }
@@ -1678,6 +1757,7 @@ namespace PawArena.UI.Events
                         ItemCategory.Emote => _bundleEmoteIcon,
                         _ => null
                     };
+                icon = ResolveItemIcon?.Invoke(grant.ItemId) ?? icon;
                 if (icon == null && grantIndex == 0)
                 {
                     icon = bundle?.Banner;
@@ -1733,7 +1813,7 @@ namespace PawArena.UI.Events
                 return;
             }
 
-            SetText(_eventTitle, _starPassLayout != null ? "Pass" : _service.Definition.DisplayName);
+            RefreshPageTitle();
             SetImage(_eventCurrencyIcon, _service.Definition.CurrencyIcon);
             if (_eventBanner != null)
             {
@@ -1747,6 +1827,18 @@ namespace PawArena.UI.Events
             RefreshWheel();
             RefreshBundleDetails();
             RefreshCountdowns();
+        }
+
+        private void RefreshPageTitle()
+        {
+            if (_service == null) return;
+            string title = _activeTab switch
+            {
+                1 => "Quests",
+                2 => "Gift Shop",
+                _ => _service.Definition.DisplayName
+            };
+            SetText(_eventTitle, title);
         }
 
         private void RefreshQuests()
@@ -1803,12 +1895,8 @@ namespace PawArena.UI.Events
                 if (binding.Background != null)
                 {
                     var disabled = progress.Claimed || hardLocked;
-                    binding.Background.sprite = disabled
-                        ? binding.DisabledSprite ?? binding.NormalSprite
-                        : binding.NormalSprite;
-                    binding.Background.color = disabled && binding.DisabledSprite == null
-                        ? new Color(0.48f, 0.43f, 0.58f, 1f)
-                        : Color.white;
+                    binding.Background.sprite = disabled ? binding.DisabledSprite : binding.NormalSprite;
+                    binding.Background.color = disabled ? new Color32(190,183,223,255) : Color.white;
                 }
             }
 
@@ -1863,7 +1951,7 @@ namespace PawArena.UI.Events
                         : "CHƯA ĐẾN LƯỢT");
                 SetActive(binding.OwnedPanel, owned);
                 SetText(binding.OwnedLabel, "OWNED");
-                SetActive(binding.CurrentHighlight, current);
+                SetActive(binding.CurrentHighlight, binding.RewardIndex == _selectedRewardIndex);
                 SetActive(binding.EventCurrencyButton, !owned);
                 SetActive(binding.PremiumButton, current);
                 SetButtonState(
@@ -1893,7 +1981,7 @@ namespace PawArena.UI.Events
             }
 
             RefreshRewardWeeks();
-            RefreshGrandPrize(eventCurrencyBalance);
+            RefreshRewardDetail(eventCurrencyBalance);
             RefreshClaimAll(premiumBalance);
             var claimed = CountClaimedRewards();
             SetText(
@@ -1933,15 +2021,49 @@ namespace PawArena.UI.Events
             }
         }
 
-        private void RefreshGrandPrize(long eventCurrencyBalance)
+        private void SelectReward(int index)
         {
-            if (_grandPrize == null)
+            var rewards = _service.Definition.Rewards;
+            if (index < 0 || index >= rewards.Count || rewards[index] == null) return;
+            _selectedRewardIndex = index;
+            _selectedReward = rewards[index];
+            SetImage(_grandPrizeIcon, _selectedReward.Icon);
+            SetText(_grandPrizeTitle, _selectedReward.Title);
+            SetText(_grandPrizeDescription, _selectedReward.Subtitle);
+            if (_starPassLayout && _grandPrizeIcon)
+            {
+                var preview = _grandPrizeIcon.transform.parent.GetComponent<Image>();
+                if (preview)
+                {
+                    preview.sprite = GetShopPreviewSprite(_selectedReward.Rarity.ToString());
+                    preview.color = Color.white;
+                }
+            }
+            if (_selectionEdge) _selectionEdge.SetActive(false);
+            foreach (var binding in _rewardBindings)
+            {
+                if (binding.RewardIndex != index) continue;
+                _selectionEdge = binding.CurrentHighlight;
+                if (_selectionEdge)
+                {
+                    var edge = _selectionEdge.GetComponent<Image>();
+                    if (edge) edge.color = Color.white;
+                    _selectionEdge.SetActive(true);
+                }
+                break;
+            }
+            RefreshRewardDetail(_service.EventCurrencyBalance);
+        }
+
+        private void RefreshRewardDetail(long eventCurrencyBalance)
+        {
+            if (_selectedReward == null)
             {
                 return;
             }
 
-            var state = _service.GetRewardState(_grandPrize.RewardId);
-            var remaining = _service.GetRewardUnlockTimeRemaining(_grandPrize.RewardId);
+            var state = _service.GetRewardState(_selectedReward.RewardId);
+            var remaining = _service.GetRewardUnlockTimeRemaining(_selectedReward.RewardId);
             var owned = state == LiveEventRewardState.Owned;
             var current = state == LiveEventRewardState.Current && remaining <= TimeSpan.Zero;
             if (_starPassLayout != null)
@@ -1949,19 +2071,22 @@ namespace PawArena.UI.Events
                 var weekTitle = string.Empty;
                 foreach (var week in _service.Definition.RewardWeeks)
                 {
-                    if (week != null && week.WeekId == _grandPrize.WeekId) weekTitle = week.Title;
+                    if (week != null && week.WeekId == _selectedReward.WeekId) weekTitle = week.Title;
                 }
-                var rarity = _grandPrize.Rarity.ToString();
-                _starPassLayout.SetGrandPrize(weekTitle, rarity,
-                    Math.Max(1, (int)Math.Ceiling(_grandPrize.UnlockHourOffset / 24f)));
+                var rarity = _selectedReward.Rarity.ToString();
+                var heading = _selectedRewardIndex == _service.Definition.Rewards.Count - 1
+                    ? "Grand Prize" : "Reward " + (_selectedRewardIndex + 1);
+                if (!string.IsNullOrEmpty(weekTitle)) heading += " · " + weekTitle;
+                _starPassLayout.SetRewardDetail(heading, rarity, GetShopRarityColor(rarity),
+                    1 + (int)(_selectedReward.UnlockHourOffset / 24), current);
                 SetText(_grandPrizeStatus, owned ? "Owned" : remaining > TimeSpan.Zero
                     ? FormatCompactEnglishDuration(remaining) : current ? "Available" : "Locked");
                 SetActive(_grandPrizeAction, current && !owned);
                 SetActive(_grandPrizePremiumAction, false);
                 SetButtonState(_grandPrizeAction, _grandPrizeActionLabel,
                     current && _service.IsActive &&
-                    eventCurrencyBalance >= _grandPrize.EventCurrencyPrice,
-                    _grandPrize.EventCurrencyPrice.ToString("N0"));
+                    eventCurrencyBalance >= _selectedReward.EventCurrencyPrice,
+                    "Claim · " + _selectedReward.EventCurrencyPrice.ToString("N0"));
                 return;
             }
             SetImage(_grandPrizePriceIcon, _service.Definition.CurrencyIcon);
@@ -1980,8 +2105,8 @@ namespace PawArena.UI.Events
                 _grandPrizeAction,
                 _grandPrizeActionLabel,
                 current && _service.IsActive &&
-                eventCurrencyBalance >= _grandPrize.EventCurrencyPrice,
-                owned ? "OWNED" : _grandPrize.EventCurrencyPrice.ToString("N0"));
+                eventCurrencyBalance >= _selectedReward.EventCurrencyPrice,
+                owned ? "OWNED" : _selectedReward.EventCurrencyPrice.ToString("N0"));
             SetActive(_grandPrizePremiumAction, false);
         }
 
@@ -2057,12 +2182,20 @@ namespace PawArena.UI.Events
                 }
 
                 SetImage(binding.CurrencyIcon, GetShopCurrencyIcon(binding.Offer.PriceCurrency));
+                if (binding.CurrencyIcon != null)
+                {
+                    binding.CurrencyIcon.gameObject.SetActive(!purchased);
+                }
+                if (binding.ButtonLabel != null)
+                {
+                    binding.ButtonLabel.rectTransform.anchoredPosition = purchased ? Vector2.zero : new Vector2(32, 0);
+                }
                 SetButtonState(
                     binding.Button,
                     binding.ButtonLabel,
                     !purchased,
                     purchased
-                        ? "Đã mua"
+                        ? "Owned"
                         : $"{binding.Offer.Price:N0}");
             }
 
@@ -2160,10 +2293,10 @@ namespace PawArena.UI.Events
 
             if (ContainsRarity(rarity, "RARE"))
             {
-                return new Color32(83, 143, 255, 255);
+                return PlazaStyle.RareInk;
             }
 
-            return new Color32(81, 224, 255, 255);
+            return PlazaStyle.CommonInk;
         }
 
         private static bool ContainsRarity(string rarity, string value) =>
@@ -2200,6 +2333,7 @@ namespace PawArena.UI.Events
             var graphics = wheelPanel.GetComponentsInChildren<EventWheelGraphic>(true);
             for (var i = 0; i < graphics.Length; i++)
             {
+                graphics[i].SetHoliday(presentation.IsHoliday);
                 graphics[i].ApplyPalette(
                     presentation.PrimaryColor,
                     presentation.SecondaryColor,
@@ -2211,6 +2345,7 @@ namespace PawArena.UI.Events
             {
                 _wheelTitle.color = presentation.AccentColor;
             }
+            BuildWheelTrim(wheelPanel, presentation.IsHoliday);
         }
 
         private void RefreshWheel()
@@ -2233,15 +2368,24 @@ namespace PawArena.UI.Events
             }
 
             SetText(_wheelPityText, $"Pity {_service.WheelPity}/{wheel.PityThreshold}");
+            if (!_wheelInteractionLocked) SyncWheelBalance();
+            if (_primeBalance != null) { _primeBalance.text = _wallet.GetBalance(CurrencyType.Premium).ToString("N0") + " Prime"; }
             var freeSpins = _service.FreeSpinsRemaining;
             var paidSpins = _service.PaidSpinsRemaining;
+            bool canSpin = _service.IsActive && (freeSpins > 0 || paidSpins > 0L);
+            if (_freeSpinButton)
+            {
+                _freeSpinButton.transition = Selectable.Transition.None;
+                PlazaStyle.Skin(_freeSpinButton.image, canSpin ? "Green" : "Navy", 1.65f);
+            }
+            if (_wheelPreviewButton) _wheelPreviewButton.interactable = !_wheelInteractionLocked;
             SetButtonState(
                 _freeSpinButton,
                 _freeSpinLabel,
-                !_wheelInteractionLocked && _service.IsActive && (freeSpins > 0 || paidSpins > 0L),
+                !_wheelInteractionLocked && canSpin,
                 freeSpins > 0
                     ? $"Spin ({freeSpins})"
-                    : $"Spin ({paidSpins:N0} paid)");
+                    : $"Spin ({paidSpins:N0})");
             SetButtonState(
                 _paidSpinButton,
                 _paidSpinLabel,
@@ -2254,11 +2398,11 @@ namespace PawArena.UI.Events
             SetButtonState(_buyOneSpinButton, _buyOneSpinPrice, !_wheelInteractionLocked, buyOne.PremiumPrice.ToString("N0"));
             SetButtonState(_buyThreeSpinsButton, _buyThreeSpinsPrice, !_wheelInteractionLocked, buyThree.PremiumPrice.ToString("N0"));
             SetButtonState(_buyTenSpinsButton, _buyTenSpinsPrice, !_wheelInteractionLocked, buyTen.PremiumPrice.ToString("N0"));
-            SetText(_buyOneOriginalPrice, wheel.BuyOneOriginalPrice.ToString("N0"));
+            SetText(_buyOneOriginalPrice, "<s>" + wheel.BuyOneOriginalPrice.ToString("N0") + "</s>");
             SetActive(_buyOneDailyDealBadge, buyOne.UsesDailyDeal);
             SetActive(_buyOneOriginalPrice, buyOne.UsesDailyDeal);
             SetActive(_buyTenBestValueBadge, wheel.BestValueEnabled);
-            RefreshSelectedWheelPrize();
+            RefreshFeaturedWheelPrize();
             RefreshWheelCountdown();
             RefreshFastSpinVisual();
         }
@@ -2292,9 +2436,11 @@ namespace PawArena.UI.Events
             SetImage(_bundleBanner, _selectedBundle.Banner);
             SetText(_bundleTitle, _selectedBundle.Title);
             SetText(_bundleDescription, _selectedBundle.Description);
-            SetText(_bundleContents, _selectedBundle.Grants.Count + " rewards included");
+            SetText(_bundleContents, _selectedBundle.Grants.Count + " rewards   •   Balance " +
+                _wallet.GetBalance(_selectedBundle.PriceCurrency).ToString("N0") +
+                (_selectedBundle.PriceCurrency == CurrencyType.Premium ? " Prime" : " Coins"));
             SetText(_bundleCountdown, "Ends in");
-            SetText(_bundleOriginalPrice, _selectedBundle.OriginalPrice.ToString("N0"));
+            SetText(_bundleOriginalPrice, "<s>" + _selectedBundle.OriginalPrice.ToString("N0") + "</s>");
             SetImage(
                 _bundlePriceIcon,
                 _selectedBundle.PriceCurrency == CurrencyType.Coins ? _shopCoinIcon : _shopPremiumIcon);
@@ -2312,7 +2458,7 @@ namespace PawArena.UI.Events
                 !purchased,
                 purchased
                     ? "Purchased"
-                    : _selectedBundle.SalePrice.ToString("N0"));
+                    : _selectedBundle.SalePrice.ToString("N0") + (_selectedBundle.PriceCurrency == CurrencyType.Premium ? " Prime" : " Coins"));
             RefreshBundleCountdownCells(
                 _service.GetAvailabilityTimeRemaining(_selectedBundle.EndHourOffset));
             RefreshFeaturedBundle();
@@ -2364,11 +2510,13 @@ namespace PawArena.UI.Events
             for (var i = 0; i < _bundlePageDots.Length; i++)
             {
                 var dot = _bundlePageDots[i];
-                var active = i < _featuredBundles.Count;
+                var active = _featuredBundles.Count > 1 && i < _featuredBundles.Count;
                 SetActive(dot, active);
                 if (dot != null && active)
                 {
-                    dot.color = i == _featuredBundleIndex
+                    var page = _selectedBundle?.BundleId.StartsWith("noel-") == true
+                        ? _featuredBundles.IndexOf(_selectedBundle) : _featuredBundleIndex;
+                    dot.color = i == page
                         ? Color.white
                         : new Color(1f, 1f, 1f, 0.38f);
                 }
@@ -2379,7 +2527,11 @@ namespace PawArena.UI.Events
             if (_bundleNextButton != null) { _bundleNextButton.interactable = multiple; }
         }
 
-        private LiveEventBundleDefinition GetFeaturedBundle() =>
+        public LiveEventBundleDefinition ActiveBundle => _selectedBundle;
+        public int OtherBundleCount => Math.Max(0, _featuredBundles.Count - 1);
+        public int OtherBundleIndex => _featuredBundleIndex - (_featuredBundleIndex > _featuredBundles.IndexOf(_selectedBundle) ? 1 : 0);
+
+        public LiveEventBundleDefinition GetFeaturedBundle() =>
             _featuredBundles.Count == 0
                 ? null
                 : _featuredBundles[Mathf.Clamp(_featuredBundleIndex, 0, _featuredBundles.Count - 1)];
@@ -2415,7 +2567,7 @@ namespace PawArena.UI.Events
             {
                 case 0:
                     SetText(_rewardEndCountdown, GetRewardEndCountdownText());
-                    if (_starPassLayout != null) RefreshGrandPrize(_service.EventCurrencyBalance);
+                    if (_starPassLayout != null) RefreshRewardDetail(_service.EventCurrencyBalance);
                     break;
                 case 1:
                     SetText(
@@ -2437,12 +2589,71 @@ namespace PawArena.UI.Events
             }
         }
 
+        private int _wheelReturn;
+        private Action _exitDirectWheel;
+        public Action CollectionReturn { private get; set; }
+        public void CloseCollection()
+        {
+            if (_activeTab != 4) return;
+            if (CollectionReturn == null) SwitchTab(0);
+            else CollectionReturn.Invoke();
+        }
+
+        public void BuyCollection()
+        {
+            if (_activeTab == 4) PurchaseSelectedBundle();
+        }
+
+        public bool ShowingCoins => _activeTab == 3 && _wheelBalance && _wheelBalance.gameObject.activeInHierarchy;
+
+        public void OpenPage(int index) => SwitchTab(index);
+
+        public void OpenLobbyWheel(Action close)
+        {
+            SwitchTab(3);
+            _exitDirectWheel = close;
+        }
+
+        private void CloseWheel()
+        {
+            if (_exitDirectWheel == null) SwitchTab(_wheelReturn);
+            else _exitDirectWheel.Invoke();
+        }
+
+        public bool HandleEventBack()
+        {
+            if (_message) { DismissMessage(); return true; }
+            if (_activeTab == 4) { CloseCollection(); return true; }
+            if (_activeTab != 3) return false;
+            CloseWheel();
+            return true;
+        }
+
         private void SwitchTab(int tabIndex)
         {
+            DismissMessage();
+            if (_visibilityRoot != null && _service?.ActiveWheel?.Presentation?.IsHoliday == true &&
+                _visibilityRoot.transform.Find("Winter sky") == null)
+            {
+                var sky = CreateRect("Winter sky", _visibilityRoot.transform);
+                sky.SetAsFirstSibling();
+                StretchRect(sky, 0, 0, 0, 0);
+                sky.gameObject.AddComponent<CanvasRenderer>();
+                sky.gameObject.AddComponent<WinterSkyGraphic>().raycastTarget = false;
+            }
+            if (_activeTab == 3 && tabIndex != 3) CancelWheelPresentation();
+            if (tabIndex != 4) CollectionReturn = null;
+            if (tabIndex != 3) _exitDirectWheel = null;
+            else if (_activeTab != 3) _wheelReturn = _activeTab;
             var previousTab = _activeTab;
             _activeTab = Mathf.Clamp(tabIndex, 0, TabCount - 1);
             var tabChanged = previousTab != _activeTab;
             _starPassLayout?.ShowPage(_activeTab);
+            RefreshPageTitle();
+            if (_activeTab >= 3 && _tabPanels.Length > _activeTab && _tabPanels[_activeTab] != null)
+            {
+                _starPassLayout?.FitOverlay(_tabPanels[_activeTab].transform as RectTransform);
+            }
             SetStandalonePresentationChrome(_activeTab == 3 || _activeTab == 4);
             for (var i = 0; i < _tabPanels.Length; i++)
             {
@@ -2608,27 +2819,42 @@ namespace PawArena.UI.Events
             RefreshCountdowns();
         }
 
-        private void ClaimQuest(string questId)
+        private void ClaimQuest(LiveEventQuestDefinition quest)
         {
-            _service.TryClaimQuest(questId);
-            Refresh();
+            var amount = quest.EventCurrencyReward;
+            ShowClaim(_service.TryClaimQuest(quest.QuestId), "+" + amount.ToString("N0"), _service.Definition.CurrencyIcon);
         }
 
         private void ClaimReward(string rewardId, LiveEventPaymentCurrency paymentCurrency)
         {
-            _service.TryClaimReward(rewardId, paymentCurrency);
-            Refresh();
+            foreach (var reward in _service.Definition.Rewards)
+            {
+                if (reward.RewardId != rewardId) { continue; }
+                ShowClaim(_service.TryClaimReward(rewardId, paymentCurrency), reward.Title, reward.Icon);
+                return;
+            }
         }
 
         private void ClaimAllRewards()
         {
-            _service.TryClaimAllRewards(LiveEventPaymentCurrency.Premium);
+            ShowClaim(_service.TryClaimAllRewards(LiveEventPaymentCurrency.Premium),
+                "All pass rewards", _service.Definition.CurrencyIcon);
+        }
+
+        private void ShowClaim(LiveEventOperationResult result, string title, Sprite icon)
+        {
             Refresh();
+            if (result == LiveEventOperationResult.Success) { RewardFeedback.Show(this, title, icon); }
+            else { ShowMessage("Rewards", FormatOperationResult(result), icon); }
         }
 
         private void PurchaseShopOffer(string offerId)
         {
-            _service.TryPurchaseShopOffer(offerId);
+            var result = _service.TryPurchaseShopOffer(offerId);
+            if (result != LiveEventOperationResult.Success)
+            {
+                ShowMessage("Gift Shop", FormatOperationResult(result), _service.Definition.CurrencyIcon);
+            }
             Refresh();
         }
 
@@ -2665,9 +2891,7 @@ namespace PawArena.UI.Events
                 return;
             }
 
-            _selectedWheelPrize = result.Prize;
             SetText(_wheelResultText, "Spinning...");
-            RefreshSelectedWheelPrize();
             var sectorIndex = GetWheelDisplayIndex(result.Prize.PrizeId);
             var played = _wheelAnimator != null &&
                          _wheelAnimator.Play(
@@ -2683,15 +2907,18 @@ namespace PawArena.UI.Events
 
         private void CompleteWheelSpin(LiveEventWheelPrizeDefinition prize)
         {
-            _wheelInteractionLocked = false;
-            _selectedWheelPrize = prize;
-            SetText(_wheelResultText, "You received: " + prize.Title);
+            SetText(_wheelResultText, string.Empty);
             Refresh();
+            RevealPrize(prize);
         }
 
         private void CancelWheelPresentation()
         {
             _wheelAnimator?.Cancel();
+            _coinFlight?.Kill();
+            _coinFlight = null;
+            _claimOpen = false;
+            SyncWheelBalance();
             _wheelInteractionLocked = false;
         }
 
@@ -2702,31 +2929,32 @@ namespace PawArena.UI.Events
                 return;
             }
 
-            _selectedWheelPrize = prize;
-            RefreshSelectedWheelPrize();
+            if (prize == _featuredWheelPrize) RequestWheelPreview();
+            else ShowMessage(prize.Title, prize.TypeLabel, prize.Icon);
         }
 
         private void RequestWheelPreview()
         {
-            if (_selectedWheelPrize == null)
+            if (_wheelInteractionLocked || _featuredWheelPrize == null)
             {
                 return;
             }
 
             if (WheelPreviewRequested == null)
             {
-                SetText(_wheelResultText, "Preview hook is ready for " + _selectedWheelPrize.Title);
+                ShowFeaturedPrize(_featuredWheelPrize);
                 return;
             }
 
-            WheelPreviewRequested.Invoke(_selectedWheelPrize.PrizeId);
+            WheelPreviewRequested.Invoke(_featuredWheelPrize.PrizeId);
         }
 
         private void RequestWheelOdds()
         {
+            if (_wheelInteractionLocked) return;
             if (WheelOddsRequested == null)
             {
-                SetText(_wheelResultText, "Odds view hook is ready");
+                ShowOdds();
                 return;
             }
 
@@ -2759,18 +2987,19 @@ namespace PawArena.UI.Events
             RefreshFastSpinVisual();
         }
 
-        private void MoveFeaturedBundle(int direction)
+        public void MoveFeaturedBundle(int direction)
         {
             if (_featuredBundles.Count <= 1)
             {
                 return;
             }
 
-            _featuredBundleIndex = (_featuredBundleIndex + direction) % _featuredBundles.Count;
-            if (_featuredBundleIndex < 0)
-            {
-                _featuredBundleIndex += _featuredBundles.Count;
-            }
+            int count = _featuredBundles.Count;
+            int step = direction < 0 ? -1 : 1;
+            _featuredBundleIndex = (_featuredBundleIndex + step + count) % count;
+            if (_selectedBundle?.BundleId.StartsWith("noel-") == true &&
+                _featuredBundles[_featuredBundleIndex] == _selectedBundle)
+                _featuredBundleIndex = (_featuredBundleIndex + step + count) % count;
 
             RefreshFeaturedBundle();
         }
@@ -2780,6 +3009,12 @@ namespace PawArena.UI.Events
             var featured = GetFeaturedBundle();
             if (featured == null)
             {
+                return;
+            }
+
+            if (featured.BundleId.StartsWith("noel-"))
+            {
+                SelectBundle(featured.BundleId);
                 return;
             }
 
@@ -2799,7 +3034,10 @@ namespace PawArena.UI.Events
                 return;
             }
 
-            _service.TryPurchaseBundle(_selectedBundle.BundleId);
+            var result = _service.TryPurchaseBundle(_selectedBundle.BundleId);
+            var success = result == LiveEventOperationResult.Success;
+            ShowMessage(success ? "Bundle unlocked!" : _selectedBundle.Title,
+                success ? _selectedBundle.Title : FormatOperationResult(result), _selectedBundle.Banner);
             Refresh();
         }
 
@@ -2924,6 +3162,7 @@ namespace PawArena.UI.Events
                 return;
             }
 
+            if (currency == CurrencyType.Coins && !_wheelInteractionLocked) SyncWheelBalance();
             if (currency == CurrencyType.Premium && _service != null)
             {
                 RefreshRewards();
@@ -2934,7 +3173,7 @@ namespace PawArena.UI.Events
         {
             var nextRelease = TimeSpan.MaxValue;
             var rewards = _service.Definition.Rewards;
-            for (var i = 0; i < _regularRewardCount && i < rewards.Count; i++)
+            for (var i = 0; i < _rewardCount && i < rewards.Count; i++)
             {
                 var reward = rewards[i];
                 if (reward == null || _service.IsRewardClaimed(reward.RewardId))
@@ -2950,8 +3189,8 @@ namespace PawArena.UI.Events
             }
 
             return nextRelease < TimeSpan.MaxValue
-                ? "THÊM PHẦN THƯỞNG\nSAU " + FormatDuration(nextRelease)
-                : "SỰ KIỆN CÒN\n" + FormatDuration(_service.EventTimeRemaining);
+                ? "Next unlock in\n" + FormatCompactEnglishDuration(nextRelease)
+                : "Event ends in\n" + FormatCompactEnglishDuration(_service.EventTimeRemaining);
         }
 
         private ulong BuildAvailabilityFingerprint()
@@ -3038,7 +3277,7 @@ namespace PawArena.UI.Events
             _bundleBindings.Clear();
             _wheelRuntimeObjects.Clear();
             _wheelDisplayPrizes.Clear();
-            _selectedWheelPrize = null;
+            _featuredWheelPrize = null;
         }
 
         private void DestroyBindings<TBinding>(IList<TBinding> bindings) where TBinding : IRuntimeBinding
@@ -3072,7 +3311,7 @@ namespace PawArena.UI.Events
 
             _wheelRuntimeObjects.Clear();
             _wheelDisplayPrizes.Clear();
-            _selectedWheelPrize = null;
+            _featuredWheelPrize = null;
         }
 
         private static void ReleaseRuntimeObject(GameObject instance)
@@ -3224,14 +3463,14 @@ namespace PawArena.UI.Events
 
         private static string FormatCurrency(CurrencyType currency) => currency switch
         {
-            CurrencyType.Coins => "xu",
-            CurrencyType.Premium => "xu nạp",
+            CurrencyType.Coins => "Coins",
+            CurrencyType.Premium => "Prime",
             _ => currency.ToString()
         };
 
         private static string FormatOperationResult(LiveEventOperationResult result) => result switch
         {
-            LiveEventOperationResult.InsufficientFunds => "Không đủ tiền tệ",
+            LiveEventOperationResult.InsufficientFunds => "Insufficient balance",
             LiveEventOperationResult.Locked => "Phần thưởng đang bị khóa",
             LiveEventOperationResult.EventInactive => "Sự kiện hiện không hoạt động",
             LiveEventOperationResult.AlreadyClaimed => "Phần thưởng đã được nhận",

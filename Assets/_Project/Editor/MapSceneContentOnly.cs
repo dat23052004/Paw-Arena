@@ -11,6 +11,30 @@ namespace PawArena.Editor
     /// <summary>Removes presentation/gameplay scaffolding from the explicitly scoped map scenes.</summary>
     public static class MapSceneContentOnly
     {
+        /// <summary>Materialize the optional authoring scene only when an editor tool requests it.</summary>
+        internal static string PreviewPath(string path, bool modelOnly = false)
+        {
+            if (File.Exists(path)) { return path; }
+            var name = Path.GetFileNameWithoutExtension(path);
+            var arena = $"Assets/_Project/Prefabs/Maps/{name}/PF_Arena_{name}.prefab";
+            var source = !modelOnly && name != "Cauldron" && File.Exists(arena)
+                ? arena : $"Assets/_Project/Prefabs/Maps/{name}/PF_Map_{name}.prefab";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(source);
+            if (!prefab) { throw new FileNotFoundException("Missing arena prefab", source); }
+            if (!AssetDatabase.IsValidFolder("Assets/_Project/Scenes/Maps"))
+            {
+                AssetDatabase.CreateFolder("Assets/_Project/Scenes", "Maps");
+            }
+            var preview = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            try
+            {
+                PrefabUtility.InstantiatePrefab(prefab, preview);
+                if (!EditorSceneManager.SaveScene(preview, path)) { throw new IOException("Cannot create " + path); }
+            }
+            finally { EditorSceneManager.CloseScene(preview, true); }
+            return path;
+        }
+
         /// <summary>Batch cleanup with recoverable scene backups; map prefab contents and overrides are preserved.</summary>
         public static void CleanImportedMaps()
         {
@@ -28,7 +52,7 @@ namespace PawArena.Editor
             {
                 var path = "Assets/_Project/Scenes/Maps/" + entry.Scene + ".unity";
                 var prefabPath = $"Assets/_Project/Prefabs/Maps/{entry.Map}/PF_Map_{entry.Map}.prefab";
-                var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                var scene = EditorSceneManager.OpenScene(PreviewPath(path, true), OpenSceneMode.Single);
                 var roots = scene.GetRootGameObjects();
                 var maps = roots.Where(root => PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root) == prefabPath).ToArray();
                 if (maps.Length != 1) { throw new InvalidOperationException($"Expected one {prefabPath} in {path}; nothing removed."); }

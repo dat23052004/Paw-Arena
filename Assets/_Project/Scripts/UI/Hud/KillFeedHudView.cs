@@ -13,7 +13,7 @@ namespace PawArena.UI.Hud
         private const string GameplayHudRootName = "HUD_GameplayRoot";
         private const string RingOutCause = "RingOut";
         private const int MaxEntries = 5;
-        private const float EntryHeight = 38f;
+        private const float EntryHeight = 43f;
         private const float EntryGap = 6f;
 
         private static readonly Color32 KillerColor = new(255, 211, 65, 255);
@@ -63,8 +63,16 @@ namespace PawArena.UI.Hud
             var now = Time.unscaledTime;
             for (var index = 0; index < MaxEntries; index++)
             {
-                if (!_entries[index].Visible || now < _expiresAt[index])
+                if (!_entries[index].Visible) { continue; }
+                float remaining = _expiresAt[index] - now;
+                if (remaining > 0f)
                 {
+                    float enter = Mathf.Clamp01((_entryLifetimeSeconds - remaining) * 5);
+                    var group = _entryGroups[index];
+                    group.alpha = Mathf.Min(enter, Mathf.Clamp01(remaining * 2.8f));
+                    float shift = 60 * (1 - enter) * (1 - enter);
+                    ((RectTransform)group.transform).anchoredPosition =
+                        new Vector2(shift, -index * (EntryHeight + EntryGap));
                     continue;
                 }
 
@@ -119,6 +127,7 @@ namespace PawArena.UI.Hud
                 return false;
             }
 
+            _root.SetParent(hudRoot ?? _parentCanvas.transform, false);
             ConfigureRoot();
             RuntimeUiState.EnsureNonInteractiveNestedCanvas(_root.gameObject);
             _initialized = true;
@@ -261,7 +270,8 @@ namespace PawArena.UI.Hud
             RuntimeUiState.SetCanvasGroup(group, 0f, false, false);
 
             var background = GetOrAddComponent<Image>(row.gameObject);
-            background.color = new Color32(31, 58, 87, 235);
+            PlazaStyle.Skin(background, "Night", 3);
+            background.color = new Color32(255, 255, 255, 221);
             background.raycastTarget = false;
 
             var layout = GetOrAddComponent<HorizontalLayoutGroup>(row.gameObject);
@@ -305,7 +315,7 @@ namespace PawArena.UI.Hud
             }
 
             var icon = GetOrAddComponent<Image>(iconTransform.gameObject);
-            icon.sprite = iconSprite != null ? iconSprite : icon.sprite;
+            icon.sprite = iconSprite != null ? iconSprite : PlazaStyle.Art("Star");
             icon.color = Color.white;
             icon.preserveAspect = true;
             icon.raycastTarget = false;
@@ -341,7 +351,7 @@ namespace PawArena.UI.Hud
             }
 
             text.text = string.Empty;
-            text.fontSize = 19f;
+            text.fontSize = 23f;
             text.fontStyle = FontStyles.Bold;
             text.alignment = TextAlignmentOptions.Midline;
             text.color = color;
@@ -378,6 +388,11 @@ namespace PawArena.UI.Hud
             RuntimeUiState.SetActive(
                 _outcomeTexts[index]?.gameObject,
                 entry.Visible && !string.IsNullOrEmpty(entry.Outcome));
+            if (entry.Visible)
+            {
+                _killerNames[index].color = entry.KillerName == "You" ? new Color32(114, 255, 174, 255) : KillerColor;
+                _victimNames[index].color = entry.VictimName == "You" ? new Color32(255, 160, 93, 255) : VictimColor;
+            }
             SetEntryVisible(index, entry.Visible);
         }
 
@@ -387,7 +402,7 @@ namespace PawArena.UI.Hud
             _root.anchorMax = Vector2.one;
             _root.pivot = Vector2.one;
             _root.sizeDelta = _size;
-            _root.anchoredPosition = _anchoredPosition;
+            _root.anchoredPosition = _anchoredPosition + new Vector2(0, -36);
             if (_root.GetSiblingIndex() != _root.parent.childCount - 1)
             {
                 _root.SetAsLastSibling();

@@ -351,7 +351,7 @@ namespace PawArena.Editor
         public static void CaptureSavedScene()
         {
             if (!Application.isBatchMode) { throw new InvalidOperationException("Batch capture only."); }
-            EditorSceneManager.OpenScene(ScenePath);
+            EditorSceneManager.OpenScene(MapSceneContentOnly.PreviewPath(ScenePath));
             RenderPresentation();
         }
 

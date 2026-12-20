@@ -9,12 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fd46e4baef5263bad7f064b0e53e54d, type: 3}
   m_Name: Emote_Tea_Ceremony
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EmoteDefinition
   _itemId: emote_tea_ceremony
   _displayName: Tea Ceremony
-  _description: Take a quiet moment.
+  _description: Raise a steaming cup for a quiet sip.
   _category: 4
   _rarity: 1
   _unlockType: 2
@@ -24,3 +24,81 @@ MonoBehaviour:
   _allowedSlots:
   - _type: 9
     _index: 0
+  Gesture: 4
+  ArmDrive: 0.52
+  Amplitude: 1
+  BlendSeconds: 0.22
+  Poses:
+  - Time: 0
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.09
+    Left: {x: 9, y: 31, z: 6}
+    Right: {x: 15, y: 36, z: 5}
+    Chest: {x: 7, y: 6, z: 2}
+    Head: {x: 11, y: 6, z: 3}
+    Knees: {x: 8, y: 7}
+  - Time: 0.22
+    Left: {x: 38, y: 62, z: -15}
+    Right: {x: 41, y: 62, z: -16}
+    Chest: {x: 5, y: 3, z: 1}
+    Head: {x: 16, y: -2, z: 6}
+    Knees: {x: 5, y: 7}
+  - Time: 0.325
+    Left: {x: 46, y: 70, z: -14}
+    Right: {x: 44, y: 71, z: -14}
+    Chest: {x: 8, y: -4, z: -2}
+    Head: {x: 18, y: 1, z: -3}
+    Knees: {x: 8, y: 7}
+  - Time: 0.48
+    Left: {x: 57, y: 78, z: -9}
+    Right: {x: 56, y: 80, z: -10}
+    Chest: {x: 1, y: -6, z: -3}
+    Head: {x: 0, y: 3, z: -6}
+    Knees: {x: 1, y: 2}
+  - Time: 0.608
+    Left: {x: 60, y: 80, z: -10}
+    Right: {x: 60, y: 81, z: -10}
+    Chest: {x: -4, y: -4, z: 0}
+    Head: {x: -6, y: 0, z: -4}
+    Knees: {x: 0, y: 1}
+  - Time: 0.723
+    Left: {x: 42, y: 65, z: -14}
+    Right: {x: 43, y: 68, z: -15}
+    Chest: {x: 4, y: 3, z: 2}
+    Head: {x: 9, y: -4, z: 4}
+    Knees: {x: 5, y: 7}
+  - Time: 0.82
+    Left: {x: 39, y: 61, z: -16}
+    Right: {x: 41, y: 60, z: -15}
+    Chest: {x: -2, y: 6, z: 4}
+    Head: {x: -7, y: -7, z: 9}
+    Knees: {x: 1, y: 2}
+  - Time: 0.915
+    Left: {x: 18, y: 46, z: -9}
+    Right: {x: 15, y: 43, z: -10}
+    Chest: {x: 7, y: -2, z: 0}
+    Head: {x: 11, y: 0, z: -1}
+    Knees: {x: 9, y: 10}
+  - Time: 1
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  TailMotion: 0.91
+  PawTrail: 0
+  FollowThrough: 0.028
+  Duration: 3
+  Size: 1
+  Primary: {r: 0.03, g: 0.63, b: 0.43, a: 1}
+  Highlight: {r: 0.72, g: 1, b: 0.84, a: 1}
+  Media:
+    Sound: {fileID: 8300000, guid: 2b6cb7fc5213f48237ccae6fea2d3333, type: 3}
+    Volume: 0.25
+    Preview: {fileID: 2800000, guid: 41da5b682f3881739cc617669ac83935, type: 3}
+    PreviewSeconds: 3.32
+  _previewForTesting: 0

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using PawArena.Core.Economy;
+using PawArena.Core.Inventory;
+using PawArena.Gameplay.Inventory;
 using PawArena.Core.Events;
 using PawArena.Core.Match;
 using PawArena.Core.Profiles;
@@ -60,6 +62,12 @@ namespace PawArena.Bootstrap
         private MatchAssignment _visibleAssignment;
         private string _visibleMapName = string.Empty;
         private bool _roundPresentationActive;
+        private bool _inLobby;
+        private int _lastRoundSecond;
+        private string _roundGoal;
+        private bool _closingPhase;
+        private PlazaSocial _social;
+        private int _localRingOuts;
         private bool _localPlayerActiveInRound;
         private bool _mapPreparationFailed;
         private float _nextDailyResetCheck;
@@ -164,6 +172,10 @@ namespace PawArena.Bootstrap
                 TimeSpan.FromSeconds(_returnToLobbyDelaySeconds),
                 TimeSpan.FromSeconds(_matchDurationSeconds),
                 TimeSpan.FromSeconds(_nextMatchSelectionDelaySeconds));
+            foreach (var map in _mapCatalog.Ranked)
+            {
+                if (map && map.EnabledForMatchmaking && map.TryValidate(out _)) _server.RegisterRankedMap(map.ToRule());
+            }
             _server.MatchScheduled += HandleMatchScheduled;
             _server.ModeVoteStateChanged += HandleModeVoteStateChanged;
             _server.MatchCancelled += HandleMatchCancelled;
@@ -176,6 +188,11 @@ namespace PawArena.Bootstrap
             _matchManager.CountdownChanged += HandleCountdownChanged;
             _matchManager.SpawnRequested += HandleSpawnRequested;
             _countdownView.ModeVoteRequested += HandleModeVoteRequested;
+            if (_uiService != null)
+            {
+                _uiService.ScreenChanged += HandleScreenChanged;
+                _countdownView.SetEmoteWheelOpen(_uiService.CurrentScreen == UIScreenId.Emote);
+            }
             _spectatorController.TargetChanged += HandleSpectatorTargetChanged;
             _spectatorHud.PreviousRequested += HandleSpectatorPreviousRequested;
             _spectatorHud.NextRequested += HandleSpectatorNextRequested;
@@ -199,7 +216,21 @@ namespace PawArena.Bootstrap
                 return;
             }
 
+            EnterLobby();
             _server.TryScheduleMatch();
+            if (_uiService is UIManager navigation && ServiceRegistry.TryGet<IProfileService>(out var current) &&
+                current is ProfileService local && ServiceRegistry.TryGet<IItemCatalog>(out var catalog) && catalog is ItemCatalog items)
+            {
+                _social = gameObject.AddComponent<PlazaSocial>();
+                _social.Initialize(this, navigation, local, items, _mapCatalog);
+            }
+        }
+
+        private void EnterLobby()
+        {
+            _inLobby = true;
+            _playerCombat.SetAbilitiesEnabled(false);
+            _abilityHud.Hide();
         }
 
         private void Update()
@@ -207,8 +238,9 @@ namespace PawArena.Bootstrap
             _server?.Tick();
             if (_server != null && _server.IsReadyCountdown)
             {
-                var seconds = Math.Max(1, (int)Math.Ceiling(
-                    (_server.GameplayStartsAtUtc.Value - _roundClock.UtcNow).TotalSeconds));
+                double remaining = (_server.GameplayStartsAtUtc.Value - _roundClock.UtcNow).TotalSeconds;
+                _cameraDirector.SetReadyProgress(1 - (float)remaining / AuthoritativeMatchServer.ReadyCountdownSeconds);
+                var seconds = Math.Max(1, (int)Math.Ceiling(remaining));
                 if (seconds != _readySecond)
                 {
                     _readySecond = seconds;
@@ -221,7 +253,7 @@ namespace PawArena.Bootstrap
                 _dailyQuests.RefreshDailyReset();
             }
 
-            var struggling = _playerCombat != null && _playerCombat.IsHeld;
+            var struggling = (_inLobby || _localPlayerActiveInRound) && _playerCombat != null && _playerCombat.IsHeld;
             _abilityHud.ShowStruggle(struggling ? _playerCombat.StruggleCount : -1,
                 struggling ? _playerCombat.StruggleGoal : 0);
             if (_localPlayerActiveInRound && _playerCombat != null)
@@ -257,7 +289,7 @@ namespace PawArena.Bootstrap
 
         private void OnDestroy()
         {
-            if (_participantSpawner != null && _server != null && _server.IsReadyCountdown)
+            if (_participantSpawner != null && _server != null && (_server.IsReadyCountdown || _server.ReturnToLobbyAtUtc.HasValue))
             {
                 _participantSpawner.SetReadyHold(false);
             }
@@ -281,6 +313,7 @@ namespace PawArena.Bootstrap
                 _matchManager.SpawnRequested -= HandleSpawnRequested;
             }
 
+            if (_uiService != null) { _uiService.ScreenChanged -= HandleScreenChanged; }
             if (_countdownView != null)
             {
                 _countdownView.ModeVoteRequested -= HandleModeVoteRequested;
@@ -393,6 +426,7 @@ namespace PawArena.Bootstrap
                 return;
             }
 
+            EnterLobby();
             if (!_matchManager.TryBeginCountdown(assignment))
             {
                 Debug.LogError("Client could not enter the authoritative countdown.", this);
@@ -408,6 +442,7 @@ namespace PawArena.Bootstrap
             }
 
             _visibleAssignment = voteState.Assignment;
+            if (_mapCatalog.TryGet(_visibleAssignment.MapId, out var map)) _visibleMapName = map.DisplayName;
             HandleCountdownChanged(Mathf.CeilToInt(_matchManager.CountdownRemaining));
         }
 
@@ -433,6 +468,7 @@ namespace PawArena.Bootstrap
             {
                 Debug.LogError("Could not restore lobby actors after cancelling map preparation.", this);
             }
+            EnterLobby();
             ShowUnavailableMatch();
         }
 
@@ -459,6 +495,8 @@ namespace PawArena.Bootstrap
 
         private void HandleSpawnRequested(MatchAssignment assignment)
         {
+            _inLobby = false;
+            _localRingOuts = 0;
             // Create the arena and place its roster together, before starting the in-map ready countdown.
             if (!_mapLoader.TryLoad(assignment.MapId, out var spawnPoints) ||
                 !_participantSpawner.TrySpawnMatch(assignment, spawnPoints))
@@ -468,7 +506,9 @@ namespace PawArena.Bootstrap
                 return;
             }
 
-            _participantSpawner.SetAbilitiesEnabled(_mapLoader.CurrentMap.EnableAllAbilities);
+            _playerCombat.AllowTestCycle = _mapLoader.CurrentMap.MapId == "combat-test";
+            _participantSpawner.SetAbilitiesEnabled(_server.Ranked || _mapLoader.CurrentMap.EnableAllAbilities);
+            if (_server.Ranked && _social != null) _social.BeginRanked(_playerCombat);
 
             _participantSpawner.SetReadyHold(true);
             Transform localPlayer = null;
@@ -494,6 +534,12 @@ namespace PawArena.Bootstrap
                 return;
             }
             // Show 3 in this same spawn frame; subsequent seconds follow the server's GO deadline.
+            _roundGoal = RoundGoal(assignment);
+            _phaseHud.BindRoster(assignment, LocalPlayerId, _social ? _social.MatchPortrait : null,
+                _mapCatalog.TryGet(assignment.MapId, out var settings) && settings.ShowRoundStatus);
+            _lastRoundSecond = int.MaxValue;
+            _closingPhase = false;
+            _phaseHud.SetRoundStatus(assignment.Participants.Count, assignment.Participants.Count, -1, _roundGoal);
             _readySecond = AuthoritativeMatchServer.ReadyCountdownSeconds;
             _phaseHud?.ShowCountdown(_roundNumber + 1, _visibleMapName, _readySecond);
         }
@@ -540,7 +586,13 @@ namespace PawArena.Bootstrap
 
         private void HandleParticipantEliminated(MatchElimination elimination)
         {
+            _phaseHud.MarkOut(elimination.PlayerId);
             _mapLoader.CurrentMap?.ReleaseParticipant(elimination.PlayerId);
+            if (elimination.HasAttacker && elimination.AttackerId == LocalPlayerId && elimination.PlayerId != LocalPlayerId)
+            {
+                _localRingOuts++;
+                _playerCombat.GetComponent<CatCosmetics>()?.PlayEffect(EffectTriggerType.Kill);
+            }
             _killFeedHud.ShowElimination(
                 FormatPlayerName(elimination.AttackerId),
                 FormatPlayerName(elimination.PlayerId),
@@ -583,13 +635,26 @@ namespace PawArena.Bootstrap
         {
             _phaseHud?.Hide();
             _mapLoader.CurrentMap?.EndRound();
+            _participantSpawner.SetReadyHold(true);
             _roundPresentationActive = false;
             _localPlayerActiveInRound = false;
             _spectatorHud.Hide();
-            _abilityHud.Hide();
-            _dailyQuestHud.SetVisible(true);
+            _abilityHud.ShowWatchLayout();
+            _dailyQuestHud.SetVisible(false);
             if (_server.CurrentRound != null && _server.CurrentRound.TryGetState(LocalPlayerId, out _))
             {
+                if (result.IsWinner(LocalPlayerId))
+                { _playerCombat.GetComponent<CatCosmetics>()?.PlayEffect(EffectTriggerType.Win); }
+                if (ServiceRegistry.TryGet<IProfileService>(out var profile))
+                {
+                    if (_server.Ranked && _social != null) _social.ResolveRanked(result, _visibleAssignment);
+                    profile.RecordMatchResult(result.IsWinner(LocalPlayerId), _localRingOuts);
+                    try { profile.Save(); }
+                    catch (Exception error)
+                    {
+                        Debug.LogWarning($"Could not save plaza records. {error.Message}", this);
+                    }
+                }
                 _dailyQuests.ReportMatch(result.IsWinner(LocalPlayerId), HasHumanFriend(_visibleAssignment));
                 _eventBus?.Publish(new MatchEndedEvent(result));
             }
@@ -634,6 +699,7 @@ namespace PawArena.Bootstrap
             _killFeedHud.ClearAndHide();
             _dailyQuestHud.SetVisible(true);
             _participantSpawner.SetAbilitiesEnabled(false);
+            _participantSpawner.SetReadyHold(false);
 
             if (!_matchManager.TryResetToLobby())
             {
@@ -649,6 +715,7 @@ namespace PawArena.Bootstrap
 
             _mapLoader.UnloadGameplayMap();
             _countdownView.Hide();
+            EnterLobby();
         }
 
         private void HandleNextMatchSelectionAuthorized()
@@ -657,6 +724,14 @@ namespace PawArena.Bootstrap
             {
                 _mapLoader.UnloadGameplayMap();
                 ShowUnavailableMatch();
+            }
+        }
+
+        private void HandleScreenChanged(UIScreenId previous, UIScreenId current)
+        {
+            if (previous == UIScreenId.Emote || current == UIScreenId.Emote)
+            {
+                _countdownView.SetEmoteWheelOpen(current == UIScreenId.Emote);
             }
         }
 
@@ -675,7 +750,7 @@ namespace PawArena.Bootstrap
                     definition.ThumbnailTint,
                     _visibleAssignment.Participants.Count,
                     seconds,
-                    definition.ShowModeSelection,
+                    !_server.Ranked && definition.ShowModeSelection,
                     _visibleAssignment.Mode,
                     _server.CurrentModeVoteState?.AvailableModes ?? definition.SupportedModes,
                     _server.CurrentModeVoteState);
@@ -692,13 +767,58 @@ namespace PawArena.Bootstrap
             {
                 _phaseMap.AdvanceTimeline((_roundClock.UtcNow - _server.GameplayStartsAtUtc.Value).TotalSeconds);
             }
-            _phaseHud?.SetWarning(_phaseMap.WarningMilestone?.DisplayName, _phaseMap.WarningSeconds);
-            if (_mapRocket == null && !_standoffShown && !_phaseMap.IsSuddenDeath && _initialContenders > 2 &&
-                CountContenders(_phaseMap.Assignment.Mode) == 2)
+            if (!_roundPresentationActive || _server.CurrentRound == null) { return; }
+            int seconds = _server.MatchEndsAtUtc.HasValue
+                ? (int)Math.Ceiling(_server.MatchTimeRemaining.TotalSeconds) : -1;
+            var map = _phaseMap;
+            bool rocket = _mapRocket != null;
+            int alive = _server.CurrentRound.ActiveCount;
+            int contenders = _standoffShown || rocket ? 0 : CountContenders(map.Assignment.Mode);
+            if (!_standoffShown && _initialContenders > 2 && contenders == 2 && !rocket)
             {
                 _standoffShown = true;
-                _phaseHud?.ShowPhase("Standoff", false);
+                if (!map.IsSuddenDeath && !_closingPhase)
+                {
+                    _phaseHud.ShowPhase(map.Assignment.Mode == MatchMode.Solos ? "Final showdown" : "Last two teams", false);
+                }
             }
+            if (seconds > 0 && seconds <= 10 && _lastRoundSecond > 10 && !rocket)
+            {
+                _closingPhase = true;
+                _phaseHud.ShowPhase("Final 10 seconds", false);
+            }
+            if (!rocket && seconds > 0 && seconds <= 5 && seconds != _lastRoundSecond)
+            {
+                _phaseHud.ShowFinalSecond(seconds);
+            }
+            _lastRoundSecond = seconds;
+            string status = map.IsSuddenDeath ? "Sudden Death"
+                : _standoffShown ? "Final showdown" : _roundGoal;
+            if (rocket && _mapRocket.IsLocalSeated) { status = "Hold your seat until launch"; }
+            _phaseHud.SetRoundStatus(alive, map.Assignment.Participants.Count, rocket ? -1 : seconds, status);
+            _phaseHud.SetWarning(map.WarningMilestone?.DisplayName, map.WarningSeconds);
+        }
+
+        private static string RoundGoal(MatchAssignment assignment)
+        {
+            string mode = assignment.Mode switch
+            {
+                MatchMode.Solos => "Solo",
+                MatchMode.Duos => "Duo",
+                MatchMode.Teams => "Teams",
+                _ => "Squads"
+            };
+            string goal = assignment.MapId switch
+            {
+                "rocket" => "Secure a seat before launch",
+                "cauldron" => "Avoid the falling tiles",
+                "pirate-ships" => "Sink the rival crew",
+                "the-grinder" => "Avoid the grinders",
+                "water-tower" => "Stay above the water",
+                "boxing-ring" => "Knock rivals out of the ring",
+                _ => assignment.Mode == MatchMode.Solos ? "Last cat standing" : "Last team standing"
+            };
+            return $"{mode}  ·  {goal}";
         }
 
         private int CountContenders(MatchMode mode)
@@ -834,10 +954,14 @@ namespace PawArena.Bootstrap
             if (!_spectatorController.IsSpectating ||
                 string.IsNullOrEmpty(_spectatorController.CurrentTargetId))
             {
+                _abilityHud.Hide();
+                _dailyQuestHud.SetVisible(true);
                 _spectatorHud.ShowAvailable();
                 return;
             }
 
+            _abilityHud.ShowWatchLayout();
+            _dailyQuestHud.SetVisible(false);
             _spectatorHud.Show(
                 FormatPlayerName(_spectatorController.CurrentTargetId),
                 activeCount > 1,
@@ -870,16 +994,20 @@ namespace PawArena.Bootstrap
 
         private void ShowSelectedAbility()
         {
-            if (!_localPlayerActiveInRound || _playerCombat == null)
+            if (_playerCombat == null || !_playerCombat.AbilitiesEnabled ||
+                !_localPlayerActiveInRound)
             {
                 return;
             }
 
+            ItemDefinition item = null;
+            if (ServiceRegistry.TryGet<IItemCatalog>(out var service) && service is ItemCatalog catalog)
+            { catalog.TryGetDefinition(AbilityRoster.ItemId(_playerCombat.SelectedAbility), out item); }
             _abilityHud.ShowAbility(
                 (int)_playerCombat.SelectedAbility,
-                FormatAbilityName(_playerCombat.SelectedAbility),
+                item != null ? item.DisplayName : FormatAbilityName(_playerCombat.SelectedAbility),
                 _playerCombat.SelectedCooldownNormalized,
-                _playerCombat.SelectedCooldown);
+                _playerCombat.SelectedCooldown, item != null ? item.Icon : null);
         }
 
         private static bool HasHumanFriend(MatchAssignment assignment)
@@ -907,6 +1035,10 @@ namespace PawArena.Bootstrap
             {
                 CatCombatAbility.NineLives => "Nine Lives",
                 CatCombatAbility.FluffUp => "Fluff Up",
+                CatCombatAbility.CandyHook => "Candy Cane Hook",
+                CatCombatAbility.SnowballCannon => "Snowball Cannon",
+                CatCombatAbility.FrostBreath => "Frost Breath",
+                CatCombatAbility.BassDrop => "Bass Drop",
                 CatCombatAbility.SharkAttack => "Shark Attack",
                 CatCombatAbility.WindShurikens => "Wind Shurikens",
                 _ => ability.ToString()
@@ -996,9 +1128,9 @@ namespace PawArena.Bootstrap
 
         private static string FormatPlayerName(string playerId)
         {
-            return string.Equals(playerId, LocalPlayerId, StringComparison.Ordinal)
-                ? "Bạn"
-                : playerId;
+            if (playerId == LocalPlayerId) { return "You"; }
+            if (string.IsNullOrEmpty(playerId)) { return string.Empty; }
+            return RankSeason.IsBot(playerId) ? "Bot " + playerId.Substring("bot-auto-".Length) : playerId;
         }
 
         private bool ValidateDependencies()

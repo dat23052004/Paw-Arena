@@ -193,7 +193,8 @@ namespace PawArena.Editor.UI
                 Image.Type.Sliced,
                 layer);
             SetCenteredRect(header.rectTransform, new Vector2(316f, 76f), new Vector2(0f, 350f));
-            header.color = new Color(1f, 1f, 1f, 0.94f);
+            header.enabled = false;
+            header.raycastTarget = false;
 
             var previous = CreateNavigationButton(
                 "EmoteGroupPrevious",
@@ -338,6 +339,7 @@ namespace PawArena.Editor.UI
                 Image.Type.Sliced,
                 layer);
 
+            button.transition = Selectable.Transition.None;
             var icon = CreateImage(
                 iconObjectName,
                 button.image.rectTransform,

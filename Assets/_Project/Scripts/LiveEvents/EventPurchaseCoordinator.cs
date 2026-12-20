@@ -41,7 +41,7 @@ namespace PawArena.LiveEvents
                 return LiveEventOperationResult.InvalidConfiguration;
             }
 
-            if (_inventory.IsOwned(offer.ItemId))
+            if (_inventory.IsPermanentlyOwned(offer.ItemId))
             {
                 return LiveEventOperationResult.AlreadyPurchased;
             }

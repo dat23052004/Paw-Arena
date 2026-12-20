@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 376b59dd7e0154dd9cbfc44c4f6a051a, type: 3}
+  m_Name: CandyHook
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.CandyHookTuning
+  Cooldown: 16
+  CastSeconds: 1.1
+  Effects:
+    Count: 8
+    Tint: {r: 1, g: 0.01, b: 0.035, a: 1}
+    Size: {x: 0.095, y: 0.03, z: 0.18}
+    Life: 0.34
+    FadeSeconds: 0.11111111
+    Arc: 75
+    Height: 0
+    Radius: 0.32
+    Speed: 4
+    Rise: 0.65
+    RiseVariation: 0
+    PitchDegrees: 0
+    SpinStep: 0
+    Sound: {fileID: 8300000, guid: f77b00c2a90bfcb424b4f97d3d6457a6, type: 3}
+    Volume: 0.48
+    SpatialBlend: 0.85
+    Near: 3
+    Far: 16
+    TintEnd: {r: 1, g: 0.85, b: 0.37, a: 1}
+  ArmDrive: 0.56
+  ArmFadeStart: 0.8
+  HeadCounter: 0.65
+  LegFlex: 0.5
+  LegSpread: 3
+  FadeOut: 0.14
+  ReleaseTime: 0.33
+  Range: 8
+  Speed: 17
+  Radius: 0.32
+  LaunchHeight: 0.22
+  Power: 10
+  Lift: 2.1
+  Damage: 7
+  BlendIn: 0.14
+  ThrustTime: 0.14
+  Lean: 18
+  Shoulder: -30
+  Reach: 93
+  Spread: 28
+  Elbow: 81
+  ReachElbow: 9
+  Knee: 33
+  Twist: 22
+  ProjectileMesh: {fileID: 0}
+  ProjectileColor: {r: 0.1, g: 0.57, b: 0.92, a: 1}
+  ProjectileScale: {x: 1, y: 1.1, z: 2.4}
+  Presentation:
+    Motion: 1
+    FollowThrough: 1
+    Enabled: 1
+    Primary: {r: 1, g: 0.01, b: 0.035, a: 1}
+    Highlight: {r: 1, g: 0.85, b: 0.37, a: 1}
+    Scale: 1
+    Stroke: 1
+    BurstSeconds: 0.52
+    Spin: 1
+    Opacity: 1

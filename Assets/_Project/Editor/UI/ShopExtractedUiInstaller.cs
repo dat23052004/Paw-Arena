@@ -287,7 +287,12 @@ namespace PawArena.Editor.UI
                 SetImage(shop.gameObject, "TabBackground_Bundles", skin.ButtonGreen, true);
                 SetImage(shop.gameObject, "TabBackground_Coins", skin.ButtonGreen, true);
                 SetImage(shop.gameObject, "ShopScrollViewScrollbar", skin.ProgressTrack, true);
-                SetImage(shop.gameObject, "ShopScrollViewScrollbarHandle", skin.ProgressFill, true);
+                var handle = Find(shop.transform, "ShopScrollViewScrollbarHandle");
+                if (handle != null)
+                {
+                    InventoryUiSkinInstaller.ApplyScrollbarThumb(
+                        handle.GetComponent<Image>() ?? handle.gameObject.AddComponent<Image>());
+                }
 
                 var templates = panel.GetComponentsInChildren<ShopOfferCardView>(true);
                 foreach (var template in templates)

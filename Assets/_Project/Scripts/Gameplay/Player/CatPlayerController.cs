@@ -25,6 +25,11 @@ namespace PawArena.Gameplay.Player
         /// <summary>Current input gate, preserved while operating map equipment.</summary>
         public bool InputEnabled => _inputEnabled;
         public event Action TestControlModeToggleRequested;
+        public event Action EmoteWheelRequested;
+        public event Action FavoriteEmoteRequested;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public event Action PreviewEffectRequested;
+#endif
         private void Awake()
         {
             var playerLayer = LayerMask.NameToLayer("Player");
@@ -40,6 +45,8 @@ namespace PawArena.Gameplay.Player
         private void OnApplicationFocus(bool focused) { _focused = focused; if (!focused) { _motor.ClearInput(); _combat?.ClearInput(); } }
         private void Update()
         {
+            if (_focused && _inputEnabled && Keyboard.current?.gKey.wasPressedThisFrame == true)
+            { EmoteWheelRequested?.Invoke(); }
             if (!_inputEnabled || GameplayInputGate.IsUiBlocked)
             {
                 _motor.ClearInput();
@@ -50,6 +57,11 @@ namespace PawArena.Gameplay.Player
             var keys = Keyboard.current;
             if (!_focused || keys == null) { _motor.ClearInput(); _combat?.ClearInput(); return; }
             if (keys.backspaceKey.wasPressedThisFrame) { ResetPlayer(); return; }
+            if (keys.vKey.wasPressedThisFrame) { FavoriteEmoteRequested?.Invoke(); }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (_controlMode == CatPlayerControlMode.Lobby && keys.bKey.wasPressedThisFrame)
+            { PreviewEffectRequested?.Invoke(); }
+#endif
             if (keys.lKey.wasPressedThisFrame) { RequestTestControlModeToggle(); }
             // Facing is evaluated before combat movement locks so combat cannot reset turn inertia every frame.
             var forward = _camera == null ? transform.forward : Vector3.ProjectOnPlane(_camera.transform.forward, Vector3.up).normalized;
@@ -68,7 +80,12 @@ namespace PawArena.Gameplay.Player
                     return;
                 }
                 var mouse = Mouse.current;
-                if (mouse?.leftButton.wasPressedThisFrame == true) { _combat.RequestAttack(repeatWhileHeld: true); }
+                if (mouse?.leftButton.wasPressedThisFrame == true &&
+                    (_controlMode != CatPlayerControlMode.Lobby ||
+                     UnityEngine.EventSystems.EventSystem.current?.IsPointerOverGameObject() != true))
+                {
+                    _combat.RequestAttack(repeatWhileHeld: true);
+                }
                 // A primary-action map interaction can take input ownership synchronously (Rocket seat).
                 if (!_inputEnabled) { return; }
                 if (mouse?.leftButton.isPressed != true) { _combat.SetAttackHeld(false); }

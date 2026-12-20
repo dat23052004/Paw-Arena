@@ -212,9 +212,9 @@ namespace PawArena.Gameplay.Bots
 
             if (_combatant.IsKnockedOut)
             {
+                TryRequestContextAbility(CatCombatAbility.NineLives, now);
                 ChangeState(BotState.Recovering);
                 _motor.ClearInput();
-                TryRequestContextAbility(CatCombatAbility.NineLives, now);
                 return;
             }
 
@@ -411,10 +411,11 @@ namespace PawArena.Gameplay.Bots
         {
             return ability switch
             {
-                CatCombatAbility.Pounce => _motor.Grounded && distance >= 1.25f && distance <= 6f,
-                CatCombatAbility.Stomp => _motor.Grounded && distance <= 2.5f,
-                CatCombatAbility.Hairball or CatCombatAbility.SharkAttack or
-                    CatCombatAbility.WindShurikens => distance >= 1.25f,
+                CatCombatAbility.Pounce => _motor.Grounded && distance >= _combatant.Settings.Pounce.BotMinDistance && distance <= _combatant.Settings.Pounce.Range,
+                CatCombatAbility.Stomp => _motor.Grounded && distance <= _combatant.Settings.Stomp.BotDistance,
+                CatCombatAbility.Hairball => _motor.Grounded && distance <= _combatant.Settings.Hairball.Range,
+                CatCombatAbility.SharkAttack => _motor.Grounded && distance <= _combatant.Settings.SharkAttack.Range,
+                CatCombatAbility.WindShurikens => _motor.Grounded && distance <= _combatant.Settings.WindShurikens.Range,
                 _ => true
             };
         }

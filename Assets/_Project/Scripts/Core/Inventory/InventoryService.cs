@@ -24,7 +24,7 @@ namespace PawArena.Core.Inventory
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             foreach (var item in _catalog.Items)
             {
-                if (item.Category == ItemCategory.Fur && item.DevelopmentPreview && _ownedItemIds.Add(item.ItemId))
+                if (item.DevelopmentPreview && _ownedItemIds.Add(item.ItemId))
                 {
                     _previewItemIds.Add(item.ItemId);
                 }
@@ -49,6 +49,9 @@ namespace PawArena.Core.Inventory
         {
             return !string.IsNullOrWhiteSpace(itemId) && _ownedItemIds.Contains(itemId);
         }
+
+        /// <inheritdoc />
+        public bool IsPermanentlyOwned(string itemId) => IsOwned(itemId) && !_previewItemIds.Contains(itemId);
 
         /// <inheritdoc />
         public bool IsEquipped(string itemId)
@@ -186,6 +189,39 @@ namespace PawArena.Core.Inventory
             snapshot.Equipment.Sort(CompareEquipmentEntries);
             return snapshot;
         }
+
+        /// <summary>Swap two equally rare cosmetics in the local exchange. Commit the profile before notifying views.</summary>
+        public bool Exchange(string give, string receive, Action persist)
+        {
+            if (persist == null || !_catalog.TryGet(give, out var a) || !_catalog.TryGet(receive, out var b) ||
+                a.Rarity != b.Rarity || !IsTransferable(a) || !IsTransferable(b) ||
+                !IsPermanentlyOwned(give) || IsPermanentlyOwned(receive) || IsEquipped(give) ||
+                _beforePreviewEquipment.ContainsValue(give)) return false;
+
+            bool wasPreview = _previewItemIds.Remove(receive);
+            _ownedItemIds.Add(receive);
+            _ownedItemIds.Remove(give);
+            if (a.DevelopmentPreview)
+            {
+                _ownedItemIds.Add(give);
+                _previewItemIds.Add(give);
+            }
+            try { persist(); }
+            catch
+            {
+                _ownedItemIds.Add(give);
+                _previewItemIds.Remove(give);
+                if (wasPreview) _previewItemIds.Add(receive);
+                else _ownedItemIds.Remove(receive);
+                throw;
+            }
+            ItemGranted?.Invoke(receive);
+            return true;
+        }
+
+        public static bool IsTransferable(ItemDescriptor item) =>
+            item.Category != ItemCategory.Ability && item.AllowedSlots.Count > 0 &&
+            (item.UnlockType == UnlockType.Coins || item.UnlockType == UnlockType.Egg);
 
         private static int CompareEquipmentEntries(EquipmentEntryData left, EquipmentEntryData right)
         {

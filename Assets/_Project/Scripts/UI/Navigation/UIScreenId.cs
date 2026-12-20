@@ -20,6 +20,7 @@ namespace PawArena.UI.Navigation
         Spectate,
         Results,
         Loading,
-        Error
+        Error,
+        PlazaDirectory
     }
 }

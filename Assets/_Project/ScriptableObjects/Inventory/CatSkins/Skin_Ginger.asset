@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
   _itemId: fur_ginger
   _displayName: Ginger
-  _description: Material-only cat skin. Shared mesh, UV, rig and animations.
+  _description: Marmalade stripes and cream paws.
   _category: 1
   _rarity: 0
   _unlockType: 0
   _price: 0
-  _icon: {fileID: 21300000, guid: 4455b36a25a216447bf2bb30463feed4, type: 3}
+  _icon: {fileID: 21300000, guid: f766b6daae44876b8cdb1f384cf656e1, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 1
     _index: 0
   _unlockForTesting: 0
-  _compatibleMesh: {fileID: -4818945162956550824, guid: 2a27e938618e9514d8d0f5bdd9871e66, type: 3}
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
   _coatReference:
-    m_AssetGUID: 463c752fabb0c44499bfb912e0c694f7
+    m_AssetGUID: df1f20f41606ae04593b3f50e5001d76
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
@@ -38,10 +38,32 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
-  _thumbnail: {fileID: 2800000, guid: 9f86c42a2eb603b4e919ef1872b4f347, type: 3}
-  _wearDefaultOutfit: 1
-  _detailMesh: {fileID: 0}
-  _detailMaterial: {fileID: 0}
-  _detailBoneNames: []
+  _thumbnail: {fileID: 2800000, guid: f766b6daae44876b8cdb1f384cf656e1, type: 3}
+  _wearDefaultOutfit: 0
+  _detailMesh: {fileID: 4300000, guid: e7b2176d7c94b07419e168506be4d691, type: 2}
+  _detailMaterial: {fileID: 2100000, guid: 39bd3a126f25e3a4bb68d443395a0cdb, type: 2}
+  _detailBoneNames:
+  - Root
+  - Hips
+  - Spine
+  - Chest
+  - Head
+  - LeftClavicle
+  - LeftUpperArm
+  - LeftLowerArm
+  - LeftHand
+  - RightClavicle
+  - RightUpperArm
+  - RightLowerArm
+  - RightHand
+  - LeftUpperLeg
+  - LeftLowerLeg
+  - LeftFoot
+  - RightUpperLeg
+  - RightLowerLeg
+  - RightFoot
+  - Tail_01
+  - Tail_02
+  - Tail_03
   _legacyCoat: {fileID: 0}
   _legacyEyes: {fileID: 0}

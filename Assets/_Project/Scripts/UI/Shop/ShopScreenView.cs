@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using PawArena.Core.Eggs;
+using PawArena.Core.Services;
+using PawArena.UI.Events;
+using PawArena.LiveEvents;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -57,6 +60,7 @@ namespace PawArena.UI.Shop
         private bool _initialized;
         private bool _isProgrammaticScroll;
         private float _nextCountdownRefresh;
+        private readonly List<SeasonalBundleCard> _liveCards = new();
         private ShopSection _selectedSection = ShopSection.Eggs;
         private EggShopRuntimeController _eggRuntimeController;
         private Tween _sectionScrollTween;
@@ -107,7 +111,44 @@ namespace PawArena.UI.Shop
             RefreshCountdowns();
         }
 
-        private void OnDisable() => KillSectionScrollTween();
+        private RectTransform _group;
+        private RectTransform _groupSource;
+        private float _groupScroll;
+
+        internal RectTransform OpenGroup(RectTransform button, float width, float height)
+        {
+            bool same = _group && _groupSource == button;
+            CloseGroup();
+            if (same) return null;
+
+            _scrollRect.StopMovement();
+            _groupScroll = _content.anchoredPosition.y;
+            _groupSource = button;
+            // Keep the entire sheet inside the mask even for a partially visible egg.
+            var point = (Vector2)_viewport.InverseTransformPoint(button.position) - _viewport.rect.center;
+            float dx = Mathf.Max(0, (_viewport.rect.width - width) * .5f - 10);
+            float dy = Mathf.Max(0, (_viewport.rect.height - height) * .5f - 10);
+            float y = point.y - height * .5f - 32;
+            if (y < -dy && point.y + height * .5f + 32 <= dy)
+                y = point.y + height * .5f + 32;
+            _group = PlazaStyle.Rect(_viewport, "Group preview", Mathf.Clamp(point.x, -dx, dx),
+                Mathf.Clamp(y, -dy, dy), width, height);
+            return _group;
+        }
+
+        internal void CloseGroup()
+        {
+            if (!_group) return;
+            _group.gameObject.SetActive(false);
+            Destroy(_group.gameObject);
+            _group = _groupSource = null;
+        }
+
+        private void OnDisable()
+        {
+            CloseGroup();
+            KillSectionScrollTween();
+        }
 
         private void Update()
         {
@@ -319,28 +360,12 @@ namespace PawArena.UI.Shop
                 HideSceneTemplate(_eggLimitedPrefab);
             }
 
-            BuildEggCard(
-                _eggLimitedPrefab,
-                FindEggOffer(true),
-                "EggLimited");
-            BuildEggCard(
-                _eggStandardPrefab,
-                FindEggOffer(false),
-                "EggStandard");
-        }
-
-        private ShopCatalog.EggOffer FindEggOffer(bool limitedTime)
-        {
-            for (var index = 0; index < _catalog.Eggs.Count; index++)
+            foreach (var offer in _catalog.Eggs)
             {
-                var offer = _catalog.Eggs[index];
-                if (offer != null && offer.LimitedTime == limitedTime)
-                {
-                    return offer;
-                }
+                if (offer == null) continue;
+                BuildEggCard(offer.LimitedTime ? _eggLimitedPrefab : _eggStandardPrefab,
+                    offer, offer.LimitedTime ? "EggLimited" : "EggStandard");
             }
-
-            return null;
         }
 
         private void BuildEggCard(
@@ -392,6 +417,18 @@ namespace PawArena.UI.Shop
                 HideSceneTemplate(_specialPackPrefab);
             }
 
+            var hud = GetComponentInParent<SeasonHud>();
+            if (hud && _bundleContainer && ServiceRegistry.TryGet<ILiveEventService>(out var season) && season.IsActive)
+            {
+                foreach (var bundle in season.Definition.Bundles)
+                {
+                    if (bundle.BundleId?.StartsWith("noel-") != true) continue;
+                    if (!season.IsAvailable(bundle.StartHourOffset, bundle.EndHourOffset)) continue;
+                    _liveCards.Add(SeasonalBundleCard.Create(_bundleContainer,season,bundle,hud,
+                        () => HandleEggGiftRequested(bundle.BundleId)));
+                }
+            }
+            bool showSeason = _liveCards.Count > 0;
             for (var i = 0; i < _catalog.Bundles.Count; i++)
             {
                 var offer = _catalog.Bundles[i];
@@ -400,6 +437,13 @@ namespace PawArena.UI.Shop
                     continue;
                 }
 
+                if (offer.Id == "voltage" && !offer.SpecialPack && !offer.SoldOut &&
+                    _bundleContainer && string.IsNullOrEmpty(offer.EndsAtUtc))
+                {
+                    _liveCards.Add(SeasonalBundleCard.CreateVoltage(_bundleContainer, offer, HandlePurchaseRequested));
+                    continue;
+                }
+                if (showSeason && !offer.SpecialPack && offer.SoldOut) continue;
                 if (offer.SpecialPack &&
                     (_specialPackPrefab == null || _specialPackContainer == null))
                 {
@@ -452,6 +496,14 @@ namespace PawArena.UI.Shop
 
         private void ClearCards()
         {
+            CloseGroup();
+            foreach (var card in _liveCards)
+            {
+                if (!card) continue;
+                card.gameObject.SetActive(false);
+                Destroy(card.gameObject);
+            }
+            _liveCards.Clear();
             for (var i = 0; i < _cards.Count; i++)
             {
                 if (_cards[i] != null)
@@ -508,6 +560,7 @@ namespace PawArena.UI.Shop
 
         private void HandleScrollChanged(Vector2 _)
         {
+            if (_group && Mathf.Abs(_content.anchoredPosition.y - _groupScroll) > 3) CloseGroup();
             if (_isProgrammaticScroll)
             {
                 return;
@@ -518,6 +571,7 @@ namespace PawArena.UI.Shop
 
         private void SelectSection(ShopSection section, bool scroll, bool animated = true)
         {
+            if (scroll) CloseGroup();
             _selectedSection = section;
             ApplyTabVisuals();
             if (!scroll)
@@ -592,19 +646,20 @@ namespace PawArena.UI.Shop
         private ShopSection FindVisibleSection()
         {
             _viewport.GetWorldCorners(_viewportCorners);
-            var viewportTop = _viewportCorners[1].y;
+            // Keep the current category selected until the next section reaches mid-screen.
+            var midpoint = (_viewportCorners[1].y + _viewportCorners[0].y) * .5f;
             var bestSection = ShopSection.Eggs;
             var bestDistance = float.MaxValue;
-            EvaluateSection(_eggsSection, ShopSection.Eggs, viewportTop, ref bestSection, ref bestDistance);
-            EvaluateSection(_bundlesSection, ShopSection.Bundles, viewportTop, ref bestSection, ref bestDistance);
-            EvaluateSection(_coinsSection, ShopSection.Coins, viewportTop, ref bestSection, ref bestDistance);
+            EvaluateSection(_eggsSection, ShopSection.Eggs, midpoint, ref bestSection, ref bestDistance);
+            EvaluateSection(_bundlesSection, ShopSection.Bundles, midpoint, ref bestSection, ref bestDistance);
+            EvaluateSection(_coinsSection, ShopSection.Coins, midpoint, ref bestSection, ref bestDistance);
             return bestSection;
         }
 
         private void EvaluateSection(
             RectTransform section,
             ShopSection candidate,
-            float viewportTop,
+            float midpoint,
             ref ShopSection bestSection,
             ref float bestDistance)
         {
@@ -614,7 +669,7 @@ namespace PawArena.UI.Shop
             }
 
             section.GetWorldCorners(_sectionCorners);
-            var distance = Mathf.Abs(viewportTop - _sectionCorners[1].y);
+            var distance = Mathf.Abs(midpoint - Mathf.Clamp(midpoint, _sectionCorners[0].y, _sectionCorners[1].y));
             if (distance >= bestDistance)
             {
                 return;
@@ -642,6 +697,7 @@ namespace PawArena.UI.Shop
         private void RefreshCountdowns()
         {
             _nextCountdownRefresh = Time.unscaledTime + CountdownRefreshInterval;
+            foreach (var card in _liveCards) card.Tick();
             var now = DateTimeOffset.UtcNow;
             for (var i = 0; i < _cards.Count; i++)
             {

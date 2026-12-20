@@ -19,6 +19,9 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             Vector3.Lerp(_previousAnchor, _currentAnchor, (float)((Time.timeAsDouble - Time.fixedTimeAsDouble) / Time.fixedDeltaTime));
         public CharacterSimulation Simulation => _simulation;
         public bool Grounded => _simulation.Motion != null && _simulation.Motion.Grounded;
+        public uint AcceptedJumps => _simulation.Motion?.AcceptedJumps ?? 0;
+        public int AcceptedPunchHits => _simulation.AcceptedPunchHits;
+        public int ActiveGripCount => _simulation.ActiveGripCount;
         // R19 bind pose puts the sole 25.66 mm above the origin. Leave 3 mm at spawn.
         private const float SpawnOffset = .022658413f;
         private Vector3 Origin => _actor.position - Vector3.up * SpawnOffset;
@@ -115,8 +118,12 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         }
 
         public bool TryGetFootContact(out Vector3 point) => _simulation.TryGetFootContact(out point);
+        public bool HasRecoveryFloor => _started && _simulation.HasRecoveryFloor();
+        public bool Fallen => _simulation.Motion == null || _simulation.Motion.HasFallen;
+        public bool TryGetFootContact(int side, out Vector3 point) => _simulation.TryGetFootContact(side, out point);
         public float MaxSpeed => _simulation.MaxSpeed;
         public Rigidbody Pelvis => _simulation.Pelvis;
+        public Vector3 PawPosition(int side) => _simulation.PawPosition(side);
         public void ApplyVelocityChange(Vector3 delta)
         {
             if (_started && !_suspended && _simulation.isActiveAndEnabled) { _simulation.ApplyVelocityChange(delta); }

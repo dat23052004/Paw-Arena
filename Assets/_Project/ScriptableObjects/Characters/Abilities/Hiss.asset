@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a739c4e07c267bb8b6922ff853a4e02, type: 3}
+  m_Name: Hiss
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.HissTuning
+  Cooldown: 16
+  CastSeconds: 0.48
+  Effects:
+    Count: 7
+    Tint: {r: 0.63, g: 0.045, b: 1, a: 1}
+    Size: {x: 0.044, y: 0.05, z: 0.32}
+    Life: 0.21
+    FadeSeconds: 0.11111111
+    Arc: 84
+    Height: 0.6
+    Radius: 0.32
+    Speed: 4
+    Rise: 0
+    RiseVariation: 0
+    PitchDegrees: 0
+    SpinStep: 0
+    Sound: {fileID: 8300000, guid: 490c341d55399ed8244b8cab4879f8e6, type: 3}
+    Volume: 0.32
+    SpatialBlend: 0.85
+    Near: 3
+    Far: 16
+    TintEnd: {r: 1, g: 0.44, b: 0.96, a: 1}
+  ArmDrive: 0.6
+  ArmFadeStart: 0.8
+  HeadCounter: 0.65
+  LegFlex: 0.5
+  LegSpread: 3
+  FadeOut: 0.14
+  ReleaseTime: 0.2
+  GraceSeconds: 0.85
+  StunSeconds: 0.24
+  Power: 4.5
+  Lift: 0.65
+  BlendIn: 0.12
+  BurstStart: 0.107
+  BurstTime: 0.1
+  Lean: 15
+  BurstLean: -22
+  Shoulder: 32
+  BurstShoulder: 26
+  Spread: 7
+  BurstSpread: 52
+  Elbow: 93
+  BurstElbow: -76
+  Knee: 54
+  BurstKnee: -29
+  Presentation:
+    Motion: 1
+    FollowThrough: 1
+    Enabled: 1
+    Primary: {r: 0.63, g: 0.045, b: 1, a: 1}
+    Highlight: {r: 1, g: 0.44, b: 0.96, a: 1}
+    Scale: 1
+    Stroke: 1
+    BurstSeconds: 0.51
+    Spin: 1
+    Opacity: 1

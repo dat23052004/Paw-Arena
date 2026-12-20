@@ -621,6 +621,15 @@ namespace PawArena.Editor.UI
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         }
 
+        internal static void ApplyScrollbarThumb(Image image)
+        {
+            image.sprite = Sprite("Scrollbar_Thumb.png");
+            image.type = Image.Type.Sliced;
+            image.fillCenter = true;
+            image.preserveAspect = false;
+            image.pixelsPerUnitMultiplier = 4f;
+        }
+
         private static Scrollbar EnsureScrollbar(RectTransform scroll)
         {
             var track = EnsureChild(scroll, "Scrollbar");
@@ -640,9 +649,7 @@ namespace PawArena.Editor.UI
             handle.offsetMin = new Vector2(-2f, 0f);
             handle.offsetMax = new Vector2(2f, 0f);
             var handleImage = EnsureComponent<Image>(handle.gameObject);
-            handleImage.sprite = Sprite("Scrollbar_Thumb.png");
-            handleImage.type = Image.Type.Sliced;
-            handleImage.color = Color.white;
+            ApplyScrollbarThumb(handleImage);
 
             var scrollbar = EnsureComponent<Scrollbar>(track.gameObject);
             scrollbar.handleRect = handle;

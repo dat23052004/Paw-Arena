@@ -14,17 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.AbilityDefinition
   _itemId: ability_nine_lives
   _displayName: Nine Lives
-  _description: A chance to survive the impossible.
+  _description: While knocked out on solid ground, recover early with temporary protection. Once per round.
   _category: 0
   _rarity: 1
-  _unlockType: 0
-  _price: 0
+  _unlockType: 1
+  _price: 2000
   _icon: {fileID: 21300000, guid: dd9548a90d879c240bf90ddae9db9e15, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 0
     _index: 0
-  _cooldownSeconds: 12
-  _durationSeconds: 4
+  _combat: {fileID: 11400000, guid: 026ddaef6ec95514e8fbdbbd322fe08a, type: 2}
   _targetingMode: 0
-  _balanceVersion: 1
+  _balanceVersion: 2

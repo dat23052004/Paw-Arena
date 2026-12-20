@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
   _itemId: fur_skeleton
   _displayName: Skeleton
-  _description: Material-only cat skin. Shared mesh, UV, rig and animations.
+  _description: Bare bones after midnight.
   _category: 1
   _rarity: 2
   _unlockType: 2
   _price: 0
-  _icon: {fileID: 21300000, guid: aeab15ead7c4405499d968ed7e1f4115, type: 3}
+  _icon: {fileID: 21300000, guid: d21d6f7553c6d840dcda12f75d13d23a, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 1
     _index: 0
   _unlockForTesting: 0
-  _compatibleMesh: {fileID: -4818945162956550824, guid: 2a27e938618e9514d8d0f5bdd9871e66, type: 3}
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
   _coatReference:
-    m_AssetGUID: 477f22b33cd30bb4a873d396ea91fda1
+    m_AssetGUID: cf2b85d7bad6e9f4185dbb9ff2bde4bb
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
@@ -38,10 +38,32 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
-  _thumbnail: {fileID: 2800000, guid: e8252440c9744374dad384d3264b10d0, type: 3}
-  _wearDefaultOutfit: 1
-  _detailMesh: {fileID: 0}
-  _detailMaterial: {fileID: 0}
-  _detailBoneNames: []
+  _thumbnail: {fileID: 2800000, guid: d21d6f7553c6d840dcda12f75d13d23a, type: 3}
+  _wearDefaultOutfit: 0
+  _detailMesh: {fileID: 4300000, guid: 9884234e773621e42af55ab5e72cd0ee, type: 2}
+  _detailMaterial: {fileID: 2100000, guid: 39bd3a126f25e3a4bb68d443395a0cdb, type: 2}
+  _detailBoneNames:
+  - Root
+  - Hips
+  - Spine
+  - Chest
+  - Head
+  - LeftClavicle
+  - LeftUpperArm
+  - LeftLowerArm
+  - LeftHand
+  - RightClavicle
+  - RightUpperArm
+  - RightLowerArm
+  - RightHand
+  - LeftUpperLeg
+  - LeftLowerLeg
+  - LeftFoot
+  - RightUpperLeg
+  - RightLowerLeg
+  - RightFoot
+  - Tail_01
+  - Tail_02
+  - Tail_03
   _legacyCoat: {fileID: 0}
   _legacyEyes: {fileID: 0}

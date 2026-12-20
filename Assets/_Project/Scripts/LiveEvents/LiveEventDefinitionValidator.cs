@@ -369,11 +369,15 @@ namespace PawArena.LiveEvents
 
                 for (var grantIndex = 0; grantIndex < bundle.Grants.Count; grantIndex++)
                 {
-                    ValidateGrant(
-                        bundle.Grants[grantIndex],
-                        catalog,
-                        $"Bundle '{bundle.BundleId}' grant {grantIndex}",
-                        errors);
+                    var grant = bundle.Grants[grantIndex];
+                    var owner = $"Bundle '{bundle.BundleId}' grant {grantIndex}";
+                    ValidateGrant(grant, catalog, owner, errors);
+                    if (grant?.Kind == LiveEventGrantKind.Item && catalog != null &&
+                        !string.IsNullOrWhiteSpace(grant.ItemId) && catalog.TryGet(grant.ItemId, out var item) &&
+                        item.Rarity < ItemRarity.Rare)
+                    {
+                        errors.Add($"{owner} must be Rare or higher ({grant.ItemId}).");
+                    }
                 }
             }
         }

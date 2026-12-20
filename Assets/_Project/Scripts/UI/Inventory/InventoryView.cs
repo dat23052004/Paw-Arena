@@ -22,12 +22,16 @@ namespace PawArena.UI.Inventory
                 string firstLabel,
                 string firstValue,
                 string secondLabel,
-                string secondValue)
+                string secondValue,
+                Texture2D preview = null,
+                float previewSeconds = 0)
             {
                 FirstLabel = firstLabel ?? string.Empty;
                 FirstValue = firstValue ?? string.Empty;
                 SecondLabel = secondLabel ?? string.Empty;
                 SecondValue = secondValue ?? string.Empty;
+                Preview = preview;
+                PreviewSeconds = previewSeconds;
             }
 
             /// <summary>Gets the first row label.</summary>
@@ -41,6 +45,8 @@ namespace PawArena.UI.Inventory
 
             /// <summary>Gets the second row value.</summary>
             public string SecondValue { get; }
+            public Texture2D Preview { get; }
+            public float PreviewSeconds { get; }
 
             /// <summary>Gets whether the two rows contain displayable data.</summary>
             public bool HasRows =>
@@ -105,9 +111,15 @@ namespace PawArena.UI.Inventory
         private bool _listening;
         private bool _built;
         private Image _detailIconBackground;
+        private InventoryMotionPreview _preview;
+        private string _detailItemId;
+        private InventorySelectionLight _selectionLight;
+        private Vector4 _originalDescriptionMargin;
         private Image _detailRarityBackground;
         private DetailRowBinding _detailFirstRow;
         private DetailRowBinding _detailSecondRow;
+
+        internal DetailStats GetDetailStats(string itemId) => _detailStatsResolver?.Invoke(itemId) ?? default;
 
         private void Awake() => HideAuthoredPreviewItems();
 
@@ -143,12 +155,15 @@ namespace PawArena.UI.Inventory
             }
 
             _buttons.Clear();
+            _selectionLight = null;
             _cards.Clear();
             _orderedCards.Clear();
             DestroyRuntimeLists();
             _session = null;
             _iconResolver = null;
             _descriptionResolver = null;
+            ShowPreview(default);
+            _detailItemId = null;
             _detailStatsResolver = null;
             _searchQuery = string.Empty;
             _built = false;
@@ -253,6 +268,10 @@ namespace PawArena.UI.Inventory
                 }
 
                 cardButton.targetGraphic = cardBackground;
+                var motion = cardObject.GetComponent<Motion.UIButtonMotion>() ?? cardObject.AddComponent<Motion.UIButtonMotion>();
+                motion.ConfigureHover(1.025f);
+                // UIButtonMotion handles pressing. Keep the rarity artwork at full brightness.
+                cardButton.transition = Selectable.Transition.None;
                 var card = new CardBinding(
                     item,
                     cardObject,
@@ -266,6 +285,32 @@ namespace PawArena.UI.Inventory
                     null,
                     ownedGrid,
                     unownedGrid);
+                if (card.Name)
+                {
+                    var label = card.Name;
+                    label.rectTransform.anchoredPosition = new Vector2(0, -63);
+                    label.rectTransform.sizeDelta = new Vector2(147, 33);
+                    label.alignment = TextAlignmentOptions.Center;
+                    label.textWrappingMode = TextWrappingModes.NoWrap;
+                    label.enableAutoSizing = true;
+                    label.fontSizeMin = 13;
+                    label.fontSizeMax = 23;
+                    label.characterSpacing = 0;
+                    label.text = item.DisplayName;
+                    ConfigureRarityText(label, item.Rarity);
+                }
+                if (card.Price)
+                {
+                    // The authored price line groups its coin and label in one container.
+                    var priceLine = (RectTransform)card.Price.transform.parent;
+                    if (priceLine == cardObject.transform) { priceLine = card.Price.rectTransform; }
+                    priceLine.anchoredPosition = new Vector2(0, -30);
+                    if (card.Lock is RectTransform padlock)
+                    {
+                        padlock.anchoredPosition = new Vector2(0, 22);
+                        padlock.sizeDelta = Vector2.one * 72;
+                    }
+                }
                 card.AcquisitionIcon = EnsureCardAcquisitionIcon(card);
                 _cards.Add(item.ItemId, card);
                 _orderedCards.Add(card);
@@ -407,10 +452,23 @@ namespace PawArena.UI.Inventory
 
             var owned = _session.Inventory.IsOwned(selected.ItemId);
             var equipped = _session.Inventory.IsEquipped(selected.ItemId);
+            var detailStats = GetDetailStats(selected.ItemId);
+            ShowPreview(detailStats);
             if (_detailIcon != null)
             {
                 _detailIcon.sprite = _iconResolver?.Invoke(selected.ItemId);
                 _detailIcon.preserveAspect = true;
+            }
+
+            if (_detailItemId != selected.ItemId)
+            {
+                _detailItemId = selected.ItemId;
+                Graphic visual = detailStats.Preview != null ? _preview : _detailIcon;
+                if (visual != null && visual.isActiveAndEnabled)
+                {
+                    visual.canvasRenderer.SetAlpha(.55f);
+                    visual.CrossFadeAlpha(1f, .12f, true);
+                }
             }
 
             if (_detailIconBackground != null)
@@ -447,13 +505,14 @@ namespace PawArena.UI.Inventory
 
                 var showDetailRows =
                     selected.Category == ItemCategory.Ability ||
-                    selected.Category == ItemCategory.Effect;
-                var detailStats = _detailStatsResolver?.Invoke(selected.ItemId) ?? default;
+                    selected.Category == ItemCategory.Effect ||
+                    selected.Category == ItemCategory.Emote;
                 if (showDetailRows && !detailStats.HasRows)
                 {
                     detailStats = DefaultDetailStats(selected.Category);
                 }
 
+                _detailDescription.margin = detailStats.Preview != null ? new Vector4(4, 5, 4, 2) : _originalDescriptionMargin;
                 RefreshDetailRows(detailStats, showDetailRows);
                 _detailDescription.text = BuildDetailDescription(description, _session.Status);
                 _detailDescription.color = _session.HasSaveError
@@ -471,8 +530,21 @@ namespace PawArena.UI.Inventory
                 RefreshCard(_orderedCards[i]);
             }
 
+            if (Categories[_activeCategory] is ItemCategory.Emote or ItemCategory.Effect)
+            {
+                bool anyLocked = false;
+                Transform lockedGroup = null;
+                foreach (var card in _orderedCards)
+                {
+                    if (card.Item.Category != Categories[_activeCategory]) { continue; }
+                    lockedGroup = card.UnownedParent.parent;
+                    if (card.Root.activeSelf && card.Root.transform.parent == card.UnownedParent)
+                    { anyLocked = true; break; }
+                }
+                if (lockedGroup != null) { lockedGroup.gameObject.SetActive(anyLocked); }
+            }
             ApplyCardOrder();
-
+            RefreshSelectionLight();
             RebuildRuntimeLayouts();
         }
 
@@ -523,12 +595,6 @@ namespace PawArena.UI.Inventory
                 card.Icon.color = owned ? Color.white : new Color(0.68f, 0.68f, 0.72f, 0.82f);
             }
 
-            if (card.Name != null)
-            {
-                card.Name.text = card.Item.DisplayName;
-                ConfigureRarityText(card.Name, card.Item.Rarity);
-            }
-
             if (card.Lock != null)
             {
                 card.Lock.gameObject.SetActive(!owned);
@@ -568,8 +634,6 @@ namespace PawArena.UI.Inventory
                 card.Background.sprite = ResolveCardSprite(card.Item.Rarity, owned) ?? card.Background.sprite;
                 card.Background.color = Color.white;
             }
-
-            RefreshSelectionOutline(card, card.Item.ItemId == _session.SelectedItemId);
         }
 
         private void RebuildRuntimeLayouts()
@@ -641,26 +705,22 @@ namespace PawArena.UI.Inventory
             return _rarityBadgeSprites[index];
         }
 
-        private static void RefreshSelectionOutline(CardBinding card, bool selected)
+        private void RefreshSelectionLight()
         {
-            if (card.Background == null)
+            if (string.IsNullOrEmpty(_session.SelectedItemId) ||
+                !_cards.TryGetValue(_session.SelectedItemId, out var selected))
             {
+                if (_selectionLight != null) { _selectionLight.gameObject.SetActive(false); }
                 return;
             }
 
-            var outline = card.Root.GetComponent<Outline>();
-            if (outline == null)
+            if (_selectionLight == null)
             {
-                outline = card.Root.AddComponent<Outline>();
+                var node = new GameObject("SelectionLight", typeof(RectTransform), typeof(CanvasRenderer));
+                _selectionLight = node.AddComponent<InventorySelectionLight>();
             }
 
-            // Match the clear, rounded white selection ring used by the reference UI.
-            // Keep it on the shared card prefab so selecting an item never creates an
-            // extra visual child or changes the rarity artwork.
-            outline.effectColor = Color.white;
-            outline.effectDistance = new Vector2(4f, -4f);
-            outline.useGraphicAlpha = false;
-            outline.enabled = selected;
+            _selectionLight.ShowOn(selected.Background.rectTransform);
         }
 
         private void RefreshAction(ItemDescriptor item, bool owned, bool equipped)
@@ -687,14 +747,39 @@ namespace PawArena.UI.Inventory
                 return;
             }
 
-            _actionButton.interactable = item.AllowedSlots.Count > 0;
+            _actionButton.interactable = item.AllowedSlots.Count > 0 && !(equipped && item.Category == ItemCategory.Ability);
+            if (item.AllowedSlots.Count > 0 && item.Category is ItemCategory.Emote or ItemCategory.Effect)
+            {
+                _actionLabel.text = equipped ? "Unequip" : "Equip";
+                return;
+            }
             _actionLabel.text = item.AllowedSlots.Count == 0
                 ? "Owned"
                 : equipped ? "Equipped" : "Equip";
         }
 
+        private void ShowPreview(DetailStats stats)
+        {
+            if (_detailIcon == null) { return; }
+            _detailIcon.enabled = stats.Preview == null;
+            if (_preview == null && stats.Preview != null)
+            {
+                var node = new GameObject("MotionPreview", typeof(RectTransform), typeof(CanvasRenderer));
+                var rect = (RectTransform)node.transform;
+                rect.SetParent(_detailIcon.rectTransform, false);
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                // Leave the rounded edge of the rarity artwork visible under wide particles.
+                rect.sizeDelta = new Vector2(-14f, -14f);
+                rect.anchoredPosition = Vector2.zero;
+                _preview = node.AddComponent<InventoryMotionPreview>();
+            }
+            if (_preview != null) { _preview.Show(stats.Preview, stats.PreviewSeconds); }
+        }
+
         private void RefreshEmptyDetails()
         {
+            ShowPreview(default);
             if (_detailIcon != null)
             {
                 _detailIcon.sprite = null;
@@ -858,6 +943,7 @@ namespace PawArena.UI.Inventory
                 return;
             }
 
+            _originalDescriptionMargin = _detailDescription.margin;
             _detailDescription.alignment = TextAlignmentOptions.Top;
             _detailDescription.textWrappingMode = TextWrappingModes.Normal;
             _detailDescription.richText = true;
@@ -1293,8 +1379,8 @@ namespace PawArena.UI.Inventory
 
         private static Color RarityColor(ItemRarity rarity) => rarity switch
         {
-            ItemRarity.Common => new Color32(81, 224, 255, 255),
-            ItemRarity.Rare => new Color32(83, 143, 255, 255),
+            ItemRarity.Common => PlazaStyle.CommonInk,
+            ItemRarity.Rare => PlazaStyle.RareInk,
             ItemRarity.Epic => new Color32(196, 105, 255, 255),
             ItemRarity.Legendary => new Color32(255, 196, 35, 255),
             ItemRarity.Mythic => new Color32(255, 73, 131, 255),
@@ -1311,6 +1397,7 @@ namespace PawArena.UI.Inventory
         {
             ItemCategory.Ability => new DetailStats("Cooldown", "—", "Lasts", "—"),
             ItemCategory.Effect => new DetailStats("Type", "—", "Plays", "—"),
+            ItemCategory.Emote => new DetailStats("Duration", "—", "Play", "G / V"),
             _ => default
         };
 

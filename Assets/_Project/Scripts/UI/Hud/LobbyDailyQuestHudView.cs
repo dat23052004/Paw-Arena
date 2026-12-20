@@ -17,19 +17,16 @@ namespace PawArena.UI.Hud
         private const string LobbyHudRootName = "HUD_LobbyRoot";
         private const string QuestPanelName = "HUD_QuestPanel";
         private const string InviteButtonName = "FriendQuestInviteButton";
-        private const float InviteButtonWidth = 90f;
-        private const float InviteButtonHeight = 40f;
+        private const float InviteButtonWidth = 108f;
+        private const float InviteButtonHeight = 48f;
         private const float InviteButtonGap = 10f;
         private const float ProgressTweenDuration = 0.22f;
-        private static readonly Color IncompleteColor = Color.white;
-        private static readonly Color ClaimableColor = Color.white;
-        private static readonly Color QuestHeaderColor = new Color32(112, 227, 253, 255);
-        private static readonly Color[] ProgressFillColors =
-        {
-            new Color32(154, 240, 255, 115),
-            new Color32(255, 222, 102, 115),
-            new Color32(255, 132, 190, 115)
-        };
+        private static readonly Color QuestHeaderColor = new Color32(135, 217, 255, 255);
+        private static readonly string[] Tracks = { "TaskOcean", "TaskHoney", "TaskBerry" };
+        private static readonly string[] ProgressSprites = { "FillOcean", "FillHoney", "FillBerry" };
+        private readonly Sprite[] _progressSprites = new Sprite[QuestCount];
+        private Sprite _readySprite;
+        private RectTransform _resetPrefix, _resetClock, _list;
         [SerializeField] private Canvas _parentCanvas = null;
         [SerializeField] private GameObject _presentationRoot = null;
         [SerializeField] private GameObject _questRoot = null;
@@ -117,6 +114,17 @@ namespace PawArena.UI.Hud
             }
 
             DisableObsoleteFriendOverlay();
+            _readySprite = PlazaStyle.Art("FillReady");
+            var inviteLabel = _inviteButton.GetComponentInChildren<TMP_Text>(true);
+            if (inviteLabel != null)
+            {
+                inviteLabel.enableAutoSizing = true;
+                inviteLabel.fontSizeMax = inviteLabel.fontSize = 23;
+            }
+            var panel = _questRoot.transform;
+            _resetPrefix = panel.Find("Resets in") as RectTransform;
+            _resetClock = panel.Find("QuestClockIcon") as RectTransform;
+            _list = panel.Find("QuestList") as RectTransform;
             var questHeader = FindDescendant(_questRoot.transform, "QuestHeader")?.GetComponent<TMP_Text>();
             if (questHeader != null)
             {
@@ -162,7 +170,10 @@ namespace PawArena.UI.Hud
                 return;
             }
 
-            var title = GetQuestTitle(progress.QuestId, progress.Target);
+            var ready = progress.IsCompleted && !progress.IsClaimed;
+            var title = ready ? "Claim!" : GetQuestTitle(progress.QuestId, progress.Target);
+            _questProgressFills[index].sprite = ready ? _readySprite : _progressSprites[index];
+            _questProgressTexts[index].gameObject.SetActive(!ready);
             _questClaimed[index] = progress.IsClaimed;
             _questTexts[index].text = title;
             _questRewardTexts[index].text = progress.CoinReward.ToString();
@@ -174,14 +185,11 @@ namespace PawArena.UI.Hud
             }
             else if (progress.IsCompleted)
             {
-                _questProgressTexts[index].text = "CLAIM";
-                _questBackgrounds[index].color = ClaimableColor;
                 _questButtons[index].interactable = true;
             }
             else
             {
                 _questProgressTexts[index].text = $"{progress.Progress}/{progress.Target}";
-                _questBackgrounds[index].color = IncompleteColor;
                 _questButtons[index].interactable = true;
             }
 
@@ -377,7 +385,29 @@ namespace PawArena.UI.Hud
             if (_questRoot != null)
             {
                 ConfigureFriendPresentation(_questRoot.transform);
+                PositionResetTimer();
             }
+        }
+
+        private void PositionResetTimer()
+        {
+            if (!_resetPrefix || !_resetClock || !_list || _questRoot.transform is not RectTransform root) return;
+
+            // Read the bottom of the last visible row after the vertical layout has settled.
+            float bottom = _list.anchoredPosition.y + _list.rect.height * .5f;
+            for (int i = QuestCount - 1; i >= 0; --i)
+            {
+                if (_questClaimed[i]) continue;
+                var row = (RectTransform)_questRows[i].transform;
+                bottom = root.InverseTransformPoint(row.TransformPoint(new Vector3(0, row.rect.yMin, 0))).y;
+                break;
+            }
+
+            float y = bottom - 22f;
+            _resetClock.anchoredPosition = new Vector2(_resetClock.anchoredPosition.x, y);
+            float fromBase = y - root.rect.yMin;
+            _resetPrefix.anchoredPosition = new Vector2(_resetPrefix.anchoredPosition.x, fromBase);
+            _resetText.rectTransform.anchoredPosition = new Vector2(_resetText.rectTransform.anchoredPosition.x, fromBase);
         }
 
         private void ConfigureFriendPresentation(Transform questRoot)
@@ -445,7 +475,12 @@ namespace PawArena.UI.Hud
             }
 
             var fill = row.Find(fillName)?.GetComponent<Image>();
-            var created = fill == null;
+            var track = _questBackgrounds[index];
+            track.overrideSprite = null;
+            track.sprite = PlazaStyle.Art(Tracks[index]);
+            track.type = Image.Type.Simple;
+            track.preserveAspect = false;
+            track.color = Color.white;
             if (fill == null)
             {
                 var fillObject = new GameObject(fillName, typeof(RectTransform), typeof(Image));
@@ -459,23 +494,24 @@ namespace PawArena.UI.Hud
             fillRect.pivot = new Vector2(0.5f, 0.5f);
             fillRect.offsetMin = Vector2.zero;
             fillRect.offsetMax = Vector2.zero;
-            fill.sprite = _questBackgrounds[index].sprite;
-            fill.overrideSprite = _questBackgrounds[index].overrideSprite;
+            _progressSprites[index] = PlazaStyle.Art(ProgressSprites[index]);
+            fill.overrideSprite = null;
+            fill.sprite = _progressSprites[index];
             fill.type = Image.Type.Filled;
             fill.fillMethod = Image.FillMethod.Horizontal;
             fill.fillOrigin = (int)Image.OriginHorizontal.Left;
             fill.fillClockwise = true;
             fill.preserveAspect = false;
-            if (created)
-            {
-                fill.fillAmount = 0f;
-            }
+            // Only the curved end cap is lit before the first match.
+            fill.fillAmount = CapWidth(index);
 
-            fill.color = ProgressFillColors[index];
+            fill.color = Color.white;
             fill.raycastTarget = false;
             fill.transform.SetAsFirstSibling();
             _questProgressFills[index] = fill;
         }
+
+        private static float CapWidth(int index) => index == 2 ? 60f / 880f : 47f / 880f;
 
         private void SetProgressFill(int index, int progress, int target)
         {
@@ -492,7 +528,7 @@ namespace PawArena.UI.Hud
             _questProgressTweens[index] = DOTween.To(
                     () => fill.fillAmount,
                     value => fill.fillAmount = value,
-                    normalized,
+                    Mathf.Max(CapWidth(index), normalized),
                     ProgressTweenDuration)
                 .SetEase(Ease.OutCubic)
                 .SetUpdate(true)
@@ -605,11 +641,25 @@ namespace PawArena.UI.Hud
             _inviteButton?.onClick.RemoveListener(HandleInviteClicked);
         }
 
-        private void HandlePlayMatchesClicked() => QuestRequested?.Invoke(DailyQuestId.PlayMatches);
+        private void RequestQuest(DailyQuestId id)
+        {
+            int index = (int)id;
+            if (_questClaimed[index]) return;
+            var row = _questRows[index].transform;
+            var icon = FindDescendant(row, $"QuestRewardIcon_{index}");
+            var amount = _questRewardTexts[index].text;
+            QuestRequested?.Invoke(id);
+            // The quest service publishes the new state synchronously on success.
+            if (!_questClaimed[index]) return;
+            RewardFeedback.Show(_parentCanvas, amount + " coins", icon ? icon.GetComponent<Image>()?.sprite : null,
+                icon ? icon : row);
+        }
 
-        private void HandleWinMatchesClicked() => QuestRequested?.Invoke(DailyQuestId.WinMatches);
+        private void HandlePlayMatchesClicked() => RequestQuest(DailyQuestId.PlayMatches);
 
-        private void HandleFriendMatchesClicked() => QuestRequested?.Invoke(DailyQuestId.PlayWithFriend);
+        private void HandleWinMatchesClicked() => RequestQuest(DailyQuestId.WinMatches);
+
+        private void HandleFriendMatchesClicked() => RequestQuest(DailyQuestId.PlayWithFriend);
 
         private void HandleInviteClicked() => InviteRequested?.Invoke();
 
@@ -620,7 +670,7 @@ namespace PawArena.UI.Hud
             {
                 DailyQuestId.PlayMatches => $"Play {target} {matchLabel}",
                 DailyQuestId.WinMatches => $"Win {target} {matchLabel}",
-                DailyQuestId.PlayWithFriend => $"Play {target} {matchLabel} with a friend",
+                DailyQuestId.PlayWithFriend => $"Play {target} {matchLabel}\nwith a friend",
                 _ => throw new ArgumentOutOfRangeException(nameof(questId))
             };
         }
@@ -655,8 +705,7 @@ namespace PawArena.UI.Hud
             };
             var colors = button.colors;
             colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(1f, 1f, 1f, 0.86f);
-            colors.pressedColor = new Color(0.78f, 0.78f, 0.78f, 1f);
+            colors.highlightedColor = colors.pressedColor = colors.selectedColor = colors.normalColor;
             colors.disabledColor = Color.white;
             colors.colorMultiplier = 1f;
             button.colors = colors;

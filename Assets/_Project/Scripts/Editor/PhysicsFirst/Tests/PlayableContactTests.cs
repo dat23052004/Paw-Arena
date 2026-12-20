@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
+using PawArena.Core.Inventory;
+using PawArena.Gameplay.Inventory;
 using PawArena.Gameplay.Combat;
 using PawArena.Gameplay.Characters.PhysicsFirst;
 using UnityEditor;
@@ -12,6 +14,211 @@ namespace PawArena.Editor.PhysicsFirst.Tests
 {
     public sealed class PlayableContactTests
     {
+        [Test]
+        public void AbilityRoster_MapsEverySkillToOneSharedAsset()
+        {
+            const string root = "Assets/_Project/ScriptableObjects/";
+            var settings = AssetDatabase.LoadAssetAtPath<CatCombatSettings>(root + "Characters/CatCombat.asset");
+            var catalog = AssetDatabase.LoadAssetAtPath<PawArena.Gameplay.Inventory.ItemCatalog>(
+                root + "Inventory/CatSkins/CatSkinCatalog.asset");
+            Assert.That(settings.AbilityInk, Is.Not.Null);
+            Assert.That(settings.AbilityInk.shader.name, Is.EqualTo("PawArena/Combat/Ability Ink"));
+            foreach (CatCombatAbility skill in System.Enum.GetValues(typeof(CatCombatAbility)))
+            {
+                var tuning = settings.Ability(skill);
+                Assert.That(tuning, Is.Not.Null, skill.ToString());
+                Assert.That(tuning.Ability, Is.EqualTo(skill));
+                Assert.That(tuning.Presentation, Is.Not.Null);
+                Assert.That(tuning.Effects.Sound, Is.Not.Null, skill.ToString());
+                Assert.That(tuning.Effects.Sound.samples, Is.Positive, skill.ToString());
+                Assert.That(tuning.Effects.Volume, Is.InRange(0f, 1f));
+                Assert.That(AssetDatabase.GetAssetPath(tuning), Is.EqualTo(root + "Characters/Abilities/" + skill + ".asset"));
+                Assert.That(catalog.TryGetDefinition(AbilityRoster.ItemId(skill), out var item), Is.True);
+                Assert.That((item as PawArena.Gameplay.Inventory.AbilityDefinition)?.Tuning, Is.SameAs(tuning));
+                Assert.That(AbilityRoster.Cycle(AbilityRoster.Cycle(skill, 1), -1), Is.EqualTo(skill));
+            }
+        }
+
+        [Test]
+        public void SocialItems_HavePlayableAssetsAndMatchingEquipmentSlots()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(
+                "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatSkinCatalog.asset");
+            var inventory = new InventoryService(catalog);
+            var entries = catalog.Items.Where(x => x.Category is ItemCategory.Emote or ItemCategory.Effect);
+            var styles = new System.Collections.Generic.List<EffectStyle>();
+            var gestures = new System.Collections.Generic.List<CatGesture>();
+            foreach (var entry in entries)
+            {
+                string id = entry.ItemId;
+                Assert.That(catalog.TryGetDefinition(id, out var item), Is.True, id);
+                Assert.That(item.Icon, Is.Not.Null, id);
+                var media = item is EmoteDefinition gesture ? gesture.Media : (item as EffectDefinition)?.Media;
+                Assert.That(media, Is.Not.Null, id);
+                Assert.That(media.Preview, Is.Not.Null, id);
+                Assert.That(media.Preview.width, Is.EqualTo(media.Preview.height), id);
+                Assert.That(media.Preview.width % 6, Is.Zero, id);
+                Assert.That(UnityEngine.Experimental.Rendering.GraphicsFormatUtility.HasAlphaChannel(
+                    media.Preview.graphicsFormat), Is.True, id + " must show the rarity background");
+                Assert.That(media.PreviewSeconds, Is.Positive, id);
+                if (media.Sound != null)
+                {
+                    Assert.That(media.Sound.samples, Is.Positive, id);
+                    Assert.That(media.Volume, Is.InRange(0f, 1f), id);
+                }
+                var slot = EquipmentSlotType.Emote;
+                if (entry.Category == ItemCategory.Emote)
+                {
+                    Assert.That(item, Is.TypeOf<EmoteDefinition>(), id);
+                    gestures.Add(((EmoteDefinition)item).Gesture);
+                }
+                else
+                {
+                    Assert.That(item, Is.TypeOf<EffectDefinition>(), id);
+                    var effect = (EffectDefinition)item;
+                    styles.Add(effect.Style);
+                    slot = (EquipmentSlotType)((int)EquipmentSlotType.EffectWin + (int)effect.TriggerType);
+                }
+                Assert.That(inventory.CaptureSnapshot().OwnedItemIds, Does.Not.Contain(id));
+                inventory.TryGrant(id);
+                Assert.That(inventory.TryEquip(id, new EquipmentSlotId(slot)), Is.EqualTo(InventoryOperationResult.Success), id);
+                Assert.That(inventory.CaptureSnapshot().OwnedItemIds, Does.Contain(id));
+            }
+            CollectionAssert.AreEquivalent(System.Enum.GetValues(typeof(EffectStyle)), styles);
+            CollectionAssert.AreEquivalent(System.Enum.GetValues(typeof(CatGesture)), gestures);
+        }
+
+        [Test]
+        public void EditorInventoryPreview_UnlocksEveryTabWithoutSavingPreviewItems()
+        {
+            var original = AssetDatabase.LoadAssetAtPath<ItemCatalog>(
+                "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatSkinCatalog.asset");
+            var catalog = Object.Instantiate(original);
+            try
+            {
+                var settings = new SerializedObject(catalog);
+                settings.FindProperty("_previewAllInEditor").boolValue = true;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                var inventory = new InventoryService(catalog);
+                foreach (var item in catalog.Items.Where(i => i.UnlockType != UnlockType.Default))
+                {
+                    Assert.That(inventory.IsOwned(item.ItemId), Is.True, item.ItemId);
+                    if (item.AllowedSlots.Count == 0) { continue; }
+                    Assert.That(inventory.TryEquip(item.ItemId, item.AllowedSlots[0]),
+                        Is.EqualTo(InventoryOperationResult.Success), item.ItemId);
+                }
+                var snapshot = inventory.CaptureSnapshot();
+                Assert.That(snapshot.OwnedItemIds, Is.Empty);
+                Assert.That(snapshot.Equipment, Is.Empty);
+                settings.FindProperty("_previewAllInEditor").boolValue = false;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                var restored = new InventoryService(catalog, snapshot);
+                Assert.That(restored.IsOwned("emote_salt_throw"), Is.False);
+                Assert.That(restored.IsOwned("effect_gold_rain"), Is.False);
+            }
+            finally { Object.DestroyImmediate(catalog); }
+        }
+
+        [Test]
+        public void CommonItems_AreStarterOrCoinOnlyInInventoryAndExcludedFromEggs()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(
+                "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatSkinCatalog.asset");
+            foreach (var item in catalog.Items.Where(x => x.Rarity == ItemRarity.Common && x.UnlockType != UnlockType.Default))
+            {
+                Assert.That(item.UnlockType, Is.EqualTo(UnlockType.Coins), item.ItemId);
+                Assert.That(item.Price, Is.Positive, item.ItemId);
+            }
+
+            var eggs = AssetDatabase.LoadAssetAtPath<PawArena.Gameplay.Eggs.EggCatalog>(
+                "Assets/_Project/Resources/EggCatalog.asset");
+            foreach (var egg in eggs.Eggs)
+            foreach (var tier in egg.Tiers)
+            {
+                Assert.That(tier.RarityPools.Sum(pool => pool.ChanceBasisPoints), Is.EqualTo(10000), egg.EggId);
+                foreach (var pool in tier.RarityPools)
+                {
+                    Assert.That(pool.Rarity, Is.Not.EqualTo(ItemRarity.Common), egg.EggId);
+                    foreach (var id in pool.ItemIds)
+                    {
+                        Assert.That(catalog.TryGet(id, out var item), Is.True, id);
+                        Assert.That(item.Rarity, Is.EqualTo(pool.Rarity), id);
+                        Assert.That(item.Category, Is.EqualTo(egg.RewardCategory), id);
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void SocialItems_CoinPricesAndEggRewardsMatchInventory()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(
+                "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatSkinCatalog.asset");
+            var eggs = AssetDatabase.LoadAssetAtPath<PawArena.Gameplay.Eggs.EggCatalog>(
+                "Assets/_Project/Resources/EggCatalog.asset");
+            Assert.That(eggs.TryGet("emote-egg", out var egg), Is.True);
+            var pools = egg.Tiers.Single().RarityPools;
+            Assert.That(pools.Sum(pool => pool.ChanceBasisPoints), Is.EqualTo(10000));
+            var social = catalog.Items.Where(item => item.Category is ItemCategory.Emote or ItemCategory.Effect);
+            foreach (var item in social)
+            {
+                if (item.UnlockType == UnlockType.Coins)
+                {
+                    Assert.That(item.Price, Is.Positive, item.ItemId);
+                }
+                else if (item.UnlockType == UnlockType.Egg)
+                {
+                    Assert.That(pools.Any(pool => pool.Rarity == item.Rarity && pool.ChanceBasisPoints > 0 &&
+                        pool.ItemIds.Contains(item.ItemId)), Is.True, item.ItemId);
+                }
+            }
+        }
+
+        [Test]
+        public void EmoteMotion_SamplesEveryPoseAndStaysWithinTheAuthoredLimits()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(
+                "Assets/_Project/ScriptableObjects/Inventory/CatSkins/CatSkinCatalog.asset");
+            foreach (var entry in catalog.Items.Where(x => x.Category == ItemCategory.Emote))
+            {
+                Assert.That(catalog.TryGetDefinition(entry.ItemId, out var item), Is.True);
+                var emote = (EmoteDefinition)item;
+                var poses = emote.Poses;
+                Assert.That(poses.Length, Is.GreaterThanOrEqualTo(3), entry.ItemId);
+                Assert.That(poses[0].Time, Is.Zero);
+                Assert.That(poses[^1].Time, Is.EqualTo(1f));
+                Assert.That(emote.Sample(-.1f).Left, Is.EqualTo(poses[0].Left));
+                Assert.That(emote.Sample(1.1f).Right, Is.EqualTo(poses[^1].Right));
+                for (int i = 1; i < poses.Length; i++)
+                {
+                    var a = poses[i - 1];
+                    var b = poses[i];
+                    Assert.That(b.Time, Is.GreaterThan(a.Time), entry.ItemId);
+                    var end = emote.Sample(b.Time);
+                    Assert.That(Vector3.Distance(end.Left, b.Left) + Vector3.Distance(end.Right, b.Right),
+                        Is.LessThan(.001f), entry.ItemId);
+                    for (int j = 1; j < 10; j++)
+                    {
+                        var sample = emote.Sample(Mathf.Lerp(a.Time, b.Time, j * .1f));
+                        CheckBetween(a.Left, b.Left, sample.Left);
+                        CheckBetween(a.Right, b.Right, sample.Right);
+                        CheckBetween(a.Chest, b.Chest, sample.Chest);
+                        CheckBetween(a.Head, b.Head, sample.Head);
+                        CheckBetween(a.Knees, b.Knees, sample.Knees);
+                    }
+                }
+            }
+
+            static void CheckBetween(Vector3 a, Vector3 b, Vector3 value)
+            {
+                for (int axis = 0; axis < 3; axis++)
+                {
+                    Assert.That(value[axis], Is.InRange(Mathf.Min(a[axis], b[axis]) - .001f,
+                        Mathf.Max(a[axis], b[axis]) + .001f));
+                }
+            }
+        }
+
         // Collision callbacks require Play Mode. Step a local scene so no controller,
         // camera or default-world physics can move the actors between assertions.
         [UnityTest] public IEnumerator Playable_MovementAndContactCombat()
@@ -474,16 +681,58 @@ namespace PawArena.Editor.PhysicsFirst.Tests
             b.Respawn();
             Assert.That(a.Held, Is.Null);
             Assert.That(rig.Simulation.ActiveGripCount, Is.Zero);
+            ResetPair(.85f);
+            combat.SetGrabHeld(true);
+            combat.SetLiftHeld(true);
+            Tick(1.35f);
+            Assert.That(a.Held, Is.EqualTo(b));
+            defender.SetAbilitiesEnabled(true);
+            defender.TryRequestAbility(CatCombatAbility.Hiss);
+            defender.Step(dt);
+            defender.Step(.12f);
+            Assert.That(a.Held, Is.EqualTo(b));
+            defender.Step(.1f);
+            Assert.That(rig.ActiveGripCount, Is.Zero);
+            Assert.That(b.Holder, Is.Null);
+            defender.Step(.3f);
+            Tick(.25f);
+            Assert.That(b.Holder, Is.Null, "Hiss must prevent immediate re-grab.");
             ResetPair(1.7f);
             combat.SetAbilitiesEnabled(true);
-            combat.TryRequestAbility(CatCombatAbility.Dash);
+            Assert.That(combat.TryRequestAbility(CatCombatAbility.NineLives), Is.False);
+            Assert.That(combat.TryRequestAbility(CatCombatAbility.Hiss), Is.True);
+            Tick(.05f);
+            Assert.That(combat.SelectedCooldown, Is.Zero, "No holder, no cooldown.");
+            Assert.That(combat.TryRequestAbility(CatCombatAbility.Dash), Is.True);
             Tick(.4f);
-            Assert.That(b.Health, Is.EqualTo(b.Settings.MaxHealth - 18));
+            Assert.That(b.Health, Is.EqualTo(b.Settings.MaxHealth), "Dash is movement only.");
             Assert.That(combat.TryRequestAbility(CatCombatAbility.Dash), Is.False);
+            ResetPair(12);
+            a.Motor.SubmitFacing(Vector3.forward);
+            a.Motor.Submit(Vector3.right, false);
+            var origin = a.Body.position;
+            combat.TryRequestAbility(CatCombatAbility.Dash);
+            Tick(.5f);
+            Assert.That(a.Body.position.x - origin.x, Is.InRange(1.35f, 2.2f));
+            Assert.That(Vector3.Dot(a.Body.rotation * Vector3.forward, Vector3.forward), Is.GreaterThan(.8f));
+            ResetPair(12);
+            combat.TryRequestAbility(CatCombatAbility.Anchor);
+            Tick(.45f);
+            Assert.That(a.KnockbackMultiplier, Is.EqualTo(.35f));
+            Assert.That(a.MovementMultiplier, Is.EqualTo(.55f));
+            a.Motor.Submit(Vector3.zero, true);
+            Tick(.28f);
+            Assert.That(a.Anchored, Is.False);
+            ResetPair(12);
+            combat.TryRequestAbility(CatCombatAbility.Catnip);
+            Tick(.4f);
+            Assert.That(a.Motor.SpeedMultiplier, Is.EqualTo(1.2f).Within(.01f));
+            Tick(2.8f);
+            Assert.That(a.Motor.SpeedMultiplier, Is.EqualTo(1));
             ResetPair(1.8f);
             combat.TryRequestAbility(CatCombatAbility.Pounce);
             Tick(2);
-            Assert.That(b.Health, Is.EqualTo(b.Settings.MaxHealth - 32));
+            Assert.That(b.Health, Is.EqualTo(b.Settings.MaxHealth - 12));
             ResetPair(2);
             var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
             SceneManager.MoveGameObjectToScene(wall, scene);
@@ -501,7 +750,71 @@ namespace PawArena.Editor.PhysicsFirst.Tests
             ResetPair(2);
             combat.TryRequestAbility(CatCombatAbility.Stomp);
             Tick(1);
-            Assert.That(b.Health, Is.EqualTo(b.Settings.MaxHealth - 28));
+            Assert.That(b.Health, Is.InRange(b.Settings.MaxHealth - 8, b.Settings.MaxHealth - .01f));
+            ResetPair(3.5f);
+            combat.TryRequestAbility(CatCombatAbility.SharkAttack);
+            Tick(1.5f);
+            Assert.That(b.Health, Is.EqualTo(b.Settings.MaxHealth - a.Settings.SharkAttack.Damage));
+
+            ResetPair(2.4f);
+            combat.TryRequestAbility(CatCombatAbility.WindShurikens);
+            Tick(1.5f);
+            Assert.That(b.Health, Is.InRange(b.Settings.MaxHealth - 2 * a.Settings.WindShurikens.Damage,
+                b.Settings.MaxHealth - a.Settings.WindShurikens.Damage));
+
+            ResetPair(4);
+            combat.TryRequestAbility(CatCombatAbility.Hairball);
+            Tick(1.5f);
+            Assert.That(b.MovementMultiplier, Is.EqualTo(a.Settings.Hairball.SpeedScale));
+            Tick(4.5f);
+            Assert.That(b.MovementMultiplier, Is.EqualTo(1));
+
+            ResetPair(12);
+            combat.TryRequestAbility(CatCombatAbility.FluffUp);
+            Tick(1);
+            Assert.That(a.FluffReady, Is.True);
+            combat.RequestAttack();
+            Tick(.5f);
+            Assert.That(a.FluffReady, Is.False, "A miss spends the boost.");
+
+            ResetPair(12);
+            Assert.That(a.ReceiveHit(b, a.Health, Vector3.zero), Is.True);
+            Tick(.55f);
+            Assert.That(combat.TryRequestAbility(CatCombatAbility.NineLives), Is.True);
+            Tick(.1f);
+            Assert.That(a.Health, Is.EqualTo(a.Settings.NineLives.Health));
+            Assert.That(a.ReceiveHit(b, 5, Vector3.zero), Is.False);
+            Tick(2);
+            Assert.That(rig.Fallen, Is.False);
+            ResetPair(12);
+            a.ReceiveHit(b, a.Health, Vector3.zero);
+            Assert.That(combat.TryRequestAbility(CatCombatAbility.NineLives), Is.False, "Respawn must not restore the round charge.");
+            combat.SetAbilitiesEnabled(false);
+            combat.SetAbilitiesEnabled(true);
+            Assert.That(combat.ReviveSpent, Is.False);
+
+            combat.EnableLobbyAbilityTest();
+            foreach (var skill in new[] { CatCombatAbility.Dash, CatCombatAbility.Pounce })
+            {
+                ResetPair(12);
+                a.Motor.SubmitFacing(Vector3.forward);
+                var start = a.Body.position;
+                combat.TryRequestAbility(skill);
+                Tick(1.6f);
+                Assert.That(combat.SelectedCooldown, Is.Zero);
+                Assert.That(a.Body.position.z - start.z, Is.GreaterThan(((TravelAbilityTuning)a.Settings.Ability(skill)).Range));
+                Assert.That(rig.Fallen, Is.False);
+            }
+            ResetPair(12);
+            combat.TryRequestAbility(CatCombatAbility.FluffUp);
+            Tick(1.1f);
+            effects.SendMessage("LateUpdate");
+            var pool = effects.transform.Find("CombatEffects");
+            Assert.That(pool.GetComponent<MeshFilter>().sharedMesh.vertexCount, Is.GreaterThan(0));
+            Assert.That(pool.GetComponent<Collider>(), Is.Null);
+            Assert.That(pool.GetComponent<MeshRenderer>().enabled, Is.True);
+            combat.ResetForRespawn();
+            Assert.That(pool.GetComponent<MeshRenderer>().enabled, Is.False);
             yield return new ExitPlayMode();
 
             void FireProjectile()

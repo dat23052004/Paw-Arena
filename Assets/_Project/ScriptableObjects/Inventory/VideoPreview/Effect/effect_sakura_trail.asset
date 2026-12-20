@@ -9,16 +9,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a3efcf0e2c28da4aaf611620634f6f1, type: 3}
   m_Name: effect_sakura_trail
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EffectDefinition
   _itemId: effect_sakura_trail
   _displayName: Sakura Trail
-  _description: Sakura Trail inventory preview reconstructed from the reference video.
+  _description: Leave a scatter of drifting cherry blossoms.
   _category: 3
   _rarity: 2
   _unlockType: 1
   _price: 5000
   _icon: {fileID: 21300000, guid: e414bc613136cd949883b4145d0f6780, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 8
+    _index: 0
+  _triggerType: 5
+  Style: 24
+  Duration: 1.65
+  Size: 1
+  Primary: {r: 1, g: 0.196, b: 0.522, a: 1}
+  Highlight: {r: 1, g: 0.91, b: 0.937, a: 1}
+  Media:
+    Sound: {fileID: 0}
+    Volume: 0.16
+    Preview: {fileID: 2800000, guid: c6daf667372e6550e6b41e4a29ef5328, type: 3}
+    PreviewSeconds: 2.4
+  _previewForTesting: 0

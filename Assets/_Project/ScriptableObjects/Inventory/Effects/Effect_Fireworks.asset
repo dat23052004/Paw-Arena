@@ -25,3 +25,14 @@ MonoBehaviour:
   - _type: 3
     _index: 0
   _triggerType: 0
+  Style: 1
+  Duration: 2.3
+  Size: 1
+  Primary: {r: 0.29, g: 0.16, b: 1, a: 1}
+  Highlight: {r: 1, g: 0.59, b: 0.04, a: 1}
+  Media:
+    Sound: {fileID: 8300000, guid: cf5c90a90217576d89dbdc522d968858, type: 3}
+    Volume: 0.34
+    Preview: {fileID: 2800000, guid: 8201bcae24cb3f816754c751895df455, type: 3}
+    PreviewSeconds: 2.65
+  _previewForTesting: 0

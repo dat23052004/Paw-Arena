@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ba3482a716c2dc1c471e9e710a46ba3, type: 3}
+  m_Name: NineLives
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.NineLivesTuning
+  Cooldown: 25
+  CastSeconds: 1.2
+  Effects:
+    Count: 10
+    Tint: {r: 1, g: 0.24, b: 0.45, a: 1}
+    Size: {x: 0.08, y: 0.32, z: 0.08}
+    Life: 0.6
+    FadeSeconds: 0.11111111
+    Arc: 360
+    Height: 0
+    Radius: 0.32
+    Speed: 0.75
+    Rise: 2.3
+    RiseVariation: 0
+    PitchDegrees: 0
+    SpinStep: 0
+    Sound: {fileID: 8300000, guid: e55f53b20dee82f3e19b5371bb76777c, type: 3}
+    Volume: 0.36
+    SpatialBlend: 0.85
+    Near: 3
+    Far: 16
+    TintEnd: {r: 1, g: 0.9, b: 0.32, a: 1}
+  ArmDrive: 0.45
+  ArmFadeStart: 0.8
+  HeadCounter: 0.65
+  LegFlex: 0.5
+  LegSpread: 3
+  FadeOut: 0.14
+  OncePerRound: 1
+  Health: 50
+  ImmunitySeconds: 0.6
+  BlendIn: 0.24
+  Lean: 18
+  Shoulder: 58
+  Spread: 30
+  Elbow: 24
+  Knee: 48
+  Presentation:
+    Motion: 1
+    FollowThrough: 1
+    Enabled: 1
+    Primary: {r: 1, g: 0.24, b: 0.45, a: 1}
+    Highlight: {r: 1, g: 0.9, b: 0.32, a: 1}
+    Scale: 1
+    Stroke: 1
+    BurstSeconds: 1.16
+    Spin: 1
+    Opacity: 1

@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
   _itemId: fur_geode
   _displayName: Geode
-  _description: Legendary obsidian fur with amethyst and emerald crystal formations.
+  _description: A crystal heart beneath stone.
   _category: 1
   _rarity: 3
   _unlockType: 5
   _price: 0
-  _icon: {fileID: 21300000, guid: 659b63b9aa93e6448a3e7561183cadd4, type: 3}
+  _icon: {fileID: 21300000, guid: 5e4301a8d616d3dee08307d039a4959a, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 1
     _index: 0
-  _unlockForTesting: 1
-  _compatibleMesh: {fileID: -4818945162956550824, guid: 2a27e938618e9514d8d0f5bdd9871e66, type: 3}
+  _unlockForTesting: 0
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
   _coatReference:
-    m_AssetGUID: ab8eb4ecacce9004c8aa78c2451e827b
+    m_AssetGUID: 2d49194d61f1b6c4697a68faf5222e58
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
@@ -38,19 +38,21 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
-  _thumbnail: {fileID: 2800000, guid: e9d50c9aa53e92b4ba85a4c1ad425cde, type: 3}
+  _thumbnail: {fileID: 2800000, guid: 5e4301a8d616d3dee08307d039a4959a, type: 3}
   _wearDefaultOutfit: 0
-  _detailMesh: {fileID: 4300000, guid: 29ddcc0dfb735dc4991d35fd795dcd93, type: 2}
-  _detailMaterial: {fileID: 2100000, guid: bfc6e7da5b97b394c93916bbd1aa70cb, type: 2}
+  _detailMesh: {fileID: 4300000, guid: 647f05431eba6804db0b9824f3744d45, type: 2}
+  _detailMaterial: {fileID: 2100000, guid: 39bd3a126f25e3a4bb68d443395a0cdb, type: 2}
   _detailBoneNames:
   - Root
   - Hips
   - Spine
   - Chest
   - Head
+  - LeftClavicle
   - LeftUpperArm
   - LeftLowerArm
   - LeftHand
+  - RightClavicle
   - RightUpperArm
   - RightLowerArm
   - RightHand

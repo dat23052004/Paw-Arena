@@ -9,16 +9,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a3efcf0e2c28da4aaf611620634f6f1, type: 3}
   m_Name: effect_shattered
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EffectDefinition
   _itemId: effect_shattered
   _displayName: Shattered
-  _description: Shattered inventory preview reconstructed from the reference video.
+  _description: A frozen star fractures into spinning ice shards.
   _category: 3
   _rarity: 3
   _unlockType: 3
   _price: 0
   _icon: {fileID: 21300000, guid: cb6a5c8fbdb9b014dbb49b0a2cbd7884, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 6
+    _index: 0
+  _triggerType: 3
+  Style: 17
+  Duration: 1.34
+  Size: 1
+  Primary: {r: 0.039, g: 0.533, b: 0.965, a: 1}
+  Highlight: {r: 0.612, g: 1, b: 0.996, a: 1}
+  Media:
+    Sound: {fileID: 8300000, guid: 6003eb68963ac849e764901d6705a857, type: 3}
+    Volume: 0.23
+    Preview: {fileID: 2800000, guid: bb68632b780e3993a93f6f6e5f302f75, type: 3}
+    PreviewSeconds: 1.66
+  _previewForTesting: 0

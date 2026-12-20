@@ -24,53 +24,7 @@ namespace PawArena.Editor.UI
 
         private static readonly ItemSpec[] Specs =
         {
-            // Furs: 45 entries visible in the reference video.
-            Fur("ginger", "Ginger", ItemRarity.Common),
-            Fur("grey", "Grey", ItemRarity.Common),
-            Fur("black", "Black", ItemRarity.Common),
-            Fur("tuxedo", "Tuxedo", ItemRarity.Common),
-            Fur("white", "White", ItemRarity.Common),
-            Fur("candy_corn", "Candy Corn", ItemRarity.Rare),
-            Fur("wraith", "Wraith", ItemRarity.Rare),
-            Fur("mummy", "Mummy", ItemRarity.Rare),
-            Fur("pumpkin", "Pumpkin", ItemRarity.Rare),
-            Fur("roswell_grey", "Roswell Grey", ItemRarity.Rare),
-            Fur("scarecrow", "Scarecrow", ItemRarity.Rare),
-            Fur("tiger", "Tiger", ItemRarity.Common),
-            Fur("cosmic_jelly", "Cosmic Jelly", ItemRarity.Epic),
-            Fur("harlequin", "Harlequin", ItemRarity.Rare),
-            Fur("hellfire", "Hellfire", ItemRarity.Epic),
-            Fur("hazmat", "Hazmat", ItemRarity.Rare),
-            Fur("hologram", "Hologram", ItemRarity.Epic),
-            Fur("vampire", "Vampire", ItemRarity.Epic),
-            Fur("geode", "Geode", ItemRarity.Legendary),
-            Fur("tentacat", "Tentacat", ItemRarity.Epic),
-            Fur("rainbow", "Rainbow", ItemRarity.Epic),
-            Fur("galaxy_emperor", "Galaxy Emperor", ItemRarity.Legendary),
-            Fur("calico", "Calico", ItemRarity.Common),
-            Fur("russian_blue", "Russian Blue", ItemRarity.Common),
-            Fur("siamese", "Siamese", ItemRarity.Common),
-            Fur("ninja", "Ninja", ItemRarity.Rare),
-            Fur("plasma", "Plasma", ItemRarity.Epic),
-            Fur("gold", "Gold", ItemRarity.Legendary),
-            Fur("skeleton", "Skeleton", ItemRarity.Epic),
-            Fur("snow_leopard", "Snow Leopard", ItemRarity.Rare),
-            Fur("cathulhu", "Cathulhu", ItemRarity.Legendary),
-            Fur("death_moth", "Death Moth", ItemRarity.Legendary),
-            Fur("grave_warlock", "Grave Warlock", ItemRarity.Mythic),
-            Fur("meowdusa", "Meowdusa", ItemRarity.Mythic),
-            Fur("oni_ronin", "Oni Ronin", ItemRarity.Mythic),
-            Fur("porcelain", "Porcelain", ItemRarity.Mythic),
-            Fur("voltage", "Voltage", ItemRarity.Legendary),
-            Fur("galaxy", "Galaxy", ItemRarity.Legendary),
-            Fur("apothecat", "Apothecat", ItemRarity.Mythic),
-            Fur("fairy_queen", "Fairy Queen", ItemRarity.Mythic),
-            Fur("hyper_rainbow", "Hyper Rainbow", ItemRarity.Mythic),
-            Fur("toxic_tabby", "Toxic Tabby", ItemRarity.Legendary),
-            Fur("wendigo", "Wendigo", ItemRarity.Mythic),
-            Fur("wild_card", "Wild Card", ItemRarity.Mythic),
-            Fur("glitch", "Glitch", ItemRarity.Mythic),
-
+            // R06 furs own their rendered icons and equip slots in CatSkinLibrary.
             // Abilities: 16 entries visible in the reference video.
             Ability("dash", "Dash", ItemRarity.Common, UnlockType.Default),
             Ability("nine_lives", "Nine Lives", ItemRarity.Common, UnlockType.Default),
@@ -126,7 +80,7 @@ namespace PawArena.Editor.UI
             Effect("rainbow_burst", "Rainbow Burst", ItemRarity.Mythic, UnlockType.Pack),
             Effect("rainbow_trail", "Rainbow Trail", ItemRarity.Mythic, UnlockType.Pack),
 
-            // Emotes: ten named entries plus five obscured bottom-row previews.
+            // Keep the five preview IDs stable when their display names change.
             Emote("wave", "Wave", ItemRarity.Common, UnlockType.Default),
             Emote("stretch", "Stretch", ItemRarity.Common, UnlockType.Default),
             Emote("loaf", "Loaf", ItemRarity.Common, UnlockType.Default),
@@ -142,11 +96,11 @@ namespace PawArena.Editor.UI
             Emote("tea_ceremony", "Tea Ceremony", ItemRarity.Rare, UnlockType.Coins, 2000),
             Emote("bumper_cart", "Bumper Cart", ItemRarity.Epic, UnlockType.Egg),
             Emote("fish_shred", "Fish Shred", ItemRarity.Legendary, UnlockType.Pack),
-            EmotePreview(11, UnlockType.Egg),
-            EmotePreview(12, UnlockType.Egg),
-            EmotePreview(13, UnlockType.Coins, 5000),
-            EmotePreview(14, UnlockType.Coins, 5000),
-            EmotePreview(15, UnlockType.Coins, 5000)
+            EmotePreview(11, "Box Peek", UnlockType.Egg),
+            EmotePreview(12, "Super Cat", UnlockType.Egg),
+            EmotePreview(13, "Wave Rider", UnlockType.Coins, 5000),
+            EmotePreview(14, "Box Surprise", UnlockType.Coins, 5000),
+            EmotePreview(15, "Flying Leap", UnlockType.Coins, 5000)
         };
 
         /// <summary>Runs the complete import from the Unity menu.</summary>
@@ -435,10 +389,6 @@ namespace PawArena.Editor.UI
             AssetDatabase.CreateFolder(parent, name);
         }
 
-        private static ItemSpec Fur(string id, string name, ItemRarity rarity) =>
-            new($"fur_{id}", name, ItemCategory.Fur, rarity, UnlockType.Grant, 0,
-                $"{IconRoot}/Furs/fur_{id}.png");
-
         private static ItemSpec Ability(
             string id,
             string name,
@@ -477,10 +427,10 @@ namespace PawArena.Editor.UI
                 price,
                 $"{IconRoot}/Emotes/emote_{id}.png");
 
-        private static ItemSpec EmotePreview(int index, UnlockType unlockType, long price = 0) =>
+        private static ItemSpec EmotePreview(int index, string name, UnlockType unlockType, long price = 0) =>
             new(
                 $"emote_video_preview_{index}",
-                "Locked Emote",
+                name,
                 ItemCategory.Emote,
                 index >= 13 ? ItemRarity.Epic : ItemRarity.Rare,
                 unlockType,

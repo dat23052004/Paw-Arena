@@ -23,9 +23,12 @@ namespace PawArena.Gameplay.Combat
         private float _phaseRemaining;
         private float _hitImmunity;
         private float _anchorRemaining;
-        private float _catnipRemaining;
+        private float _catnipRemaining, _catnipBlend, _anchorAirTime;
+        private uint _anchorJumps;
+        public bool Anchored => _anchorRemaining > 0;
+        public float CatnipBlend => _catnipBlend;
         private float _fluffRemaining;
-        private float _slipRemaining;
+        private float _slipRemaining, _slipScale;
         private float _struggleAge, _escapeGrace;
         private Vector2Int _lastStruggle;
         private CatCombatant _escapedFrom;
@@ -41,6 +44,7 @@ namespace PawArena.Gameplay.Combat
         public bool AwaitingThrowImpact => _thrower != null && _throwRemaining > 0;
 
         public static IReadOnlyList<CatCombatant> Active => ActiveCombatants;
+        public CatCosmetics Cosmetics { get; internal set; }
         public CatCombatSettings Settings => _settings;
         public CatLocomotion Motor => _motor;
         public Rigidbody Body => _body;
@@ -58,9 +62,17 @@ namespace PawArena.Gameplay.Combat
             CatCombatPhase.Holding or CatCombatPhase.Lifting or CatCombatPhase.Carrying;
         public bool CanTurn => Phase is CatCombatPhase.Free or CatCombatPhase.Punch or CatCombatPhase.Grab or
             CatCombatPhase.Holding or CatCombatPhase.Lifting or CatCombatPhase.Carrying or CatCombatPhase.Throwing;
-        public float DamageMultiplier => _fluffRemaining > 0 ? 1.6f : 1;
-        public float KnockbackMultiplier => _anchorRemaining > 0 ? .2f : 1;
-        public float MovementMultiplier => _anchorRemaining > 0 ? .4f : _catnipRemaining > 0 ? 1.45f : _slipRemaining > 0 ? .55f : 1;
+        public bool FluffReady => _fluffRemaining > 0;
+        public float AnchorRemaining => _anchorRemaining;
+        internal float ConsumePunchScale()
+        {
+            if (!FluffReady) { return 1; }
+            _fluffRemaining = 0;
+            return _settings.FluffUp.PunchMultiplier;
+        }
+        public float KnockbackMultiplier => Anchored ? _settings.Anchor.KnockbackScale : 1;
+        public float MovementMultiplier => (Anchored ? _settings.Anchor.SpeedScale : 1 + _settings.Catnip.SpeedBonus * _catnipBlend) *
+            (_slipRemaining > 0 ? _slipScale : 1);
         /// <summary>Gets the most recent combatant that successfully hit or grabbed this actor.</summary>
         public CatCombatant LastAttacker => _lastAttacker;
         /// <summary>Gets the unscaled timestamp of the most recent accepted attack.</summary>
@@ -117,8 +129,19 @@ namespace PawArena.Gameplay.Combat
             if (!_initialized || !float.IsFinite(delta) || delta <= 0) { return; }
             _throwRemaining = Mathf.Max(0, _throwRemaining - delta);
             _hitImmunity = Mathf.Max(0, _hitImmunity - delta);
+            if (Anchored)
+            {
+                _anchorAirTime = _motor.Grounded ? 0 : _anchorAirTime + delta;
+                if (_anchorAirTime > _settings.Anchor.AirGrace || _motor.PhysicalActor.AcceptedJumps != _anchorJumps ||
+                    Phase == CatCombatPhase.Carried || _motor.PhysicalActor.Fallen) { _anchorRemaining = 0; }
+            }
             _anchorRemaining = Mathf.Max(0, _anchorRemaining - delta);
             _catnipRemaining = Mathf.Max(0, _catnipRemaining - delta);
+            if (_catnipRemaining > 0 || _catnipBlend > 0)
+            {
+                float ramp = Mathf.Max(.001f, _settings.Catnip.RampSeconds);
+                _catnipBlend = Mathf.MoveTowards(_catnipBlend, Mathf.Clamp01(_catnipRemaining / ramp), delta / ramp);
+            }
             _fluffRemaining = Mathf.Max(0, _fluffRemaining - delta);
             _slipRemaining = Mathf.Max(0, _slipRemaining - delta);
             if (_escapeGrace > 0)
@@ -184,6 +207,8 @@ namespace PawArena.Gameplay.Combat
                 KnockedOut?.Invoke(this);
             }
             else { SetPhase(CatCombatPhase.HitStun, _settings.HitStunSeconds); }
+            if (attacker != null && attacker != this && damage > 0)
+            { attacker.Cosmetics?.ShowHit(this); }
             HitReceived?.Invoke(attacker, this);
             Changed?.Invoke(this);
             return true;
@@ -206,8 +231,14 @@ namespace PawArena.Gameplay.Combat
             _struggleAge = 0;
             StruggleCount++;
             if (StruggleCount < _settings.StrugglePresses) { return; }
+            EscapeGrip();
+        }
+
+        internal void EscapeGrip(float? grace = null)
+        {
+            if (Holder == null) { return; }
             _escapedFrom = Holder;
-            _escapeGrace = _settings.EscapeGraceSeconds;
+            _escapeGrace = grace ?? _settings.EscapeGraceSeconds;
             Holder.ReleaseHeld(Vector3.zero);
         }
 
@@ -285,7 +316,11 @@ namespace PawArena.Gameplay.Combat
         {
             switch (ability)
             {
-                case CatCombatAbility.Anchor: _anchorRemaining = Mathf.Max(_anchorRemaining, duration); break;
+                case CatCombatAbility.Anchor:
+                    _anchorAirTime = 0;
+                    _anchorJumps = _motor.PhysicalActor.AcceptedJumps;
+                    _anchorRemaining = Mathf.Max(_anchorRemaining, duration);
+                    break;
                 case CatCombatAbility.Catnip: _catnipRemaining = Mathf.Max(_catnipRemaining, duration); break;
                 case CatCombatAbility.FluffUp: _fluffRemaining = Mathf.Max(_fluffRemaining, duration); break;
             }
@@ -296,8 +331,9 @@ namespace PawArena.Gameplay.Combat
         public void ApplySlip(float duration) => ApplySlip(null, duration);
 
         /// <summary>Applies temporary traction loss and remembers its source for ring-out credit.</summary>
-        public void ApplySlip(CatCombatant attacker, float duration)
+        public void ApplySlip(CatCombatant attacker, float duration, float speedScale = .55f)
         {
+            _slipScale = speedScale;
             RecordAttacker(attacker);
             _slipRemaining = Mathf.Max(_slipRemaining, duration);
         }
@@ -305,9 +341,10 @@ namespace PawArena.Gameplay.Combat
         /// <summary>Nine Lives immediately restores an incapacitated combatant.</summary>
         public bool ReviveFromNineLives()
         {
-            if (!IsKnockedOut) { return false; }
-            Health = _settings.MaxHealth * .5f;
-            _hitImmunity = 1.2f;
+            if (!IsKnockedOut || !_motor.PhysicalActor.HasRecoveryFloor || Body.position.y < _settings.RingOutY)
+            { return false; }
+            Health = Mathf.Clamp(_settings.NineLives.Health, 1, _settings.MaxHealth);
+            _hitImmunity = _settings.NineLives.ImmunitySeconds;
             SetPhase(CatCombatPhase.Ability);
             return true;
         }
@@ -319,7 +356,7 @@ namespace PawArena.Gameplay.Combat
             ReleaseHeld(Vector3.zero);
             Health = _settings.MaxHealth;
             _hitImmunity = 1;
-            _anchorRemaining = _catnipRemaining = _fluffRemaining = _slipRemaining = 0;
+            _anchorRemaining = _catnipRemaining = _fluffRemaining = _slipRemaining = _catnipBlend = 0;
             _escapeGrace = 0;
             _escapedFrom = null;
             ResetStruggle();

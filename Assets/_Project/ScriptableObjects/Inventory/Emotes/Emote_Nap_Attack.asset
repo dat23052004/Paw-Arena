@@ -9,12 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fd46e4baef5263bad7f064b0e53e54d, type: 3}
   m_Name: Emote_Nap_Attack
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EmoteDefinition
   _itemId: emote_nap_attack
   _displayName: Nap Attack
-  _description: Take a well-earned rest.
+  _description: Curl up for a standing catnap.
   _category: 4
   _rarity: 1
   _unlockType: 2
@@ -24,3 +24,81 @@ MonoBehaviour:
   _allowedSlots:
   - _type: 9
     _index: 0
+  Gesture: 3
+  ArmDrive: 0.52
+  Amplitude: 1
+  BlendSeconds: 0.22
+  Poses:
+  - Time: 0
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.11
+    Left: {x: 31, y: 62, z: 7}
+    Right: {x: 53, y: 68, z: 2}
+    Chest: {x: 5, y: 9, z: 6}
+    Head: {x: 13, y: 10, z: 14}
+    Knees: {x: 6, y: 9}
+  - Time: 0.22
+    Left: {x: 61, y: 79, z: 0}
+    Right: {x: 72, y: 90, z: -6}
+    Chest: {x: -6, y: 1, z: -1}
+    Head: {x: -13, y: -4, z: 7}
+    Knees: {x: 2, y: 1}
+  - Time: 0.34
+    Left: {x: 46, y: 97, z: -16}
+    Right: {x: 55, y: 105, z: -6}
+    Chest: {x: 11, y: -10, z: 12}
+    Head: {x: 20, y: -9, z: 23}
+    Knees: {x: 14, y: 11}
+  - Time: 0.465
+    Left: {x: 43, y: 98, z: -11}
+    Right: {x: 54, y: 102, z: -10}
+    Chest: {x: 6, y: -8, z: 9}
+    Head: {x: 12, y: -7, z: 17}
+    Knees: {x: 8, y: 9}
+  - Time: 0.61
+    Left: {x: 39, y: 108, z: -13}
+    Right: {x: 50, y: 106, z: -9}
+    Chest: {x: 14, y: -8, z: 13}
+    Head: {x: 24, y: -9, z: 24}
+    Knees: {x: 19, y: 14}
+  - Time: 0.728
+    Left: {x: 34, y: 105, z: -18}
+    Right: {x: 44, y: 101, z: -8}
+    Chest: {x: 16, y: -11, z: 11}
+    Head: {x: 25, y: -7, z: 25}
+    Knees: {x: 21, y: 15}
+  - Time: 0.8
+    Left: {x: 89, y: 28, z: 57}
+    Right: {x: 102, y: 23, z: 54}
+    Chest: {x: -8, y: 9, z: -7}
+    Head: {x: -16, y: 13, z: -15}
+    Knees: {x: 1, y: 2}
+  - Time: 0.878
+    Left: {x: 24, y: 52, z: 26}
+    Right: {x: 39, y: 49, z: 32}
+    Chest: {x: 6, y: 12, z: -3}
+    Head: {x: 8, y: 15, z: -9}
+    Knees: {x: 10, y: 8}
+  - Time: 1
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  TailMotion: 1
+  PawTrail: 0.28
+  FollowThrough: 0.046
+  Duration: 3.2
+  Size: 1
+  Primary: {r: 0.24, g: 0.14, b: 0.83, a: 1}
+  Highlight: {r: 0.75, g: 0.86, b: 1, a: 1}
+  Media:
+    Sound: {fileID: 0}
+    Volume: 0.36
+    Preview: {fileID: 2800000, guid: 7a2b90e9a279bc7d230932db667a7ad4, type: 3}
+    PreviewSeconds: 3.52
+  _previewForTesting: 0

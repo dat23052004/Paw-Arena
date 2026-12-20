@@ -1,5 +1,6 @@
 using PawArena.Core.Inventory;
 using UnityEngine;
+using PawArena.Gameplay.Combat;
 
 namespace PawArena.Gameplay.Inventory
 {
@@ -10,20 +11,21 @@ namespace PawArena.Gameplay.Inventory
     public sealed class AbilityDefinition : ItemDefinition
     {
         [Header("Ability")]
-        [SerializeField, Min(0f)] private float _cooldownSeconds = 1f;
-        [SerializeField, Min(0f)] private float _durationSeconds = 0f;
+        [SerializeField] private CatCombatSettings _combat;
+        public CatAbilityTuning Tuning => _combat != null && AbilityRoster.TryResolve(ItemId, out var skill)
+            ? _combat.Ability(skill) : null;
         [SerializeField] private AbilityTargetingMode _targetingMode = AbilityTargetingMode.Self;
         [SerializeField, Min(1)] private int _balanceVersion = 1;
 
         /// <summary>
-        /// Gets the server-authoritative cooldown duration.
+        /// Gets the shared combat cooldown duration.
         /// </summary>
-        public float CooldownSeconds => _cooldownSeconds;
+        public float CooldownSeconds => Tuning?.Cooldown ?? 0;
 
         /// <summary>
         /// Gets the configured active effect duration.
         /// </summary>
-        public float DurationSeconds => _durationSeconds;
+        public float DurationSeconds => Tuning?.Duration ?? 0;
 
         /// <summary>
         /// Gets the targeting mode.

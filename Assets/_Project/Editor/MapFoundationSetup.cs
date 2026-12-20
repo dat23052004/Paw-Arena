@@ -171,6 +171,7 @@ namespace PawArena.Editor
         private static void SaveBasePlateScene()
         {
             // Preserve lighting/settings and any non-map objects; no helpers are added to the scene.
+            if (!File.Exists(BaseScenePath)) { return; }
             var existingScene = SceneManager.GetSceneByPath(BaseScenePath);
             var openedHere = !existingScene.IsValid() || !existingScene.isLoaded;
             var scene = openedHere ? EditorSceneManager.OpenScene(BaseScenePath, OpenSceneMode.Additive) : existingScene;

@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
   _itemId: fur_ninja
   _displayName: Ninja
-  _description: Material-only cat skin. Shared mesh, UV, rig and animations.
+  _description: Dressed for silent landings.
   _category: 1
   _rarity: 4
   _unlockType: 2
   _price: 0
-  _icon: {fileID: 21300000, guid: d3e0512272080654d971a6d3fdf94dba, type: 3}
+  _icon: {fileID: 21300000, guid: ca6dfac50f638ff9c036f1838bc72901, type: 3}
   _previewPrefab: {fileID: 0}
   _allowedSlots:
   - _type: 1
     _index: 0
   _unlockForTesting: 0
-  _compatibleMesh: {fileID: -4818945162956550824, guid: 2a27e938618e9514d8d0f5bdd9871e66, type: 3}
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
   _coatReference:
-    m_AssetGUID: ce578b43e162bef44bde72cf4afc7c9c
+    m_AssetGUID: 049a43ed168b3c146acc59ac12f4adf1
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
@@ -38,10 +38,32 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
-  _thumbnail: {fileID: 2800000, guid: 2fb1a3f249d945d418d209835faba000, type: 3}
+  _thumbnail: {fileID: 2800000, guid: ca6dfac50f638ff9c036f1838bc72901, type: 3}
   _wearDefaultOutfit: 0
-  _detailMesh: {fileID: 0}
-  _detailMaterial: {fileID: 0}
-  _detailBoneNames: []
+  _detailMesh: {fileID: 4300000, guid: a24a38ad9288f6b478eff7f0edead706, type: 2}
+  _detailMaterial: {fileID: 2100000, guid: 39bd3a126f25e3a4bb68d443395a0cdb, type: 2}
+  _detailBoneNames:
+  - Root
+  - Hips
+  - Spine
+  - Chest
+  - Head
+  - LeftClavicle
+  - LeftUpperArm
+  - LeftLowerArm
+  - LeftHand
+  - RightClavicle
+  - RightUpperArm
+  - RightLowerArm
+  - RightHand
+  - LeftUpperLeg
+  - LeftLowerLeg
+  - LeftFoot
+  - RightUpperLeg
+  - RightLowerLeg
+  - RightFoot
+  - Tail_01
+  - Tail_02
+  - Tail_03
   _legacyCoat: {fileID: 0}
   _legacyEyes: {fileID: 0}

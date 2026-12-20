@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9000000000000000000000000000012, type: 3}
   m_Name: EggCatalog
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Eggs.EggCatalog
-  _catalogVersion: 1
+  _catalogVersion: 5
   _eggs:
   - _eggId: halloween-egg
     _displayName: Jester Egg
@@ -94,22 +94,123 @@ MonoBehaviour:
         _currency: 2
         _price: 79
       _rarityPools:
-      - _rarity: 0
-        _chanceBasisPoints: 8900
-        _itemIds:
-        - emote_wave
-        - emote_stretch
-        - emote_lick_paw
       - _rarity: 1
-        _chanceBasisPoints: 850
+        _chanceBasisPoints: 8900
         _itemIds:
         - emote_nap_attack
         - emote_tea_ceremony
+        - emote_video_preview_11
+        - emote_video_preview_12
+        - emote_salt_throw
+      - _rarity: 2
+        _chanceBasisPoints: 850
+        _itemIds:
+        - emote_bumper_cart
+        - emote_video_preview_13
+        - emote_video_preview_14
+        - emote_video_preview_15
       - _rarity: 3
         _chanceBasisPoints: 220
         _itemIds:
         - emote_beam
+        - emote_fish_shred
       - _rarity: 4
         _chanceBasisPoints: 30
         _itemIds:
         - emote_nine_lives
+  - _eggId: present-egg
+    _displayName: Present Egg
+    _rewardCategory: 1
+    _isLimitedTime: 1
+    _startsAtUtcIso8601: 2026-12-18T00:00:00Z
+    _endsAtUtcIso8601: 2027-01-08T00:00:00Z
+    _duplicateRefundMultiplierBasisPoints: 10000
+    _tiers:
+    - _tierId: default
+      _displayName: Present Egg
+      _order: 1
+      _requiredPreviousTierHatches: 0
+      _hatchOptions:
+      - _optionId: coins-x1
+        _quantity: 1
+        _currency: 0
+        _price: 200
+      - _optionId: premium-x1
+        _quantity: 1
+        _currency: 2
+        _price: 13
+      - _optionId: premium-x3
+        _quantity: 3
+        _currency: 2
+        _price: 35
+      - _optionId: premium-x10
+        _quantity: 10
+        _currency: 2
+        _price: 99
+      _rarityPools:
+      - _rarity: 1
+        _chanceBasisPoints: 6800
+        _itemIds:
+        - fur_peppermint
+        - fur_pinecone
+        - fur_winter_mint
+      - _rarity: 2
+        _chanceBasisPoints: 3000
+        _itemIds:
+        - fur_holly_knit
+      - _rarity: 3
+        _chanceBasisPoints: 150
+        _itemIds:
+        - fur_solstice_stag
+      - _rarity: 4
+        _chanceBasisPoints: 50
+        _itemIds:
+        - fur_noel_prince
+  - _eggId: naughty-or-nice-egg
+    _displayName: Naughty or Nice Egg
+    _rewardCategory: 1
+    _isLimitedTime: 1
+    _startsAtUtcIso8601: 2026-12-18T00:00:00Z
+    _endsAtUtcIso8601: 2027-01-08T00:00:00Z
+    _duplicateRefundMultiplierBasisPoints: 10000
+    _tiers:
+    - _tierId: default
+      _displayName: Naughty or Nice Egg
+      _order: 1
+      _requiredPreviousTierHatches: 0
+      _hatchOptions:
+      - _optionId: coins-x1
+        _quantity: 1
+        _currency: 0
+        _price: 200
+      - _optionId: premium-x1
+        _quantity: 1
+        _currency: 2
+        _price: 13
+      - _optionId: premium-x3
+        _quantity: 3
+        _currency: 2
+        _price: 35
+      - _optionId: premium-x10
+        _quantity: 10
+        _currency: 2
+        _price: 99
+      _rarityPools:
+      - _rarity: 1
+        _chanceBasisPoints: 6800
+        _itemIds:
+        - fur_cinder
+        - fur_snowdrop
+        - fur_snow_scout
+      - _rarity: 2
+        _chanceBasisPoints: 3000
+        _itemIds:
+        - fur_berry_knit
+      - _rarity: 3
+        _chanceBasisPoints: 150
+        _itemIds:
+        - fur_cookie_guard
+      - _rarity: 4
+        _chanceBasisPoints: 50
+        _itemIds:
+        - fur_aurora_lynx

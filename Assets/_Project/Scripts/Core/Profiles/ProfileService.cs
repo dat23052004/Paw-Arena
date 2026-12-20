@@ -17,6 +17,9 @@ namespace PawArena.Core.Profiles
         private readonly IClock _clock;
         private readonly long _createdAtUnixTimestamp;
         private PlayerStatsData _stats;
+        public RankSeason Season { get; }
+        public KrampusEvent Krampus { get; }
+        public DailyRewards DailyRewards { get; }
 
         /// <summary>
         /// Loads an existing profile or creates a new local profile.
@@ -44,6 +47,10 @@ namespace PawArena.Core.Profiles
             }
 
             snapshot = PlayerProfileMigrator.Migrate(snapshot);
+            Season = snapshot.Season ?? new RankSeason();
+            Season.Normalize();
+            Krampus = new KrampusEvent(this, _catalog, _clock, snapshot.Krampus);
+            DailyRewards = new DailyRewards(this, catalog, clock, snapshot);
 
             _createdAtUnixTimestamp = snapshot.CreatedAtUnixTimestamp > 0L
                 ? snapshot.CreatedAtUnixTimestamp
@@ -58,6 +65,9 @@ namespace PawArena.Core.Profiles
             WheelTickets = new WheelTicketService(snapshot.WheelTickets);
             Settings = new SettingsService(snapshot.Settings);
             GrantDefaultItems();
+            var slot = new EquipmentSlotId(EquipmentSlotType.Ability, 0);
+            if (!Inventory.TryGetEquipped(slot, out _) && Inventory.IsOwned("ability_dash"))
+            { Inventory.TryEquip("ability_dash", slot); }
         }
 
         /// <inheritdoc />
@@ -99,6 +109,7 @@ namespace PawArena.Core.Profiles
             }
 
             _stats.Knockouts += knockouts;
+            Krampus.Record(knockouts);
             if (won)
             {
                 _stats.Wins++;
@@ -130,6 +141,10 @@ namespace PawArena.Core.Profiles
                 Version = PlayerProfileMigrator.CurrentVersion,
                 PlayerId = PlayerId,
                 CreatedAtUnixTimestamp = _createdAtUnixTimestamp,
+                DailyRewardDay = DailyRewards.LastClaimDay,
+                DailyRewardCount = DailyRewards.Claimed,
+                Season = Season.Copy(),
+                Krampus = Krampus.State.Copy(),
                 Stats = Stats,
                 Wallet = Wallet.CaptureSnapshot(),
                 Inventory = Inventory.CaptureSnapshot(),

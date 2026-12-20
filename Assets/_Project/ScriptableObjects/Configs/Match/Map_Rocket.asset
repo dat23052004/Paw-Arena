@@ -20,11 +20,12 @@ MonoBehaviour:
   _showModeSelection: 0
   _enabledForMatchmaking: 1
   _prefab: {fileID: 2026367539180310829, guid: b108dd17193d20640b1448af2deaff0d, type: 3}
-  _minimumPlayers: 2
+  _minimumPlayers: 6
   _maximumPlayers: 8
   _objectiveWinnerLimit: 3
   _spawnPointCount: 8
   _supportedModes: 00000000
+  _enableAllAbilities: 1
   _timing:
     _roundDurationSeconds: 126
     _endOnlyOnElimination: 0

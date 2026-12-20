@@ -31,14 +31,8 @@ namespace PawArena.Gameplay.Inventory
         /// <summary>The successfully applied appearance ID, not the UI selection.</summary>
         public string CurrentSkinId { get; private set; }
 
-        internal Transform SkeletonRoot
-        {
-            get
-            {
-                var registry = _bodyRenderer != null ? _bodyRenderer.GetComponentInParent<Characters.CharacterBoneRegistry>() : null;
-                return registry != null ? registry.transform : transform;
-            }
-        }
+        // Cosmetic meshes must bind to the visual skeleton, not the similarly named physics bodies.
+        internal SkinnedMeshRenderer BodyRenderer => _bodyRenderer;
 
         private void Awake()
         {
@@ -109,6 +103,7 @@ namespace PawArena.Gameplay.Inventory
             if (_inventory == null || _library == null) { return; }
             var skin = _inventory.TryGetEquipped(SkinInventorySession.SkinSlot, out var id)
                 ? _library.Find(id) : _library.DefaultSkin;
+            skin ??= _library.DefaultSkin;
             if (skin == null || !skin.IsValid)
             {
                 Debug.LogError("Cat skin is missing or has no Addressable material pair.", this);
@@ -127,7 +122,12 @@ namespace PawArena.Gameplay.Inventory
                 return false;
             }
 
-            if (CurrentSkinId == skin.ItemId || _requestedSkinId == skin.ItemId)
+            if (CurrentSkinId == skin.ItemId)
+            {
+                CancelPendingLoad();
+                return true;
+            }
+            if (_requestedSkinId == skin.ItemId)
             {
                 return true;
             }
@@ -187,9 +187,97 @@ namespace PawArena.Gameplay.Inventory
             {
                 _defaultOutfitRoot.SetActive(skin.WearDefaultOutfit);
             }
+            ClearOrnaments();
+            skin.AttachOrnaments(_bodyRenderer, _ornaments);
             CurrentSkinId = skin.ItemId;
+            BindMotion(skin);
             return true;
         }
+
+        // Read confirmed simulation results only. Visual blend shapes never drive the rig.
+        private Characters.IPhysicalActor _rig;
+        private bool _animated, _twoHands, _airborne, _jumpPending;
+        private int _lastHits;
+        private uint _lastJump;
+        private float _pulseAt;
+
+        private readonly System.Collections.Generic.List<GameObject> _ornaments = new();
+        private void ClearOrnaments()
+        {
+            foreach (var part in _ornaments)
+            {
+                if (!part) continue;
+                part.SetActive(false);
+                if (Application.isPlaying) Destroy(part);
+                else DestroyImmediate(part);
+            }
+            _ornaments.Clear();
+        }
+
+        private void BindMotion(CatSkinDefinition skin)
+        {
+            _animated = skin.DetailMesh != null && skin.DetailMesh.blendShapeCount == 3 &&
+                        skin.DetailMesh.GetBlendShapeName(2) == "FurAction";
+            if (!_animated) { return; }
+            _rig = GetComponent<Characters.IPhysicalActor>();
+            _lastHits = _rig?.AcceptedPunchHits ?? 0;
+            _lastJump = _rig?.AcceptedJumps ?? 0;
+            _twoHands = _rig?.ActiveGripCount == 2;
+            _jumpPending = _airborne = false;
+            _pulseAt = float.NegativeInfinity;
+            UpdateOrnaments();
+        }
+
+        private void LateUpdate()
+        {
+            if (_animated) { UpdateOrnaments(); }
+        }
+
+        private void UpdateOrnaments()
+        {
+            var duration = .22f;
+            var now = Time.time;
+            var t = now * 1.65f;
+            var trigger = false;
+            switch (CurrentSkinId)
+            {
+                case "fur_ninja":
+                    var hits = _rig?.AcceptedPunchHits ?? 0;
+                    trigger = hits > _lastHits;
+                    _lastHits = hits;
+                    break;
+                case "fur_galaxy_emperor":
+                    duration = .35f;
+                    t = now * .92f;
+                    if (_rig == null) { break; }
+                    if (_rig.AcceptedJumps != _lastJump)
+                    {
+                        _lastJump = _rig.AcceptedJumps;
+                        _jumpPending = true;
+                    }
+                    if (_jumpPending && !_rig.Grounded) { _airborne = true; }
+                    if (_airborne && _rig.Grounded)
+                    {
+                        trigger = true;
+                        _airborne = _jumpPending = false;
+                    }
+                    break;
+                case "fur_cathulhu":
+                    duration = .30f;
+                    var held = _rig?.ActiveGripCount == 2;
+                    trigger = held && !_twoHands;
+                    _twoHands = held;
+                    break;
+            }
+            if (trigger) { _pulseAt = now; }
+            var progress = Mathf.Clamp01((now - _pulseAt) / duration);
+            var pulse = Mathf.Sin(Mathf.PI * progress);
+            var orbit = CurrentSkinId == "fur_galaxy_emperor" ? 1f - .20f * pulse : 1f;
+            _skinDetailRenderer.SetBlendShapeWeight(0, 50f + 50f * Mathf.Cos(t) * orbit);
+            _skinDetailRenderer.SetBlendShapeWeight(1, 50f + 50f * Mathf.Sin(t) * orbit);
+            _skinDetailRenderer.SetBlendShapeWeight(2, 100f * pulse);
+        }
+
 
         private bool ApplyDetailGeometry(CatSkinDefinition skin)
         {
@@ -198,7 +286,7 @@ namespace PawArena.Gameplay.Inventory
                 if (_skinDetailRenderer != null) { _skinDetailRenderer.gameObject.SetActive(false); }
                 return true;
             }
-            if (skin.DetailMaterial == null || skin.DetailBoneNames.Count != skin.DetailMesh.bindposes.Length)
+            if (skin.DetailMaterial == null || skin.DetailBoneNames.Count != skin.DetailMesh.bindposeCount)
             {
                 Debug.LogError($"Incomplete skin geometry for '{skin.ItemId}'.", this);
                 return false;
@@ -224,6 +312,9 @@ namespace PawArena.Gameplay.Inventory
                 detail.transform.SetParent(_bodyRenderer.transform, false);
                 _skinDetailRenderer = detail.AddComponent<SkinnedMeshRenderer>();
             }
+            // Invalidate the previous GPU skinning buffer before binding a different topology.
+            _skinDetailRenderer.gameObject.SetActive(false);
+            _skinDetailRenderer.sharedMesh = null;
             _skinDetailRenderer.sharedMesh = skin.DetailMesh;
             _skinDetailRenderer.sharedMaterial = skin.DetailMaterial;
             _skinDetailRenderer.bones = bones;
@@ -260,7 +351,9 @@ namespace PawArena.Gameplay.Inventory
 
         private void ResetLoadedSkin()
         {
+            ClearOrnaments();
             if (_skinDetailRenderer != null) { _skinDetailRenderer.gameObject.SetActive(false); }
+            _animated = false;
             CancelPendingLoad();
             ReleaseActiveHandles(true);
             CurrentSkinId = null;

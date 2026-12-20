@@ -12,10 +12,6 @@ namespace PawArena.UI.Hud
     public sealed class LobbyHudView : MonoBehaviour
     {
         private const long CoinTestGrant = 500L;
-        private const float ToggleHandleInset = 27f;
-        private const float ToggleStateLabelOffset = 18f;
-        private static readonly Color ToggleOnColor = new(0.28f, 0.9f, 0.42f, 1f);
-        private static readonly Color ToggleOffColor = new(0.22f, 0.31f, 0.47f, 1f);
         [Header("Currency")]
         [SerializeField] private TMP_Text _coinText = null;
         [SerializeField] private Button _addCoinButton = null;
@@ -25,8 +21,6 @@ namespace PawArena.UI.Hud
         [SerializeField] private Image _afkToggleBackground = null;
         [SerializeField] private RectTransform _afkToggleKnob = null;
         [SerializeField] private TMP_Text _afkStateText = null;
-        [SerializeField] private Sprite _toggleOnSprite = null;
-        [SerializeField] private Sprite _toggleOffSprite = null;
 
         private IWalletService _wallet;
         private Action _save;
@@ -50,6 +44,14 @@ namespace PawArena.UI.Hud
             _afkToggleButton?.onClick.AddListener(HandleAfkToggleRequested);
             _isBound = true;
             RefreshCurrency();
+            var label = _afkToggleButton?.transform.parent.Find("HUD_AfkLabel")?.GetComponent<TMP_Text>();
+            if (label)
+            {
+                label.fontStyle = FontStyles.Bold;
+                label.characterSpacing = 0;
+                label.fontSize = 26;
+                label.rectTransform.anchoredPosition = new Vector2(-76,0);
+            }
             RefreshAfk();
         }
 
@@ -124,38 +126,7 @@ namespace PawArena.UI.Hud
             HandleBalanceChanged(CurrencyType.Coins, _wallet.GetBalance(CurrencyType.Coins));
         }
 
-        private void RefreshAfk()
-        {
-            if (_afkStateText != null)
-            {
-                _afkStateText.text = _isAfk ? "On" : "Off";
-                var statePosition = _afkStateText.rectTransform.anchoredPosition;
-                statePosition.x = _isAfk ? -ToggleStateLabelOffset : ToggleStateLabelOffset;
-                _afkStateText.rectTransform.anchoredPosition = statePosition;
-            }
-
-            if (_afkToggleBackground != null)
-            {
-                var sprite = _isAfk
-                    ? _toggleOnSprite ?? _toggleOffSprite
-                    : _toggleOffSprite ?? _toggleOnSprite;
-                if (sprite != null)
-                {
-                    _afkToggleBackground.sprite = sprite;
-                }
-
-                _afkToggleBackground.color = _isAfk ? ToggleOnColor : ToggleOffColor;
-            }
-
-            if (_afkToggleKnob != null)
-            {
-                var anchorX = _isAfk ? 1f : 0f;
-                _afkToggleKnob.anchorMin = new Vector2(anchorX, 0.5f);
-                _afkToggleKnob.anchorMax = new Vector2(anchorX, 0.5f);
-                _afkToggleKnob.anchoredPosition = new Vector2(
-                    _isAfk ? -ToggleHandleInset : ToggleHandleInset,
-                    0f);
-            }
-        }
+        private void RefreshAfk() => LobbySwitch.Set(_afkToggleButton, _afkToggleBackground,
+            _afkToggleKnob, _afkStateText, _isAfk);
     }
 }

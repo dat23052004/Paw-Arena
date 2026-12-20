@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.AbilityDefinition
   _itemId: ability_dash
   _displayName: Dash
-  _description: Dodge away and briefly evade hits.
+  _description: Dodge in your movement direction. You can still be hit.
   _category: 0
   _rarity: 0
   _unlockType: 0
@@ -24,7 +24,6 @@ MonoBehaviour:
   _allowedSlots:
   - _type: 0
     _index: 0
-  _cooldownSeconds: 3
-  _durationSeconds: 0.35
+  _combat: {fileID: 11400000, guid: 026ddaef6ec95514e8fbdbbd322fe08a, type: 2}
   _targetingMode: 1
-  _balanceVersion: 1
+  _balanceVersion: 2

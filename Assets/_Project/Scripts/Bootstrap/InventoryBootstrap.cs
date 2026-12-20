@@ -5,9 +5,12 @@ using PawArena.Core.Inventory;
 using PawArena.Core.Profiles;
 using PawArena.Core.Services;
 using PawArena.Gameplay.Inventory;
+using PawArena.Gameplay.Combat;
 using PawArena.Gameplay.Player;
 using PawArena.Infrastructure.Persistence;
 using PawArena.Infrastructure.Time;
+using PawArena.LiveEvents;
+using PawArena.UI.Navigation;
 using PawArena.UI.Hud;
 using PawArena.UI.Inventory;
 using UnityEngine;
@@ -31,6 +34,11 @@ namespace PawArena.Bootstrap
         private readonly Dictionary<string, Sprite> _generatedSprites = new(StringComparer.Ordinal);
         private InventorySession _session;
         private ItemCatalog _presentationCatalog;
+        private CatPlayerCombat _combat;
+        private CatPlayerController _player;
+        private CatCosmetics _cosmetics;
+        private UIManager _navigation;
+        private static readonly EquipmentSlotId AbilitySlot = new(EquipmentSlotType.Ability, 0);
 
         /// <summary>The active inventory session after scene composition completes.</summary>
         public InventorySession Session => _session;
@@ -105,11 +113,22 @@ namespace PawArena.Bootstrap
 
         private void OnDestroy()
         {
+            if (_session != null) { _session.Inventory.ItemEquipped -= OnAbilityEquipped; }
             if (_view != null)
             {
                 _view.Unbind();
             }
 
+            if (_emoteView != null) { _emoteView.EmoteRequested -= PlayEmote; }
+            if (_player != null)
+            {
+                _player.EmoteWheelRequested -= ToggleEmotes;
+                _player.FavoriteEmoteRequested -= PlayFavorite;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                _player.PreviewEffectRequested -= PreviewEffect;
+#endif
+            }
+            if (_cosmetics != null) { _cosmetics.Unbind(); }
             _emoteView?.Unbind();
             _hudView?.Unbind();
 
@@ -166,6 +185,31 @@ namespace PawArena.Bootstrap
         private void BindCharacter(IInventoryService inventory)
         {
             var player = FindAnyObjectByType<CatPlayerController>();
+            _combat = player != null ? player.GetComponent<CatPlayerCombat>() : null;
+            if (_combat != null)
+            {
+                if (!inventory.TryGetEquipped(AbilitySlot, out var id) || !AbilityRoster.TryResolve(id, out var skill))
+                {
+                    skill = CatCombatAbility.Dash;
+                    inventory.TryEquip(AbilityRoster.ItemId(skill), AbilitySlot);
+                }
+                _combat.SetLoadout(skill);
+                inventory.ItemEquipped += OnAbilityEquipped;
+                if (_presentationCatalog != null)
+                {
+                    _player = player;
+                    _cosmetics = player.GetComponent<CatCosmetics>();
+                    if (_cosmetics == null) { _cosmetics = player.gameObject.AddComponent<CatCosmetics>(); }
+                    _cosmetics.Bind(inventory, _presentationCatalog);
+                    _navigation = GetComponentInParent<UIManager>(true) ?? FindAnyObjectByType<UIManager>(FindObjectsInactive.Include);
+                    if (_emoteView != null) { _emoteView.EmoteRequested += PlayEmote; }
+                    _player.EmoteWheelRequested += ToggleEmotes;
+                    _player.FavoriteEmoteRequested += PlayFavorite;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                    _player.PreviewEffectRequested += PreviewEffect;
+#endif
+                }
+            }
             var skinController = player != null
                 ? player.GetComponentInChildren<CatSkinController>(true)
                 : FindAnyObjectByType<CatSkinController>();
@@ -187,6 +231,41 @@ namespace PawArena.Bootstrap
             }
 
             gearController.Initialize(_gearLibrary, inventory);
+        }
+
+        private void ToggleEmotes()
+        {
+            if (_navigation != null && _emoteView != null &&
+                _navigation.CurrentScreen is UIScreenId.None or UIScreenId.Emote)
+            { _navigation.Toggle(UIScreenId.Emote); }
+        }
+
+        private void PlayFavorite()
+        {
+            if (_session.Inventory.TryGetEquipped(new EquipmentSlotId(EquipmentSlotType.Emote), out var id))
+            { PlayEmote(id); }
+            else { ToggleEmotes(); }
+        }
+
+        private void PlayEmote(string id)
+        {
+            if (_navigation != null && _navigation.CurrentScreen == UIScreenId.Emote) { _navigation.CloseAll(); }
+            if (_player == null || !_player.InputEnabled || _cosmetics == null || !_cosmetics.TryPlay(id)) { return; }
+            if (ServiceRegistry.TryGet<ILiveEventService>(out var service))
+            { service.ReportProgress(LiveEventQuestMetric.UseEmote); }
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private void PreviewEffect()
+        {
+            if (_cosmetics != null) { _cosmetics.PreviewNextEffect(); }
+        }
+#endif
+
+        private void OnAbilityEquipped(EquipmentSlotId slot, string id)
+        {
+            if (_combat != null && slot.Equals(AbilitySlot) && AbilityRoster.TryResolve(id, out var skill))
+            { _combat.SetLoadout(skill); }
         }
 
         private Sprite ResolveIcon(string itemId)
@@ -244,13 +323,20 @@ namespace PawArena.Bootstrap
                 return default;
             }
 
-            if (definition is AbilityDefinition ability)
+            if (definition is AbilityDefinition ability && ability.Tuning != null)
             {
+                bool once = ability.Tuning is NineLivesTuning { OncePerRound: true };
                 return new InventoryView.DetailStats(
-                    "Cooldown",
-                    FormatSeconds(ability.CooldownSeconds),
-                    "Lasts",
-                    FormatSeconds(ability.DurationSeconds));
+                    once ? "Per round" : "Cooldown",
+                    once ? "1" : FormatSeconds(ability.CooldownSeconds),
+                    ability.DurationSeconds > 0 ? "Lasts" : "Action",
+                    FormatSeconds(ability.DurationSeconds > 0 ? ability.DurationSeconds : ability.Tuning.ActionSeconds));
+            }
+
+            if (definition is EmoteDefinition emote)
+            {
+                return new InventoryView.DetailStats("Duration", FormatSeconds(emote.Duration), "Play", "G / V",
+                    emote.Media?.Preview, emote.Media?.PreviewSeconds ?? 0);
             }
 
             if (definition is EffectDefinition effect)
@@ -259,7 +345,7 @@ namespace PawArena.Bootstrap
                     "Type",
                     effect.TriggerType.ToString(),
                     "Plays",
-                    EffectTriggerLabel(effect.TriggerType));
+                    EffectTriggerLabel(effect.TriggerType), effect.Media?.Preview, effect.Media?.PreviewSeconds ?? 0);
             }
 
             return default;

@@ -22,6 +22,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
     parser.add_argument("--ffmpeg", default=r"E:\Tools\ffmpeg\bin\ffmpeg.exe")
+    parser.add_argument("--split-tracks", action="store_true", help="Export two continuous segments at the labelled 24s interaction reset.")
     args = parser.parse_args()
     run = args.run.resolve()
     observation = json.loads((run / "Functional_Observation.json").read_text(encoding="utf-8-sig"))
@@ -56,6 +57,19 @@ def main():
                     "ass=Recording.ass",
                     "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                     "Continuous_Gameplay.mp4"], cwd=run, check=True)
+    if args.split_tracks:
+        if duration <= 24 or not any(r["stage"] == "ExplicitInteractionResetSettle" for r in samples):
+            raise RuntimeError("Expected labelled interaction reset at 24s.")
+        tracks = []
+        for name, start, length in (("A_Locomotion_Continuous.mp4", 0, 24),
+                                    ("B_Interaction_Continuous.mp4", 24, duration - 24)):
+            subprocess.run([args.ffmpeg, "-hide_banner", "-loglevel", "warning", "-y",
+                            "-ss", str(start), "-i", "Continuous_Gameplay.mp4", "-t", str(length),
+                            "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", name],
+                           cwd=run, check=True)
+            tracks.append({"file": name, "originalStartSeconds": start, "durationSeconds": length, "cutsWithinTrack": 0})
+        (run / "Video_Provenance.json").write_text(json.dumps({"source": "Original Unity camera frames with scripted input",
+            "boundary": "Explicit scenario reset at 24 seconds", "tracks": tracks}, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"file": str(run / "Continuous_Gameplay.mp4"), "frames": len(frames),
                       "simulationSeconds": duration, "cuts": 0, "source": "original Unity camera PNG sequence"}))
 

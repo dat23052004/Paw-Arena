@@ -6,7 +6,8 @@
     "PawArena.Gameplay",
     "PawArena.Infrastructure",
     "PawArena.LiveEvents",
-    "PawArena.UI"
+    "PawArena.UI",
+    "Unity.TextMeshPro"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

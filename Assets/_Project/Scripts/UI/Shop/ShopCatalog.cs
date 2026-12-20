@@ -73,10 +73,10 @@ namespace PawArena.UI.Shop
             for (var i = 0; i < _bundles.Count; i++)
             {
                 var offer = _bundles[i];
-                if (offer != null && !offer.SpecialPack && offer.Rewards.Count != AuthoredRewardSlotCount)
+                if (offer != null && !offer.SpecialPack && offer.Rewards.Count != 3)
                 {
                     Debug.LogError(
-                        $"Bundle offer '{offer.Id}' must define exactly {AuthoredRewardSlotCount} rewards.",
+                        $"Bundle offer '{offer.Id}' must define exactly three rewards.",
                         this);
                 }
             }
@@ -89,6 +89,7 @@ namespace PawArena.UI.Shop
             [SerializeField] private string _title = string.Empty;
             [SerializeField] private string _subtitle = string.Empty;
             [SerializeField] private Sprite _icon = null;
+            [SerializeField] private Sprite[] _previewIcons;
             [SerializeField] private ItemCategory _category = ItemCategory.Fur;
             [SerializeField] private ItemRarity _rarity = ItemRarity.Common;
             [Tooltip("Optional card background authored for this rarity. The view never recolors it.")]
@@ -99,6 +100,7 @@ namespace PawArena.UI.Shop
             public string Title => _title;
             public string Subtitle => _subtitle;
             public Sprite Icon => _icon;
+            public Sprite[] PreviewIcons => _previewIcons;
             public ItemCategory Category => _category;
             public ItemRarity Rarity => _rarity;
             public Sprite RarityBackground => _rarityBackground;

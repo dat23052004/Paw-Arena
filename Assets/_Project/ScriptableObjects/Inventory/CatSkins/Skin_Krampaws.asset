@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b268866e8ea89c9478b9668c9f92bc37, type: 3}
+  m_Name: Skin_Krampaws
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
+  _itemId: fur_krampaws
+  _displayName: Krampaws
+  _description: Coal-black fur and curling horns.
+  _category: 1
+  _rarity: 4
+  _unlockType: 4
+  _price: 0
+  _icon: {fileID: 21300000, guid: b9faf04776285fdf9f2721f69fad5f35, type: 3}
+  _previewPrefab: {fileID: 0}
+  _allowedSlots:
+  - _type: 1
+    _index: 0
+  _unlockForTesting: 0
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
+  _coatReference:
+    m_AssetGUID: 02c669ac2c718f84ca9bc4fdb1d8eef6
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  _eyesReference:
+    m_AssetGUID: f283c04437cd3df44ae11a883d97f723
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  _thumbnail: {fileID: 2800000, guid: b9faf04776285fdf9f2721f69fad5f35, type: 3}
+  _wearDefaultOutfit: 0
+  _detailMesh: {fileID: 0}
+  _detailMaterial: {fileID: 0}
+  _detailBoneNames:
+  - Root
+  - Hips
+  - Spine
+  - Chest
+  - Head
+  - LeftClavicle
+  - LeftUpperArm
+  - LeftLowerArm
+  - LeftHand
+  - RightClavicle
+  - RightUpperArm
+  - RightLowerArm
+  - RightHand
+  - LeftUpperLeg
+  - LeftLowerLeg
+  - LeftFoot
+  - RightUpperLeg
+  - RightLowerLeg
+  - RightFoot
+  - Tail_01
+  - Tail_02
+  - Tail_03
+  _legacyCoat: {fileID: 0}
+  _legacyEyes: {fileID: 0}
+  _ornaments:
+  - Bone: Chest
+    Mesh: {fileID: 5120192289111228120, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Material: {fileID: 2100000, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Rotation: {x: 0.01409466, y: 0.00000008355434, z: -0.0000000021826416, w: -0.9999007}
+  - Bone: Chest
+    Mesh: {fileID: 2343819165555176351, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Material: {fileID: 2100000, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Rotation: {x: 0.01409466, y: 0.00000008355434, z: -0.0000000021826416, w: -0.9999007}
+  - Bone: Head
+    Mesh: {fileID: 7177778556549522006, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Material: {fileID: 2100000, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Rotation: {x: -0.010225853, y: 0.00000007170809, z: 0.0000000017047186, w: -0.9999478}
+  - Bone: RightLowerArm
+    Mesh: {fileID: -426460414207420992, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Material: {fileID: 2100000, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Rotation: {x: 0, y: 0, z: 0, w: 1}
+  - Bone: LeftLowerArm
+    Mesh: {fileID: 4200639730153594949, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Material: {fileID: 2100000, guid: 5630d8b730d4950498aba0ab6ca8b20d, type: 2}
+    Rotation: {x: 0, y: 0, z: 0, w: 1}

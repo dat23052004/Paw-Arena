@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eef22f2bc59bf19da50b2d5aa055306, type: 3}
+  m_Name: Pounce
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.PounceTuning
+  Cooldown: 12
+  CastSeconds: 1
+  Effects:
+    Count: 9
+    Tint: {r: 1, g: 0.14, b: 0.008, a: 1}
+    Size: {x: 0.095, y: 0.03, z: 0.18}
+    Life: 0.21
+    FadeSeconds: 0.11111111
+    Arc: 360
+    Height: 0
+    Radius: 0.32
+    Speed: 1.6
+    Rise: 0.65
+    RiseVariation: 0
+    PitchDegrees: 0
+    SpinStep: 0
+    Sound: {fileID: 8300000, guid: 66a1432b57dfc7850153c4498e14b5cc, type: 3}
+    Volume: 0.47
+    SpatialBlend: 0.85
+    Near: 3
+    Far: 16
+    TintEnd: {r: 1, g: 0.83, b: 0.14, a: 1}
+  ArmDrive: 0.51
+  ArmFadeStart: 0.8
+  HeadCounter: 0.65
+  LegFlex: 0.5
+  LegSpread: 3
+  FadeOut: 0.14
+  Windup: 0.22
+  Power: 8.65
+  Range: 3.5
+  BrakeMargin: 0.1
+  GravityScale: 0.56
+  BotMinDistance: 1.25
+  TravelSeconds: 0.46
+  LongRangeInLobby: 1
+  LobbyRangeScale: 1.55
+  LobbySpeedScale: 1.3
+  LobbyTimeScale: 1.25
+  Damage: 12
+  PunchMultiplier: 1.5
+  Lift: 1.1
+  MinImpactSpeed: 0.35
+  BlendIn: 0.16
+  LaunchStart: 0.123
+  LaunchTime: 0.115
+  LandStart: 0.52
+  LandTime: 0.19
+  Lean: 16
+  LandLean: -10
+  Spread: 10
+  LandSpread: 19
+  Shoulder: 24
+  Reach: 91
+  LandShoulder: -75
+  Elbow: 88
+  ReachElbow: 8
+  LandElbow: 29
+  Knee: 62
+  LaunchKnee: 14
+  LandKnee: 28
+  ShowTrail: 1
+  TrailInLobby: 1
+  TrailTint: {r: 1, g: 0.74, b: 0.23, a: 1}
+  TrailSize: {x: 0.045, y: 0.045, z: 0.65}
+  TrailSpacing: 0.42
+  TrailLife: 0.12
+  TrailWidth: 0.32
+  TrailHeight: 0.1
+  Presentation:
+    Motion: 1
+    FollowThrough: 1
+    Enabled: 1
+    Primary: {r: 1, g: 0.14, b: 0.008, a: 1}
+    Highlight: {r: 1, g: 0.83, b: 0.14, a: 1}
+    Scale: 1
+    Stroke: 1.2
+    BurstSeconds: 0.42
+    Spin: 1
+    Opacity: 1

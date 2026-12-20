@@ -16,6 +16,8 @@ namespace PawArena.LiveEvents
         [SerializeField] private Color _accentColor = new(0.64f, 0.12f, 1f, 1f);
         [SerializeField] private Color _specialSectorColor = new(1f, 0.62f, 0.04f, 1f);
 
+        [SerializeField] private bool _holiday;
+        public bool IsHoliday => _holiday;
         public string PresentationId => _presentationId;
         public Sprite Background => _background;
         public Sprite HeaderDecoration => _headerDecoration;

@@ -27,18 +27,35 @@ namespace PawArena.Gameplay.Combat
         [SerializeField, Min(.1f)] private float _throwImpulse = 6;
 
         [Header("Abilities")]
-        [SerializeField] private CatAbilityTuning _dash = new(CatCombatAbility.Dash, 8, .35f, .35f, 10, 2.2f);
-        [SerializeField] private CatAbilityTuning _nineLives = new(CatCombatAbility.NineLives, 25, 1.2f, 0, 0, 1);
-        [SerializeField] private CatAbilityTuning _hiss = new(CatCombatAbility.Hiss, 14, .6f, 0, 4, 2.4f);
-        [SerializeField] private CatAbilityTuning _pounce = new(CatCombatAbility.Pounce, 14, 1.1f, 0, 7.5f, 10);
-        [SerializeField] private CatAbilityTuning _anchor = new(CatCombatAbility.Anchor, 15, .6f, 3, 0, 1);
-        [SerializeField] private CatAbilityTuning _stomp = new(CatCombatAbility.Stomp, 16, .8f, 0, 5, 4);
-        [SerializeField] private CatAbilityTuning _catnip = new(CatCombatAbility.Catnip, 16, .8f, 3, 0, 1);
-        [SerializeField] private CatAbilityTuning _fluffUp = new(CatCombatAbility.FluffUp, 16, .9f, 4, 0, 1);
-        [SerializeField] private CatAbilityTuning _hairball = new(CatCombatAbility.Hairball, 20, .8f, 6, 0, 4);
-        [SerializeField] private CatAbilityTuning _sharkAttack = new(CatCombatAbility.SharkAttack, 20, 1.1f, 0, 7.5f, 14);
-        [SerializeField] private CatAbilityTuning _windShurikens = new(CatCombatAbility.WindShurikens, 25, 1.1f, 0, 4.5f, 16);
+        [SerializeField] private Material _abilityInk;
+        public Material AbilityInk => _abilityInk;
+        [SerializeField] private DashTuning _dash;
+        public DashTuning Dash => _dash;
+        [SerializeField] private PounceTuning _pounce;
+        public PounceTuning Pounce => _pounce;
+        [SerializeField] private HissTuning _hiss;
+        public HissTuning Hiss => _hiss;
+        [SerializeField] private AnchorTuning _anchor;
+        public AnchorTuning Anchor => _anchor;
+        [SerializeField] private StompTuning _stomp;
+        public StompTuning Stomp => _stomp;
+        [SerializeField] private CatnipTuning _catnip;
+        public CatnipTuning Catnip => _catnip;
+        [SerializeField] private FluffUpTuning _fluffUp;
+        public FluffUpTuning FluffUp => _fluffUp;
+        [SerializeField] private HairballTuning _hairball;
+        public HairballTuning Hairball => _hairball;
+        [SerializeField] private NineLivesTuning _nineLives;
+        public NineLivesTuning NineLives => _nineLives;
+        [SerializeField] private SharkAttackTuning _sharkAttack;
+        public SharkAttackTuning SharkAttack => _sharkAttack;
+        [SerializeField] private WindShurikensTuning _windShurikens;
+        public WindShurikensTuning WindShurikens => _windShurikens;
 
+        [SerializeField] private CandyHookTuning _candyHook;
+        [SerializeField] private NoelAbilityTuning _snowballCannon;
+        [SerializeField] private NoelAbilityTuning _frostBreath;
+        [SerializeField] private NoelAbilityTuning _bassDrop;
         public float MaxHealth => _maxHealth;
         public float HitStunSeconds => _hitStunSeconds;
         public float KnockoutSeconds => _knockoutSeconds;
@@ -65,9 +82,13 @@ namespace PawArena.Gameplay.Combat
             CatCombatAbility.Catnip => _catnip,
             CatCombatAbility.FluffUp => _fluffUp,
             CatCombatAbility.Hairball => _hairball,
+            CatCombatAbility.CandyHook => _candyHook,
+            CatCombatAbility.SnowballCannon => _snowballCannon,
+            CatCombatAbility.FrostBreath => _frostBreath,
+            CatCombatAbility.BassDrop => _bassDrop,
             CatCombatAbility.SharkAttack => _sharkAttack,
             CatCombatAbility.WindShurikens => _windShurikens,
-            _ => _dash
+            _ => null
         };
     }
 }

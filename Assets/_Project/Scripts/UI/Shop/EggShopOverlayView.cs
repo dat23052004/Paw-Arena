@@ -57,46 +57,9 @@ namespace PawArena.UI.Shop
                 return;
             }
 
-            var title = egg.Tiers.Count > 1
-                ? $"{egg.DisplayName} {tier.DisplayName} Odds"
-                : $"{egg.DisplayName} Odds";
-            Prepare(title);
-            for (var poolIndex = 0; poolIndex < tier.RarityPools.Count; poolIndex++)
-            {
-                var pool = tier.RarityPools[poolIndex];
-                if (flattenItems)
-                {
-                    var itemChance = pool.ChanceBasisPoints / 100f / pool.ItemIds.Count;
-                    for (var itemIndex = 0; itemIndex < pool.ItemIds.Count; itemIndex++)
-                    {
-                        var itemName = GetItemName(itemCatalog, pool.ItemIds[itemIndex]);
-                        AddTwoColumnRow(
-                            itemName,
-                            $"{itemChance:0.##}%",
-                            GetRarityColor(pool.Rarity));
-                    }
-                }
-                else
-                {
-                    AddSectionHeader(
-                        $"{pool.ChanceBasisPoints / 100f:0.##}%  {pool.Rarity}",
-                        GetRarityColor(pool.Rarity));
-                    var names = new StringBuilder();
-                    for (var itemIndex = 0; itemIndex < pool.ItemIds.Count; itemIndex++)
-                    {
-                        if (itemIndex > 0)
-                        {
-                            names.Append("   •   ");
-                        }
-
-                        names.Append(GetItemName(itemCatalog, pool.ItemIds[itemIndex]));
-                    }
-
-                    AddParagraph(names.ToString(), 31f, 82f);
-                }
-            }
-
-            ConfigureFooter("Close", Hide);
+            Prepare(egg.DisplayName);
+            _normal.gameObject.SetActive(false);
+            EggOddsPanel.Build((RectTransform)transform,egg,tier,itemCatalog,Hide);
             Show();
         }
 
@@ -165,6 +128,8 @@ namespace PawArena.UI.Shop
             transform.SetAsLastSibling();
         }
 
+        private RectTransform _normal;
+
         private void BuildView()
         {
             var root = transform as RectTransform;
@@ -177,13 +142,13 @@ namespace PawArena.UI.Shop
             backdrop.color = BackdropColor;
             backdrop.raycastTarget = true;
 
-            var panel = CreateRect("Panel", root);
+            var panel = _normal = CreateRect("Panel", root);
             panel.anchorMin = new Vector2(0.08f, 0.08f);
             panel.anchorMax = new Vector2(0.92f, 0.92f);
             panel.offsetMin = Vector2.zero;
             panel.offsetMax = Vector2.zero;
             var panelImage = panel.gameObject.AddComponent<Image>();
-            panelImage.color = PanelColor;
+            PlazaStyle.Skin(panelImage,"Panel");
 
             _title = CreateText(panel, string.Empty, 52f, FontStyles.Bold, TextAlignmentOptions.Center);
             var titleRect = _title.rectTransform;
@@ -249,6 +214,9 @@ namespace PawArena.UI.Shop
         private void Prepare(string title)
         {
             ClearDynamicContent();
+            _normal.gameObject.SetActive(true);
+            var old = transform.Find("Odds sheet");
+            if (old) { old.name = "Closing"; old.gameObject.SetActive(false); Destroy(old.gameObject); }
             _title.text = title ?? string.Empty;
             _revealResult = null;
             _revealItemCatalog = null;
@@ -352,7 +320,7 @@ namespace PawArena.UI.Shop
             float fontSize,
             float preferredHeight,
             TextAlignmentOptions alignment = TextAlignmentOptions.MidlineLeft,
-            FontStyles style = FontStyles.Normal,
+            FontStyles style = FontStyles.Bold,
             Color? color = null)
         {
             var label = CreateText(_content, text, fontSize, style, alignment);
@@ -444,8 +412,8 @@ namespace PawArena.UI.Shop
         {
             return rarity switch
             {
-                ItemRarity.Common => new Color32(81, 224, 255, 255),
-                ItemRarity.Rare => new Color32(83, 143, 255, 255),
+                ItemRarity.Common => PlazaStyle.CommonInk,
+                ItemRarity.Rare => PlazaStyle.RareInk,
                 ItemRarity.Epic => new Color32(196, 105, 255, 255),
                 ItemRarity.Legendary => new Color32(255, 196, 35, 255),
                 ItemRarity.Mythic => new Color32(255, 73, 131, 255),
@@ -489,7 +457,7 @@ namespace PawArena.UI.Shop
             var buttonObject = new GameObject("Button", typeof(RectTransform), typeof(Image), typeof(Button));
             buttonObject.transform.SetParent(parent, false);
             var image = buttonObject.GetComponent<Image>();
-            image.color = color;
+            PlazaStyle.Skin(image,color == ButtonColor ? "Green" : text == "×" ? "Red" : color == DisabledColor ? "Gray" : "Blue",2);
             var button = buttonObject.GetComponent<Button>();
             button.targetGraphic = image;
             if (action != null)

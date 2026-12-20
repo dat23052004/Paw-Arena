@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c34282b544c4a0181d5626410f114532, type: 3}
+  m_Name: Stomp
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Combat.StompTuning
+  Cooldown: 15
+  CastSeconds: 0.82
+  Effects:
+    Count: 16
+    Tint: {r: 0.95, g: 0.075, b: 0.015, a: 1}
+    Size: {x: 0.39, y: 0.052, z: 0.09}
+    Life: 0.26
+    FadeSeconds: 0.11111111
+    Arc: 360
+    Height: 0.045
+    Radius: 0.04
+    Speed: 1
+    Rise: 0
+    RiseVariation: 0
+    PitchDegrees: 0
+    SpinStep: 0
+    Sound: {fileID: 8300000, guid: d233b2a27490df2576f52dc83a7948bf, type: 3}
+    Volume: 0.56
+    SpatialBlend: 0.85
+    Near: 3
+    Far: 16
+    TintEnd: {r: 1, g: 0.64, b: 0.05, a: 1}
+  ArmDrive: 0.44
+  ArmFadeStart: 0.8
+  HeadCounter: 0.65
+  LegFlex: 0.5
+  LegSpread: 3
+  FadeOut: 0.14
+  RaiseCheck: 0.12
+  ImpactTime: 0.36
+  Range: 2.6
+  Damage: 8
+  Power: 5
+  Lift: 1.6
+  GroundOffset: 0.08
+  BotDistance: 2.5
+  BlendIn: 0.15
+  RaiseTime: 0.24
+  DropStart: 0.31
+  DropTime: 0.115
+  Lean: 12
+  RaiseLean: -11
+  Roll: 7
+  Spread: 27
+  RaiseSpread: 40
+  Elbow: 20
+  Shoulder: 10
+  Knee: 24
+  RaiseKnee: -12
+  HipLift: 53
+  KneeLift: 66
+  FootLift: 13
+  Presentation:
+    Motion: 1
+    FollowThrough: 1
+    Enabled: 1
+    Primary: {r: 0.95, g: 0.075, b: 0.015, a: 1}
+    Highlight: {r: 1, g: 0.64, b: 0.05, a: 1}
+    Scale: 1
+    Stroke: 1
+    BurstSeconds: 0.5
+    Spin: 1
+    Opacity: 1

@@ -36,7 +36,11 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             _combatant = actor;
             _combat = combat;
             if (combat == null) { return; }
-            foreach (var body in _bodies) { body.gameObject.AddComponent<RigImpactContact>().Bind(actor, combat); }
+            for (int i = 0; i < _bodies.Length; i++)
+            {
+                bool canPounce = i == 1 || i == _motionAnatomy.Hand[0] || i == _motionAnatomy.Hand[1];
+                _bodies[i].gameObject.AddComponent<RigImpactContact>().Bind(actor, combat, canPounce);
+            }
         }
 
         private float _comboRemaining, _guard;
@@ -69,6 +73,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         public int ActiveGripCount => (_grips[0].Joint != null ? 1 : 0) + (_grips[1].Joint != null ? 1 : 0);
         public string LiftStatus { get; private set; } = "No grip";
         public ArmActionState Arm(int side) => _arms[side];
+        internal Vector3 PawPosition(int side) => _bodies[_motionAnatomy.Hand[side]].position;
         public Vector3 HandTarget(int side) => _handTargets[side];
         public bool HasGrip(int side) => _grips[side].Joint != null;
         public string GripBodyName(int side) => HasGrip(side) ? _grips[side].Body.name : string.Empty;
@@ -818,6 +823,18 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
                 var action = upper ? _armProfile.Shoulder : lower ? _armProfile.Elbow : _armProfile.Wrist;
                 var arm = _arms[side];
                 var t = arm.Strength;
+                if (!hand && arm.State == Phase.Relaxed && _combat != null && _combat.IsCasting)
+                {
+                    // Move the paws during the wind-up instead of letting the relaxed springs catch up after contact.
+                    if (_combatant.Settings.Ability(_combat.CastingAbility) is PoseAbilityTuning pose)
+                    {
+                        float fade = Mathf.InverseLerp(pose.ArmFadeStart, 1, _combat.ActionNormalizedTime);
+                        t = Mathf.Max(t, pose.ArmDrive * Mathf.SmoothStep(1, 0, fade));
+                    }
+                }
+                if (!hand && arm.State == Phase.Relaxed && _combatant != null &&
+                    _combatant.Cosmetics is CatCosmetics social && social.Emote != null)
+                { t = Mathf.Max(t, social.GestureDrive); }
                 if (lower && arm.State == Phase.Lift && _grips[side].Actor != null)
                 {
                     action = new ExperimentalMotionProfile.Muscle(action.Stiffness * 1.65f, action.Damping * 1.25f, action.TorqueCap * 1.4f);

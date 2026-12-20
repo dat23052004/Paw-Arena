@@ -33,6 +33,9 @@ namespace PawArena.Core.Inventory
         /// </summary>
         bool IsOwned(string itemId);
 
+        /// <summary>Excludes temporary development previews when a store checks ownership.</summary>
+        bool IsPermanentlyOwned(string itemId);
+
         /// <summary>
         /// Returns whether an item currently occupies any equipment slot.
         /// </summary>

@@ -12,12 +12,19 @@ namespace PawArena.Gameplay.Characters
     public interface IPhysicalActor
     {
         bool Grounded { get; }
+        uint AcceptedJumps { get; }
+        int AcceptedPunchHits { get; }
+        int ActiveGripCount { get; }
         bool TryGetFootContact(out Vector3 point);
+        bool TryGetFootContact(int side, out Vector3 point);
+        bool Fallen { get; }
+        bool HasRecoveryFloor { get; }
         bool Step(Vector3 movement, Vector3 facing, bool jump, float speed, float traction, bool controlled);
         void ResetPose();
         void Suspend(bool value);
         float MaxSpeed { get; }
         Rigidbody Pelvis { get; }
+        Vector3 PawPosition(int side);
         void ApplyVelocityChange(Vector3 delta);
         void SetKnockedOut(bool value);
         bool TryPunch();
@@ -42,6 +49,8 @@ namespace PawArena.Gameplay.Characters
         private float _speedMultiplier = 1;
         private UnityEngine.Object _surfaceOwner;
         private float _surfaceAcceleration = 1, _surfaceBraking = 1, _surfaceExpiresAt;
+        public Vector3 MoveIntent => _move;
+        public Vector3 Aim => _facing.sqrMagnitude > .01f ? _facing : transform.forward;
         public float RunSpeed => PhysicalActor?.MaxSpeed ?? 0;
         public Rigidbody Body => _body;
         public static Rigidbody ResolveActorBody(Rigidbody contact)

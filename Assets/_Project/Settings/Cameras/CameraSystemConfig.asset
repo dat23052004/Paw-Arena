@@ -18,18 +18,18 @@ MonoBehaviour:
   _resultsOrbitSpeed: 10
   _lobby:
     _inputMode: 1
-    _defaultPitch: 1.5
+    _defaultPitch: 5.5
     _minimumPitch: -20
     _maximumPitch: 80
-    _defaultDistance: 3.5
+    _defaultDistance: 9.8
     _minimumDistance: 3.5
     _maximumDistance: 15
   _preMatch:
     _inputMode: 1
-    _defaultPitch: 1.5
+    _defaultPitch: 5.5
     _minimumPitch: -20
     _maximumPitch: 80
-    _defaultDistance: 7.3
+    _defaultDistance: 9.8
     _minimumDistance: 1.5
     _maximumDistance: 20
   _match:

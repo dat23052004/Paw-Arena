@@ -76,10 +76,11 @@ namespace PawArena.Gameplay.Inventory
         /// <summary>
         /// Builds the Unity-independent descriptor consumed by domain services.
         /// </summary>
-        public ItemDescriptor BuildDescriptor()
+        public ItemDescriptor BuildDescriptor(bool previewAll = false)
         {
             var slots = new List<EquipmentSlotId>(_allowedSlots.Count);
-            for (var i = 0; i < _allowedSlots.Count; i++)
+            bool retired = this is AbilityDefinition skill && skill.Tuning == null;
+            for (var i = 0; !retired && i < _allowedSlots.Count; i++)
             {
                 if (_allowedSlots[i] != null)
                 {
@@ -95,7 +96,7 @@ namespace PawArena.Gameplay.Inventory
                 _unlockType,
                 _price,
                 slots,
-                DevelopmentPreview);
+                DevelopmentPreview || (previewAll && _unlockType != UnlockType.Default));
         }
 
         /// <summary>Optional development-session access, independent of acquisition rules.</summary>

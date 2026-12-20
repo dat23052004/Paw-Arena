@@ -9,17 +9,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a3efcf0e2c28da4aaf611620634f6f1, type: 3}
   m_Name: effect_sparkle_steps
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EffectDefinition
   _itemId: effect_sparkle_steps
   _displayName: Sparkle Steps
-  _description: Sparkle Steps inventory preview reconstructed from the reference
-    video.
+  _description: Each footfall kicks up a cluster of golden stars.
   _category: 3
   _rarity: 1
   _unlockType: 1
   _price: 2000
   _icon: {fileID: 21300000, guid: 71b99958e2771ae47835fb45949fc08f, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 5
+    _index: 0
+  _triggerType: 2
+  Style: 21
+  Duration: 0.94
+  Size: 1
+  Primary: {r: 1, g: 0.576, b: 0.165, a: 1}
+  Highlight: {r: 1, g: 0.937, b: 0.376, a: 1}
+  Media:
+    Sound: {fileID: 0}
+    Volume: 0.16
+    Preview: {fileID: 2800000, guid: fd621b4b84ceff01581bba0a697fdad9, type: 3}
+    PreviewSeconds: 2.4
+  _previewForTesting: 0

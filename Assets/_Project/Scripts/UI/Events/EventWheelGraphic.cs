@@ -69,6 +69,15 @@ namespace PawArena.UI.Events
                 case EventWheelGraphicLayer.Hub:
                     DrawHub(vertexHelper, radius);
                     break;
+                case EventWheelGraphicLayer.Play:
+                    var ink = new Color32(8, 23, 54, 255);
+                    AddCircle(vertexHelper, radius, ink, 48);
+                    AddCircle(vertexHelper, radius - 3, new Color32(76, 137, 255, 255), 48);
+                    AddTriangle(vertexHelper, new Vector2(-.33f,.54f)*radius, new Vector2(.62f,0)*radius,
+                        new Vector2(-.33f,-.54f)*radius, ink);
+                    AddTriangle(vertexHelper, new Vector2(-.22f,.36f)*radius, new Vector2(.41f,0)*radius,
+                        new Vector2(-.22f,-.36f)*radius, Color.white);
+                    break;
                 case EventWheelGraphicLayer.Pointer:
                     DrawPointer(vertexHelper);
                     break;
@@ -86,6 +95,12 @@ namespace PawArena.UI.Events
                 var sectorColor = sectorIndex == _specialSectorIndex
                     ? _specialColor
                     : sectorIndex % 2 == 0 ? _primaryColor : _secondaryColor;
+                if (_holiday)
+                {
+                    sectorColor = sectorIndex == _specialSectorIndex ? new Color32(238,142,8,255)
+                        : sectorIndex == 5 ? new Color32(173,12,74,255)
+                        : sectorIndex % 2 == 0 ? new Color32(5,30,102,255) : new Color32(3,81,151,255);
+                }
                 var centerAngle = 90f - sectorIndex * 60f;
                 AddSector(
                     vertexHelper,
@@ -94,9 +109,22 @@ namespace PawArena.UI.Events
                     centerAngle + 30f,
                     centerAngle - 30f,
                     sectorColor);
+                if (_holiday)
+                {
+                    for (int j = -1; j <= 1; j += 2)
+                    {
+                        float a = (centerAngle + j * 21) * Mathf.Deg2Rad;
+                        var pos = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * discRadius * (j < 0 ? .57f : .81f);
+                        var vertical = Vector2.up * 8;
+                        var horizontal = Vector2.right * 6;
+                        Color tint = new Color32(255, 237, 158, 210);
+                        AddQuad(vertexHelper, pos + vertical, pos + horizontal * .28f, pos - vertical, pos - horizontal * .28f, tint);
+                        AddQuad(vertexHelper, pos + vertical * .2f, pos + horizontal, pos - vertical * .2f, pos - horizontal, tint);
+                    }
+                }
             }
 
-            AddAnnulus(vertexHelper, discRadius, discRadius * 0.965f, new Color(0.025f, 0.012f, 0.05f, 1f), 72);
+            AddAnnulus(vertexHelper, discRadius, discRadius * 0.965f, _holiday ? new Color32(245,181,46,255) : new Color(0.025f, 0.012f, 0.05f, 1f), 72);
             for (var boundaryIndex = 0; boundaryIndex < SectorCount; boundaryIndex++)
             {
                 var angle = 120f - boundaryIndex * 60f;
@@ -106,6 +134,29 @@ namespace PawArena.UI.Events
 
         private void DrawRuneRing(VertexHelper vertexHelper, float radius)
         {
+            if (_holiday)
+            {
+                Color gold = new Color32(255, 202, 75, 255);
+                AddAnnulus(vertexHelper, radius * .973f, radius * .816f, new Color32(49,13,34,255), 144);
+                AddAnnulus(vertexHelper, radius * .96f, radius * .824f, gold, 144);
+                for (int i = 0; i < 144; i++)
+                    AddRingSlice(vertexHelper, radius * .948f, radius * .836f, i * 2.5f, (i + 1) * 2.5f,
+                        i >= 36 && i < 108 ? new Color32(160, 15, 46, 255) : new Color32(51, 21, 57, 255));
+                for (int i = 0; i < 30; i++)
+                {
+                    float angle = (i + .5f) * Mathf.PI / 15;
+                    var center = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (radius * .892f);
+                    Color bulb = center.x < 0 ? new Color32(255,228,66,255) : new Color32(255,85,24,255);
+                    float light = .5f + .5f * Mathf.Cos(angle * 3 + _lightPhase);
+                    var halo = bulb;
+                    halo.a = .10f + light * .21f;
+                    AddSector(vertexHelper, center, radius * (.037f + .021f * light), 360, 0, halo);
+                    AddSector(vertexHelper, center, radius * .029f, 360, 0, gold);
+                    AddSector(vertexHelper, center, radius * .024f, 360, 0, Color.Lerp(bulb * .7f + new Color(0,0,0,.3f), bulb, light));
+                    AddSector(vertexHelper, center, radius * (.008f + light * .012f), 360, 0, Color.Lerp(bulb,Color.white,light));
+                }
+                return;
+            }
             AddAnnulus(vertexHelper, radius, radius * 0.88f, new Color(_accentColor.r, _accentColor.g, _accentColor.b, 0.32f), 72);
             AddAnnulus(vertexHelper, radius * 0.965f, radius * 0.925f, _accentColor, 72);
             AddAnnulus(vertexHelper, radius * 0.90f, radius * 0.86f, new Color(0.05f, 0.01f, 0.09f, 1f), 72);
@@ -126,8 +177,36 @@ namespace PawArena.UI.Events
             }
         }
 
+        private bool _holiday;
+        public void SetHoliday(bool value) { _holiday = value; SetVerticesDirty(); }
+
+        private float _lightPhase;
+        private float _nextLightUpdate;
+        private void Update()
+        {
+            if (!_holiday || _layer != EventWheelGraphicLayer.RuneRing || Time.unscaledTime < _nextLightUpdate) return;
+            _nextLightUpdate = Time.unscaledTime + 1f / 24f;
+            _lightPhase = Time.unscaledTime * 4.6f;
+            SetVerticesDirty();
+        }
+
         private void DrawHub(VertexHelper vertexHelper, float radius)
         {
+            if (_holiday)
+            {
+                AddCircle(vertexHelper,radius*.93f,new Color32(255,209,96,255),64);
+                AddCircle(vertexHelper,radius*.84f,_specialColor,64);
+                AddCircle(vertexHelper,radius*.72f,new Color32(175,10,46,255),64);
+                Color pad = new Color32(255,211,68,255);
+                AddSector(vertexHelper, Vector2.down * radius * .15f, radius * .255f, 360, 0, pad);
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    AddSector(vertexHelper, new Vector2(.19f * side, -.28f) * radius, radius*.182f, 360, 0, pad);
+                    AddSector(vertexHelper, new Vector2(.17f * side, .36f) * radius, radius*.148f, 360, 0, pad);
+                    AddSector(vertexHelper, new Vector2(.45f * side, .13f) * radius, radius*.126f, 360, 0, pad);
+                }
+                return;
+            }
             AddCircle(vertexHelper, radius, new Color(_accentColor.r, _accentColor.g, _accentColor.b, 0.22f), 48);
             AddCircle(vertexHelper, radius * 0.78f, new Color(0.22f, 0.03f, 0.42f, 1f), 48);
             AddAnnulus(vertexHelper, radius * 0.92f, radius * 0.76f, _accentColor, 48);
@@ -146,7 +225,7 @@ namespace PawArena.UI.Events
                 new Vector2(-halfWidth, top),
                 new Vector2(halfWidth, top),
                 new Vector2(0f, bottom),
-                _accentColor);
+                _holiday ? new Color32(255,179,14,255) : _accentColor);
             AddTriangle(
                 vertexHelper,
                 new Vector2(-halfWidth * 0.55f, top * 0.7f),
@@ -231,7 +310,7 @@ namespace PawArena.UI.Events
                 color);
         }
 
-        private static void AddRadialSeparator(
+        private void AddRadialSeparator(
             VertexHelper vertexHelper,
             float angle,
             float innerRadius,
@@ -241,7 +320,7 @@ namespace PawArena.UI.Events
             var radians = angle * Mathf.Deg2Rad;
             var direction = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
             var perpendicular = new Vector2(-direction.y, direction.x) * width * 0.5f;
-            var color = new Color(0.015f, 0.008f, 0.03f, 1f);
+            Color color = _holiday ? (Color)new Color32(255,203,65,255) : new Color(0.015f, 0.008f, 0.03f, 1f);
             AddQuad(
                 vertexHelper,
                 direction * innerRadius - perpendicular,
@@ -306,8 +385,7 @@ namespace PawArena.UI.Events
         Disc,
         RuneRing,
         Hub,
-        Pointer
+        Pointer,
+        Play
     }
 }
-
-

@@ -9,16 +9,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a3efcf0e2c28da4aaf611620634f6f1, type: 3}
   m_Name: effect_skull_mark
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EffectDefinition
   _itemId: effect_skull_mark
   _displayName: Skull Mark
-  _description: Skull Mark inventory preview reconstructed from the reference video.
+  _description: A spectral skull rises through a violet seal.
   _category: 3
   _rarity: 1
   _unlockType: 1
   _price: 2000
   _icon: {fileID: 21300000, guid: a12f45495ab19524ca4398b51f8f22ca, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 6
+    _index: 0
+  _triggerType: 3
+  Style: 18
+  Duration: 1.46
+  Size: 1
+  Primary: {r: 0.494, g: 0.086, b: 0.788, a: 1}
+  Highlight: {r: 1, g: 0.976, b: 0.855, a: 1}
+  Media:
+    Sound: {fileID: 0}
+    Volume: 0.38
+    Preview: {fileID: 2800000, guid: 312a592babad24d4da54dc66670bbc05, type: 3}
+    PreviewSeconds: 1.78
+  _previewForTesting: 0

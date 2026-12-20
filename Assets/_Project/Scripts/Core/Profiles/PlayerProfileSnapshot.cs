@@ -15,6 +15,10 @@ namespace PawArena.Core.Profiles
         public int Version = 3;
         public string PlayerId;
         public long CreatedAtUnixTimestamp;
+        public long DailyRewardDay;
+        public int DailyRewardCount;
+        public RankSeason Season = new();
+        public KrampusProgress Krampus = new();
         public PlayerStatsData Stats = new();
         public WalletSnapshot Wallet = new();
         public InventorySnapshot Inventory = new();

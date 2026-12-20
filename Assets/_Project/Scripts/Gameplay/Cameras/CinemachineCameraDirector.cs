@@ -37,6 +37,15 @@ namespace PawArena.Gameplay.Cameras
         private GameFlowState _currentState = GameFlowState.Boot;
         private bool _equipmentView;
         private bool _matchViewPrepared;
+        private float _readyPullback;
+
+        /// <summary>Ease from the arena overview to the normal follow distance without resetting aim.</summary>
+        public void SetReadyProgress(float progress)
+        {
+            if (!_matchViewPrepared || !_matchFollow) { return; }
+            _readyPullback = Mathf.SmoothStep(1.6f, 0, Mathf.Clamp01(progress));
+            _matchFollow.CameraDistance = Mathf.Min(_config.Match.MaximumDistance, _aim.Distance + _readyPullback);
+        }
         private CinemachineBrain _brain;
         private Vector3 _savedShoulder;
         private float _savedArm, _savedSide;
@@ -113,7 +122,9 @@ namespace PawArena.Gameplay.Cameras
             }
             else if (_activeCamera == _matchCamera && _matchFollow != null)
             {
-                _matchFollow.CameraDistance = _aim.Distance;
+                _matchFollow.CameraDistance = _matchViewPrepared
+                    ? Mathf.Min(_config.Match.MaximumDistance, _aim.Distance + _readyPullback)
+                    : _aim.Distance;
             }
             else if (_activeCamera == _spectatorCamera && _spectatorFollow != null)
             {
@@ -207,6 +218,7 @@ namespace PawArena.Gameplay.Cameras
             // Teleport straight to the arena rather than blending from the old lobby position.
             _brain?.ResetState();
             _matchViewPrepared = true;
+            SetReadyProgress(0);
             return true;
         }
 
@@ -217,6 +229,7 @@ namespace PawArena.Gameplay.Cameras
         {
             EndEquipmentView();
             var keepPreparedView = state == GameFlowState.Playing && _matchViewPrepared;
+            SetReadyProgress(1);
             _matchViewPrepared = false;
             _aim.SetInputHeld(false);
             _currentState = state;

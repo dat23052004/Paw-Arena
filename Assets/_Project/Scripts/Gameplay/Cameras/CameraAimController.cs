@@ -18,6 +18,7 @@ namespace PawArena.Gameplay.Cameras
         private Transform _target;
         private ICameraFollowAnchor _followAnchor;
         private float _followHeight = 1.05f;
+        public float LookMultiplier { get; set; } = 1;
         private float _lookSensitivity = 1;
         private float _zoomSensitivity = 1;
         private CameraInputMode _inputMode = CameraInputMode.Disabled;
@@ -116,7 +117,7 @@ namespace PawArena.Gameplay.Cameras
                 AcquireCursor();
                 var delta = mouse.delta.ReadValue();
                 if (_equipmentTarget != null && Time.unscaledTime < _equipmentReadyAt) { delta = Vector2.zero; }
-                var sensitivity = _lookSensitivity * (_equipmentTarget != null ? _equipmentSensitivity : 1);
+                var sensitivity = _lookSensitivity * LookMultiplier * (_equipmentTarget != null ? _equipmentSensitivity : 1);
                 var requestedYawDelta = delta.x * sensitivity;
                 var previousYaw = _yaw;
                 _yaw = _equipmentTarget != null

@@ -9,16 +9,96 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fd46e4baef5263bad7f064b0e53e54d, type: 3}
   m_Name: emote_video_preview_14
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EmoteDefinition
   _itemId: emote_video_preview_14
-  _displayName: Locked Emote
-  _description: Locked Emote inventory preview reconstructed from the reference video.
+  _displayName: Box Surprise
+  _description: Pop out of a gift box in a shower of stars.
   _category: 4
   _rarity: 2
   _unlockType: 1
   _price: 5000
   _icon: {fileID: 21300000, guid: 98f081f70712da74580c91d6f7bc5dc5, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 9
+    _index: 0
+  Gesture: 14
+  ArmDrive: 0.59
+  Amplitude: 1
+  BlendSeconds: 0.21
+  Poses:
+  - Time: 0
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.1
+    Left: {x: 22, y: 77, z: 16}
+    Right: {x: 29, y: 74, z: 17}
+    Chest: {x: 6, y: -8, z: 2}
+    Head: {x: 10, y: -12, z: -8}
+    Knees: {x: 12, y: 10}
+  - Time: 0.22
+    Left: {x: 5, y: 89, z: 7}
+    Right: {x: 6, y: 81, z: 8}
+    Chest: {x: 13, y: 10, z: -3}
+    Head: {x: 18, y: 15, z: 4}
+    Knees: {x: 21, y: 21}
+  - Time: 0.34
+    Left: {x: 14, y: 88, z: 8}
+    Right: {x: 17, y: 91, z: 6}
+    Chest: {x: 16, y: -6, z: 1}
+    Head: {x: 21, y: -9, z: -4}
+    Knees: {x: 24, y: 24}
+  - Time: 0.435
+    Left: {x: 155, y: 9, z: 44}
+    Right: {x: 158, y: 11, z: 45}
+    Chest: {x: -10, y: 0, z: 0}
+    Head: {x: -17, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.54
+    Left: {x: 114, y: 32, z: 58}
+    Right: {x: 122, y: 28, z: 54}
+    Chest: {x: 4, y: 6, z: 3}
+    Head: {x: 2, y: 13, z: 5}
+    Knees: {x: 12, y: 9}
+  - Time: 0.65
+    Left: {x: 146, y: 11, z: 48}
+    Right: {x: 148, y: 12, z: 41}
+    Chest: {x: -6, y: -8, z: -7}
+    Head: {x: -12, y: -14, z: -9}
+    Knees: {x: 3, y: 5}
+  - Time: 0.77
+    Left: {x: 93, y: 22, z: 62}
+    Right: {x: 115, y: 32, z: 61}
+    Chest: {x: 2, y: 5, z: 5}
+    Head: {x: -4, y: 13, z: 6}
+    Knees: {x: 9, y: 7}
+  - Time: 0.89
+    Left: {x: 33, y: 36, z: 41}
+    Right: {x: 48, y: 34, z: 36}
+    Chest: {x: 4, y: 2, z: 1}
+    Head: {x: 1, y: 4, z: 3}
+    Knees: {x: 8, y: 6}
+  - Time: 1
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  TailMotion: 1.2
+  PawTrail: 0.66
+  FollowThrough: 0.039
+  Duration: 2.72
+  Size: 1
+  Primary: {r: 0.855, g: 0.153, b: 0.38, a: 1}
+  Highlight: {r: 1, g: 0.863, b: 0.322, a: 1}
+  Media:
+    Sound: {fileID: 8300000, guid: 1e3e3a98a6c7e79423b8323bedf8162a, type: 3}
+    Volume: 0.32
+    Preview: {fileID: 2800000, guid: ced7b0c5f10dc56a8356f9f3554e46e2, type: 3}
+    PreviewSeconds: 3.04
+  _previewForTesting: 0

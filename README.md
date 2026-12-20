@@ -26,7 +26,7 @@ Assets/_Project/
   Materials/           Character, environment, UI, and VFX materials
   Models/              Character, environment, and prop models
   Prefabs/             Character, gameplay, UI, and VFX prefabs
-  Scenes/              Boot, Lobby, Arena, and Prototype scenes
+  Scenes/              Main.unity (arena prefabs load at runtime)
   ScriptableObjects/   Catalogs, configs, events, and runtime sets
   Scripts/
     Bootstrap/         Composition root and startup wiring

@@ -14,8 +14,8 @@ namespace PawArena.UI.Motion
         private const float DefaultPressedScale = 0.96f;
         private const float DefaultPressDuration = 0.07f;
         private const float DefaultReleaseDuration = 0.12f;
-        private const float DefaultHoverDuration = 0.12f;
-        private const float DefaultHoverScale = 1.035f;
+        private const float DefaultHoverDuration = 0.11f;
+        private const float DefaultHoverScale = 1.05f;
 
         [SerializeField] private Selectable _selectable = null;
         [SerializeField] private RectTransform _visualRoot = null;
@@ -26,6 +26,36 @@ namespace PawArena.UI.Motion
         private Vector3 _restingScale = Vector3.one;
         private bool _initialized;
         private bool _pointerInside;
+        private bool _pressed;
+
+        internal void SyncInteraction()
+        {
+            if ((_pointerInside || _pressed) && !CanInteract)
+            {
+                _pointerInside = _pressed = false;
+                ResetToRestingScale();
+                PointerExited?.Invoke();
+            }
+        }
+
+        private bool CanInteract => _selectable && _selectable.isActiveAndEnabled && _selectable.IsInteractable();
+
+        // Keep authored disabled visuals and explicit tab/selection artwork.
+        private void PreservePalette()
+        {
+            if (_selectable.transition == Selectable.Transition.ColorTint)
+            {
+                var colors = _selectable.colors;
+                colors.highlightedColor = colors.selectedColor = colors.pressedColor = colors.normalColor;
+                _selectable.colors = colors;
+            }
+            else if (_selectable.transition == Selectable.Transition.SpriteSwap)
+            {
+                var sprites = _selectable.spriteState;
+                sprites.highlightedSprite = sprites.selectedSprite = sprites.pressedSprite = null;
+                _selectable.spriteState = sprites;
+            }
+        }
 
         /// <summary>Raised when a pointer enters this selectable's interactive area.</summary>
         public event Action PointerEntered;
@@ -44,48 +74,45 @@ namespace PawArena.UI.Motion
             _initialized = false;
         }
 
-        /// <summary>Enables an optional hover enlargement while preserving the authored resting scale.</summary>
         public void ConfigureHover(float hoverScale)
         {
-            _hoverScale = Mathf.Max(1f, hoverScale);
-            if (_hoverScale <= 1f)
-            {
-                _pointerInside = false;
-                ResetToRestingScale();
-            }
+            _hoverScale = hoverScale > 1f ? Mathf.Clamp(hoverScale, 1.015f, 1.075f) : DefaultHoverScale;
         }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
             EnsureInitialized();
+            if (!CanInteract || _pointerInside) return;
+            if (!_visualRoot) return;
+            // Let a nested action (for example a gift or info button) own its hover.
+            if (eventData.pointerEnter && eventData.pointerEnter.GetComponentInParent<Selectable>() != _selectable) return;
+            if (_activeTween == null && !_pressed) _restingScale = _visualRoot.localScale;
             _pointerInside = true;
             PointerEntered?.Invoke();
-            if (_hoverScale <= 1f || _selectable == null || !_selectable.IsInteractable())
-            {
-                return;
-            }
-
-            TweenTo(_restingScale * _hoverScale, DefaultHoverDuration, Ease.OutBack);
+            if (!_pressed && isActiveAndEnabled)
+                TweenTo(_restingScale * _hoverScale, DefaultHoverDuration, Ease.OutCubic);
         }
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            EnsureInitialized();
-            if (_selectable == null || !_selectable.IsInteractable())
-            {
-                return;
-            }
-
+            if (!CanInteract || eventData.button != PointerEventData.InputButton.Left) return;
+            _pressed = true;
             TweenTo(_restingScale * PressedScale, PressDuration, PressEase);
         }
 
-        public void OnPointerUp(PointerEventData eventData) => Release();
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            if (!_pressed || eventData.button != PointerEventData.InputButton.Left) return;
+            _pressed = false;
+            Release();
+        }
 
         public void OnPointerExit(PointerEventData eventData)
         {
+            if (!_pointerInside) return;
             _pointerInside = false;
             PointerExited?.Invoke();
-            Release();
+            if (isActiveAndEnabled) Release();
         }
 
         private void Awake() => EnsureInitialized();
@@ -93,6 +120,8 @@ namespace PawArena.UI.Motion
         private void OnEnable()
         {
             EnsureInitialized();
+            ConfigureHover(_hoverScale);
+            if (_selectable is Button || _selectable is Toggle) PreservePalette();
             if (_visualRoot != null)
             {
                 _restingScale = _visualRoot.localScale;
@@ -107,7 +136,7 @@ namespace PawArena.UI.Motion
                 PointerExited?.Invoke();
             }
 
-            _pointerInside = false;
+            _pressed = _pointerInside = false;
             if (_visualRoot != null)
             {
                 _visualRoot.localScale = _restingScale;
@@ -121,10 +150,7 @@ namespace PawArena.UI.Motion
             EnsureInitialized();
             if (_visualRoot != null)
             {
-                var targetScale = _pointerInside &&
-                                  _hoverScale > 1f &&
-                                  _selectable != null &&
-                                  _selectable.IsInteractable()
+                var targetScale = _pointerInside && CanInteract
                     ? _restingScale * _hoverScale
                     : _restingScale;
                 TweenTo(targetScale, ReleaseDuration, ReleaseEase);

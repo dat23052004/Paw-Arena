@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b268866e8ea89c9478b9668c9f92bc37, type: 3}
+  m_Name: Skin_Empress
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.CatSkinDefinition
+  _itemId: fur_aurora_empress
+  _displayName: Aurora Empress
+  _description: Crowned by the northern lights.
+  _category: 1
+  _rarity: 4
+  _unlockType: 4
+  _price: 0
+  _icon: {fileID: 21300000, guid: 8a9e73ac45735e7e8dc11f0c7aea5763, type: 3}
+  _previewPrefab: {fileID: 0}
+  _allowedSlots:
+  - _type: 1
+    _index: 0
+  _unlockForTesting: 0
+  _compatibleMesh: {fileID: 5949695006547949565, guid: 19e32d069648acd4b8f45e29486b3c05, type: 3}
+  _coatReference:
+    m_AssetGUID: 97031faee0ff7d04e8e43257fc270824
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  _eyesReference:
+    m_AssetGUID: d739f8eedf974d146b7466c992c7ca82
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  _thumbnail: {fileID: 2800000, guid: 8a9e73ac45735e7e8dc11f0c7aea5763, type: 3}
+  _wearDefaultOutfit: 0
+  _detailMesh: {fileID: 4300000, guid: 058f6e2f52030f64a876ae2724c2a3f6, type: 2}
+  _detailMaterial: {fileID: 2100000, guid: db8b7920fc34d7c40a0696cada51c8f3, type: 2}
+  _detailBoneNames:
+  - Root
+  - Hips
+  - Spine
+  - Chest
+  - Head
+  - LeftClavicle
+  - LeftUpperArm
+  - LeftLowerArm
+  - LeftHand
+  - RightClavicle
+  - RightUpperArm
+  - RightLowerArm
+  - RightHand
+  - LeftUpperLeg
+  - LeftLowerLeg
+  - LeftFoot
+  - RightUpperLeg
+  - RightLowerLeg
+  - RightFoot
+  - Tail_01
+  - Tail_02
+  - Tail_03
+  _legacyCoat: {fileID: 0}
+  _legacyEyes: {fileID: 0}

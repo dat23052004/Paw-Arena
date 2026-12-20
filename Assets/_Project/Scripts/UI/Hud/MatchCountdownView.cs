@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using PawArena.Core.Match;
 using PawArena.UI.Navigation;
+using static PawArena.UI.PlazaStyle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,6 +17,14 @@ namespace PawArena.UI.Hud
         private const string HudRootName = "HUDRoot";
         private const string ModalDimmerName = "ModalDimmer";
         private const string ModalLayerName = "ModalLayer";
+        private TMP_Text _mapCaption;
+        private TMP_Text _voteTitle;
+        private Image _startingPlate;
+        private readonly Image[] _borders = new Image[3];
+        private float _pulseStart;
+        private float _panelStart;
+        private int _shownSecond = -1;
+        private Transform _entering;
         private const int InitialMapPreviewSeconds = 4;
         private const int FinalMapPreviewStartsAtSeconds = 5;
 
@@ -42,6 +51,8 @@ namespace PawArena.UI.Hud
         private readonly TMP_Text[] _modeSelectedMarks = new TMP_Text[3];
         private Image _fallbackMapArt;
         private bool _dynamicPresentationIsolated;
+        private bool _showMapPreview;
+        private bool _emoteWheelOpen;
         private MatchMode _thirdDisplayMode = MatchMode.Squads;
 
         /// <summary>Raised when the player submits a vote intent for server validation.</summary>
@@ -146,7 +157,7 @@ namespace PawArena.UI.Hud
             MatchModeVoteState voteState = null)
         {
             PreparePresentation();
-            var modeVotingVisible = ShouldShowModeVoting(showModes, seconds);
+            var modeVotingVisible = ShouldShowModeVoting(showModes, seconds) && supportedModes != null && supportedModes.Count > 1;
             SetRootBackgroundVisible(true);
             SetVisible(true, modeVotingVisible);
             RuntimeUiState.SetText(_statusText, "Starting in");
@@ -154,7 +165,8 @@ namespace PawArena.UI.Hud
                 _statusTextCount,
                 $"<color=#FFD33D>{Mathf.Max(0, seconds)}</color>");
 
-            RuntimeUiState.SetActive(_mapPanel, !modeVotingVisible);
+
+            SetMapPreviewVisible(!modeVotingVisible);
             RuntimeUiState.SetText(
                 _mapNameText,
                 string.IsNullOrWhiteSpace(mapName) ? "Unknown Map" : mapName);
@@ -189,6 +201,7 @@ namespace PawArena.UI.Hud
                 }
             }
 
+            PresentSelection(modeVotingVisible, seconds);
             UpdateModeCards(modeVotingVisible, selectedMode, supportedModes, voteState);
         }
 
@@ -225,7 +238,7 @@ namespace PawArena.UI.Hud
             SetVisible(true, false);
             SetMatchDetailsVisible(false);
             SetStatusMessage(
-                isLocalPlayer ? "BẠN CHIẾN THẮNG!" : $"NGƯỜI CHIẾN THẮNG: {playerName}");
+                isLocalPlayer ? "Victory!" : $"{playerName} wins!");
         }
 
         /// <summary>Shows victory for the entire authoritative team, not just its surviving representative.</summary>
@@ -233,15 +246,15 @@ namespace PawArena.UI.Hud
         {
             ShowWinner(string.Empty, false);
             SetStatusMessage(isLocalTeam
-                ? "ĐỘI CỦA BẠN CHIẾN THẮNG!"
-                : $"ĐỘI {teamIndex + 1} CHIẾN THẮNG!");
+                ? "Your team wins!"
+                : $"Team {teamIndex + 1} wins!");
         }
         /// <summary>Shows all independent Rocket winners, not only the spectator representative.</summary>
         public void ShowObjectiveWinners(string names, bool isLocalWinner)
         {
             ShowWinner(string.Empty, isLocalWinner);
-            SetStatusMessage((isLocalWinner ? "BẠN CHIẾN THẮNG!" : "ROCKET ĐÃ PHÓNG!") +
-                "\nNgười chiến thắng: " + names);
+            SetStatusMessage((isLocalWinner ? "Victory!" : "Liftoff!") +
+                "\nWinners: " + names);
         }
 
         /// <summary>Shows a server-confirmed draw.</summary>
@@ -251,11 +264,18 @@ namespace PawArena.UI.Hud
             SetRootBackgroundVisible(true);
             SetVisible(true, false);
             SetMatchDetailsVisible(false);
-            SetStatusMessage("HÒA!");
+            SetStatusMessage("Draw!");
         }
 
         /// <summary>Hides the countdown once gameplay starts.</summary>
-        public void Hide() => SetVisible(false, false);
+        public void Hide()
+        {
+            _shownSecond = -1;
+            _entering = null;
+            if (_startingPlate) { _startingPlate.gameObject.SetActive(false); }
+            SetMatchDetailsVisible(false);
+            SetVisible(false, false);
+        }
 
         private void PreparePresentation()
         {
@@ -319,6 +339,15 @@ namespace PawArena.UI.Hud
 
         private void SetStatusMessage(string message)
         {
+            _shownSecond = -1;
+            _entering = null;
+            if (_startingPlate) { _startingPlate.gameObject.SetActive(false); }
+            _statusText.rectTransform.anchoredPosition = new Vector2(0, -153);
+            _statusText.rectTransform.sizeDelta = new Vector2(1060, 158);
+            _statusText.alignment = TextAlignmentOptions.Center;
+            _statusText.fontSizeMax = 65;
+            _statusText.color = new Color32(255, 220, 69, 255);
+            _panelStart = Time.unscaledTime;
             RuntimeUiState.SetText(_statusText, message);
             RuntimeUiState.SetText(_statusTextCount, string.Empty);
         }
@@ -339,6 +368,105 @@ namespace PawArena.UI.Hud
                 48f,
                 _statusText.font,
                 new Vector2(0.5f, 1f));
+        }
+
+        private void PresentSelection(bool voting, int seconds)
+        {
+            if (!_mapCaption)
+            {
+                var top = new Vector2(.5f, 1);
+                var panel = (RectTransform)_mapPanel.transform;
+                panel.anchorMin = panel.anchorMax = panel.pivot = top;
+                panel.anchoredPosition = new Vector2(0, -163);
+                panel.sizeDelta = new Vector2(338, 190);
+                panel.localScale = Vector3.one;
+                var back = panel.GetComponent<Image>();
+                Skin(back, "Navy", 1.6f);
+                back.raycastTarget = false;
+                _mapCaption = panel.Find("MapChosenLabel").GetComponent<TMP_Text>();
+                _mapCaption.rectTransform.sizeDelta = new Vector2(740, 42);
+                _mapCaption.enableAutoSizing = false;
+                _mapCaption.fontSize = 29;
+                _mapCaption.color = Color.white;
+                _mapThumbnail.rectTransform.anchoredPosition = new Vector2(0, 21);
+                _mapThumbnail.rectTransform.sizeDelta = new Vector2(316, 139);
+                _mapNameText.rectTransform.anchoredPosition = new Vector2(0, 26);
+                _mapNameText.fontSize = 26;
+                _mapNameText.color = new Color32(255, 224, 88, 255);
+                _startingPlate = Graphic(_statusText.transform.parent, "Start countdown", null, 0, -77, 448, 76);
+                _startingPlate.rectTransform.anchorMin = _startingPlate.rectTransform.anchorMax = top;
+                _startingPlate.transform.SetAsFirstSibling();
+                Skin(_startingPlate, "Night", 1.5f);
+                _startingPlate.color = new Color32(255, 255, 255, 213);
+                foreach (var image in GetComponentInParent<Canvas>().rootCanvas.GetComponentsInChildren<Image>(true))
+                {
+                    if (image.name != "QuestClockIcon" || !image.sprite) { continue; }
+                    Graphic(_startingPlate.transform, "Clock", image.sprite, -190, 0, 44, 44);
+                    break;
+                }
+                var vote = (RectTransform)_modePanel.transform;
+                vote.anchoredPosition = new Vector2(0, -160);
+                var voteCaption = Graphic(vote, "Vote caption", null, 0, 123, 552, 46);
+                Skin(voteCaption, "Night", 3);
+                _voteTitle = Text(voteCaption.transform, "Vote for a mode", 0, 1, 525, 44, 27);
+                for (int i = 0; i < _modeCards.Length; i++)
+                {
+                    var card = _modeCards[i];
+                    var frame = Graphic(card.transform, "Vote highlight", null, 0, 0, 148, 176);
+                    Skin(frame, "DayRim", 1.6f);
+                    _borders[i] = frame;
+                    var count = _modeCounts[i];
+                    var plate = Graphic(card.transform, "Votes", null, 50, 68, 47, 40);
+                    Skin(plate, "Night", 3);
+                    count.transform.SetAsLastSibling();
+                    count.rectTransform.anchoredPosition = new Vector2(50, -17);
+                    count.color = Color.white;
+                    count.enableAutoSizing = false;
+                    count.fontSize = 22;
+                    _modeLabels[i].rectTransform.anchoredPosition = new Vector2(0, 23);
+                }
+                _statusText.enableAutoSizing = true;
+                _statusText.fontSizeMin = 22;
+                _statusText.rectTransform.pivot = _statusTextCount.rectTransform.pivot = Vector2.one * .5f;
+                _statusTextCount.rectTransform.anchoredPosition = new Vector2(146, -77);
+                _statusTextCount.alignment = TextAlignmentOptions.Center;
+            }
+            _statusText.rectTransform.anchoredPosition = new Vector2(-40, -77);
+            _statusText.rectTransform.sizeDelta = new Vector2(289, 76);
+            _statusText.alignment = TextAlignmentOptions.Right;
+            _statusText.color = Color.white;
+            _statusText.fontSizeMax = 48;
+            _statusText.transform.localScale = Vector3.one;
+            if (_shownSecond != seconds)
+            {
+                _pulseStart = Time.unscaledTime;
+                _shownSecond = seconds;
+            }
+            var next = voting ? _modePanel.transform : _mapPanel.transform;
+            if (next != _entering)
+            {
+                _entering = next;
+                _panelStart = Time.unscaledTime;
+            }
+            _startingPlate.gameObject.SetActive(true);
+            _mapCaption.text = "Map chosen";
+            _voteTitle.text = $"Vote   ·   {_mapNameText.text}";
+        }
+
+        private void Update()
+        {
+            if (!_canvasGroup || _canvasGroup.alpha == 0) { return; }
+            float elapsed = Time.unscaledTime - _panelStart;
+            float t = Mathf.Clamp01(1 - elapsed / .34f);
+            float scale = 1 + t * t * (.94f - 1.14f * t);
+            if (_shownSecond < 0)
+            {
+                if (_statusText) { _statusText.transform.localScale = Vector3.one * scale; }
+                return;
+            }
+            float tick = Mathf.Clamp01(Time.unscaledTime - _pulseStart);
+            _statusTextCount.transform.localScale = Vector3.one * (1 + .19f * Mathf.Clamp01(1 - 4 * tick));
+            _entering.localScale = Vector3.one * scale;
         }
 
         private void ConfigureStatusText()
@@ -551,12 +679,13 @@ namespace PawArena.UI.Hud
                 return;
             }
 
-            RuntimeUiState.SetActive(_modePanel, showModes);
+            RuntimeUiState.SetActive(_modePanel, showModes && !_emoteWheelOpen);
             if (!showModes)
             {
                 return;
             }
 
+            int visibleIndex = 0;
             // Reuse the existing third card without changing serialized scene UI references.
             _thirdDisplayMode = ContainsMode(supportedModes, MatchMode.Teams) ? MatchMode.Teams : MatchMode.Squads;
             for (var index = 0; index < DisplayModes.Length; index++)
@@ -581,6 +710,9 @@ namespace PawArena.UI.Hud
                 }
 
                 var selected = mode == selectedMode;
+                _modeCards[index].rectTransform.anchoredPosition = new Vector2(
+                    (visibleIndex++ - (supportedModes.Count - 1) * .5f) * 164, -10);
+                _borders[index].gameObject.SetActive(selected);
                 var cardColor = Color.white;
                 if (_modeCards[index].color != cardColor)
                 {
@@ -596,7 +728,7 @@ namespace PawArena.UI.Hud
                 RuntimeUiState.SetText(
                     _modeCounts[index],
                     (voteState?.GetVoteCount(mode) ?? 0).ToString());
-                RuntimeUiState.SetActive(_modeSelectedMarks[index].gameObject, selected);
+                RuntimeUiState.SetActive(_modeSelectedMarks[index].gameObject, false);
             }
         }
 
@@ -630,9 +762,23 @@ namespace PawArena.UI.Hud
             return false;
         }
 
+        // Keep the lobby timer running while the wheel covers the map preview.
+        public void SetEmoteWheelOpen(bool open)
+        {
+            _emoteWheelOpen = open;
+            RuntimeUiState.SetActive(_mapPanel, _showMapPreview && !open);
+            RuntimeUiState.SetActive(_modePanel, !_showMapPreview && _shownSecond >= 0 && !open);
+        }
+
+        private void SetMapPreviewVisible(bool visible)
+        {
+            _showMapPreview = visible;
+            RuntimeUiState.SetActive(_mapPanel, visible && !_emoteWheelOpen);
+        }
+
         private void SetMatchDetailsVisible(bool visible)
         {
-            RuntimeUiState.SetActive(_mapPanel, visible);
+            SetMapPreviewVisible(visible);
             RuntimeUiState.SetActive(_modePanel, visible);
         }
 
@@ -724,8 +870,7 @@ namespace PawArena.UI.Hud
             };
             var colors = button.colors;
             colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(1f, 1f, 1f, 0.88f);
-            colors.pressedColor = new Color(0.82f, 0.82f, 0.82f, 1f);
+            colors.highlightedColor = colors.pressedColor = colors.selectedColor = colors.normalColor;
             colors.disabledColor = new Color(0.45f, 0.45f, 0.45f, 0.7f);
             colors.colorMultiplier = 1f;
             button.colors = colors;

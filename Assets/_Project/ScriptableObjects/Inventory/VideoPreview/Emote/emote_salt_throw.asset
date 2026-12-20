@@ -9,16 +9,96 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44333b1f9771ea24db655f0ebd78a82b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1fd46e4baef5263bad7f064b0e53e54d, type: 3}
   m_Name: emote_salt_throw
-  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.ItemDefinition
+  m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.EmoteDefinition
   _itemId: emote_salt_throw
   _displayName: Salt Throw
-  _description: Salt Throw inventory preview reconstructed from the reference video.
+  _description: Pinch, wind up and flick a sparkling fan of salt.
   _category: 4
   _rarity: 1
   _unlockType: 1
   _price: 2000
   _icon: {fileID: 21300000, guid: b2a202d988771524b88fa30b344f185e, type: 3}
   _previewPrefab: {fileID: 0}
-  _allowedSlots: []
+  _allowedSlots:
+  - _type: 9
+    _index: 0
+  Gesture: 8
+  ArmDrive: 0.59
+  Amplitude: 1
+  BlendSeconds: 0.21
+  Poses:
+  - Time: 0
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  - Time: 0.13
+    Left: {x: 51, y: 48, z: 18}
+    Right: {x: 38, y: 80, z: 5}
+    Chest: {x: 8, y: -17, z: 5}
+    Head: {x: 18, y: -9, z: 8}
+    Knees: {x: 11, y: 8}
+  - Time: 0.25
+    Left: {x: 62, y: 39, z: 13}
+    Right: {x: 78, y: 41, z: 6}
+    Chest: {x: 10, y: -23, z: 3}
+    Head: {x: 21, y: -14, z: 4}
+    Knees: {x: 14, y: 12}
+  - Time: 0.39
+    Left: {x: 38, y: 59, z: 19}
+    Right: {x: -22, y: 101, z: 32}
+    Chest: {x: 3, y: 28, z: -8}
+    Head: {x: -7, y: 12, z: -6}
+    Knees: {x: 17, y: 8}
+  - Time: 0.48
+    Left: {x: -14, y: 32, z: 45}
+    Right: {x: 142, y: 17, z: 10}
+    Chest: {x: -6, y: -24, z: 8}
+    Head: {x: -12, y: -18, z: 11}
+    Knees: {x: 1, y: 2}
+  - Time: 0.56
+    Left: {x: -17, y: 12, z: 34}
+    Right: {x: 119, y: 12, z: 49}
+    Chest: {x: 7, y: -26, z: 12}
+    Head: {x: -5, y: -7, z: 7}
+    Knees: {x: 4, y: 8}
+  - Time: 0.69
+    Left: {x: 14, y: 36, z: 13}
+    Right: {x: 84, y: 67, z: 19}
+    Chest: {x: -2, y: -9, z: 4}
+    Head: {x: -9, y: -6, z: 5}
+    Knees: {x: 6, y: 4}
+  - Time: 0.78
+    Left: {x: 28, y: 44, z: 9}
+    Right: {x: 112, y: 27, z: 39}
+    Chest: {x: 4, y: -16, z: 8}
+    Head: {x: 8, y: -9, z: 8}
+    Knees: {x: 9, y: 6}
+  - Time: 0.91
+    Left: {x: 12, y: 28, z: 15}
+    Right: {x: 35, y: 40, z: 27}
+    Chest: {x: 2, y: 6, z: -3}
+    Head: {x: 3, y: 6, z: -3}
+    Knees: {x: 4, y: 3}
+  - Time: 1
+    Left: {x: 5, y: 17, z: 10}
+    Right: {x: 5, y: 17, z: 10}
+    Chest: {x: 0, y: 0, z: 0}
+    Head: {x: 0, y: 0, z: 0}
+    Knees: {x: 0, y: 0}
+  TailMotion: 1
+  PawTrail: 0.65
+  FollowThrough: 0.038
+  Duration: 2.36
+  Size: 1
+  Primary: {r: 0.161, g: 0.745, b: 0.984, a: 1}
+  Highlight: {r: 1, g: 1, b: 1, a: 1}
+  Media:
+    Sound: {fileID: 8300000, guid: 2941a047a6c4c1149b5ae8e34efdc5e7, type: 3}
+    Volume: 0.27
+    Preview: {fileID: 2800000, guid: 3cbe25788fc49af97507b5c6831a896c, type: 3}
+    PreviewSeconds: 2.68
+  _previewForTesting: 0

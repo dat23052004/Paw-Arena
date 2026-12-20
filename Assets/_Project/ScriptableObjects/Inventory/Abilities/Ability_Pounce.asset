@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PawArena.Gameplay::PawArena.Gameplay.Inventory.AbilityDefinition
   _itemId: ability_pounce
   _displayName: Pounce
-  _description: Leap toward your opponent.
+  _description: Leap forward. Strike with your paws or chest for damage and knockback.
   _category: 0
   _rarity: 0
   _unlockType: 1
@@ -24,7 +24,6 @@ MonoBehaviour:
   _allowedSlots:
   - _type: 0
     _index: 0
-  _cooldownSeconds: 6
-  _durationSeconds: 0.35
+  _combat: {fileID: 11400000, guid: 026ddaef6ec95514e8fbdbbd322fe08a, type: 2}
   _targetingMode: 1
-  _balanceVersion: 1
+  _balanceVersion: 2

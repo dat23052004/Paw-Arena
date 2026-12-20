@@ -14,6 +14,11 @@ namespace PawArena.Gameplay.Inventory
         [SerializeField, Min(1)] private int _catalogVersion = 1;
         [SerializeField] private List<ItemDefinition> _definitions = new();
 
+#if UNITY_EDITOR
+        [Tooltip("Temporarily unlock every inventory tab in Play Mode. Restart Play Mode after changing this option.")]
+        [SerializeField] private bool _previewAllInEditor;
+#endif
+
         private readonly List<ItemDescriptor> _items = new();
         private readonly Dictionary<string, ItemDescriptor> _itemById = new(StringComparer.Ordinal);
 
@@ -83,6 +88,10 @@ namespace PawArena.Gameplay.Inventory
             _items.Clear();
             _itemById.Clear();
 
+            bool previewAll = false;
+#if UNITY_EDITOR
+            previewAll = _previewAllInEditor;
+#endif
             for (var i = 0; i < _definitions.Count; i++)
             {
                 var definition = _definitions[i];
@@ -94,7 +103,7 @@ namespace PawArena.Gameplay.Inventory
                 ItemDescriptor descriptor;
                 try
                 {
-                    descriptor = definition.BuildDescriptor();
+                    descriptor = definition.BuildDescriptor(previewAll);
                 }
                 catch (Exception exception)
                 {
@@ -118,6 +127,11 @@ namespace PawArena.Gameplay.Inventory
                     continue;
                 }
 
+                // Keep legacy grants and ownership resolvable without offering placeholder cards.
+                if (descriptor.Category == ItemCategory.Emote && definition is not EmoteDefinition) { continue; }
+                if (descriptor.Category == ItemCategory.Effect && definition is not EffectDefinition) { continue; }
+                if (descriptor.Category == ItemCategory.Ability &&
+                    (definition is not AbilityDefinition skill || skill.Tuning == null)) { continue; }
                 _items.Add(descriptor);
             }
         }

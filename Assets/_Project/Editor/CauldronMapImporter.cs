@@ -32,9 +32,9 @@ namespace PawArena.Editor
             {
                 throw new InvalidOperationException("Exit Play Mode before importing Cauldron.");
             }
-            if (File.Exists(ScenePath))
+            if (File.Exists(ScenePath) || File.Exists(MapPath))
             {
-                throw new IOException("Cauldron preview already exists. Open it instead of overwriting it.");
+                throw new IOException("Cauldron already exists. Open the map prefab instead of overwriting it.");
             }
             if (!File.Exists(SourcePath)) { throw new FileNotFoundException("Missing authored Cauldron FBX.", SourcePath); }
 
@@ -164,7 +164,7 @@ namespace PawArena.Editor
         public static void OpenPreview()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) { return; }
-            EditorSceneManager.OpenScene(ScenePath);
+            EditorSceneManager.OpenScene(MapSceneContentOnly.PreviewPath(ScenePath));
             var map = GameObject.Find("Cauldron Map - Scale This Root");
             Selection.activeGameObject = map;
             SceneView.lastActiveSceneView?.LookAt(new Vector3(0, 17, 0), Quaternion.Euler(20, -30, 0), 48);

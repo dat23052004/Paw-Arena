@@ -20,11 +20,12 @@ MonoBehaviour:
   _spawnOffset: {x: 0, y: 0, z: -4}
   _enabledForMatchmaking: 1
   _prefab: {fileID: 7093557505673723046, guid: 05ee1cae45de78c43ab5d08bc61fcd30, type: 3}
-  _minimumPlayers: 2
+  _minimumPlayers: 6
   _maximumPlayers: 6
   _spawnPointCount: 6
   _supportedModes: 000000000100000003000000
   _minimumDuoTeams: 2
+  _enableAllAbilities: 1
   _timing:
     _roundDurationSeconds: 90
     _endOnlyOnElimination: 0
