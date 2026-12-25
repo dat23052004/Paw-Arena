@@ -275,9 +275,9 @@ namespace PawArena.Bootstrap
                 }
                 else
                 {
-                var visible = _roundPresentationActive && _localPlayerActiveInRound && _mapCannons != null;
-                _mapInteractionHud.Present(visible && _mapCannons.CanInteract,
-                    visible && _mapCannons.IsControlling, visible ? _mapCannons.Cooldown : 0);
+                    var visible = _roundPresentationActive && _localPlayerActiveInRound && _mapCannons != null;
+                    _mapInteractionHud.Present(visible ? _mapCannons.InteractionMount : null,
+                        visible ? _mapCannons.Cooldown : 0, visible ? _mapCannons.ReloadDuration : 0);
                 }
             }
             if (_roundPresentationActive)
@@ -635,6 +635,7 @@ namespace PawArena.Bootstrap
         {
             _phaseHud?.Hide();
             _mapLoader.CurrentMap?.EndRound();
+            _participantSpawner.HideTeamIndicators();
             _participantSpawner.SetReadyHold(true);
             _roundPresentationActive = false;
             _localPlayerActiveInRound = false;
@@ -655,7 +656,7 @@ namespace PawArena.Bootstrap
                         Debug.LogWarning($"Could not save plaza records. {error.Message}", this);
                     }
                 }
-                _dailyQuests.ReportMatch(result.IsWinner(LocalPlayerId), HasHumanFriend(_visibleAssignment));
+                _dailyQuests.ReportMatch(result.IsWinner(LocalPlayerId), HasHumanFriend(_visibleAssignment), _localRingOuts);
                 _eventBus?.Publish(new MatchEndedEvent(result));
             }
             if (!_matchManager.TryResolveMatch() || !_matchManager.TryShowResults())
@@ -937,9 +938,10 @@ namespace PawArena.Bootstrap
                 return;
             }
 
-            _dailyQuestHud.SetQuestProgress(_dailyQuests.GetProgress(DailyQuestId.PlayMatches));
-            _dailyQuestHud.SetQuestProgress(_dailyQuests.GetProgress(DailyQuestId.WinMatches));
-            _dailyQuestHud.SetQuestProgress(_dailyQuests.GetProgress(DailyQuestId.PlayWithFriend));
+            for (int slot = 0; slot < 3; slot++)
+            {
+                _dailyQuestHud.SetSlot(slot, _dailyQuests.GetSlot(slot));
+            }
             _dailyQuestHud.SetResetAtUtc(_dailyQuests.ResetAtUtc);
         }
 

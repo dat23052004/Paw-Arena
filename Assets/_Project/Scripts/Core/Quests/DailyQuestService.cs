@@ -4,17 +4,25 @@ using PawArena.Core.Time;
 
 namespace PawArena.Core.Quests
 {
-    /// <summary>Tracks, resets, and rewards the three lobby daily quests.</summary>
+    /// <summary>Tracks, resets, and rewards the lobby daily quest rotation.</summary>
     public sealed class DailyQuestService
     {
-        private static readonly int[] Targets = { 5, 1, 3 };
-        private static readonly int[] CoinRewards = { 50, 75, 150 };
+        private static readonly int[] Targets = { 5, 1, 3, 3, 10, 3 };
+        private static readonly int[] CoinRewards = { 50, 75, 150, 100, 120, 150 };
+        private readonly DailyQuestId[] _slots = { DailyQuestId.PlayMatches, DailyQuestId.WinMatches, DailyQuestId.PlayWithFriend };
+        private int _next = 3;
+
+        public DailyQuestProgress GetSlot(int slot)
+        {
+            RefreshDailyReset();
+            return GetProgress(_slots[slot]);
+        }
 
         private readonly IClock _clock;
         private readonly IWalletService _wallet;
         private readonly string _playerId;
-        private readonly int[] _progress = new int[3];
-        private readonly bool[] _claimed = new bool[3];
+        private readonly int[] _progress = new int[Targets.Length];
+        private readonly bool[] _claimed = new bool[Targets.Length];
         private DateTime _activeUtcDate;
 
         /// <summary>Creates a daily quest service backed by the existing wallet ledger.</summary>
@@ -58,13 +66,16 @@ namespace PawArena.Core.Quests
         }
 
         /// <summary>Records the server-confirmed result of one completed match.</summary>
-        public void ReportMatch(bool won, bool playedWithFriend)
+        public void ReportMatch(bool won, bool playedWithFriend, int knockouts = 0)
         {
             RefreshDailyReset();
             Increment(DailyQuestId.PlayMatches);
+            Increment(DailyQuestId.PlayTen);
+            Increment(DailyQuestId.Knockouts, Math.Max(0, knockouts));
             if (won)
             {
                 Increment(DailyQuestId.WinMatches);
+                Increment(DailyQuestId.WinThree);
             }
 
             if (playedWithFriend)
@@ -85,7 +96,8 @@ namespace PawArena.Core.Quests
                 return DailyQuestClaimResult.AlreadyClaimed;
             }
 
-            if (_progress[index] < Targets[index])
+            var slot = Array.IndexOf(_slots, questId);
+            if (slot < 0 || _progress[index] < Targets[index])
             {
                 return DailyQuestClaimResult.NotCompleted;
             }
@@ -106,6 +118,7 @@ namespace PawArena.Core.Quests
             }
 
             _claimed[index] = true;
+            if (_next < Targets.Length) { _slots[slot] = (DailyQuestId)_next++; }
             Changed?.Invoke();
             return DailyQuestClaimResult.Success;
         }
@@ -122,14 +135,16 @@ namespace PawArena.Core.Quests
             _activeUtcDate = currentDate;
             Array.Clear(_progress, 0, _progress.Length);
             Array.Clear(_claimed, 0, _claimed.Length);
+            for (int i = 0; i < _slots.Length; i++) { _slots[i] = (DailyQuestId)i; }
+            _next = _slots.Length;
             Changed?.Invoke();
             return true;
         }
 
-        private void Increment(DailyQuestId questId)
+        private void Increment(DailyQuestId questId, int count = 1)
         {
             var index = GetIndex(questId);
-            _progress[index] = Math.Min(Targets[index], _progress[index] + 1);
+            _progress[index] = Math.Min(Targets[index], _progress[index] + Math.Min(count, Targets[index]));
         }
 
         private static int GetIndex(DailyQuestId questId)

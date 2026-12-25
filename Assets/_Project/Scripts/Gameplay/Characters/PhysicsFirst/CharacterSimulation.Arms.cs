@@ -36,6 +36,17 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             _combatant = actor;
             _combat = combat;
             if (combat == null) { return; }
+            // Only the live actor's structural joints need a positional safety margin
+            // when a limb is trapped by moving geometry. Leave grips and joint angles free.
+            if (_motionProfile != null && _motionProfile.StructuralAbortDistance > 0)
+            {
+                foreach (var joint in _joints)
+                {
+                    joint.projectionDistance = _motionProfile.StructuralAbortDistance * .4f;
+                    joint.projectionAngle = 180f;
+                    joint.projectionMode = JointProjectionMode.PositionAndRotation;
+                }
+            }
             for (int i = 0; i < _bodies.Length; i++)
             {
                 bool canPounce = i == 1 || i == _motionAnatomy.Hand[0] || i == _motionAnatomy.Hand[1];
@@ -56,6 +67,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
 
         internal void DropGrips()
         {
+            ClearSurface();
             _liftHeld = false;
             for (var side = 0; side < 2; side++)
             {
@@ -105,6 +117,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         }
         private void ClearArms()
         {
+            ClearSurface();
             // Reset/despawn must release other actors' joints before moving any target body.
             while (_incomingGripHolders.Count > 0)
             {
@@ -183,6 +196,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         internal void RecordHandContact(int side, Collision collision, CharacterSimulation actor, PhysicalGrabbable prop)
         {
             if (side < 0 || side > 1 || _arms[side] == null || actor == this) { return; }
+            if (_combatant != null && actor != null && _combatant.IsTeammate(actor._combatant)) { return; }
             var body = collision.rigidbody;
             var collider = collision.collider;
             var contact = collision.GetContact(0);
@@ -271,7 +285,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
                     var contact = _handContacts[side, i];
                     if (!ContactIsCurrent(contact)) { continue; }
                     // Props and standalone arm probes still support independent hands.
-                    var independent = contact.Actor == null ? contact.Prop != null :
+                    var independent = contact.Actor == null ? _combatant == null && contact.Prop != null :
                         _combatant == null && (!_armProfile.RequireCentralCharacterLift || !_liftHeld || CentralBody(contact.Body));
                     if (independent && (candidate < 0 || contact.Collider.GetInstanceID() < _handContacts[side, candidate].Collider.GetInstanceID())) { candidate = i; }
                     var actorId = contact.Actor != null ? contact.Actor.GetInstanceID() : contact.Prop != null ? contact.Prop.GetInstanceID() : contact.Body.GetInstanceID();
@@ -521,7 +535,15 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             {
                 if (_combatant != null)
                 {
-                    if (_grabHeld[side] && grabSurface != null)
+                    if (_vaultTime > 0)
+                    {
+                        target = shoulder + forward * .12f + down * .32f + outward * .14f;
+                    }
+                    else if (_alignToWall && _wall[side].Valid && (HasSurfaceGrip || !grabSurface))
+                    {
+                        target = _wall[side].Point - _wallForward * .055f - _bodies[hand].rotation * _profile.Bodies[hand].Center;
+                    }
+                    else if (_grabHeld[side] && grabSurface != null)
                     {
                         var bounds = grabSurface.bounds;
                         var facing = Quaternion.AngleAxis(_grabYaw, Vector3.up) * _motion.Heading;

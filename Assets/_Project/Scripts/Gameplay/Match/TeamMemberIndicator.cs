@@ -3,26 +3,31 @@ using UnityEngine.UI;
 
 namespace PawArena.Gameplay.Match
 {
-    /// <summary>Displays a non-interactive world-space marker above one local teammate.</summary>
+    /// <summary>Displays a non-interactive world-space marker above a team member.</summary>
     [DisallowMultipleComponent]
     public sealed class TeamMemberIndicator : MonoBehaviour
     {
         private const string VisualRootName = "TeammateIndicator";
         private const string LabelText = "TEAM";
 
-        private static readonly Color32 MarkerColor = new(45, 220, 105, 238);
-        private static readonly Color32 ShadowColor = new(7, 45, 25, 220);
+        private static readonly Color32 MarkerColor = new(19, 183, 92, 249);
+        private static readonly Color32 ShadowColor = new(7, 16, 42, 220);
+        private static readonly Color32[] OpponentColors =
+        {
+            new(225, 53, 78, 245), new(42, 114, 225, 245), new(228, 119, 18, 245),
+            new(152, 69, 221, 245), new(10, 154, 175, 245), new(219, 62, 159, 245)
+        };
 
         [Header("World Marker")]
-        [SerializeField] private Vector3 _localOffset = new(0f, 2.15f, 0f);
-        [SerializeField] private Vector2 _size = new(172f, 44f);
+        [SerializeField] private Vector3 _localOffset = new(0f, 2.34f, 0f);
+        [SerializeField] private Vector2 _size = new(140f, 39f);
         [SerializeField, Min(0.001f)] private float _worldScale = 0.006f;
 
         private RectTransform _visualRoot;
         private Camera _camera;
         private bool _initialized;
 
-        /// <summary>Gets whether the teammate marker is currently visible.</summary>
+        /// <summary>Gets whether the team marker is currently visible.</summary>
         public bool IsVisible => _visualRoot != null && _visualRoot.gameObject.activeSelf;
 
         private void Awake()
@@ -90,6 +95,16 @@ namespace PawArena.Gameplay.Match
             if (visible) { FaceCamera(); }
         }
 
+        public void ShowTeam(int teamIndex, bool teammate)
+        {
+            if (!Initialize()) { return; }
+            var color = teammate ? MarkerColor : OpponentColors[teamIndex % OpponentColors.Length];
+            _visualRoot.Find("Background").GetComponent<Image>().color = color;
+            _visualRoot.Find("Pointer").GetComponent<Image>().color = color;
+            _visualRoot.Find("Label").GetComponent<Text>().text = $"{LabelText} {teamIndex + 1}";
+            SetVisible(true);
+        }
+
         private void BuildView()
         {
             var root = new GameObject(
@@ -110,6 +125,9 @@ namespace PawArena.Gameplay.Match
             group.blocksRaycasts = false;
 
             var background = CreateImage(root.transform, "Background", MarkerColor);
+            background.sprite = Resources.Load<Sprite>("Plaza/Frame");
+            background.type = Image.Type.Sliced;
+            background.pixelsPerUnitMultiplier = 1.55f;
             Stretch(background.rectTransform, Vector2.zero, Vector2.zero);
 
             var shadow = background.gameObject.AddComponent<Outline>();
@@ -120,15 +138,18 @@ namespace PawArena.Gameplay.Match
             var labelObject = new GameObject("Label", typeof(RectTransform), typeof(Text));
             labelObject.transform.SetParent(root.transform, false);
             var labelRect = labelObject.GetComponent<RectTransform>();
-            Stretch(labelRect, new Vector2(8f, 3f), new Vector2(-8f, -3f));
             var label = labelObject.GetComponent<Text>();
             label.text = LabelText;
             label.font = Resources.Load<Font>("Fonts/Fredoka-SemiBold");
-            label.fontStyle = FontStyle.Bold;
-            label.fontSize = 28;
+            // Rasterize at double density so the small world label stays legible at a distance.
+            labelRect.anchorMin = labelRect.anchorMax = new Vector2(.5f, .5f);
+            labelRect.sizeDelta = (_size - new Vector2(12, 4)) * 2;
+            labelRect.localScale = Vector3.one * .5f;
+            label.fontStyle = FontStyle.Normal;
+            label.fontSize = 52;
             label.resizeTextForBestFit = true;
             label.resizeTextMinSize = 16;
-            label.resizeTextMaxSize = 28;
+            label.resizeTextMaxSize = 52;
             label.alignment = TextAnchor.MiddleCenter;
             label.color = Color.white;
             label.raycastTarget = false;
@@ -138,8 +159,8 @@ namespace PawArena.Gameplay.Match
             pointerRect.anchorMin = new Vector2(0.5f, 0f);
             pointerRect.anchorMax = new Vector2(0.5f, 0f);
             pointerRect.pivot = new Vector2(0.5f, 0.5f);
-            pointerRect.sizeDelta = new Vector2(18f, 18f);
-            pointerRect.anchoredPosition = new Vector2(0f, -9f);
+            pointerRect.sizeDelta = new Vector2(13f, 13f);
+            pointerRect.anchoredPosition = new Vector2(0f, -5f);
             pointerRect.localRotation = Quaternion.Euler(0f, 0f, 45f);
         }
 

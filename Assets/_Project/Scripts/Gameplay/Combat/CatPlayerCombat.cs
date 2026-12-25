@@ -316,7 +316,7 @@ namespace PawArena.Gameplay.Combat
         {
             if (_abilityRequested && TryActivateAbility()) { return; }
             if (_attackRequested || _attackHeld) { BeginPunch(); return; }
-            if (_grabHeld)
+            if (_grabHeld && _actor.CanStartGrip)
             {
                 BeginAction(CatCombatPhase.Grab);
             }
@@ -335,7 +335,7 @@ namespace PawArena.Gameplay.Combat
                 return;
             }
             if (_queuedPunch || _attackHeld) { BeginPunch(); }
-            else { BeginAction(_grabHeld ? CatCombatPhase.Grab : CatCombatPhase.Free); }
+            else { BeginAction(_grabHeld && _actor.CanStartGrip ? CatCombatPhase.Grab : CatCombatPhase.Free); }
         }
 
         private void TickGrab()
@@ -597,7 +597,7 @@ namespace PawArena.Gameplay.Combat
             for (var i = 0; i < _hitCount; i++) { if (_hitBodies[i] == root) { return; } }
             var target = root.GetComponent<CatCombatant>();
             var receiver = root.GetComponent<ICombatImpactReceiver>();
-            if (target == null && receiver == null) { return; }
+            if (_actor.IsTeammate(target) || (target == null && receiver == null)) { return; }
             _hitBodies[_hitCount++] = root;
             var direction = Vector3.ProjectOnPlane((target != null ? root.position : point) - _actor.Body.position, Vector3.up);
             var impulse = (direction.sqrMagnitude > .001f ? direction.normalized : transform.forward) * strength + Vector3.up * lift;

@@ -27,6 +27,7 @@ namespace PawArena.UI.Hud
         private readonly Sprite[] _progressSprites = new Sprite[QuestCount];
         private Sprite _readySprite;
         private RectTransform _resetPrefix, _resetClock, _list;
+        private readonly Vector2[] _rowSlots = new Vector2[QuestCount];
         [SerializeField] private Canvas _parentCanvas = null;
         [SerializeField] private GameObject _presentationRoot = null;
         [SerializeField] private GameObject _questRoot = null;
@@ -41,6 +42,7 @@ namespace PawArena.UI.Hud
         private readonly TMP_Text[] _questRewardTexts = new TMP_Text[QuestCount];
         private readonly Image[] _questProgressFills = new Image[QuestCount];
         private readonly Tween[] _questProgressTweens = new Tween[QuestCount];
+        private readonly DailyQuestId[] _shown = { DailyQuestId.PlayMatches, DailyQuestId.WinMatches, DailyQuestId.PlayWithFriend };
         private readonly bool[] _questClaimed = new bool[QuestCount];
         private DateTimeOffset _resetAtUtc;
         private int _lastDisplayedMinute = -1;
@@ -125,6 +127,9 @@ namespace PawArena.UI.Hud
             _resetPrefix = panel.Find("Resets in") as RectTransform;
             _resetClock = panel.Find("QuestClockIcon") as RectTransform;
             _list = panel.Find("QuestList") as RectTransform;
+            if (!_list)
+                for (int i = 0; i < QuestCount; i++)
+                    _rowSlots[i] = ((RectTransform)_questRows[i].transform).anchoredPosition;
             var questHeader = FindDescendant(_questRoot.transform, "QuestHeader")?.GetComponent<TMP_Text>();
             if (questHeader != null)
             {
@@ -157,19 +162,21 @@ namespace PawArena.UI.Hud
         }
 
         /// <summary>Renders one quest snapshot without owning quest progression logic.</summary>
-        public void SetQuestProgress(DailyQuestProgress progress)
+        public void SetQuestProgress(DailyQuestProgress progress) => SetSlot((int)progress.QuestId, progress);
+
+        public void SetSlot(int index, DailyQuestProgress progress)
         {
             if (!Initialize())
             {
                 return;
             }
 
-            var index = (int)progress.QuestId;
             if (index < 0 || index >= QuestCount)
             {
                 return;
             }
 
+            _shown[index] = progress.QuestId;
             var ready = progress.IsCompleted && !progress.IsClaimed;
             var title = ready ? "Claim!" : GetQuestTitle(progress.QuestId, progress.Target);
             _questProgressFills[index].sprite = ready ? _readySprite : _progressSprites[index];
@@ -195,9 +202,9 @@ namespace PawArena.UI.Hud
 
             RefreshQuestRows();
 
-            if (progress.QuestId == DailyQuestId.PlayWithFriend && _inviteButton != null)
+            if (index == 2 && _inviteButton != null)
             {
-                _inviteAvailable = !progress.IsClaimed;
+                _inviteAvailable = progress.QuestId == DailyQuestId.PlayWithFriend && !progress.IsClaimed;
                 RefreshPresentationVisibility();
             }
         }
@@ -371,6 +378,7 @@ namespace PawArena.UI.Hud
 
         private void RefreshQuestRows()
         {
+            int slot = 0;
             for (var questIndex = 0; questIndex < QuestCount; questIndex++)
             {
                 var row = _questRows[questIndex];
@@ -380,6 +388,9 @@ namespace PawArena.UI.Hud
                 }
 
                 row.SetActive(!_questClaimed[questIndex]);
+                // Only the fallback HUD has fixed slots. Main uses a vertical layout group.
+                if (!_list && row.activeSelf)
+                    ((RectTransform)row.transform).anchoredPosition = _rowSlots[slot++];
             }
 
             if (_questRoot != null)
@@ -641,25 +652,25 @@ namespace PawArena.UI.Hud
             _inviteButton?.onClick.RemoveListener(HandleInviteClicked);
         }
 
-        private void RequestQuest(DailyQuestId id)
+        private void RequestQuest(int index)
         {
-            int index = (int)id;
+            var id = _shown[index];
             if (_questClaimed[index]) return;
             var row = _questRows[index].transform;
             var icon = FindDescendant(row, $"QuestRewardIcon_{index}");
             var amount = _questRewardTexts[index].text;
             QuestRequested?.Invoke(id);
             // The quest service publishes the new state synchronously on success.
-            if (!_questClaimed[index]) return;
+            if (_shown[index] == id && !_questClaimed[index]) return;
             RewardFeedback.Show(_parentCanvas, amount + " coins", icon ? icon.GetComponent<Image>()?.sprite : null,
                 icon ? icon : row);
         }
 
-        private void HandlePlayMatchesClicked() => RequestQuest(DailyQuestId.PlayMatches);
+        private void HandlePlayMatchesClicked() => RequestQuest(0);
 
-        private void HandleWinMatchesClicked() => RequestQuest(DailyQuestId.WinMatches);
+        private void HandleWinMatchesClicked() => RequestQuest(1);
 
-        private void HandleFriendMatchesClicked() => RequestQuest(DailyQuestId.PlayWithFriend);
+        private void HandleFriendMatchesClicked() => RequestQuest(2);
 
         private void HandleInviteClicked() => InviteRequested?.Invoke();
 
@@ -668,8 +679,9 @@ namespace PawArena.UI.Hud
             var matchLabel = target == 1 ? "match" : "matches";
             return questId switch
             {
-                DailyQuestId.PlayMatches => $"Play {target} {matchLabel}",
-                DailyQuestId.WinMatches => $"Win {target} {matchLabel}",
+                DailyQuestId.Knockouts => $"Knock out {target} cats",
+                DailyQuestId.PlayMatches or DailyQuestId.PlayTen => $"Play {target} {matchLabel}",
+                DailyQuestId.WinMatches or DailyQuestId.WinThree => $"Win {target} {matchLabel}",
                 DailyQuestId.PlayWithFriend => $"Play {target} {matchLabel}\nwith a friend",
                 _ => throw new ArgumentOutOfRangeException(nameof(questId))
             };
@@ -698,6 +710,7 @@ namespace PawArena.UI.Hud
 
         private static void ConfigureQuestButton(Button button, Image targetGraphic)
         {
+            targetGraphic.raycastTarget = true;
             button.targetGraphic = targetGraphic;
             button.navigation = new UnityEngine.UI.Navigation
             {

@@ -219,6 +219,65 @@ namespace PawArena.Editor.PhysicsFirst.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator PairedGrip_ClearsBoxingRopes_AndReleasesWithoutSupport()
+        {
+            yield return new EnterPlayMode();
+            var scene = SceneManager.CreateScene("Climb checks", new CreateSceneParameters(LocalPhysicsMode.Physics3D));
+            var physics = scene.GetPhysicsScene();
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Player/PF_Player.prefab");
+            for (int trial = 0; trial < 3; trial++)
+            {
+                var surface = trial == 0 ? Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
+                    "Assets/_Project/Prefabs/Maps/BoxingRing/PF_Arena_BoxingRing.prefab")) :
+                    GameObject.CreatePrimitive(PrimitiveType.Cube);
+                SceneManager.MoveGameObjectToScene(surface, scene);
+                surface.AddComponent<PlayablePhysicsSettings>();
+                float dt = Time.fixedDeltaTime;
+                if (trial != 0)
+                {
+                    surface.transform.position = new Vector3(0, -1.62f, 3.5f);
+                    surface.transform.localScale = new Vector3(9, 6, 7);
+                }
+                var start = new Vector3(0, .08f, trial == 0 ? -6.94f : -.49f);
+                var obj = Object.Instantiate(prefab, start, Quaternion.identity);
+                SceneManager.MoveGameObjectToScene(obj, scene);
+                var rig = obj.GetComponent<PlayableActor>();
+                var actor = obj.GetComponent<CatCombatant>();
+                var combat = obj.GetComponent<CatPlayerCombat>();
+                rig.Initialize();
+                actor.Motor.Warp(start, Quaternion.identity);
+                Physics.SyncTransforms();
+                bool held = false;
+                for (int tick = 0; tick * dt < 3; tick++)
+                {
+                    combat.SetGrabHeld(trial != 2 || tick * dt < .55f);
+                    combat.Step(dt);
+                    if (trial == 1) rig.Simulation.SetGrabIntent(1, false);
+                    actor.Step(dt);
+                    actor.Motor.SubmitFacing(Vector3.forward);
+                    actor.Motor.Submit(Vector3.zero, trial == 0 && tick == Mathf.RoundToInt(.8f / dt));
+                    actor.Motor.Step(dt);
+                    rig.Simulation.StepIsolatedTest();
+                    physics.Simulate(dt);
+                    held |= rig.HasSurfaceGrip;
+                    if (actor.Body.position.y < -2) break;
+                }
+                Assert.That(rig.Simulation.PhysicsFaulted, Is.False);
+                Assert.That(held, Is.EqualTo(trial != 1));
+                Assert.That(rig.HasSurfaceGrip, Is.False);
+                if (trial == 0)
+                {
+                    Assert.That(actor.Body.position.z, Is.GreaterThan(-6));
+                    Assert.That(actor.Body.position.y, Is.EqualTo(1.15f).Within(.18f));
+                }
+                else Assert.That(actor.Body.position.y, Is.LessThan(-2));
+                Object.DestroyImmediate(obj);
+                Object.DestroyImmediate(surface);
+            }
+            yield return new ExitPlayMode();
+        }
+
         // Collision callbacks require Play Mode. Step a local scene so no controller,
         // camera or default-world physics can move the actors between assertions.
         [UnityTest] public IEnumerator Playable_MovementAndContactCombat()

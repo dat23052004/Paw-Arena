@@ -91,6 +91,9 @@ namespace PawArena.Gameplay.Maps
         /// <summary>Releases attachments before an actor is teleported out.</summary>
         public event System.Action<string> ParticipantLeaving;
 
+        private ArenaEventEffects _effects;
+        public ArenaEventEffects Effects => _effects ? _effects : _effects = gameObject.AddComponent<ArenaEventEffects>();
+
         private void Awake() => _eliminationRule = GetComponent<IArenaEliminationRule>();
         private void OnDisable() => EndRound();
 

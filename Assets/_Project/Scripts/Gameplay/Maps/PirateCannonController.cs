@@ -43,10 +43,12 @@ namespace PawArena.Gameplay.Maps
         private LineRenderer _trajectory;
         /// <summary>Shows the E interaction prompt only to an active, nearby player.</summary>
         public bool CanInteract => _nearby != null && _controlled == null;
+        public Transform InteractionMount => CanInteract ? _nearby.ViewMount : null;
         /// <summary>Whether local input currently aims a cannon.</summary>
         public bool IsControlling => _controlled != null;
-        /// <summary>Cooldown remaining on the currently controlled cannon.</summary>
-        public float Cooldown => _controlled == null ? 0 : _controlled.Cooldown;
+        /// <summary>Remaining reload time for the gun being aimed or approached.</summary>
+        public float Cooldown => _controlled ? _controlled.Cooldown : _nearby ? _nearby.Cooldown : 0;
+        public float ReloadDuration => _cooldownSeconds;
 
         private void Awake()
         {

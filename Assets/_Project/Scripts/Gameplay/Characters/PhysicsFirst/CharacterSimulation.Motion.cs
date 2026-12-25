@@ -123,6 +123,12 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             _jumpPending = true; _jumpIssuedAt = Time.realtimeSinceStartupAsDouble; return true;
         }
 
+        internal void CancelTakeoff()
+        {
+            _jumpPending = false;
+            _motion?.CancelTakeoff();
+        }
+
         public void SetMotionActive(bool active)
         {
             _motionActive = active && _motion != null && !PhysicsFaulted;
@@ -216,6 +222,9 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
                 var turn = Vector3.SignedAngle(_motion.Heading, _facingIntent, Vector3.up);
                 facing = Quaternion.AngleAxis(Mathf.Clamp(turn, -turnStep, turnStep), Vector3.up) * _motion.Heading;
             }
+            StepSurface(dt, bodyActive && !_motion.HasFallen, jump);
+            if (_alignToWall) { facing = _wallForward; }
+            if (_vaultTime > 0) { jump = false; _motion.CancelTakeoff(); }
             _motion.Tick(_motionBodies, _moveIntent * paceScale, jump, supportCount > 0, supportVelocity, groundY, dt, bodyActive, supportCenter,
                 ActiveGripCount == 0, ArmPostureRequest(), facing,
                 bodyActive && _motionProfile.AutoStand && _motion.HasFallen && HasRecoveryFloor(), _speedScale, _traction, _travelControlled,
@@ -309,7 +318,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
                 if (strength > 0 && estimate > muscle.TorqueCap) { EstimatedSaturatedMuscles++; }
             }
             if (!actuate || !_motionActive) { return; }
-            var planarDrive = _motion.MotorForce * _activation;
+            var planarDrive = _vaultTime > 0 ? Vector3.zero : _motion.MotorForce * _activation;
             if (carrying && _motion.Grounded && _travelControlled)
             { planarDrive *= _combatant.Settings.CarryDriveScale; }
             var shared = _motionProfile.DistributedDrive;

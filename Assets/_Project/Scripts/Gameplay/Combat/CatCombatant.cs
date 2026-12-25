@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PawArena.Gameplay.Characters;
+using PawArena.Core.Match;
 using UnityEngine;
 
 namespace PawArena.Gameplay.Combat
@@ -32,6 +33,9 @@ namespace PawArena.Gameplay.Combat
         private float _struggleAge, _escapeGrace;
         private Vector2Int _lastStruggle;
         private CatCombatant _escapedFrom;
+        private bool _gripExhausted;
+        public float GripStrength { get; private set; } = 1f;
+        public bool CanStartGrip => !_gripExhausted;
         public int StruggleCount { get; private set; }
         public float StruggleLean => Holder != null && StruggleCount > 0
             ? (_lastStruggle.x + _lastStruggle.y) * Mathf.SmoothStep(1, 0, _struggleAge / .24f) : 0;
@@ -50,6 +54,10 @@ namespace PawArena.Gameplay.Combat
         public Rigidbody Body => _body;
         public CapsuleCollider Capsule => _capsule;
         public bool IsPlayer => _isPlayer;
+        public int TeamIndex { get; private set; } = MatchParticipant.NoTeam;
+        public void SetMatchTeam(int teamIndex) => TeamIndex = teamIndex;
+        public bool IsTeammate(CatCombatant other) =>
+            other != null && other != this && TeamIndex != MatchParticipant.NoTeam && other.TeamIndex == TeamIndex;
         public float Health { get; private set; }
         public float HealthNormalized => _settings == null ? 0 : Health / _settings.MaxHealth;
         public CatCombatPhase Phase { get; private set; } = CatCombatPhase.Free;
@@ -127,6 +135,7 @@ namespace PawArena.Gameplay.Combat
         {
             Initialize();
             if (!_initialized || !float.IsFinite(delta) || delta <= 0) { return; }
+            StepGrip(delta);
             _throwRemaining = Mathf.Max(0, _throwRemaining - delta);
             _hitImmunity = Mathf.Max(0, _hitImmunity - delta);
             if (Anchored)
@@ -193,7 +202,7 @@ namespace PawArena.Gameplay.Combat
         public bool ReceiveHit(CatCombatant attacker, float damage, Vector3 impulse)
         {
             Initialize();
-            if (!_initialized || !isActiveAndEnabled || _motor.Suspended || _hitImmunity > 0 || IsKnockedOut) { return false; }
+            if (IsTeammate(attacker) || !_initialized || !isActiveAndEnabled || _motor.Suspended || _hitImmunity > 0 || IsKnockedOut) { return false; }
             RecordAttacker(attacker);
             if (Holder != null) { Holder.ReleaseHeld(Vector3.zero); }
             ReleaseHeld(Vector3.zero);
@@ -221,6 +230,10 @@ namespace PawArena.Gameplay.Combat
             _lastStruggle = Vector2Int.zero;
         }
 
+        // A click has no direction. Alternate the torso impulse on the current axis,
+        // including when the previous effort came from the keyboard.
+        public void TryStruggleClick() => TryStruggle(StruggleCount == 0 ? Vector2Int.left : -_lastStruggle);
+
         // A press must oppose the previous press. Holding a key or pressing both
         // directions at once cannot free a character, even across a lift transition.
         public void TryStruggle(Vector2Int direction)
@@ -242,12 +255,33 @@ namespace PawArena.Gameplay.Combat
             Holder.ReleaseHeld(Vector3.zero);
         }
 
+        private void StepGrip(float delta)
+        {
+            // Only the holder spends stamina, and only after the two hand joints attach.
+            if (Held == null)
+            {
+                if (GripStrength >= 1f) { return; }
+                GripStrength = Mathf.Min(1f, GripStrength + delta / _settings.GripRefillSeconds);
+                if (GripStrength >= _settings.GripRestartFraction) { _gripExhausted = false; }
+                return;
+            }
+
+            // A throw already in progress owns the release impulse.
+            if (Phase == CatCombatPhase.Throwing) { return; }
+            bool lifting = Phase is CatCombatPhase.Lifting or CatCombatPhase.Carrying;
+            float duration = lifting ? _settings.GripLiftSeconds : _settings.GripHoldSeconds;
+            GripStrength = Mathf.Max(0f, GripStrength - delta / duration);
+            if (GripStrength > 0f) { return; }
+            _gripExhausted = true;
+            ReleaseHeld(Vector3.zero);
+        }
+
         // Called for targeting and again before the two physical hand joints are created.
         public bool CanGrip(CatCombatant target)
         {
-            if (target == null || target == this || !target.isActiveAndEnabled || target.IsKnockedOut ||
+            if (target == null || target == this || IsTeammate(target) || !target.isActiveAndEnabled || target.IsKnockedOut ||
                 target.Motor.Suspended || target.Held != null || Holder != null) { return false; }
-            return Phase == CatCombatPhase.Grab && Held == null && target.Holder == null &&
+            return CanStartGrip && Phase == CatCombatPhase.Grab && Held == null && target.Holder == null &&
                 !(target._escapeGrace > 0 && target._escapedFrom == this);
         }
 
@@ -282,6 +316,7 @@ namespace PawArena.Gameplay.Combat
             _phaseRemaining = Mathf.Max(0, duration);
             if (wasOut != IsKnockedOut) { _motor.PhysicalActor.SetKnockedOut(IsKnockedOut); }
             _motor.SetMovementControl(CanMove || CanTurn);
+            if (!CanMove && CanTurn) { _motor.ClearMovementInput(); }
             Changed?.Invoke(this);
         }
 
@@ -333,6 +368,7 @@ namespace PawArena.Gameplay.Combat
         /// <summary>Applies temporary traction loss and remembers its source for ring-out credit.</summary>
         public void ApplySlip(CatCombatant attacker, float duration, float speedScale = .55f)
         {
+            if (IsTeammate(attacker)) { return; }
             _slipScale = speedScale;
             RecordAttacker(attacker);
             _slipRemaining = Mathf.Max(_slipRemaining, duration);
@@ -355,6 +391,8 @@ namespace PawArena.Gameplay.Combat
             if (Holder != null) { Holder.ReleaseHeld(Vector3.zero); }
             ReleaseHeld(Vector3.zero);
             Health = _settings.MaxHealth;
+            GripStrength = 1f;
+            _gripExhausted = false;
             _hitImmunity = 1;
             _anchorRemaining = _catnipRemaining = _fluffRemaining = _slipRemaining = _catnipBlend = 0;
             _escapeGrace = 0;

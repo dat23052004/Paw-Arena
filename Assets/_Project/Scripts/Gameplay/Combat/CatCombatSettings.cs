@@ -18,6 +18,12 @@ namespace PawArena.Gameplay.Combat
         [SerializeField, Min(0)] private float _punchImpulse = 2.6f;
         [SerializeField, Min(0)] private float _punchLiftImpulse = .35f;
 
+        [Header("Grab stamina")]
+        [SerializeField, Min(.25f)] private float _gripHoldSeconds = 8f;
+        [SerializeField, Min(.25f)] private float _gripLiftSeconds = 6f;
+        [SerializeField, Min(.1f)] private float _gripRefillSeconds = 1.8f;
+        [SerializeField, Range(.1f, 1f)] private float _gripRestartFraction = .35f;
+
         [Header("Grab / throw")]
         [SerializeField, Range(.5f, 1)] private float _carrySpeedScale = .8f;
         [SerializeField, Range(1, 2)] private float _carryDriveScale = 1.4f;
@@ -64,6 +70,10 @@ namespace PawArena.Gameplay.Combat
         public float PunchDamage => _punchDamage;
         public float PunchImpulse => _punchImpulse;
         public float PunchLiftImpulse => _punchLiftImpulse;
+        public float GripHoldSeconds => Mathf.Max(.25f, _gripHoldSeconds);
+        public float GripLiftSeconds => Mathf.Max(.25f, _gripLiftSeconds);
+        public float GripRefillSeconds => Mathf.Max(.1f, _gripRefillSeconds);
+        public float GripRestartFraction => _gripRestartFraction;
         public float CarrySpeedScale => _carrySpeedScale;
         public float CarryDriveScale => _carryDriveScale;
         public int StrugglePresses => _strugglePresses;

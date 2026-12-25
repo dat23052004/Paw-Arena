@@ -12,12 +12,14 @@ namespace PawArena.Gameplay.Characters
     public interface IPhysicalActor
     {
         bool Grounded { get; }
+        bool HasSurfaceGrip { get; }
         uint AcceptedJumps { get; }
         int AcceptedPunchHits { get; }
         int ActiveGripCount { get; }
         bool TryGetFootContact(out Vector3 point);
         bool TryGetFootContact(int side, out Vector3 point);
         bool Fallen { get; }
+        void CancelTakeoff();
         bool HasRecoveryFloor { get; }
         bool Step(Vector3 movement, Vector3 facing, bool jump, float speed, float traction, bool controlled);
         void ResetPose();
@@ -46,6 +48,9 @@ namespace PawArena.Gameplay.Characters
         private Vector3 _move, _facing;
         private bool _initialized;
         private bool _jump;
+        private float _landingBuffer;
+        private bool _combatControl = true;
+        private bool _mapControl = true;
         private float _speedMultiplier = 1;
         private UnityEngine.Object _surfaceOwner;
         private float _surfaceAcceleration = 1, _surfaceBraking = 1, _surfaceExpiresAt;
@@ -61,7 +66,7 @@ namespace PawArena.Gameplay.Characters
         }
         public bool Grounded { get; private set; }
         public bool Suspended { get; private set; }
-        public bool MovementControlEnabled { get; private set; } = true;
+        public bool MovementControlEnabled => _mapControl && _combatControl;
         public float PlanarSpeed => _body == null ? 0 : new Vector2(_body.linearVelocity.x, _body.linearVelocity.z).magnitude;
         public float SpeedMultiplier => _speedMultiplier;
         public event Action Jumped;
@@ -98,14 +103,14 @@ namespace PawArena.Gameplay.Characters
         /// <summary>World-space run intent; jump edges survive until a physics step.</summary>
         public void Submit(Vector3 direction, bool jump)
         {
-            if (Suspended || !enabled) { return; }
+            if (Suspended || !enabled || !MovementControlEnabled) { return; }
             direction.y = 0; _move = Vector3.ClampMagnitude(direction, 1);
             _jump |= jump;
         }
         /// <summary>Optional independent facing intent. Bots without it continue facing their movement.</summary>
         public void SubmitFacing(Vector3 direction)
         {
-            if (Suspended || !enabled) { return; }
+            if (Suspended || !enabled || !MovementControlEnabled) { return; }
             direction.y = 0; _facing = direction.sqrMagnitude > .001f ? direction.normalized : Vector3.zero;
         }
 
@@ -120,6 +125,8 @@ namespace PawArena.Gameplay.Characters
         {
             _move = Vector3.zero;
             _jump = false;
+            _landingBuffer = 0;
+            PhysicalActor?.CancelTakeoff();
         }
 
         /// <summary>Applies a temporary combat movement modifier without mutating the shared settings asset.</summary>
@@ -150,7 +157,14 @@ namespace PawArena.Gameplay.Characters
         /// <summary>Temporarily lets combat own planar velocity while physics and gravity remain active.</summary>
         public void SetMovementControl(bool enabled)
         {
-            MovementControlEnabled = enabled;
+            _combatControl = enabled;
+            if (!enabled) { ClearInput(); }
+        }
+
+        // Leaving water must not unlock a held/stunned actor, or vice versa.
+        public void SetMapControl(bool enabled)
+        {
+            _mapControl = enabled;
             if (!enabled) { ClearInput(); }
         }
 
@@ -162,6 +176,8 @@ namespace PawArena.Gameplay.Characters
             var speed = Mathf.Sqrt(2 * Mathf.Abs(Physics.gravity.y) * height);
             PhysicalActor.ApplyVelocityChange(Vector3.up * (speed - _body.linearVelocity.y));
             _jump = false;
+            _landingBuffer = 0;
+            PhysicalActor.CancelTakeoff();
             Grounded = false;
             Jumped?.Invoke();
             return true;
@@ -196,8 +212,22 @@ namespace PawArena.Gameplay.Characters
             Initialize(); if (!_initialized || Suspended || delta <= 0 || !float.IsFinite(delta)) { return; }
             var traction = _surfaceOwner != null && Time.time < _surfaceExpiresAt
                 ? (_move.sqrMagnitude > .001f ? _surfaceAcceleration : _surfaceBraking) : 1f;
+            // Buffer a single late press on descent. A prone actor consumes Space only for recovery.
+            bool jump = _jump;
+            if (!MovementControlEnabled || PhysicalActor.Fallen || PhysicalActor.HasSurfaceGrip) { _landingBuffer = 0; }
+            else if (!PhysicalActor.Grounded && _body.linearVelocity.y < -.4f && jump)
+            {
+                _landingBuffer = .12f;
+                jump = false;
+            }
+            else if (_landingBuffer > 0 && PhysicalActor.Grounded)
+            {
+                jump = true;
+                _landingBuffer = 0;
+            }
+            _landingBuffer = Mathf.Max(0, _landingBuffer - delta);
             var jumped = PhysicalActor.Step(MovementControlEnabled ? _move : Vector3.zero, _facing,
-                MovementControlEnabled && _jump, _speedMultiplier, traction, MovementControlEnabled);
+                MovementControlEnabled && jump, _speedMultiplier, traction, MovementControlEnabled);
             _jump = false;
             Grounded = PhysicalActor.Grounded;
             if (jumped) { Jumped?.Invoke(); }

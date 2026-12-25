@@ -18,6 +18,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         public Vector3 CameraFollowPosition => !_hasAnchor ? transform.position :
             Vector3.Lerp(_previousAnchor, _currentAnchor, (float)((Time.timeAsDouble - Time.fixedTimeAsDouble) / Time.fixedDeltaTime));
         public CharacterSimulation Simulation => _simulation;
+        public bool HasSurfaceGrip => _simulation.HasSurfaceGrip;
         public bool Grounded => _simulation.Motion != null && _simulation.Motion.Grounded;
         public uint AcceptedJumps => _simulation.Motion?.AcceptedJumps ?? 0;
         public int AcceptedPunchHits => _simulation.AcceptedPunchHits;
@@ -118,6 +119,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
         }
 
         public bool TryGetFootContact(out Vector3 point) => _simulation.TryGetFootContact(out point);
+        public void CancelTakeoff() => _simulation?.CancelTakeoff();
         public bool HasRecoveryFloor => _started && _simulation.HasRecoveryFloor();
         public bool Fallen => _simulation.Motion == null || _simulation.Motion.HasFallen;
         public bool TryGetFootContact(int side, out Vector3 point) => _simulation.TryGetFootContact(side, out point);

@@ -127,6 +127,12 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             State = MotionState.Idle;
         }
 
+        internal void CancelTakeoff()
+        {
+            _jumpPreparing = false;
+            _jumpPreparationTime = _jumpCompression = 0;
+        }
+
         public void YieldToImpact() { _impactYield = .25f; }
 
         public void Tick(MotionBodyState[] bodies, Vector2 movement, bool jumpEdge, bool supported,
@@ -166,6 +172,12 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
             }
             Grounded = supported && !(State == MotionState.Airborne && CenterVelocity.y > .5f);
             if (Grounded || !active || _falling) { _launchSpeed = 0; }
+            if (!travelControlled)
+            {
+                CancelTakeoff();
+                jumpEdge = false;
+                _motorIntegral = _requestedVelocity = Vector3.zero;
+            }
             if (!active) { _standRequested = false; _downTime = 0; _jumpPreparing = false; _jumpCompression = 0; _motorIntegral = _requestedVelocity = Vector3.zero; _travelPosture = Vector3.zero; _strideSwing = Vector2.zero; State = MotionState.Passive; return; }
             var tilt = Vector3.Angle(bodies[0].Rotation * Vector3.up, Vector3.up);
             if (tilt > _tuning.FallAngle) { _falling = true; }
@@ -175,7 +187,7 @@ namespace PawArena.Gameplay.Characters.PhysicsFirst
                 _travelPosture = Vector3.zero;
                 _strideSwing = Vector2.zero;
                 _jumpPreparing = false; _jumpCompression = 0;
-                _motorIntegral = Vector3.zero;
+                _motorIntegral = _requestedVelocity = Vector3.zero;
                 // Consume this edge as a get-up request, never as a takeoff.
                 if ((reviving || jumpEdge && travelControlled) && recoveryFloor) { _standRequested = true; }
                 else if (jumpEdge) { RejectedJumps++; }

@@ -233,6 +233,11 @@ namespace PawArena.Gameplay.Match
                         participant.TeamIndex,
                         isLocalTeammate);
                     if (!keepPlayer) { ConfigureActorAtSpawn(actor, point, isLobby); }
+                    else
+                    {
+                        actor.Combatant?.SetMatchTeam(isLobby ? MatchParticipant.NoTeam : actor.TeamIndex);
+                        ConfigureTeamIndicator(actor, isLobby);
+                    }
                     _actors.Add(actor);
                     continue;
                 }
@@ -252,7 +257,7 @@ namespace PawArena.Gameplay.Match
                 _actors.Add(botActor);
             }
 
-            if (!ConfigureBotControllers(isLobby))
+            if (!ConfigureBotControllers(isLobby, assignment?.MatchId))
             {
                 DeactivateBots();
                 _actors.Clear();
@@ -296,6 +301,7 @@ namespace PawArena.Gameplay.Match
             actor.Instance.GetComponent<CatPlayerCombat>()?.ResetForRespawn();
             if (actor.Combatant != null)
             {
+                actor.Combatant.SetMatchTeam(isLobby ? MatchParticipant.NoTeam : actor.TeamIndex);
                 actor.Combatant.SetAutomaticRingOutRecovery(isLobby);
                 actor.Combatant.SetSpawn(point.position, point.rotation);
                 actor.Combatant.Respawn();
@@ -315,7 +321,7 @@ namespace PawArena.Gameplay.Match
             }
         }
 
-        private bool ConfigureBotControllers(bool isLobby)
+        private bool ConfigureBotControllers(bool isLobby, string matchId)
         {
             for (var index = 0; index < _actors.Count; index++)
             {
@@ -332,7 +338,7 @@ namespace PawArena.Gameplay.Match
                     return false;
                 }
 
-                controller.Configure(actor, _actors);
+                controller.Configure(actor, _actors, matchId);
                 // Match actors stay idle until the authoritative ready hold is released at GO.
                 controller.SetDecisionEnabled(false);
                 if (isLobby)
@@ -344,16 +350,29 @@ namespace PawArena.Gameplay.Match
             return true;
         }
 
+        /// <summary>Live labels end with the round, including while the winner camera is orbiting.</summary>
+        public void HideTeamIndicators()
+        {
+            foreach (var actor in _actors)
+            {
+                if (actor.Instance && actor.Instance.TryGetComponent<TeamMemberIndicator>(out var marker))
+                {
+                    marker.SetVisible(false);
+                }
+            }
+        }
+
         private static void ConfigureTeamIndicator(LocalMatchActor actor, bool isLobby)
         {
             var indicator = actor.Instance.GetComponent<TeamMemberIndicator>();
-            var shouldShow = !isLobby && actor.IsLocalTeammate;
+            var shouldShow = !isLobby && actor.TeamIndex != MatchParticipant.NoTeam;
             if (indicator == null && shouldShow)
             {
                 indicator = actor.Instance.AddComponent<TeamMemberIndicator>();
             }
 
-            indicator?.SetVisible(shouldShow);
+            if (shouldShow) { indicator.ShowTeam(actor.TeamIndex, !actor.IsBot || actor.IsLocalTeammate); }
+            else { indicator?.SetVisible(false); }
         }
 
         private static bool TryFindLocalParticipant(
